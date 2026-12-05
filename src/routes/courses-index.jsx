@@ -53,7 +53,7 @@ const coursesAvailableCards = [
     label: "LECCIÓN GRATUITA",
     path: "/cursos/tia-portal",
     upcoming: true,
-    status: "Inscripción aún no abierta",
+    status: "Curso digital",
     actionLabel: "Ver curso y lección",
     quickFacts: [
       { icon: "Gauge", title: "Programa", text: "21 lecciones" },
@@ -62,8 +62,8 @@ const coursesAvailableCards = [
     ],
     bullets: [
       "Practica en TIA Portal V18 con Siemens S7-1200 y PLCSIM.",
-      "Prueba la lección completa de enclavamiento marcha-paro.",
-      "El curso incluirá un PDF de apoyo al lanzamiento.",
+      "Prueba enclavamiento marcha-paro, la primera lección del módulo 2.",
+      "Incluye un PDF de apoyo.",
     ],
   },
   {
@@ -266,8 +266,8 @@ function EnglishCourseAvailableCard({ type }) {
         facts: [["Syllabus", "21 lessons"], ["Format", "Interactive material in Spanish"], ["Price", `${tiaLevelOnePrice} · One-time payment`]],
         bullets: [
           "Practice with TIA Portal V18, Siemens S7-1200 and PLCSIM.",
-          "Try the complete lesson on start/stop seal-in circuits.",
-          "A companion PDF will be included at launch.",
+          "Try the first lesson in module 2 on start/stop seal-in circuits.",
+          "Includes a companion PDF.",
         ],
       }
     : {
@@ -294,7 +294,7 @@ function EnglishCourseAvailableCard({ type }) {
       <div className="course-available-visual">
         <M2Picture src={course.image} alt="" aria-hidden="true" loading="lazy" {...(isSolidworks ? { width: 1101, height: 1556 } : {})} />
         <strong>{course.label}</strong>
-          <span className="course-status-badge">{isS7 ? "Available" : isSolidworks ? "Material completed" : "Enrollment not yet open"}</span>
+          <span className="course-status-badge">{isS7 ? "Available" : isSolidworks ? "Material completed" : "Digital course"}</span>
           <a className="mock-btn mock-btn-primary" href={course.path}>{isS7 ? "View course" : isSolidworks ? "View material and price" : "View course and lesson"} <ArrowRight size={18} /></a>
       </div>
     </article>
@@ -362,12 +362,12 @@ function PortugueseCourseAvailableCard({ type }) {
           facts: [["Programa", "21 lições"], ["Formato", "Material interativo em espanhol"], ["Preço", `${tiaLevelOnePrice} · Pagamento único`]],
           bullets: [
             "Pratique com TIA Portal V18, Siemens S7-1200 e PLCSIM.",
-            "Teste a lição completa sobre o circuito de selo na partida e na parada.",
-            "Um PDF de apoio será incluído no lançamento.",
+            "Teste a primeira lição do módulo 2, sobre o circuito de selo na partida e na parada.",
+            "Inclui um PDF de apoio.",
           ],
         }
       : { label: "MATERIAL FINALIZADO", title: "Design em SolidWorks: nível iniciante", image: solidworksCourseCover, path: "/pt/cursos/solidworks", icon: "Settings", facts: [["Nível", "Iniciante"], ["Formato", "Manual + prática"], ["Preço", "USD 29"]], bullets: ["Manual de 222 páginas em espanhol", "Pasta separada com exercícios e questionários", "Seis módulos dos esboços aos desenhos", "30 dias de suporte por e-mail"] };
-  return <article className={`course-available-card${isSolidworks ? " course-available-card--solidworks" : ""}`}><div className="course-available-content"><div className="course-available-title-row"><span><Icon name={course.icon} size={30} /></span><h3>{course.title}</h3></div><div className="course-quick-facts">{course.facts.map(([title, value]) => <div key={title}><span>{title}</span><strong>{value}</strong></div>)}</div><ul className="course-available-bullets">{course.bullets.map((item) => <li key={item}><CheckCircle2 size={16} />{item}</li>)}</ul></div><div className="course-available-visual"><M2Picture src={course.image} alt="" aria-hidden="true" loading="lazy" {...(isSolidworks ? { width: 1101, height: 1556 } : {})} /><strong>{course.label}</strong><span className="course-status-badge">{isS7 ? "Disponível" : isSolidworks ? "Material finalizado" : "Inscrições ainda fechadas"}</span><a className="mock-btn mock-btn-primary" href={course.path}>{isS7 ? "Ver curso" : isSolidworks ? "Ver material e preço" : "Ver curso e lição"} <ArrowRight size={18} /></a></div></article>;
+  return <article className={`course-available-card${isSolidworks ? " course-available-card--solidworks" : ""}`}><div className="course-available-content"><div className="course-available-title-row"><span><Icon name={course.icon} size={30} /></span><h3>{course.title}</h3></div><div className="course-quick-facts">{course.facts.map(([title, value]) => <div key={title}><span>{title}</span><strong>{value}</strong></div>)}</div><ul className="course-available-bullets">{course.bullets.map((item) => <li key={item}><CheckCircle2 size={16} />{item}</li>)}</ul></div><div className="course-available-visual"><M2Picture src={course.image} alt="" aria-hidden="true" loading="lazy" {...(isSolidworks ? { width: 1101, height: 1556 } : {})} /><strong>{course.label}</strong><span className="course-status-badge">{isS7 ? "Disponível" : isSolidworks ? "Material finalizado" : "Curso digital"}</span><a className="mock-btn mock-btn-primary" href={course.path}>{isS7 ? "Ver curso" : isSolidworks ? "Ver material e preço" : "Ver curso e lição"} <ArrowRight size={18} /></a></div></article>;
 }
 
 function PortugueseCoursesPage() {

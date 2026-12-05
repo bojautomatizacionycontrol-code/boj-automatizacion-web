@@ -29,7 +29,7 @@ const copyByLanguage = {
   },
 };
 
-export default function ProjectPhotoDialog({ photo, index, total, language, onClose, onMove, onDialogKeyDown }) {
+export default function ProjectPhotoDialog({ photo, index, total, language, title, onClose, onMove, onDialogKeyDown }) {
   const headingId = useId();
   const copy = copyByLanguage[language] || copyByLanguage.es;
 
@@ -44,7 +44,7 @@ export default function ProjectPhotoDialog({ photo, index, total, language, onCl
     >
       <header className="project-photo-lightbox-header">
         <div>
-          <h2 id={headingId}>{copy.title}</h2>
+          <h2 id={headingId}>{title || copy.title}</h2>
           <p className="project-photo-lightbox-counter" role="status" aria-live="polite" aria-atomic="true">
             {copy.counter(index + 1, total)}
           </p>

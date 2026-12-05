@@ -32,20 +32,21 @@ test("la navegación ordena Diagnóstico, SolidWorks y TIA y conserva los rótul
   assert.equal(portugueseCourses[2].label, "TIA Portal — Nível 1");
 });
 
-test("la metadata anuncia una muestra del curso y mantiene la inscripción cerrada", () => {
+test("la metadata identifica el PDF de apoyo y la lección gratuita de enclavamiento", () => {
   const expectations = [
-    { title: /Nivel 1/, content: /21 lecciones interactivas en español/, status: /Muestra disponible\. Inscripción aún no abierta\./ },
-    { title: /Level 1/, content: /21 interactive lessons in Spanish/, status: /Sample available\. Enrollment is not open yet\./ },
-    { title: /Nível 1/, content: /21 lições interativas em espanhol/, status: /Prévia disponível\. Inscrições ainda fechadas\./ },
+    { title: /Nivel 1/, content: /21 lecciones interactivas de LAD en español/, sample: /Lección gratis del módulo 2 sobre enclavamiento marcha-paro/ },
+    { title: /Level 1/, content: /21 interactive LAD lessons in Spanish/, sample: /Free module 2 lesson on start\/stop seal-in circuits/ },
+    { title: /Nível 1/, content: /21 lições interativas de LAD em espanhol/, sample: /Lição grátis do módulo 2 sobre selo de partida e parada/ },
   ];
   for (const [index, route] of tiaRoutes.entries()) {
     const metadata = getRouteMetadata(route);
-    const { title, content, status } = expectations[index];
+    const { title, content, sample } = expectations[index];
     assert.match(metadata.title, title);
     assert.match(metadata.description, content);
-    assert.match(metadata.description, status);
+    assert.match(metadata.description, sample);
+    assert.match(metadata.description, /Incluye PDF|Includes a PDF|Inclui PDF/);
     assert.match(metadata.description, /LAD.*TIA Portal V18.*S7-1200.*PLCSIM/);
-    assert.doesNotMatch(metadata.description, /S7-1500|S7-1200\/1500|HMI|IHM|PDF/);
+    assert.doesNotMatch(metadata.description, /S7-1500|S7-1200\/1500|HMI|IHM|inscripci[oó]n|inscriç|enrollment|próximamente|coming soon|em breve/i);
     assert.equal(metadata.ogType, "website");
     const serialized = JSON.stringify(metadata.jsonLd);
     assert.match(serialized, /WebPage/);
@@ -56,7 +57,8 @@ test("la metadata anuncia una muestra del curso y mantiene la inscripción cerra
 test("el catálogo identifica la muestra del Nivel 1 y su alcance", () => {
   const tia = courses.find((course) => course.id === "tia");
   assert.match(tia.title, /Programación LAD.*Nivel 1/);
-  assert.match(tia.mode, /21 lecciones.*Muestra disponible.*inscripción todavía no está habilitada/i);
+  assert.match(tia.mode, /21 lecciones.*primera lección del módulo 2.*enclavamiento marcha-paro/i);
+  assert.match(tia.mode, /Curso digital.*USD 29.*un solo pago.*PDF de apoyo incluido/i);
   assert.match(tia.learn, /TIA Portal V18.*S7-1200.*PLCSIM/);
 });
 

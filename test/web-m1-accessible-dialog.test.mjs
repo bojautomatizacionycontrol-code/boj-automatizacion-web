@@ -25,6 +25,7 @@ test("la primitiva implementa foco inicial trap Escape retorno inert y cleanup",
   assert.match(dialogSource, /setElementsInert\(\[document\.getElementById\("root"\)\]\)/);
   assert.match(dialogSource, /lockPageScroll\(\)/);
   assert.match(dialogSource, /restoreFocusFromLayer\(focusLayer, returnFocusRef\.current\)/);
+  assert.match(dialogSource, /event\.target === event\.currentTarget\) \{\s+event\.preventDefault\(\);\s+onCloseRef\.current\?\.\(\);/);
   assert.match(dialogSource, /removeEventListener\("keydown", handleKeyDown\)/);
   assert.match(dialogSource, /removeEventListener\("focusin", containFocus\)/);
   assert.match(utilitySource, /const inertState = new WeakMap\(\)/);

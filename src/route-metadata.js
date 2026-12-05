@@ -95,7 +95,7 @@ export const routeMetadata = Object.freeze({
   "/cursos/tia-portal": {
     title: "Programación LAD en TIA Portal · Nivel 1 | BOJ",
     description:
-      "21 lecciones interactivas en español de LAD con TIA Portal V18, Siemens S7-1200 y PLCSIM. Muestra disponible. Inscripción aún no abierta.",
+      "21 lecciones interactivas de LAD en español para TIA Portal V18, S7-1200 y PLCSIM. Incluye PDF. Lección gratis del módulo 2 sobre enclavamiento marcha-paro.",
   },
   "/cursos/solidworks": {
     title: "Manual de SolidWorks para principiantes · USD 29 | BOJ",
@@ -210,7 +210,7 @@ export const routeMetadata = Object.freeze({
   "/en/courses/tia-portal": {
     title: "LAD programming in TIA Portal · Level 1 | BOJ",
     description:
-      "21 interactive lessons in Spanish on LAD with TIA Portal V18, Siemens S7-1200 and PLCSIM. Sample available. Enrollment is not open yet.",
+      "21 interactive LAD lessons in Spanish with TIA Portal V18, S7-1200 and PLCSIM. Includes a PDF. Free module 2 lesson on start/stop seal-in circuits.",
   },
   "/en/courses/solidworks": {
     title: "Beginner SolidWorks manual · USD 29 | BOJ",
@@ -260,7 +260,7 @@ export const routeMetadata = Object.freeze({
   "/pt/cursos/tia-portal": {
     title: "Programação LAD no TIA Portal · Nível 1 | BOJ",
     description:
-      "21 lições interativas em espanhol de LAD com TIA Portal V18, Siemens S7-1200 e PLCSIM. Prévia disponível. Inscrições ainda fechadas.",
+      "21 lições interativas de LAD em espanhol com TIA Portal V18, S7-1200 e PLCSIM. Inclui PDF. Lição grátis do módulo 2 sobre selo de partida e parada.",
   },
   "/pt/cursos/solidworks": {
     title: "Manual de SolidWorks para iniciantes · USD 29 | BOJ",

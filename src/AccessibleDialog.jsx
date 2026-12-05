@@ -80,7 +80,10 @@ export default function AccessibleDialog({
       aria-label={labelledBy ? undefined : ariaLabel}
       tabIndex={-1}
       onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onCloseRef.current?.();
+        if (event.target === event.currentTarget) {
+          event.preventDefault();
+          onCloseRef.current?.();
+        }
       }}
     >
       <div className={panelClassName}>{children}</div>
