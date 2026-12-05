@@ -51,7 +51,7 @@ export const navItems = [
     children: [
       { label: "Diagnóstico S7-300/400", path: "/cursos/s7-300-400" },
       { label: "SolidWorks principiante", path: "/cursos/solidworks" },
-      { label: "TIA Portal S7-1200/1500 — Próximamente", path: "/cursos/tia-portal" },
+      { label: "TIA Portal — Nivel 1", path: "/cursos/tia-portal" },
     ],
   },
   { label: "App S7-PLC", path: "/app" },
@@ -398,19 +398,18 @@ export const courses = [
   {
     id: "tia",
     path: "/cursos/tia-portal",
-    title: "Próximamente: introducción a TIA Portal con PLC S7-1200/1500",
-    shortTitle: "TIA Portal S7-1200/1500 — Próximamente",
-    level: "Inicial aplicado",
-    mode: "Curso futuro en preparación; inscripción todavía no habilitada",
+    title: "Programación LAD en TIA Portal · Nivel 1",
+    shortTitle: "TIA Portal — Nivel 1",
+    level: "Nivel inicial",
+    mode: "Material interactivo en español con 21 lecciones. Muestra disponible. La inscripción todavía no está habilitada.",
     audience:
-      "Técnicos que necesitan incorporar TIA Portal, estudiantes avanzados, programadores con experiencia en STEP 7 Classic y personal de mantenimiento.",
+      "Estudiantes, técnicos, electricistas industriales y personal de mantenimiento que quieran iniciarse en programación de PLC.",
     learn:
-      "Contenido previsto: proyectos, hardware, variables, LAD básico, carga al PLC y monitoreo online.",
+      "Programar en LAD con TIA Portal V18 y practicar con Siemens S7-1200 y PLCSIM.",
     outcomes: [
-      "Crear y cargar proyectos básicos en TIA Portal con estructura.",
-      "Comprender estructura de hardware, variables, bloques y monitoreo online.",
-      "Evitar errores iniciales frecuentes al pasar de STEP 7 Classic a TIA.",
-      "Preparar una base práctica para proyectos reales con PLC modernos Siemens.",
+      "Crear un proyecto S7-1200 y observar el ciclo de scan.",
+      "Programar contactos, bobinas, flancos, temporizadores y contadores.",
+      "Resolver y verificar ejercicios de lógica LAD en PLCSIM.",
     ],
     icon: "MonitorCog",
   },
@@ -507,64 +506,6 @@ export const s7Course = {
     "Funciona como guía rápida cuando hay presión operativa y no resulta conveniente depender de memoria o prueba y error.",
     "Permite aplicar el método del curso sobre estados de CPU y fallas PROFIBUS frecuentes.",
     "La versión PRO amplía el motor de diagnóstico, ramas avanzadas y biblioteca extendida de casos reales.",
-  ],
-};
-
-export const tiaCourse = {
-  title: "Próximamente: introducción a TIA Portal con PLC Siemens S7-1200/1500",
-  subtitle:
-    "Curso futuro en preparación para incorporar TIA Portal con una base ordenada. La inscripción todavía no está habilitada.",
-  audience: [
-    "Técnicos que necesitan iniciar en TIA Portal",
-    "Estudiantes",
-    "Programadores que vienen de STEP 7 Classic",
-    "Personal de mantenimiento",
-    "Electricistas industriales",
-  ],
-  modules: [
-    "Introducción a TIA Portal",
-    "Familias Siemens S7-1200 y S7-1500",
-    "Creación de proyecto",
-    "Configuración de hardware",
-    "Variables PLC",
-    "Programación LAD básica",
-    "Temporizadores y contadores",
-    "Bloques OB, FC, FB y DB",
-    "Carga al PLC",
-    "Monitoreo online",
-    "Diagnóstico básico",
-    "Introducción a HMI",
-  ],
-  learnItems: [
-    "Crear un proyecto desde cero con hardware S7-1200/1500 y estructura básica.",
-    "Ordenar variables, bloques y lógica LAD para que el proyecto sea mantenible.",
-    "Cargar al PLC, monitorear online y entender diagnósticos iniciales.",
-    "Conectar la programación con necesidades reales de mantenimiento y puesta en marcha.",
-  ],
-  benefits: [
-    "Comprender la estructura de TIA Portal.",
-    "Programar desde cero con orden.",
-    "Cargar y monitorear online sin improvisar.",
-    "Prepararse para proyectos reales con PLC modernos.",
-    "Construir proyectos más mantenibles desde la primera versión.",
-  ],
-  outcomes: [
-    "Crear un proyecto desde cero y configurar hardware S7-1200/1500.",
-    "Programar lógica LAD básica con variables, temporizadores, contadores y bloques.",
-    "Cargar, monitorear online y hacer diagnóstico inicial.",
-    "Prepararse para proyectos reales con una base ordenada.",
-  ],
-  avoidMistakes: [
-    "Crear variables sin criterio de nombres.",
-    "Programar todo en un bloque sin estructura.",
-    "Cargar al PLC sin revisar hardware ni comunicación.",
-    "Confundir monitoreo online con diagnóstico completo.",
-    "Avanzar en un proyecto sin documentar señales ni arquitectura.",
-  ],
-  difference: [
-    "Está orientado a incorporar TIA Portal con orden técnico, no a memorizar pantallas.",
-    "Relaciona hardware, variables, bloques y monitoreo con situaciones reales de planta.",
-    "Prepara una base sólida para programar, diagnosticar y comunicarse mejor con mantenimiento.",
   ],
 };
 

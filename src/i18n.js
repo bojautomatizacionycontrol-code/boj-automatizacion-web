@@ -28,7 +28,7 @@ export const englishNavItems = [
     children: [
       { label: "S7-300/400 diagnostics", path: "/en/courses/s7-300-400" },
       { label: "SolidWorks beginner", path: "/en/courses/solidworks" },
-      { label: "TIA Portal S7-1200/1500 — Upcoming", path: "/en/courses/tia-portal" },
+      { label: "TIA Portal — Level 1", path: "/en/courses/tia-portal" },
     ],
   },
   { label: "S7-PLC App", path: "/en/app" },
@@ -52,7 +52,7 @@ export const portugueseNavItems = [
     children: [
       { label: "Diagnóstico S7-300/400", path: "/pt/cursos/s7-300-400" },
       { label: "SolidWorks iniciante", path: "/pt/cursos/solidworks" },
-      { label: "TIA Portal S7-1200/1500 — Em preparação", path: "/pt/cursos/tia-portal" },
+      { label: "TIA Portal — Nível 1", path: "/pt/cursos/tia-portal" },
     ],
   },
   { label: "App S7-PLC", path: "/pt/app" },
@@ -295,63 +295,6 @@ export const englishS7Course = {
     { question: "Which Siemens systems does it cover?", answer: "The main focus is Siemens S7-300/400 with STEP 7 Classic, including CPU states, hardware, PROFIBUS, modules and field signals." },
     { question: "What is included with the PRO App?", answer: "The offer includes one month of BOJ S7-PLC PRO for one device, with no automatic renewal." },
     { question: "How long is the refund period?", answer: "The purchase is processed by Hotmart and includes a 7-day refund guarantee under Hotmart's applicable process and conditions." },
-  ],
-};
-
-export const englishTiaCourse = {
-  title: "Upcoming: introduction to TIA Portal with Siemens S7-1200/1500 PLCs",
-  subtitle: "This future introductory course is in preparation. Enrollment is not open yet.",
-  audience: [
-    "Technicians starting with TIA Portal",
-    "Technical students",
-    "Programmers moving from STEP 7 Classic",
-    "Maintenance personnel",
-    "Industrial electricians",
-  ],
-  modules: [
-    "Introduction to TIA Portal",
-    "Siemens S7-1200 and S7-1500 families",
-    "Project creation",
-    "Hardware configuration",
-    "PLC tags",
-    "Basic LAD programming",
-    "Timers and counters",
-    "OB, FC, FB and DB blocks",
-    "Downloading to the PLC",
-    "Online monitoring",
-    "Basic diagnostics",
-    "Introduction to HMI",
-  ],
-  learnItems: [
-    "Create a project from scratch with S7-1200/1500 hardware and a clear basic structure.",
-    "Organize tags, blocks and LAD logic so the project remains maintainable.",
-    "Download to the PLC, monitor online and understand initial diagnostics.",
-    "Connect programming decisions with real maintenance and commissioning needs.",
-  ],
-  benefits: [
-    "Understand the structure of TIA Portal.",
-    "Program from scratch with an orderly approach.",
-    "Download and monitor online without improvising.",
-    "Prepare for real projects with modern PLCs.",
-    "Build more maintainable projects from the first version.",
-  ],
-  outcomes: [
-    "Create a project from scratch and configure S7-1200/1500 hardware.",
-    "Program basic LAD logic with tags, timers, counters and blocks.",
-    "Download, monitor online and perform an initial diagnosis.",
-    "Prepare for real projects with a structured foundation.",
-  ],
-  avoidMistakes: [
-    "Creating tags without a naming convention.",
-    "Programming everything in one block without structure.",
-    "Downloading to the PLC without checking hardware or communication.",
-    "Confusing online monitoring with a complete diagnosis.",
-    "Advancing a project without documenting signals or architecture.",
-  ],
-  difference: [
-    "It introduces TIA Portal through technical order, not screen memorization.",
-    "It connects hardware, tags, blocks and monitoring with real plant situations.",
-    "It builds a solid foundation for programming, diagnostics and clearer maintenance communication.",
   ],
 };
 
@@ -626,63 +569,6 @@ export const portugueseS7Course = {
     { question: "Quais sistemas Siemens são abordados?", answer: "O foco principal é Siemens S7-300/400 com STEP 7 Classic, incluindo estados da CPU, hardware, PROFIBUS, módulos e sinais de campo." },
     { question: "O que está incluído no App PRO?", answer: "A oferta inclui um mês de BOJ S7-PLC PRO para um dispositivo, sem renovação automática." },
     { question: "Qual é o prazo para solicitar reembolso?", answer: "A compra é processada pela Hotmart e inclui garantia de reembolso de 7 dias, conforme o processo e as condições aplicáveis da Hotmart." },
-  ],
-};
-
-export const portugueseTiaCourse = {
-  title: "Em preparação: introdução ao TIA Portal com PLC Siemens S7-1200/1500",
-  subtitle: "Este futuro curso introdutório está em preparação. As inscrições ainda não estão abertas.",
-  audience: [
-    "Técnicos que estão começando no TIA Portal",
-    "Estudantes de áreas técnicas",
-    "Programadores que vêm do STEP 7 Classic",
-    "Profissionais de manutenção",
-    "Eletricistas industriais",
-  ],
-  modules: [
-    "Introdução ao TIA Portal",
-    "Famílias Siemens S7-1200 e S7-1500",
-    "Criação de projeto",
-    "Configuração de hardware",
-    "Variáveis do PLC",
-    "Programação LAD básica",
-    "Temporizadores e contadores",
-    "Blocos OB, FC, FB e DB",
-    "Carga no PLC",
-    "Monitoramento online",
-    "Diagnóstico básico",
-    "Introdução à IHM",
-  ],
-  learnItems: [
-    "Criar um projeto do zero com hardware S7-1200/1500 e uma estrutura básica clara.",
-    "Organizar variáveis, blocos e lógica LAD para manter o projeto sustentável.",
-    "Carregar no PLC, monitorar online e compreender diagnósticos iniciais.",
-    "Relacionar a programação com necessidades reais de manutenção e comissionamento.",
-  ],
-  benefits: [
-    "Compreender a estrutura do TIA Portal.",
-    "Programar do zero com organização.",
-    "Carregar e monitorar online sem improvisar.",
-    "Preparar-se para projetos reais com PLCs modernos.",
-    "Construir projetos mais sustentáveis desde a primeira versão.",
-  ],
-  outcomes: [
-    "Criar um projeto do zero e configurar hardware S7-1200/1500.",
-    "Programar lógica LAD básica com variáveis, temporizadores, contadores e blocos.",
-    "Carregar, monitorar online e realizar um diagnóstico inicial.",
-    "Preparar-se para projetos reais com uma base organizada.",
-  ],
-  avoidMistakes: [
-    "Criar variáveis sem um critério de nomes.",
-    "Programar tudo em um único bloco sem estrutura.",
-    "Carregar no PLC sem revisar hardware ou comunicação.",
-    "Confundir monitoramento online com diagnóstico completo.",
-    "Avançar no projeto sem documentar sinais ou arquitetura.",
-  ],
-  difference: [
-    "Apresenta o TIA Portal com organização técnica, sem depender da memorização de telas.",
-    "Relaciona hardware, variáveis, blocos e monitoramento com situações reais de planta.",
-    "Constrói uma base sólida para programar, diagnosticar e comunicar-se melhor com a manutenção.",
   ],
 };
 

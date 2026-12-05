@@ -3,13 +3,8 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-import { tiaCourse } from "../src/content.js";
-import {
-  englishServices,
-  englishTiaCourse,
-  portugueseServices,
-  portugueseTiaCourse,
-} from "../src/i18n.js";
+import { englishServices, portugueseServices } from "../src/i18n.js";
+import { tiaLevelOne } from "../src/routes/course-tia-content.js";
 
 const appSource = await readRuntimeAppSource();
 
@@ -99,20 +94,25 @@ test("App reutiliza la galería real y todos los bloques comerciales de español
   assert.doesNotMatch(appSource, /englishApp\.views\.map|portugueseApp\.views\.map/);
 });
 
-test("TIA Portal conserva la landing completa y traducida en los tres idiomas", () => {
-  const englishPage = sourceBetween("function EnglishTiaCoursePage()", "function PortugueseTiaCoursePage()");
-  const portuguesePage = sourceBetween("function PortugueseTiaCoursePage()", "function InfoBlock");
-
-  assert.match(englishPage, /course=\{englishTiaCourse\}/);
-  assert.match(englishPage, /afterHero=\{<CoursePreparationStrip language="en" \/>\}/);
-  assert.match(portuguesePage, /course=\{portugueseTiaCourse\}/);
-  assert.match(portuguesePage, /afterHero=\{<CoursePreparationStrip language="pt" \/>\}/);
-  assert.doesNotMatch(`${englishPage}${portuguesePage}`, /heroPrimary|heroSecondary|whatsappUrl|Consultar disponibilidade|Ask about availability/);
-
-  for (const translatedCourse of [englishTiaCourse, portugueseTiaCourse]) {
-    for (const key of ["audience", "modules", "learnItems", "benefits", "outcomes", "avoidMistakes", "difference"]) {
-      assert.equal(translatedCourse[key].length, tiaCourse[key].length, `${key} debe conservar la misma estructura`);
-    }
+test("TIA Portal conserva programa, muestra y continuidad en los tres idiomas", () => {
+  assert.deepEqual(Object.keys(tiaLevelOne), ["es", "en", "pt"]);
+  const localized = [
+    [tiaLevelOne.es, /NIVEL 1/, /Español/, /Nivel 2 en desarrollo/],
+    [tiaLevelOne.en, /LEVEL 1/, /Spanish/, /Level 2 is in development/],
+    [tiaLevelOne.pt, /NÍVEL 1/, /Espanhol/, /Nível 2 em desenvolvimento/],
+  ];
+  for (const [copy, level, language, next] of localized) {
+    assert.match(copy.eyebrow, level);
+    assert.match(copy.title, /LAD.*TIA Portal/);
+    assert.match(copy.subtitle, /S7-1200.*TIA Portal V18.*S7-PLCSIM/);
+    assert.ok(copy.facts.some(([value]) => language.test(value)));
+    assert.deepEqual(copy.blocks.map(([, lessons]) => lessons.length), [6, 6, 3, 2, 2, 2]);
+    assert.equal(new Set(copy.blocks.flatMap(([, lessons]) => lessons)).size, 21);
+    assert.equal(copy.captures.length, 3);
+    assert.ok(copy.captures.every(({ title, text, alt }) => title && text && alt));
+    assert.notEqual(copy.demoOn, copy.demoOff);
+    assert.match(copy.nextTitle, next);
+    assert.equal(copy.scope.length, 2);
   }
 });
 

@@ -1,51 +1,35 @@
 import { useState } from "react";
-import { ArrowRight, CheckCircle2, Clock } from "lucide-react";
-import { contact, tiaCourse } from "../content.js";
+import { ArrowRight, BookOpen, Clock } from "lucide-react";
+import { contact } from "../content.js";
 import { sendContactRequest } from "../app/shared-eager.jsx";
-import { englishTiaCourse, portugueseTiaCourse } from "../i18n.js";
 import heroCursoTia from "../assets/hero-curso-tia.jpg";
-import step7ManagerVisual from "../assets/11.png";
-import step7HwConfigVisual from "../assets/12.png";
-import step7LadderVisual from "../assets/13.png";
-import plcCabinetVisual from "../assets/old-site/07-0852e6d5.jpg";
-import {
-  Icon,
-  PageShell,
-  PrimaryLink,
-  SecondaryLink,
-} from "./shared.jsx";
-
-function TiaCoursePage() {
-  return (
-    <CourseLanding
-      course={tiaCourse}
-      eyebrow="CURSO TIA — PRÓXIMAMENTE"
-      visual="tia"
-      afterHero={<CoursePreparationStrip />}
-    />
-  );
-}
+import contactCapture from "../assets/course-tia-preview/contacto-na.jpg";
+import timerCapture from "../assets/course-tia-preview/temporizador-ton.jpg";
+import trafficCapture from "../assets/course-tia-preview/semaforo-peatonal.jpg";
+import { PageShell } from "./shared.jsx";
+import { tiaLevelOne, tiaPreviewAnchors as anchors } from "./course-tia-content.js";
 
 const coursePreparationCopy = {
   es: {
     ariaLabel: "Estado del curso",
-    eyebrow: "CURSO EN PREPARACIÓN",
-    title: "Estamos desarrollando el programa y sus materiales técnicos.",
-    text: "La inscripción todavía no está habilitada. Publicaremos aquí la información cuando el curso esté disponible.",
+    eyebrow: "INSCRIPCIÓN AÚN NO ABIERTA",
+    title: "Ya puedes ver el temario y probar una muestra.",
+    text: "Deja tus datos para recibir el aviso de apertura del Nivel 1.",
   },
   en: {
     ariaLabel: "Course status",
-    eyebrow: "COURSE IN PREPARATION",
-    title: "We are developing the program and its technical materials.",
-    text: "Enrollment is not open yet. We will publish the information here when the course becomes available.",
+    eyebrow: "ENROLLMENT NOT OPEN YET",
+    title: "The syllabus and a free preview are ready to explore.",
+    text: "Leave your details to hear when Level 1 opens.",
   },
   pt: {
     ariaLabel: "Status do curso",
-    eyebrow: "CURSO EM PREPARAÇÃO",
-    title: "Estamos desenvolvendo o programa e seus materiais técnicos.",
-    text: "As inscrições ainda não estão abertas. Publicaremos as informações aqui quando o curso estiver disponível.",
+    eyebrow: "INSCRIÇÕES AINDA NÃO ABERTAS",
+    title: "Você já pode ver o conteúdo e testar uma amostra.",
+    text: "Deixe seus dados para receber o aviso de abertura do Nível 1.",
   },
 };
+
 
 const courseWaitlistCopy = {
   es: {
@@ -60,8 +44,8 @@ const courseWaitlistCopy = {
     success: "Listo. Te avisaremos cuando la inscripción esté abierta.",
     invalid: "Ingresa tu nombre y un correo electrónico válido.",
     error: `No se pudo enviar. Puedes escribirnos a ${contact.email}.`,
-    interest: "Lista de espera · Curso TIA Portal",
-    subject: "Lista de espera: curso TIA Portal S7-1200/1500",
+    interest: "Lista de espera · TIA Portal · Nivel 1",
+    subject: "Lista de espera: TIA Portal S7-1200 · Nivel 1",
     message: (level) => `Quiero recibir el aviso cuando el curso TIA Portal esté disponible. Nivel actual: ${level}. Idioma del sitio: español.`,
   },
   en: {
@@ -76,8 +60,8 @@ const courseWaitlistCopy = {
     success: "Done. We will let you know when enrollment opens.",
     invalid: "Enter your name and a valid email address.",
     error: `The request could not be sent. You can write to ${contact.email}.`,
-    interest: "Waitlist · TIA Portal course",
-    subject: "Waitlist: TIA Portal S7-1200/1500 course",
+    interest: "Waitlist · TIA Portal · Level 1",
+    subject: "Waitlist: TIA Portal S7-1200 Level 1",
     message: (level) => `I want to be notified when the TIA Portal course becomes available. Current level: ${level}. Site language: English.`,
   },
   pt: {
@@ -92,8 +76,8 @@ const courseWaitlistCopy = {
     success: "Pronto. Avisaremos quando as inscrições abrirem.",
     invalid: "Informe seu nome e um e-mail válido.",
     error: `Não foi possível enviar. Você pode escrever para ${contact.email}.`,
-    interest: "Lista de espera · Curso TIA Portal",
-    subject: "Lista de espera: curso TIA Portal S7-1200/1500",
+    interest: "Lista de espera · TIA Portal · Nível 1",
+    subject: "Lista de espera: TIA Portal S7-1200 · Nível 1",
     message: (level) => `Quero receber o aviso quando o curso TIA Portal estiver disponível. Nível atual: ${level}. Idioma do site: português.`,
   },
 };
@@ -175,7 +159,7 @@ function CourseWaitlist({ language = "es" }) {
 function CoursePreparationStrip({ language = "es" }) {
   const copy = coursePreparationCopy[language] || coursePreparationCopy.es;
   return (
-    <section className="course-preparation-strip" aria-label={copy.ariaLabel}>
+    <section id={anchors.waitlist} className="course-preparation-strip" aria-label={copy.ariaLabel}>
       <div className="section-container course-preparation-strip-inner">
         <span className="course-preparation-strip-icon" aria-hidden="true">
           <Clock size={21} />
@@ -191,219 +175,125 @@ function CoursePreparationStrip({ language = "es" }) {
   );
 }
 
-const courseLandingCopy = {
-  es: {
-    training: ["Aplicado a mantenimiento", "Diagnóstico online", "Casos de planta", "Procedimiento técnico"],
-    positioning: "Propuesta técnica del curso",
-    audience: "Para quién es",
-    learn: "Contenidos técnicos principales",
-    includes: "Qué incluye",
-    outcomes: "Capacidades al finalizar",
-    difference: "Por qué este curso es diferente",
-    appValue: "Valor de la app incluida",
-    program: "Programa técnico",
-    baseContent: "Contenido de base",
-    benefits: "Impacto profesional y operativo",
-    mistakes: "Errores técnicos que el curso ayuda a evitar",
-  },
-  en: {
-    training: ["Applied to maintenance", "Online diagnostics", "Plant cases", "Technical procedure"],
-    positioning: "Technical course proposal",
-    audience: "Who it is for",
-    learn: "Main technical content",
-    includes: "What is included",
-    outcomes: "Capabilities after completion",
-    difference: "Why this course is different",
-    appValue: "Value of the included app",
-    program: "Technical program",
-    baseContent: "Core content",
-    benefits: "Professional and operational impact",
-    mistakes: "Technical mistakes this course helps prevent",
-  },
-  pt: {
-    training: ["Aplicado à manutenção", "Diagnóstico online", "Casos de planta", "Procedimento técnico"],
-    positioning: "Proposta técnica do curso",
-    audience: "Para quem é",
-    learn: "Principais conteúdos técnicos",
-    includes: "O que está incluído",
-    outcomes: "Capacidades ao concluir",
-    difference: "Por que este curso é diferente",
-    appValue: "Valor do app incluído",
-    program: "Programa técnico",
-    baseContent: "Conteúdo de base",
-    benefits: "Impacto profissional e operacional",
-    mistakes: "Erros técnicos que o curso ajuda a evitar",
-  },
-};
 
-function CourseLanding({ course, eyebrow, visual, ctas = [], afterHero = null, language = "es" }) {
-  const copy = courseLandingCopy[language] || courseLandingCopy.es;
+const captureImages = [contactCapture, timerCapture, trafficCapture];
+
+function LadderDemo({ copy }) {
+  const [active, setActive] = useState(false);
+
   return (
-    <PageShell
-      eyebrow={eyebrow}
-      title={course.title}
-      subtitle={course.subtitle}
-      heroImage={heroCursoTia}
-      heroPrimary={ctas[0]}
-      heroSecondary={ctas[1]}
-      afterHero={afterHero}
-    >
-      <div className="training-strip page-strip">
-        {copy.training.map((item) => <span key={item}>{item}</span>)}
+    <div className="tia-demo" data-active={active}>
+      <div className="tia-demo-copy">
+        <span className="tia-kicker">{copy.demoKicker}</span>
+        <h3>{copy.demoTitle}</h3>
+        <p>{copy.demoText}</p>
+        <button className="mock-btn mock-btn-primary" type="button" aria-pressed={active} onClick={() => setActive((previous) => !previous)}>
+          {copy.demoButton}
+        </button>
+        <small>{copy.demoNote}</small>
       </div>
-      <div className="course-landing">
-        <div className="course-content">
-          {course.positioning ? <InfoBlock title={copy.positioning} items={course.positioning} /> : null}
-          <InfoBlock title={copy.audience} items={course.audience} />
-          {course.learnItems ? <InfoBlock title={copy.learn} items={course.learnItems} /> : null}
-          {course.includes ? <InfoBlock title={copy.includes} items={course.includes} /> : null}
-          <InfoBlock title={copy.outcomes} items={course.outcomes} />
-          {course.difference ? <InfoBlock title={copy.difference} items={course.difference} /> : null}
-          {course.appValue ? <InfoBlock title={copy.appValue} items={course.appValue} /> : null}
-          <InfoBlock title={course.includes ? copy.program : copy.baseContent} items={course.modules} numbered />
-          <InfoBlock title={copy.benefits} items={course.benefits} />
-          <InfoBlock title={copy.mistakes} items={course.avoidMistakes} />
-          {ctas.length > 0 ? (
-            <div className="button-row">
-              {ctas.map((cta, index) =>
-                index === 0 ? (
-                  <PrimaryLink key={cta.label} href={cta.href}>
-                    {cta.label}
-                  </PrimaryLink>
-                ) : (
-                  <SecondaryLink key={cta.label} href={cta.href}>
-                    {cta.label}
-                  </SecondaryLink>
-                )
-              )}
-            </div>
-          ) : null}
-        </div>
-        <CourseVisual type={visual} course={course} language={language} />
+      <div className="tia-demo-panel">
+        <svg viewBox="0 0 480 158" aria-hidden="true" focusable="false">
+          <g className="tia-ladder-label">
+            <text x="146" y="38" textAnchor="middle">%I0.0 / S1</text>
+            <text x="351" y="38" textAnchor="middle">%Q0.0 / H1</text>
+          </g>
+          <path className="tia-ladder-rail" d="M30 49v76m420-76v76" />
+          <path className="tia-ladder-feed" d="M30 87h102" />
+          <path className="tia-ladder-contact" d="M132 68v38m28-38v38" />
+          {active ? <path className="tia-ladder-output" d="M132 87h28" /> : null}
+          <path className="tia-ladder-output" d="M160 87h176m30 0h84M342 68q-20 19 0 38m18-38q20 19 0 38" />
+        </svg>
+        <p className="tia-demo-state" role="status"><span aria-hidden="true" />{active ? copy.demoOn : copy.demoOff}</p>
       </div>
-    </PageShell>
+    </div>
   );
 }
 
-function EnglishTiaCoursePage() {
+function CourseSample({ copy }) {
   return (
-    <CourseLanding
-      course={englishTiaCourse}
-      eyebrow="TIA COURSE — UPCOMING"
-      visual="tia"
-      language="en"
-      afterHero={<CoursePreparationStrip language="en" />}
-    />
-  );
-}
-
-function PortugueseTiaCoursePage() {
-  return (
-    <CourseLanding
-      course={portugueseTiaCourse}
-      eyebrow="CURSO TIA — EM PREPARAÇÃO"
-      visual="tia"
-      language="pt"
-      afterHero={<CoursePreparationStrip language="pt" />}
-    />
-  );
-}
-
-function InfoBlock({ title, items, numbered = false }) {
-  const ListTag = numbered ? "ol" : "ul";
-  return (
-    <section className="info-block">
-      <h2>{title}</h2>
-      <ListTag className={numbered ? "number-list" : "clean-list"}>
-        {items.map((item) => (
-          <li key={item}>{item}</li>
+    <section id={anchors.sample} className="tia-section" aria-labelledby="tia-preview-title">
+      <div className="tia-section-heading">
+        <span className="tia-kicker">{copy.previewKicker}</span>
+        <h2 id="tia-preview-title">{copy.previewTitle}</h2>
+        <p>{copy.previewIntro}</p>
+      </div>
+      <LadderDemo copy={copy} />
+      <div className="tia-captures">
+        {copy.captures.map((capture, index) => (
+          <figure className="tia-capture" key={capture.title}>
+            <img src={captureImages[index]} alt={capture.alt} width="1366" height="704" loading="lazy" decoding="async" />
+            <figcaption>
+              <h3>{capture.title}</h3>
+              <p>{capture.text}</p>
+              <a href={captureImages[index]} target="_blank" rel="noopener" aria-label={`${copy.openImage} · ${capture.title}`}>
+                {copy.openImage} <ArrowRight size={14} aria-hidden="true" />
+              </a>
+            </figcaption>
+          </figure>
         ))}
-      </ListTag>
+      </div>
     </section>
   );
 }
 
-const tiaCourseVisualCopy = {
-  es: {
-    imageAlt: "PLC Siemens para curso TIA Portal",
-    eyebrow: "PROGRAMA EN DESARROLLO",
-    title: "Una base ordenada para trabajar en TIA Portal",
-    text: "El contenido conectará configuración, programación y diagnóstico inicial en un recorrido aplicado.",
-  },
-  en: {
-    imageAlt: "Siemens PLC for the TIA Portal course",
-    eyebrow: "PROGRAM IN DEVELOPMENT",
-    title: "A structured foundation for working in TIA Portal",
-    text: "The content will connect configuration, programming and initial diagnostics in one applied learning path.",
-  },
-  pt: {
-    imageAlt: "PLC Siemens para o curso de TIA Portal",
-    eyebrow: "PROGRAMA EM DESENVOLVIMENTO",
-    title: "Uma base organizada para trabalhar no TIA Portal",
-    text: "O conteúdo conectará configuração, programação e diagnóstico inicial em um percurso aplicado.",
-  },
-};
-
-function CourseVisual({ type, course, language = "es" }) {
-  if (type === "s7") {
-    return (
-      <aside className="course-side-visual s7">
-        <div className="side-visual-header">
-          <span>STEP 7 Classic</span>
-          <Icon name="Cpu" />
-        </div>
-        <div className="step7-collage" aria-label="Capturas reales de SIMATIC STEP 7 Classic">
-          <figure className="step7-shot main">
-            <img src={step7HwConfigVisual} alt="HW Config de SIMATIC STEP 7 Classic con red PROFIBUS" width="1024" height="533" loading="lazy" decoding="async" />
-            <figcaption>HW Config / PROFIBUS</figcaption>
-          </figure>
-          <div className="step7-secondary-grid">
-            <figure className="step7-shot">
-              <img src={step7ManagerVisual} alt="SIMATIC Manager con estructura de proyecto Siemens S7" width="1024" height="572" loading="lazy" decoding="async" />
-              <figcaption>SIMATIC Manager</figcaption>
-            </figure>
-            <figure className="step7-shot">
-              <img src={step7LadderVisual} alt="Editor LAD STL FBD de STEP 7 Classic" width="1024" height="612" loading="lazy" decoding="async" />
-              <figcaption>LAD / STL / FBD</figcaption>
-            </figure>
-          </div>
-        </div>
-      </aside>
-    );
-  }
-
-  const copy = tiaCourseVisualCopy[language] || tiaCourseVisualCopy.es;
-
+function CourseProgram({ copy }) {
   return (
-    <aside className="course-side-visual tia">
-      <div className="side-visual-header">
-        <span>TIA Portal</span>
-        <Icon name="MonitorCog" />
+    <section id={anchors.program} className="tia-section" aria-labelledby="tia-program-title">
+      <div className="tia-section-heading">
+        <span className="tia-kicker">{copy.programKicker}</span>
+        <h2 id="tia-program-title">{copy.programTitle}</h2>
+        <p>{copy.programIntro}</p>
       </div>
-      <figure className="course-side-photo">
-        <img src={plcCabinetVisual} alt={copy.imageAlt} width="800" height="454" loading="lazy" decoding="async" />
-      </figure>
-      <div className="tia-course-side-copy">
-        <span>{copy.eyebrow}</span>
-        <h2>{copy.title}</h2>
-        <p>{copy.text}</p>
-        <ul>
-          {course?.learnItems?.slice(0, 3).map((item) => (
-            <li key={item}>
-              <CheckCircle2 size={17} aria-hidden="true" />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </aside>
+      <ol className="tia-blocks">
+        {copy.blocks.map(([title, lessons], index) => (
+          <li key={title} className="tia-block">
+            <div className="tia-block-head">
+              <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+              <h3>{title}</h3>
+            </div>
+            <ul>{lessons.map((lesson) => <li key={lesson}>{lesson}</li>)}</ul>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }
 
 function CourseTiaRoutes({ route }) {
-  if (route === "/en/courses/tia-portal") return <EnglishTiaCoursePage />;
-  if (route === "/pt/cursos/tia-portal") return <PortugueseTiaCoursePage />;
-  return <TiaCoursePage />;
+  const language = route.startsWith("/en/") ? "en" : route.startsWith("/pt/") ? "pt" : "es";
+  const copy = tiaLevelOne[language];
+  return (
+    <PageShell
+      eyebrow={copy.eyebrow}
+      title={copy.title}
+      subtitle={copy.subtitle}
+      heroImage={heroCursoTia}
+      heroPrimary={{ href: `#${anchors.sample}`, label: copy.heroSample }}
+      heroSecondary={{ href: `#${anchors.program}`, label: copy.heroProgram }}
+      afterHero={<CoursePreparationStrip language={language} />}
+    >
+      <div className="tia-level-one">
+        <dl className="tia-facts">
+          {copy.facts.map(([value, label]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+        </dl>
+        <CourseSample copy={copy} />
+        <CourseProgram copy={copy} />
+        <div className="tia-scope">
+          {copy.scope.map(([title, text]) => <section key={title}><h2>{title}</h2><p>{text}</p></section>)}
+        </div>
+        <section className="tia-next">
+          <BookOpen size={24} aria-hidden="true" />
+          <div>
+            <span className="tia-kicker">{copy.nextKicker}</span>
+            <h2>{copy.nextTitle}</h2>
+            <p>{copy.nextText}</p>
+          </div>
+          <a className="mock-btn mock-btn-primary" href={`#${anchors.waitlist}`}>{copy.notify}<ArrowRight size={16} aria-hidden="true" /></a>
+        </section>
+      </div>
+    </PageShell>
+  );
 }
 
 export default CourseTiaRoutes;
