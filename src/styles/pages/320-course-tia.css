@@ -241,3 +241,35 @@
 
   .tia-next { grid-template-columns: minmax(0, 1fr); }
 }
+
+.tia-purchase-guide,
+.tia-purchase-guide:hover {
+  color: #056f94;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tia-pdf {
+  border: 1px solid var(--tia-line);
+  border-radius: 16px;
+  padding: clamp(18px, 3vw, 34px);
+  background: #f6fbfe;
+}
+
+.tia-pdf-topics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 30px);
+  list-style: none;
+  margin: 0;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--tia-line);
+}
+
+.tia-pdf-topics h3 { font-size: 1.08rem; line-height: 1.2; }
+.tia-pdf-topics p { margin-top: 6px; color: var(--tia-muted); }
+
+@media (max-width: 760px) {
+  .tia-pdf-topics { grid-template-columns: minmax(0, 1fr); }
+}

@@ -40,7 +40,7 @@ test("la ficha enlaza la lección real de enclavamiento y presenta el precio y e
   assert.match(tiaSource, /href=\{tiaSamplePath\} target="_blank" rel="noopener"/);
   assert.doesNotMatch(tiaSource, /LadderDemo/);
   assert.match(tiaSource, /\{tiaLevelOnePrice\} <span>· \{copy\.payment\}<\/span>/);
-  assert.match(tiaLevelOne.es.companionPdf, /PDF de apoyo/);
+  assert.match(tiaLevelOne.es.companionPdf, /guía práctica en PDF/);
   assert.deepEqual([...lesson.matchAll(/\{id:'([^']+)',shot:/g)].map(([, id]) => id), ["enclavamiento"]);
   assert.match(lesson, /Paro prioritario[\s\S]*Marcha prioritaria/);
 });

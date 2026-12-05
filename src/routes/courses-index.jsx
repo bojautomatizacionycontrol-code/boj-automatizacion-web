@@ -63,7 +63,7 @@ const coursesAvailableCards = [
     bullets: [
       "Practica en TIA Portal V18 con Siemens S7-1200 y PLCSIM.",
       "Prueba enclavamiento marcha-paro, la primera lección del módulo 2.",
-      "Incluye un PDF de apoyo.",
+      "Incluye una guía práctica en PDF de 34 páginas con seis ejercicios y soluciones comentadas.",
     ],
   },
   {
@@ -267,7 +267,7 @@ function EnglishCourseAvailableCard({ type }) {
         bullets: [
           "Practice with TIA Portal V18, Siemens S7-1200 and PLCSIM.",
           "Try the first lesson in module 2 on start/stop seal-in circuits.",
-          "Includes a companion PDF.",
+          "Includes a 34-page practical PDF guide with six exercises and explained solutions.",
         ],
       }
     : {
@@ -363,7 +363,7 @@ function PortugueseCourseAvailableCard({ type }) {
           bullets: [
             "Pratique com TIA Portal V18, Siemens S7-1200 e PLCSIM.",
             "Teste a primeira lição do módulo 2, sobre o circuito de selo na partida e na parada.",
-            "Inclui um PDF de apoio.",
+            "Inclui um guia prático em PDF de 34 páginas com seis exercícios e soluções comentadas.",
           ],
         }
       : { label: "MATERIAL FINALIZADO", title: "Design em SolidWorks: nível iniciante", image: solidworksCourseCover, path: "/pt/cursos/solidworks", icon: "Settings", facts: [["Nível", "Iniciante"], ["Formato", "Manual + prática"], ["Preço", "USD 29"]], bullets: ["Manual de 222 páginas em espanhol", "Pasta separada com exercícios e questionários", "Seis módulos dos esboços aos desenhos", "30 dias de suporte por e-mail"] };

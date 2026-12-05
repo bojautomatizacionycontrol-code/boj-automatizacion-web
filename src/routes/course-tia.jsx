@@ -18,7 +18,7 @@ function CoursePurchaseStrip({ copy }) {
       <div className="section-container tia-purchase-inner">
         <div>
           <h2>{tiaLevelOnePrice} <span>· {copy.payment}</span></h2>
-          <p>{copy.companionPdf}</p>
+          <p>{copy.companionPdf} <a className="tia-purchase-guide" href={`#${anchors.pdf}`}>{copy.pdfLink}</a></p>
         </div>
         <div className="tia-purchase-controls">
           {checkoutUrl ? (
@@ -145,6 +145,25 @@ function CourseProgram({ copy }) {
   );
 }
 
+function CoursePdf({ copy }) {
+  return (
+    <section id={anchors.pdf} className="tia-section tia-pdf" aria-labelledby="tia-pdf-title">
+      <div className="tia-section-heading">
+        <h2 id="tia-pdf-title">{copy.pdfTitle}</h2>
+        <p>{copy.pdfIntro}</p>
+      </div>
+      <ul className="tia-pdf-topics">
+        {copy.pdfContents.map(([title, text]) => (
+          <li key={title}>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function CourseTiaRoutes({ route }) {
   const language = route.startsWith("/en/") ? "en" : route.startsWith("/pt/") ? "pt" : "es";
   const copy = tiaLevelOne[language];
@@ -165,6 +184,7 @@ function CourseTiaRoutes({ route }) {
         <CourseSample copy={copy} />
         <CourseCaptures copy={copy} language={language} />
         <CourseProgram copy={copy} />
+        <CoursePdf copy={copy} />
         <div className="tia-scope">
           {copy.scope.map(([title, text]) => <section key={title}><h2>{title}</h2><p>{text}</p></section>)}
         </div>
