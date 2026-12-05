@@ -375,6 +375,8 @@ export const services = [
   },
 ];
 
+export const tiaLevelOnePrice = "USD 29";
+
 export const courses = [
   {
     id: "s7",
@@ -401,7 +403,7 @@ export const courses = [
     title: "Programación LAD en TIA Portal · Nivel 1",
     shortTitle: "TIA Portal — Nivel 1",
     level: "Nivel inicial",
-    mode: "Material interactivo en español con 21 lecciones. Muestra disponible. La inscripción todavía no está habilitada.",
+    mode: `Material interactivo en español con 21 lecciones. Muestra disponible con la lección completa de enclavamiento marcha-paro. El curso se lanzará por ${tiaLevelOnePrice} en un solo pago e incluirá un PDF de apoyo. La inscripción todavía no está habilitada.`,
     audience:
       "Estudiantes, técnicos, electricistas industriales y personal de mantenimiento que quieran iniciarse en programación de PLC.",
     learn:

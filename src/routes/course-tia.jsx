@@ -1,35 +1,31 @@
 import { useState } from "react";
 import { ArrowRight, BookOpen, Clock } from "lucide-react";
-import { contact } from "../content.js";
+import { contact, tiaLevelOnePrice } from "../content.js";
 import { sendContactRequest } from "../app/shared-eager.jsx";
 import heroCursoTia from "../assets/hero-curso-tia.jpg";
-import contactCapture from "../assets/course-tia-preview/contacto-na.jpg";
-import timerCapture from "../assets/course-tia-preview/temporizador-ton.jpg";
-import trafficCapture from "../assets/course-tia-preview/semaforo-peatonal.jpg";
 import { PageShell } from "./shared.jsx";
-import { tiaLevelOne, tiaPreviewAnchors as anchors } from "./course-tia-content.js";
+import { tiaLevelOne, tiaPreviewAnchors as anchors, tiaSamplePath } from "./course-tia-content.js";
 
 const coursePreparationCopy = {
   es: {
     ariaLabel: "Estado del curso",
     eyebrow: "INSCRIPCIÓN AÚN NO ABIERTA",
-    title: "Ya puedes ver el temario y probar una muestra.",
-    text: "Deja tus datos para recibir el aviso de apertura del Nivel 1.",
+    payment: "Pago único",
+    text: "PDF de apoyo incluido al lanzamiento."
   },
   en: {
     ariaLabel: "Course status",
     eyebrow: "ENROLLMENT NOT OPEN YET",
-    title: "The syllabus and a free preview are ready to explore.",
-    text: "Leave your details to hear when Level 1 opens.",
+    payment: "One-time payment",
+    text: "A companion PDF will be included at launch."
   },
   pt: {
     ariaLabel: "Status do curso",
     eyebrow: "INSCRIÇÕES AINDA NÃO ABERTAS",
-    title: "Você já pode ver o conteúdo e testar uma amostra.",
-    text: "Deixe seus dados para receber o aviso de abertura do Nível 1.",
+    payment: "Pagamento único",
+    text: "PDF de apoio incluído no lançamento."
   },
 };
-
 
 const courseWaitlistCopy = {
   es: {
@@ -166,7 +162,7 @@ function CoursePreparationStrip({ language = "es" }) {
         </span>
         <div className="course-preparation-strip-copy">
           <span>{copy.eyebrow}</span>
-          <strong>{copy.title}</strong>
+          <strong>{tiaLevelOnePrice} · {copy.payment}</strong>
           <p>{copy.text}</p>
         </div>
         <CourseWaitlist language={language} />
@@ -175,64 +171,27 @@ function CoursePreparationStrip({ language = "es" }) {
   );
 }
 
-
-const captureImages = [contactCapture, timerCapture, trafficCapture];
-
-function LadderDemo({ copy }) {
-  const [active, setActive] = useState(false);
-
-  return (
-    <div className="tia-demo" data-active={active}>
-      <div className="tia-demo-copy">
-        <span className="tia-kicker">{copy.demoKicker}</span>
-        <h3>{copy.demoTitle}</h3>
-        <p>{copy.demoText}</p>
-        <button className="mock-btn mock-btn-primary" type="button" aria-pressed={active} onClick={() => setActive((previous) => !previous)}>
-          {copy.demoButton}
-        </button>
-        <small>{copy.demoNote}</small>
-      </div>
-      <div className="tia-demo-panel">
-        <svg viewBox="0 0 480 158" aria-hidden="true" focusable="false">
-          <g className="tia-ladder-label">
-            <text x="146" y="38" textAnchor="middle">%I0.0 / S1</text>
-            <text x="351" y="38" textAnchor="middle">%Q0.0 / H1</text>
-          </g>
-          <path className="tia-ladder-rail" d="M30 49v76m420-76v76" />
-          <path className="tia-ladder-feed" d="M30 87h102" />
-          <path className="tia-ladder-contact" d="M132 68v38m28-38v38" />
-          {active ? <path className="tia-ladder-output" d="M132 87h28" /> : null}
-          <path className="tia-ladder-output" d="M160 87h176m30 0h84M342 68q-20 19 0 38m18-38q20 19 0 38" />
-        </svg>
-        <p className="tia-demo-state" role="status"><span aria-hidden="true" />{active ? copy.demoOn : copy.demoOff}</p>
-      </div>
-    </div>
-  );
-}
-
 function CourseSample({ copy }) {
   return (
-    <section id={anchors.sample} className="tia-section" aria-labelledby="tia-preview-title">
-      <div className="tia-section-heading">
+    <section id={anchors.sample} className="tia-section tia-lesson-preview" aria-labelledby="tia-preview-title">
+      <div className="tia-lesson-preview-copy">
         <span className="tia-kicker">{copy.previewKicker}</span>
         <h2 id="tia-preview-title">{copy.previewTitle}</h2>
         <p>{copy.previewIntro}</p>
+        <a className="mock-btn mock-btn-primary" href={tiaSamplePath} target="_blank" rel="noopener">
+          {copy.openLesson}
+          <ArrowRight size={17} aria-hidden="true" />
+          <span className="visually-hidden"> ({copy.openNewTab})</span>
+        </a>
       </div>
-      <LadderDemo copy={copy} />
-      <div className="tia-captures">
-        {copy.captures.map((capture, index) => (
-          <figure className="tia-capture" key={capture.title}>
-            <img src={captureImages[index]} alt={capture.alt} width="1366" height="704" loading="lazy" decoding="async" />
-            <figcaption>
-              <h3>{capture.title}</h3>
-              <p>{capture.text}</p>
-              <a href={captureImages[index]} target="_blank" rel="noopener" aria-label={`${copy.openImage} · ${capture.title}`}>
-                {copy.openImage} <ArrowRight size={14} aria-hidden="true" />
-              </a>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
+      <img
+        src="/muestras/tia-portal/img/tia-enclavamiento.jpg"
+        alt={copy.sampleImageAlt}
+        width="1366"
+        height="704"
+        loading="lazy"
+        decoding="async"
+      />
     </section>
   );
 }

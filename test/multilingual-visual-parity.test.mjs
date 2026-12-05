@@ -108,9 +108,7 @@ test("TIA Portal conserva programa, muestra y continuidad en los tres idiomas", 
     assert.ok(copy.facts.some(([value]) => language.test(value)));
     assert.deepEqual(copy.blocks.map(([, lessons]) => lessons.length), [6, 6, 3, 2, 2, 2]);
     assert.equal(new Set(copy.blocks.flatMap(([, lessons]) => lessons)).size, 21);
-    assert.equal(copy.captures.length, 3);
-    assert.ok(copy.captures.every(({ title, text, alt }) => title && text && alt));
-    assert.notEqual(copy.demoOn, copy.demoOff);
+    assert.ok(copy.previewTitle && copy.previewIntro && copy.openLesson && copy.sampleImageAlt);
     assert.match(copy.nextTitle, next);
     assert.equal(copy.scope.length, 2);
   }

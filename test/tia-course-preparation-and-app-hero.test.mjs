@@ -26,16 +26,20 @@ test("TIA Portal permite ver la muestra y pedir el aviso de apertura del Nivel 1
   assert.doesNotMatch(tiaSource, /pay\.hotmart\.com|checkout|whatsappUrl|mailtoUrl/i);
 });
 
-test("la muestra LAD tiene un control accesible y tres capturas que se abren por separado", async () => {
-  for (const file of ["contacto-na.jpg", "temporizador-ton.jpg", "semaforo-peatonal.jpg"]) {
-    await access(new URL("../src/assets/course-tia-preview/" + file, import.meta.url));
-    assert.ok(tiaSource.includes("./assets/course-tia-preview/" + file));
+test("la ficha enlaza la lección real de enclavamiento y presenta el precio y el PDF", async () => {
+  const sampleDir = new URL("../public/muestras/tia-portal/", import.meta.url);
+  const lesson = await readFile(new URL("enclavamiento.js", sampleDir), "utf8");
+  for (const image of ["tia-enclavamiento.jpg", "tia-enclavamiento-2.jpg"]) {
+    await access(new URL("img/" + image, sampleDir));
+    assert.match(lesson, new RegExp(image.replace(".", "\\.")));
   }
-  assert.match(tiaSource, /<LadderDemo copy=\{copy\} \/>/);
-  assert.match(tiaSource, /<button[^>]*aria-pressed=\{active\}/);
-  assert.match(tiaSource, /role="status"[^>]*>[\s\S]*?\{active \? copy\.demoOn : copy\.demoOff\}/);
-  assert.match(tiaSource, /<img src=\{captureImages\[index\]\} alt=\{capture\.alt\}/);
-  assert.match(tiaSource, /<a href=\{captureImages\[index\]\} target="_blank" rel="noopener"/);
+
+  assert.match(tiaSource, /href=\{tiaSamplePath\} target="_blank" rel="noopener"/);
+  assert.doesNotMatch(tiaSource, /LadderDemo|tia-captures/);
+  assert.match(tiaSource, /\{tiaLevelOnePrice\} · \{copy\.payment\}/);
+  assert.match(tiaSource, /PDF de apoyo incluido al lanzamiento/);
+  assert.deepEqual([...lesson.matchAll(/\{id:'([^']+)',shot:/g)].map(([, id]) => id), ["enclavamiento"]);
+  assert.match(lesson, /Paro prioritario[\s\S]*Marcha prioritaria/);
 });
 
 test("el hero español de App usa la composición de dispositivos con capturas vigentes sin porcentajes probabilísticos", async () => {
@@ -61,8 +65,8 @@ test("el hero de App no activa las capturas históricas con semántica probabil�
   assert.doesNotMatch(previewSource, /clipPath|app-hero-device-silhouette/);
 });
 
-test("la lista de aviso y las capturas tienen adaptación móvil", () => {
+test("la lista de aviso y la muestra tienen adaptación móvil", () => {
   assert.match(stylesSource, /\.course-preparation-strip-copy\s*\{[^}]*grid-template-columns:/);
   assert.match(stylesSource, /@media \(max-width: 760px\)[\s\S]*?\.course-preparation-strip-copy\s*\{[^}]*grid-template-columns:\s*1fr;/);
-  assert.match(stylesSource, /@media[^{]*max-width:[^{]*\{[\s\S]*?\.tia-captures(?:\s*,[^{}]*)?\s*\{[^}]*grid-template-columns:\s*(?:minmax\(0,\s*)?1fr/);
+  assert.match(stylesSource, /@media[^{]*max-width:[^{]*\{[\s\S]*?\.tia-lesson-preview(?:\s*,[^{}]*)?\s*\{[^}]*grid-template-columns:\s*(?:minmax\(0,\s*)?1fr/);
 });
