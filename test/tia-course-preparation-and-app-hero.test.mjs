@@ -4,6 +4,7 @@ import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 
 const appSource = await readRuntimeAppSource();
+const tiaSource = await readFile(new URL("../src/routes/course-tia.jsx", import.meta.url), "utf8");
 const stylesSource = await readRuntimeStylesSource();
 
 const sourceBetween = (startMarker, endMarker) => {
@@ -14,29 +15,31 @@ const sourceBetween = (startMarker, endMarker) => {
   return appSource.slice(start, end);
 };
 
-test("TIA Portal informa que está en preparación y no ofrece botones de consulta", () => {
-  const pageSource = sourceBetween("function TiaCoursePage()", "const coursePreparationCopy = {");
-  const statusSource = sourceBetween("const coursePreparationCopy = {", "const courseLandingCopy = {");
-  const landingSource = sourceBetween("function CourseLanding(", "function EnglishTiaCoursePage()");
-
-  assert.match(pageSource, /afterHero=\{<CoursePreparationStrip \/>\}/);
-  assert.doesNotMatch(pageSource, /whatsappUrl|mailtoUrl|Comprar o consultar curso|Consultar por el curso/);
-  assert.match(statusSource, /CURSO EN PREPARACIÓN/);
-  assert.match(statusSource, /La inscripción todavía no está habilitada/);
-  assert.match(landingSource, /ctas = \[\]/);
-  assert.match(landingSource, /ctas\.length > 0/);
-  assert.match(landingSource, /afterHero=\{afterHero\}/);
+test("TIA Portal permite ver la muestra y pedir el aviso de apertura del Nivel 1", () => {
+  assert.match(tiaSource, /INSCRIPCIÓN AÚN NO ABIERTA/);
+  assert.match(tiaSource, /ENROLLMENT NOT OPEN YET/);
+  assert.match(tiaSource, /INSCRIÇÕES AINDA NÃO ABERTAS/);
+  assert.match(tiaSource, /afterHero=\{<CoursePreparationStrip language=\{language\} \/>\}/);
+  assert.match(tiaSource, /<CourseWaitlist language=\{language\} \/>/);
+  assert.match(tiaSource, /<form className="course-waitlist" onSubmit=\{handleSubmit\}/);
+  assert.match(tiaSource, /await sendContactRequest\(\{/);
+  assert.doesNotMatch(tiaSource, /pay\.hotmart\.com|checkout|whatsappUrl|mailtoUrl/i);
 });
 
-test("la tarjeta lateral de TIA completa el espacio con información del programa", () => {
-  const visualSource = sourceBetween("const tiaCourseVisualCopy = {", "function CourseTiaRoutes");
-  const tiaVisualSource = visualSource.slice(visualSource.indexOf('className="course-side-visual tia"'));
+test("la ficha enlaza la lección real de enclavamiento y presenta el precio y el PDF", async () => {
+  const sampleDir = new URL("../public/muestras/tia-portal/", import.meta.url);
+  const lesson = await readFile(new URL("enclavamiento.js", sampleDir), "utf8");
+  for (const image of ["tia-enclavamiento.jpg", "tia-enclavamiento-2.jpg"]) {
+    await access(new URL("img/" + image, sampleDir));
+    assert.match(lesson, new RegExp(image.replace(".", "\\.")));
+  }
 
-  assert.match(tiaVisualSource, /tia-course-side-copy/);
-  assert.match(visualSource, /PROGRAMA EN DESARROLLO/);
-  assert.match(visualSource, /Una base ordenada para trabajar en TIA Portal/);
-  assert.match(tiaVisualSource, /course\?\.learnItems\?\.slice\(0, 3\)/);
-  assert.doesNotMatch(tiaVisualSource, /ladder-lines|status-cluster/);
+  assert.match(tiaSource, /href=\{tiaSamplePath\} target="_blank" rel="noopener"/);
+  assert.doesNotMatch(tiaSource, /LadderDemo|tia-captures/);
+  assert.match(tiaSource, /\{tiaLevelOnePrice\} · \{copy\.payment\}/);
+  assert.match(tiaSource, /PDF de apoyo incluido al lanzamiento/);
+  assert.deepEqual([...lesson.matchAll(/\{id:'([^']+)',shot:/g)].map(([, id]) => id), ["enclavamiento"]);
+  assert.match(lesson, /Paro prioritario[\s\S]*Marcha prioritaria/);
 });
 
 test("el hero español de App usa la composición de dispositivos con capturas vigentes sin porcentajes probabilísticos", async () => {
@@ -62,8 +65,8 @@ test("el hero de App no activa las capturas históricas con semántica probabil�
   assert.doesNotMatch(previewSource, /clipPath|app-hero-device-silhouette/);
 });
 
-test("el nuevo estado y la información lateral tienen adaptación móvil", () => {
-  assert.match(stylesSource, /\.course-preparation-strip-copy\s*\{[\s\S]*?grid-template-columns:/);
-  assert.match(stylesSource, /@media \(max-width: 760px\)[\s\S]*?\.course-preparation-strip-copy\s*\{[\s\S]*?grid-template-columns:\s*1fr;/);
-  assert.match(stylesSource, /\.tia-course-side-copy li\s*\{[\s\S]*?grid-template-columns:\s*auto minmax\(0, 1fr\);/);
+test("la lista de aviso y la muestra tienen adaptación móvil", () => {
+  assert.match(stylesSource, /\.course-preparation-strip-copy\s*\{[^}]*grid-template-columns:/);
+  assert.match(stylesSource, /@media \(max-width: 760px\)[\s\S]*?\.course-preparation-strip-copy\s*\{[^}]*grid-template-columns:\s*1fr;/);
+  assert.match(stylesSource, /@media[^{]*max-width:[^{]*\{[\s\S]*?\.tia-lesson-preview(?:\s*,[^{}]*)?\s*\{[^}]*grid-template-columns:\s*(?:minmax\(0,\s*)?1fr/);
 });

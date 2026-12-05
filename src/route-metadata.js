@@ -85,7 +85,7 @@ export const routeMetadata = Object.freeze({
   "/cursos": {
     title: "Cursos de PLC Siemens y diseño en SolidWorks | BOJ",
     description:
-      "Formación técnica en diagnóstico PLC Siemens S7-300/400, TIA Portal en preparación y manual práctico de SolidWorks para principiantes.",
+      "Cursos BOJ de diagnóstico Siemens S7-300/400, programación LAD en TIA Portal Nivel 1 y diseño en SolidWorks. Consulta la muestra de TIA Portal.",
   },
   "/cursos/s7-300-400": {
     title: "Curso diagnóstico industrial PLC Siemens S7-300/400 | BOJ",
@@ -93,9 +93,9 @@ export const routeMetadata = Object.freeze({
       "Curso de diagnóstico Siemens S7-300/400 con STEP 7 Classic, PROFIBUS y casos reales de planta. PDF en español y portugués de Brasil.",
   },
   "/cursos/tia-portal": {
-    title: "Curso TIA Portal S7-1200/1500 — Próximamente | BOJ",
+    title: "Programación LAD en TIA Portal · Nivel 1 | BOJ",
     description:
-      "Curso futuro en preparación sobre TIA Portal para PLC Siemens S7-1200/1500. La inscripción todavía no está habilitada.",
+      "21 lecciones interactivas en español de LAD con TIA Portal V18, Siemens S7-1200 y PLCSIM. Muestra disponible. Inscripción aún no abierta.",
   },
   "/cursos/solidworks": {
     title: "Manual de SolidWorks para principiantes · USD 29 | BOJ",
@@ -200,7 +200,7 @@ export const routeMetadata = Object.freeze({
   "/en/courses": {
     title: "Siemens PLC and SolidWorks design courses | BOJ",
     description:
-      "Technical training in Siemens S7-300/400 diagnostics, TIA Portal in preparation and a finished beginner SolidWorks self-study manual.",
+      "BOJ technical training in Siemens S7-300/400 diagnostics, TIA Portal Level 1 and SolidWorks for beginners. See a sample from the TIA Portal course.",
   },
   "/en/courses/s7-300-400": {
     title: "Siemens S7-300/400 industrial diagnostics course | BOJ",
@@ -208,9 +208,9 @@ export const routeMetadata = Object.freeze({
       "Applied Siemens S7-300/400 diagnostics course with STEP 7 Classic, PROFIBUS and field cases. PDFs in Spanish and Brazilian Portuguese.",
   },
   "/en/courses/tia-portal": {
-    title: "TIA Portal S7-1200/1500 course — Upcoming | BOJ",
+    title: "LAD programming in TIA Portal · Level 1 | BOJ",
     description:
-      "Upcoming introductory TIA Portal course for Siemens S7-1200/1500 PLC systems. Enrollment is not open yet.",
+      "21 interactive lessons in Spanish on LAD with TIA Portal V18, Siemens S7-1200 and PLCSIM. Sample available. Enrollment is not open yet.",
   },
   "/en/courses/solidworks": {
     title: "Beginner SolidWorks manual · USD 29 | BOJ",
@@ -250,7 +250,7 @@ export const routeMetadata = Object.freeze({
   "/pt/cursos": {
     title: "Cursos de PLC Siemens e design em SolidWorks | BOJ",
     description:
-      "Formação técnica em diagnóstico Siemens S7-300/400, TIA Portal em preparação e manual prático de SolidWorks para iniciantes.",
+      "Cursos BOJ de diagnóstico Siemens S7-300/400, programação LAD no TIA Portal Nível 1 e SolidWorks para iniciantes. Confira a prévia do TIA Portal.",
   },
   "/pt/cursos/s7-300-400": {
     title: "Curso de diagnóstico industrial Siemens S7-300/400 | BOJ",
@@ -258,9 +258,9 @@ export const routeMetadata = Object.freeze({
       "Curso de diagnóstico Siemens S7-300/400 com STEP 7 Classic, PROFIBUS e casos de campo. PDFs em espanhol e português do Brasil.",
   },
   "/pt/cursos/tia-portal": {
-    title: "Curso TIA Portal S7-1200/1500 — Em preparação | BOJ",
+    title: "Programação LAD no TIA Portal · Nível 1 | BOJ",
     description:
-      "Curso futuro de TIA Portal para PLC Siemens S7-1200/1500, atualmente em preparação. As inscrições ainda não estão abertas.",
+      "21 lições interativas em espanhol de LAD com TIA Portal V18, Siemens S7-1200 e PLCSIM. Prévia disponível. Inscrições ainda fechadas.",
   },
   "/pt/cursos/solidworks": {
     title: "Manual de SolidWorks para iniciantes · USD 29 | BOJ",

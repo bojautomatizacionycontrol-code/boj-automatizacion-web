@@ -1,9 +1,10 @@
-import { readFile, readdir } from "node:fs/promises";
-import { join, relative } from "node:path";
+import { readFile, readdir, stat } from "node:fs/promises";
+import { join, posix, relative } from "node:path";
 import { gzipSync } from "node:zlib";
 
 import { getRouteMetadata, publicRoutePaths } from "../src/route-metadata.js";
-import { validateBuiltCsp } from "./csp-policy.mjs";
+import { tiaSamplePath } from "../src/routes/course-tia-content.js";
+import { CSP_SOURCE_INVENTORY, validateBuiltCsp } from "./csp-policy.mjs";
 import {
   getSameDocumentFragmentIds,
   outputFileForRoute,
@@ -36,6 +37,15 @@ const ROUTE_BUDGET_OVERRIDES = Object.freeze({
   "src/routes/services.jsx": Object.freeze({ raw: 405_000, gzip: 122_000 }),
 });
 const CSS_BUDGET = Object.freeze({ raw: 400_000, gzip: 70_000 });
+const TIA_SAMPLE_STEM = tiaSamplePath.slice(1);
+const TIA_SAMPLE_DIRECTORY = posix.dirname(TIA_SAMPLE_STEM);
+const TIA_SAMPLE_HTML = `${TIA_SAMPLE_STEM}.html`;
+const TIA_SAMPLE_SCRIPT = `${TIA_SAMPLE_STEM}.js`;
+const TIA_SAMPLE_STYLE = `${TIA_SAMPLE_STEM}.css`;
+const TIA_SAMPLE_IMAGES = Object.freeze([
+  `${TIA_SAMPLE_DIRECTORY}/img/tia-enclavamiento.jpg`,
+  `${TIA_SAMPLE_DIRECTORY}/img/tia-enclavamiento-2.jpg`,
+]);
 
 function requireRecord(manifest, key) {
   const record = manifest[key];
@@ -95,24 +105,61 @@ function extractBuildYear(html, route) {
   return Number(matches[0][1]);
 }
 
+async function verifyTiaSample(outDir) {
+  const html = await readFile(join(outDir, TIA_SAMPLE_HTML), "utf8");
+  const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+  const scriptSrc = scripts[0]?.[1].match(/\ssrc\s*=\s*(["'])(.*?)\1/i)?.[2];
+  if (scripts.length !== 1 || scriptSrc !== `/${TIA_SAMPLE_SCRIPT}` || scripts[0][2].trim()) {
+    throw new Error(`MUESTRA-TIA: se esperaba únicamente el script externo /${TIA_SAMPLE_SCRIPT}`);
+  }
+  if (/<(?:style|iframe|object|embed)\b|<[a-z][^>]*\s(?:style|on[a-z]+)\s*=/i.test(html)) {
+    throw new Error("MUESTRA-TIA: estilos, manejadores inline y contenido embebido prohibidos por CSP");
+  }
+  const stylesheetHrefs = [...html.matchAll(/<link\b[^>]*\shref\s*=\s*(["'])(.*?)\1[^>]*>/gi)]
+    .filter(([tag]) => /\srel\s*=\s*(["'])stylesheet\1/i.test(tag))
+    .map((match) => match[2]);
+  const localStyle = `/${TIA_SAMPLE_STYLE}`;
+  if (!stylesheetHrefs.includes(localStyle) || stylesheetHrefs.some((href) =>
+    href !== localStyle && !CSP_SOURCE_INVENTORY.externalStyles.some((origin) => href.startsWith(`${origin}/`))
+  )) {
+    throw new Error("MUESTRA-TIA: se esperaba la hoja de estilos local y solo orígenes de estilos permitidos por CSP");
+  }
+  for (const path of [TIA_SAMPLE_SCRIPT, TIA_SAMPLE_STYLE, ...TIA_SAMPLE_IMAGES]) {
+    const assetFile = await stat(join(outDir, path)).catch(() => null);
+    if (!assetFile?.isFile() || !assetFile.size) {
+      throw new Error(`MUESTRA-TIA: asset inexistente o vacío /${path}`);
+    }
+  }
+  const script = await readFile(join(outDir, TIA_SAMPLE_SCRIPT), "utf8");
+  for (const path of TIA_SAMPLE_IMAGES) {
+    if (!html.includes(`/${path}`) && !script.includes(`/${path}`)) {
+      throw new Error(`MUESTRA-TIA: falta la referencia /${path}`);
+    }
+  }
+}
+
 export async function verifyPrerenderedHtmlBuild(outDir) {
   const notFoundRoute = "/__boj_not_found__";
   const expected = [
     ...publicRoutePaths.map((route) => ({ route, filePath: outputFileForRoute(outDir, route) })),
     { route: notFoundRoute, filePath: join(outDir, "404.html") },
   ];
-  const expectedPaths = new Set(expected.map(({ filePath }) => portableRelativePath(outDir, filePath)));
+  const expectedPaths = new Set([
+    ...expected.map(({ filePath }) => portableRelativePath(outDir, filePath)),
+    TIA_SAMPLE_HTML,
+  ]);
   const actualPaths = new Set(await collectHtmlFiles(outDir));
   const missing = [...expectedPaths].filter((filePath) => !actualPaths.has(filePath));
   const unexpected = [...actualPaths].filter((filePath) => !expectedPaths.has(filePath));
   if (missing.length || unexpected.length || actualPaths.size !== expectedPaths.size) {
     throw new Error(
-      `PRERENDER-BUILD: matriz HTML distinta de ${publicRoutePaths.length}+404; ` +
+      `PRERENDER-BUILD: matriz HTML distinta de ${publicRoutePaths.length}+404+muestra TIA; ` +
       `actual=${actualPaths.size} faltantes=${missing.join(",") || "0"} ` +
       `sobrantes=${unexpected.join(",") || "0"}`
     );
   }
 
+  await verifyTiaSample(outDir);
   const documents = [];
   let fragments = 0;
   for (const { route, filePath } of expected) {
@@ -127,7 +174,7 @@ export async function verifyPrerenderedHtmlBuild(outDir) {
   const budgets = validateHtmlBudgets(documents);
   const csp = await validateBuiltCsp(expected.map(({ filePath }) => filePath));
   return Object.freeze({
-    files: expected.length,
+    files: expectedPaths.size,
     fragments,
     budgets,
     csp,

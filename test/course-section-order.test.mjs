@@ -25,7 +25,8 @@ test("el método BOJ y el problema aparecen después de la oferta comercial", ()
 
 test("la landing del curso alterna superficies claras y oscuras sin reordenar su contenido", () => {
   const landingStart = appSource.indexOf('function S7SalesLanding({ course, eyebrow })');
-  const landingEnd = appSource.indexOf("function TiaCoursePage()", landingStart);
+  const landingEnd = appSource.indexOf("const localizedS7SalesCopy = {", landingStart);
+  assert.ok(landingStart >= 0 && landingEnd > landingStart);
   const landingSource = appSource.slice(landingStart, landingEnd);
   const surfaceMarkers = [
     ['s7-sales-learning" data-surface="dark"', "dark"],
