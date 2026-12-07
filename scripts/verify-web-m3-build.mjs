@@ -2,6 +2,7 @@ import { readFile, readdir, stat } from "node:fs/promises";
 import { join, posix, relative } from "node:path";
 import { gzipSync } from "node:zlib";
 
+import { lm2500Path } from "../src/content.js";
 import { getRouteMetadata, publicRoutePaths } from "../src/route-metadata.js";
 import { tiaSamplePath } from "../src/routes/course-tia-content.js";
 import { CSP_SOURCE_INVENTORY, validateBuiltCsp } from "./csp-policy.mjs";
@@ -46,6 +47,19 @@ const TIA_SAMPLE_IMAGES = Object.freeze([
   `${TIA_SAMPLE_DIRECTORY}/img/tia-enclavamiento.jpg`,
   `${TIA_SAMPLE_DIRECTORY}/img/tia-enclavamiento-2.jpg`,
 ]);
+const LM2500_HTML = `${lm2500Path.slice(1)}.html`;
+const LM2500_ASSET_DIRECTORY = "recursos/lm2500-visor";
+const LM2500_ASSETS = [
+  "assets/boj-icon-180.png",
+  "assets/boj-icon-64.png",
+  "assets/boj-logo.png",
+  "assets/og-lm2500.jpg",
+  "fonts/newsreader-italic-var.woff2",
+  "fonts/newsreader-var.woff2",
+  "fonts/plexmono-400.woff2",
+  "fonts/plexmono-500.woff2",
+  "fonts/plexsans-var.woff2",
+].map((path) => `${LM2500_ASSET_DIRECTORY}/${path}`);
 
 function requireRecord(manifest, key) {
   const record = manifest[key];
@@ -105,35 +119,41 @@ function extractBuildYear(html, route) {
   return Number(matches[0][1]);
 }
 
-async function verifyTiaSample(outDir) {
-  const html = await readFile(join(outDir, TIA_SAMPLE_HTML), "utf8");
+async function verifyStandaloneDocument(outDir, {
+  name, documentPath, scriptPath, stylePath, referencedAssets, licenseFiles = [], externalStyles = [],
+}) {
+  const html = await readFile(join(outDir, documentPath), "utf8");
   const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
   const scriptSrc = scripts[0]?.[1].match(/\ssrc\s*=\s*(["'])(.*?)\1/i)?.[2];
-  if (scripts.length !== 1 || scriptSrc !== `/${TIA_SAMPLE_SCRIPT}` || scripts[0][2].trim()) {
-    throw new Error(`MUESTRA-TIA: se esperaba únicamente el script externo /${TIA_SAMPLE_SCRIPT}`);
+  if (scripts.length !== 1 || scriptSrc !== `/${scriptPath}` || scripts[0][2].trim()) {
+    throw new Error(`${name}: se esperaba únicamente el script externo /${scriptPath}`);
   }
   if (/<(?:style|iframe|object|embed)\b|<[a-z][^>]*\s(?:style|on[a-z]+)\s*=/i.test(html)) {
-    throw new Error("MUESTRA-TIA: estilos, manejadores inline y contenido embebido prohibidos por CSP");
+    throw new Error(`${name}: estilos, manejadores inline y contenido embebido prohibidos por CSP`);
   }
   const stylesheetHrefs = [...html.matchAll(/<link\b[^>]*\shref\s*=\s*(["'])(.*?)\1[^>]*>/gi)]
     .filter(([tag]) => /\srel\s*=\s*(["'])stylesheet\1/i.test(tag))
     .map((match) => match[2]);
-  const localStyle = `/${TIA_SAMPLE_STYLE}`;
+  const localStyle = `/${stylePath}`;
   if (!stylesheetHrefs.includes(localStyle) || stylesheetHrefs.some((href) =>
-    href !== localStyle && !CSP_SOURCE_INVENTORY.externalStyles.some((origin) => href.startsWith(`${origin}/`))
+    href !== localStyle && !externalStyles.some((origin) => href.startsWith(`${origin}/`))
   )) {
-    throw new Error("MUESTRA-TIA: se esperaba la hoja de estilos local y solo orígenes de estilos permitidos por CSP");
+    throw new Error(`${name}: se esperaba la hoja de estilos local y solo orígenes de estilos permitidos por CSP`);
   }
-  for (const path of [TIA_SAMPLE_SCRIPT, TIA_SAMPLE_STYLE, ...TIA_SAMPLE_IMAGES]) {
+  for (const path of [scriptPath, stylePath, ...referencedAssets, ...licenseFiles]) {
     const assetFile = await stat(join(outDir, path)).catch(() => null);
     if (!assetFile?.isFile() || !assetFile.size) {
-      throw new Error(`MUESTRA-TIA: asset inexistente o vacío /${path}`);
+      throw new Error(`${name}: asset inexistente o vacío /${path}`);
     }
   }
-  const script = await readFile(join(outDir, TIA_SAMPLE_SCRIPT), "utf8");
-  for (const path of TIA_SAMPLE_IMAGES) {
-    if (!html.includes(`/${path}`) && !script.includes(`/${path}`)) {
-      throw new Error(`MUESTRA-TIA: falta la referencia /${path}`);
+  const script = await readFile(join(outDir, scriptPath), "utf8");
+  const style = await readFile(join(outDir, stylePath), "utf8");
+  for (const path of referencedAssets) {
+    const absolutePath = `/${path}`;
+    const relativeStylePath = `./${posix.relative(posix.dirname(stylePath), path)}`;
+    if (!html.includes(absolutePath) && !script.includes(absolutePath) &&
+        !style.includes(absolutePath) && !style.includes(relativeStylePath)) {
+      throw new Error(`${name}: falta la referencia /${path}`);
     }
   }
 }
@@ -147,19 +167,37 @@ export async function verifyPrerenderedHtmlBuild(outDir) {
   const expectedPaths = new Set([
     ...expected.map(({ filePath }) => portableRelativePath(outDir, filePath)),
     TIA_SAMPLE_HTML,
+    LM2500_HTML,
   ]);
   const actualPaths = new Set(await collectHtmlFiles(outDir));
   const missing = [...expectedPaths].filter((filePath) => !actualPaths.has(filePath));
   const unexpected = [...actualPaths].filter((filePath) => !expectedPaths.has(filePath));
   if (missing.length || unexpected.length || actualPaths.size !== expectedPaths.size) {
     throw new Error(
-      `PRERENDER-BUILD: matriz HTML distinta de ${publicRoutePaths.length}+404+muestra TIA; ` +
+      `PRERENDER-BUILD: matriz HTML distinta de ${publicRoutePaths.length}+404+muestra TIA+visor LM2500; ` +
       `actual=${actualPaths.size} faltantes=${missing.join(",") || "0"} ` +
       `sobrantes=${unexpected.join(",") || "0"}`
     );
   }
 
-  await verifyTiaSample(outDir);
+  await verifyStandaloneDocument(outDir, {
+    name: "MUESTRA-TIA",
+    documentPath: TIA_SAMPLE_HTML,
+    scriptPath: TIA_SAMPLE_SCRIPT,
+    stylePath: TIA_SAMPLE_STYLE,
+    referencedAssets: TIA_SAMPLE_IMAGES,
+    externalStyles: CSP_SOURCE_INVENTORY.externalStyles,
+  });
+  await verifyStandaloneDocument(outDir, {
+    name: "LM2500",
+    documentPath: LM2500_HTML,
+    scriptPath: `${LM2500_ASSET_DIRECTORY}/visor.js`,
+    stylePath: `${LM2500_ASSET_DIRECTORY}/visor.css`,
+    referencedAssets: LM2500_ASSETS,
+    licenseFiles: ["Newsreader-OFL.txt", "IBM-Plex-OFL.txt"].map((path) =>
+      `${LM2500_ASSET_DIRECTORY}/fonts/${path}`
+    ),
+  });
   const documents = [];
   let fragments = 0;
   for (const { route, filePath } of expected) {

@@ -18,7 +18,7 @@ import {
   Phone,
   X,
 } from "lucide-react";
-import { contact, navItems } from "./content.js";
+import { contact, lm2500Path, navItems } from "./content.js";
 import { englishNavItems, portugueseNavItems } from "./i18n.js";
 import {
   getLocalizedPath,
@@ -176,6 +176,7 @@ function App({ initialRoute = "/", initialRouteComponent = null, buildYear = new
       if (anchor.target && anchor.target !== "_self") return;
       if (url.origin !== window.location.origin) return; // externos
       if (url.protocol !== "http:" && url.protocol !== "https:") return; // mailto/tel/javascript
+      if (url.pathname === lm2500Path) return; // visor HTML independiente
       event.preventDefault();
       preloadRouteSafely(url.pathname);
       navigate(url.pathname + url.search + url.hash);
@@ -187,7 +188,7 @@ function App({ initialRoute = "/", initialRouteComponent = null, buildYear = new
       try {
         const url = new URL(anchor.href);
         if (attributeCheckoutAnchor(anchor, url)) return;
-        if (url.origin === window.location.origin) preloadRouteSafely(url.pathname);
+        if (url.origin === window.location.origin && url.pathname !== lm2500Path) preloadRouteSafely(url.pathname);
       } catch {
         // El enlace puede ser mailto/tel u otro esquema no navegable por la SPA.
       }
