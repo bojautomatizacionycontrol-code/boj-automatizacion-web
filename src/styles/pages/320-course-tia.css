@@ -273,3 +273,45 @@
 @media (max-width: 760px) {
   .tia-pdf-topics { grid-template-columns: minmax(0, 1fr); }
 }
+
+.tia-faq {
+  display: grid;
+  gap: 10px;
+  --tia-faq-padding: clamp(16px, 2.5vw, 26px);
+}
+
+.tia-faq details {
+  border: 1px solid var(--tia-line);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.tia-faq details[open] { background: #f6fbfe; }
+
+.tia-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px var(--tia-faq-padding);
+  border-radius: inherit;
+  font-weight: 700;
+  line-height: 1.4;
+  list-style: none;
+  cursor: pointer;
+}
+
+.tia-faq summary::-webkit-details-marker { display: none; }
+.tia-faq summary:hover { color: var(--tia-accent); }
+.tia-faq summary:focus-visible {
+  outline: 2px solid var(--tia-accent);
+  outline-offset: -4px;
+}
+
+.tia-faq summary svg { flex: none; color: var(--tia-accent); }
+.tia-faq details[open] summary svg { transform: rotate(180deg); }
+.tia-faq details p {
+  max-width: 80ch;
+  padding: 0 var(--tia-faq-padding) 18px;
+  color: var(--tia-muted);
+}
