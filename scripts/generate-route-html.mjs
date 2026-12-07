@@ -8,6 +8,7 @@ import {
   publicRoutePaths,
   SITE_ORIGIN,
 } from "../src/route-metadata.js";
+import { tiaSamplePath } from "../src/routes/course-tia-content.js";
 import { serializeJsonLd } from "./csp-policy.mjs";
 
 export const ROUTE_METADATA_START = "<!-- BOJ_ROUTE_METADATA_START -->";
@@ -304,7 +305,7 @@ function validateSameDocumentFragments(markup, route) {
 
 function internalLinkDestinations(markup, route) {
   const current = documentUrlForRoute(route);
-  const publicDestinations = new Set(publicRoutePaths.map(normalizeDocumentPath));
+  const publicDestinations = new Set([...publicRoutePaths, tiaSamplePath].map(normalizeDocumentPath));
   const destinations = new Set();
   for (const href of anchorHrefs(markup)) {
     if (!href.trim() || href.trim().startsWith("#")) continue;

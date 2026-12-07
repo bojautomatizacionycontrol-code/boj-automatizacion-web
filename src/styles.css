@@ -58,3 +58,6 @@
 
 /* Real photographs and verified scope for the Ledesma turbine-generator case. */
 @import "./styles/pages/310-ledesma-case.css";
+
+/* BOJ TIA Portal Level 1 public preview. */
+@import "./styles/pages/320-course-tia.css";

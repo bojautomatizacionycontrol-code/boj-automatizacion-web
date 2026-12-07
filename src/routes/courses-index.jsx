@@ -1,4 +1,5 @@
 import { focusHashTarget } from "../accessibility.js";
+import { tiaLevelOnePrice } from "../content.js";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { englishCourses, portugueseCourses } from "../i18n.js";
 import heroCursos from "../assets/hero-cursos.jpg";
@@ -48,20 +49,21 @@ const coursesAvailableCards = [
   {
     icon: "MonitorCog",
     image: courseTiaPortalVisual,
-    title: "Introducción a TIA Portal con PLC S7-1200/1500",
-    label: "TIA Portal S7-1200/1500",
+    title: "Programación LAD en TIA Portal · Nivel 1",
+    label: "LECCIÓN GRATUITA",
     path: "/cursos/tia-portal",
     upcoming: true,
+    status: "Curso digital",
+    actionLabel: "Ver curso y lección",
     quickFacts: [
-      { icon: "Gauge", title: "Nivel", text: "Inicial aplicado" },
-      { icon: "MonitorCog", title: "Formato", text: "Material técnico en PDF y práctico" },
-      { icon: "FileSearch", title: "Enfoque", text: "Proyectos, hardware, variables, programación básica y monitoreo online" },
+      { icon: "Gauge", title: "Programa", text: "21 lecciones" },
+      { icon: "MonitorCog", title: "Formato", text: "Material interactivo en español" },
+      { icon: "FileSearch", title: "Precio", text: `${tiaLevelOnePrice} · Pago único` },
     ],
     bullets: [
-      "Comprender la estructura de hardware, variables y monitoreo online.",
-      "Crear y organizar proyectos, cargar al PLC y monitorear señales.",
-      "Evitar errores frecuentes al migrar de STEP 7 Classic a TIA Portal.",
-      "Preparar una base sólida para proyectos reales con PLC Siemens.",
+      "Practica en TIA Portal V18 con Siemens S7-1200 y PLCSIM.",
+      "Prueba enclavamiento marcha-paro, la primera lección del módulo 2.",
+      "Incluye una guía práctica en PDF de 34 páginas con seis ejercicios y soluciones comentadas.",
     ],
   },
   {
@@ -256,13 +258,17 @@ function EnglishCourseAvailableCard({ type }) {
         bullets: ["STEP 7 Classic and SIMATIC Manager", "CPU states, SF/BF and Diagnostic Buffer", "PROFIBUS, modules and field signals"],
       }
     : type === "tia" ? {
-        label: "UPCOMING",
-        title: "TIA Portal for Siemens S7-1200/1500",
+        label: "FREE LESSON",
+        title: "LAD programming in TIA Portal · Level 1",
         image: courseTiaPortalVisual,
         path: "/en/courses/tia-portal",
         icon: "MonitorCog",
-        facts: [["Format", "Online"], ["Level", "Introductory"], ["Status", "In preparation"]],
-        bullets: ["Hardware configuration", "Variables and LAD", "Online monitoring and basic diagnostics"],
+        facts: [["Syllabus", "21 lessons"], ["Format", "Interactive material in Spanish"], ["Price", `${tiaLevelOnePrice} · One-time payment`]],
+        bullets: [
+          "Practice with TIA Portal V18, Siemens S7-1200 and PLCSIM.",
+          "Try the first lesson in module 2 on start/stop seal-in circuits.",
+          "Includes a 34-page practical PDF guide with six exercises and explained solutions.",
+        ],
       }
     : {
         label: "COMPLETED MATERIAL",
@@ -288,8 +294,8 @@ function EnglishCourseAvailableCard({ type }) {
       <div className="course-available-visual">
         <M2Picture src={course.image} alt="" aria-hidden="true" loading="lazy" {...(isSolidworks ? { width: 1101, height: 1556 } : {})} />
         <strong>{course.label}</strong>
-          <span className="course-status-badge">{isS7 ? "Available" : isSolidworks ? "Material completed" : "Upcoming"}</span>
-          <a className="mock-btn mock-btn-primary" href={course.path}>{isS7 ? "View course" : isSolidworks ? "View material and price" : "View preview"} <ArrowRight size={18} /></a>
+          <span className="course-status-badge">{isS7 ? "Available" : isSolidworks ? "Material completed" : "Digital course"}</span>
+          <a className="mock-btn mock-btn-primary" href={course.path}>{isS7 ? "View course" : isSolidworks ? "View material and price" : "View course and lesson"} <ArrowRight size={18} /></a>
       </div>
     </article>
   );
@@ -302,7 +308,7 @@ function EnglishCoursesPage() {
         image={heroCursos}
         eyebrow="APPLIED TECHNICAL TRAINING"
         title="Technical training in Siemens PLCs and SolidWorks design"
-        subtitle="Explore S7-300/400 diagnostics training, TIA Portal preparation and a finished beginner SolidWorks self-study manual."
+        subtitle="Explore S7-300/400 diagnostics, the TIA Portal Level 1 preview and a beginner SolidWorks self-study manual."
         primary={{ label: "View available and upcoming training", href: "#en-courses-available" }}
         secondary={{ label: "Ask about training", href: "/en/contact" }}
       />
@@ -347,9 +353,21 @@ function PortugueseCourseAvailableCard({ type }) {
   const course = isS7
     ? { label: "DISPONÍVEL AGORA", title: "Diagnóstico industrial para Siemens S7-300/400", image: courseS7400Visual, path: "/pt/cursos/s7-300-400", icon: "Cpu", facts: [["Formato", "Online"], ["Idioma dos PDFs", "Espanhol e português do Brasil"], ["Acesso", "Permanente"], ["Inclui", "1 mês de App PRO"]], bullets: ["STEP 7 Classic e SIMATIC Manager", "Estados da CPU, SF/BF e Diagnostic Buffer", "PROFIBUS, módulos e sinais de campo"] }
     : type === "tia"
-      ? { label: "EM PREPARAÇÃO", title: "TIA Portal para Siemens S7-1200/1500", image: courseTiaPortalVisual, path: "/pt/cursos/tia-portal", icon: "MonitorCog", facts: [["Formato", "Online"], ["Nível", "Introdutório"], ["Status", "Em preparação"]], bullets: ["Configuração de hardware", "Variáveis e LAD", "Monitoramento online e diagnóstico básico"] }
+      ? {
+          label: "LIÇÃO GRATUITA",
+          title: "Programação LAD no TIA Portal · Nível 1",
+          image: courseTiaPortalVisual,
+          path: "/pt/cursos/tia-portal",
+          icon: "MonitorCog",
+          facts: [["Programa", "21 lições"], ["Formato", "Material interativo em espanhol"], ["Preço", `${tiaLevelOnePrice} · Pagamento único`]],
+          bullets: [
+            "Pratique com TIA Portal V18, Siemens S7-1200 e PLCSIM.",
+            "Teste a primeira lição do módulo 2, sobre o circuito de selo na partida e na parada.",
+            "Inclui um guia prático em PDF de 34 páginas com seis exercícios e soluções comentadas.",
+          ],
+        }
       : { label: "MATERIAL FINALIZADO", title: "Design em SolidWorks: nível iniciante", image: solidworksCourseCover, path: "/pt/cursos/solidworks", icon: "Settings", facts: [["Nível", "Iniciante"], ["Formato", "Manual + prática"], ["Preço", "USD 29"]], bullets: ["Manual de 222 páginas em espanhol", "Pasta separada com exercícios e questionários", "Seis módulos dos esboços aos desenhos", "30 dias de suporte por e-mail"] };
-  return <article className={`course-available-card${isSolidworks ? " course-available-card--solidworks" : ""}`}><div className="course-available-content"><div className="course-available-title-row"><span><Icon name={course.icon} size={30} /></span><h3>{course.title}</h3></div><div className="course-quick-facts">{course.facts.map(([title, value]) => <div key={title}><span>{title}</span><strong>{value}</strong></div>)}</div><ul className="course-available-bullets">{course.bullets.map((item) => <li key={item}><CheckCircle2 size={16} />{item}</li>)}</ul></div><div className="course-available-visual"><M2Picture src={course.image} alt="" aria-hidden="true" loading="lazy" {...(isSolidworks ? { width: 1101, height: 1556 } : {})} /><strong>{course.label}</strong><span className="course-status-badge">{isS7 ? "Disponível" : isSolidworks ? "Material finalizado" : "Em breve"}</span><a className="mock-btn mock-btn-primary" href={course.path}>{isS7 ? "Ver curso" : isSolidworks ? "Ver material e preço" : "Ver prévia"} <ArrowRight size={18} /></a></div></article>;
+  return <article className={`course-available-card${isSolidworks ? " course-available-card--solidworks" : ""}`}><div className="course-available-content"><div className="course-available-title-row"><span><Icon name={course.icon} size={30} /></span><h3>{course.title}</h3></div><div className="course-quick-facts">{course.facts.map(([title, value]) => <div key={title}><span>{title}</span><strong>{value}</strong></div>)}</div><ul className="course-available-bullets">{course.bullets.map((item) => <li key={item}><CheckCircle2 size={16} />{item}</li>)}</ul></div><div className="course-available-visual"><M2Picture src={course.image} alt="" aria-hidden="true" loading="lazy" {...(isSolidworks ? { width: 1101, height: 1556 } : {})} /><strong>{course.label}</strong><span className="course-status-badge">{isS7 ? "Disponível" : isSolidworks ? "Material finalizado" : "Curso digital"}</span><a className="mock-btn mock-btn-primary" href={course.path}>{isS7 ? "Ver curso" : isSolidworks ? "Ver material e preço" : "Ver curso e lição"} <ArrowRight size={18} /></a></div></article>;
 }
 
 function PortugueseCoursesPage() {

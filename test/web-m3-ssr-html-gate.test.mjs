@@ -20,6 +20,20 @@ import {
 } from "../scripts/generate-route-html.mjs";
 import { verifyPrerenderedHtmlBuild } from "../scripts/verify-web-m3-build.mjs";
 
+const sampleDirectory = "muestras/tia-portal";
+const sampleHtml = `<!doctype html>
+<html lang="es"><head>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow">
+  <link rel="stylesheet" href="/${sampleDirectory}/enclavamiento.css">
+  <script src="/${sampleDirectory}/enclavamiento.js" defer></script>
+</head><body><main>
+  <h1>Enclavamiento marcha y paro</h1>
+</main></body></html>`;
+const sampleScript = `const images = [
+  "/${sampleDirectory}/img/tia-enclavamiento.jpg",
+  "/${sampleDirectory}/img/tia-enclavamiento-2.jpg",
+];`;
+
 function templateFor(metadata = getRouteMetadata("/")) {
   return `<!doctype html>
 <html lang="es">
@@ -63,6 +77,14 @@ async function createGeneratedFixture() {
   await writeFile(join(directory, "assets", "css-fixture-abcd1234.webp"), "fixture", "utf8");
   await writeFile(join(directory, "assets", "fixture-body-abcd1234.webp"), "fixture", "utf8");
   await writeFile(join(directory, "favicon-fixture.png"), "fixture", "utf8");
+
+  const samplePath = join(directory, sampleDirectory);
+  await mkdir(join(samplePath, "img"), { recursive: true });
+  await writeFile(join(samplePath, "enclavamiento.html"), sampleHtml, "utf8");
+  await writeFile(join(samplePath, "enclavamiento.css"), "main { margin: auto; }", "utf8");
+  await writeFile(join(samplePath, "enclavamiento.js"), sampleScript, "utf8");
+  await writeFile(join(samplePath, "img", "tia-enclavamiento.jpg"), "fixture", "utf8");
+  await writeFile(join(samplePath, "img", "tia-enclavamiento-2.jpg"), "fixture", "utf8");
 
   const socialImages = new Set(
     [...publicRoutePaths, "/__boj_not_found__"]
@@ -163,8 +185,12 @@ test("exige estructura no-JS útil: main identificado, H1 único, navegación y 
     /destino #detalle-tecnico está oculto/
   );
   assert.throws(
-    () => validatePrerenderMarkup(valid.replace('href="/contacto"', 'href="/fake-no-publicable"'), "/servicios"),
+    () => validatePrerenderMarkup(valid.replace('href="/contacto"', 'href="/muestras/tia-portal/otra-leccion"'), "/servicios"),
     /enlace interno sin destino publicable/
+  );
+  validatePrerenderMarkup(
+    valid.replace('href="/contacto"', 'href="/muestras/tia-portal/enclavamiento"'),
+    "/servicios"
   );
   validatePrerenderMarkup(
     valid.replace('href="/contacto"', 'href="/descargas/manual-tecnico.pdf" download'),
@@ -196,12 +222,12 @@ test("aplica presupuestos HTML por documento y para la matriz completa", () => {
   assert.throws(() => validateHtmlBudgets(matrix), /matriz \d+\+404 excede presupuesto HTML/);
 });
 
-test("verifica la matriz física 44+404, assets, CSP, 404 y presupuestos como un único gate", async () => {
+test("verifica la matriz física 44+404+muestra TIA, assets, CSP y presupuestos como un único gate", async () => {
   const { directory, generated } = await createGeneratedFixture();
   try {
     assert.equal(generated.length, 45);
     const verified = await verifyPrerenderedHtmlBuild(directory);
-    assert.equal(verified.files, 45);
+    assert.equal(verified.files, 46);
     assert.equal(verified.fragments, 90);
     assert.equal(verified.budgets.count, 45);
     assert.equal(verified.csp.generatedFiles, 45);
@@ -218,6 +244,18 @@ test("verifica la matriz física 44+404, assets, CSP, 404 y presupuestos como un
     await writeFile(unexpectedPath, contacto, "utf8");
     await assert.rejects(verifyPrerenderedHtmlBuild(directory), /sobrantes=inesperado\.html/);
     await rm(unexpectedPath);
+
+    const samplePath = join(directory, sampleDirectory, "enclavamiento.html");
+    await rm(samplePath);
+    await assert.rejects(verifyPrerenderedHtmlBuild(directory), /faltantes=muestras\/tia-portal\/enclavamiento\.html/);
+    await writeFile(samplePath, sampleHtml.replace("</body>", "<script>bad()</script></body>"), "utf8");
+    await assert.rejects(verifyPrerenderedHtmlBuild(directory), /MUESTRA-TIA: se esperaba únicamente el script externo/);
+    await writeFile(samplePath, sampleHtml, "utf8");
+
+    const sampleImagePath = join(directory, sampleDirectory, "img", "tia-enclavamiento-2.jpg");
+    await rm(sampleImagePath);
+    await assert.rejects(verifyPrerenderedHtmlBuild(directory), /MUESTRA-TIA: asset inexistente o vacío/);
+    await writeFile(sampleImagePath, "fixture", "utf8");
 
     const notFoundPath = join(directory, "404.html");
     const notFound = await readFile(notFoundPath, "utf8");

@@ -12,13 +12,10 @@ import {
   navItems,
   offer,
   technicalResources,
-  tiaCourse,
 } from "../src/content.js";
 import {
   englishNavItems,
-  englishTiaCourse,
   portugueseNavItems,
-  portugueseTiaCourse,
 } from "../src/i18n.js";
 import {
   getRouteMetadata,
@@ -63,10 +60,10 @@ const vercelConfig = JSON.parse(vercelSource);
 const protectedFileHashes = {
   "../api/contact.js": "55E987AD98E485669F6A2A415EB3508794B4D004C06E035DA7C121AA97BE7C24",
   "../COMMERCIAL_ALIGNMENT_V8_17_24.md": "788988DAECE96A1791BEE3663908DF0715C5A20E683646624DEAF75F3D217BEA",
-  "../src/AccessibleDialog.jsx": "2248CAAEEC74167D3714EF73E1C1495564547FDD829D7CD52B6FD8BEB567BFD8",
+  "../src/AccessibleDialog.jsx": "4F33B593BA85D5F45E38E994F361B911C776E8F97039654E45A3362FF042505A",
   "../src/accessibility.js": "59DEFB57B8006063543B5282EE57FC7A0FF215050ADCA714389E4FE62F78B892",
   // Includes the localized route pair, approved course order and 14-day trial copy.
-  "../src/i18n.js": "801E4A1057E1F3DF084F0DE68493875782A2E3575177EEC0C0F96D5013C8A292",
+  "../src/i18n.js": "F94F215A94C96248600E2410DAFEF79C4B13AD84C376F7852B7BA55BA17798D4",
   "../src/m1-accessibility.css": "90D00A42DD1EBFE3E734BA572F11890A33685FFB45B9140E4A39C36A5AB4C4FB",
   "../src/app/preserved-analytics-inventory.js": "1EC89D5816FB33278F5A9724CF9AB909687845763DBE05581753086ACE781149",
   "../scripts/csp-policy.mjs": "CCA764C9B1F9F7813EC67CEE235D943B9E1991DA0E7E1B2A6C026BC2FEFD1D86",
@@ -77,11 +74,11 @@ const protectedFileHashes = {
   "./contact-decision-paths.test.mjs": "A3455113BA19591BC447E39F1E29F41D8A2979B5FB2A775091DFBA4BEFA0061D",
   "./site-language-navigation.test.mjs": "C1456C0AE6FCDC9F6A167C9C172CAA94483DBCA54FF14D38A494AE1461869BCE",
   "./web-m1-accessibility-behavior.test.mjs": "DA4F6F57CF72D2973F89525947DC415822B8DE7A51341291927FA922082D36CB",
-  "./web-m1-accessible-dialog.test.mjs": "C8BE063490D2941FE0FE5CB13601933BBA02EC91A02F1F434449777F647C19FE",
+  "./web-m1-accessible-dialog.test.mjs": "13FC99A086AF10C6CA389B2230BC8E987826D9AF18B7AD2DBF6A0D52ADAE6D30",
   "./web-m1-accessible-navigation.test.mjs": "22B28DD4A72E694E9F7450F336B0510FD7628486B8791DC15CB7B5002A6166C0",
   "./web-m1-contact-accessibility.test.mjs": "B275449C88F3E67E5F1B21EA612F56A3B130D877A6478B958690B2000BB954BF",
   "./web-m1-protected-invariants.test.mjs": "97D08D377792923AC16023A77321B72C441D68D28D89C082A001B571F99B25D6",
-  "./web-m1-tia-future-state.test.mjs": "370B87819D135F179C6908BB0B22661B64F78C5D1312939599C580B56795DAF7",
+  "./web-m1-tia-future-state.test.mjs": "A0B2235216F64700BDA66DD428BFDDCB3F6551189077C10EEC1CD1E1D6FE25B1",
   "./web-m1-visual-accessibility.test.mjs": "1772545D1BC68F4E9D0015B40D47D8657AFBF22079FCFFB1E18F8896FAD68CA3",
 };
 
@@ -106,7 +103,6 @@ test("contenido comercial fiscal legal y de App conserva los bloques aprobados",
   for (const [startMarker, endMarker, expectedHash] of [
     ["export const contact = {", "export const commercialIdentity", "799AA773EBB44DD89921CA0BCB1FE6A3211E4CB694CB6BB40580707C45C38FF6"],
     ["export const commercialIdentity = Object.freeze({", "export const navItems", "85639AAA691B12DB282DED24C6073E8198BEDD6DE07FA68B50338CE0D9965E5F"],
-    ["export const tiaCourse = {", "export const appHero", "F083DAEF6B0F97123E20AA689F52F25351D5AE1FD10C14BD83C0DD01B43B46D9"],
     ["export const appHero = {", "export const technicalResources", "2E7158704F2630FDCD67924C8F6667563C4A044147182E71C2C854E2B979E8E3"],
     ["export const offer = {", "", "9375963E73A68A78BEE91252A07D11865CDB452BAE1D65113BDAAC5EB3B10B8E"],
   ]) {
@@ -153,15 +149,12 @@ test("technicalResources sólo admite cambiar el href oficial de WinCC", () => {
   );
 });
 
-test("Analytics contacto encabezado legal y wrappers TIA conservan sus bloques", () => {
+test("Analytics, contacto, encabezado y legales conservan sus bloques", () => {
   for (const [source, startMarker, endMarker, expectedHash] of [
     [shellSource, "const ANALYTICS = {", "let analyticsBootstrapped", "EF666E0300C7D1CB178A06B96DCD41A2BA007694E0DF93DFBB335545EFC30437"],
     [sharedEagerSource, "function track(", "function whatsappUrl", "4D35DA98A35C6066A4D4C088A2EC4C64BB039FD618F1B42A04721D8C2E6B98D8"],
     [shellSource, "function initAnalytics", "function getRoute", "29ECFCDA94234F06FECD57B00FEC61FE1976498E547242EBC2C78F1AE1D6BD9A"],
     [shellSource, "function Header(", "function LanguageSwitcher(", "034857E9015C13EB7CF24D7EBA95DEA42FE3C5F3D446EF11E934C8054F406DA8"],
-    [tiaSource, "function TiaCoursePage(", "const coursePreparationCopy", "9719C62AA8D2E1AEA14C61822189459BCF403493C249D4FD251FFF43631BEFA2"],
-    [tiaSource, "function EnglishTiaCoursePage(", "function PortugueseTiaCoursePage(", "882A4BA3C741D20FFB20A4FC8FED9D536A81680337C114F15428A0CB99BBA2B4"],
-    [tiaSource, "function PortugueseTiaCoursePage(", "function InfoBlock", "9689C6EDE8F0C09422D32051365C9B621CB2DA824934C2A62CB0156314841B5A"],
     [complianceSource, "function EnglishContactForm(", "function EnglishContactPage(", "752F9FD389C967F59AAFB2881856345247BE9F0D7E5467B78EA5DE052A7D09C5"],
     [complianceSource, "function PortugueseContactForm(", "function PortugueseContactPage(", "CFA0269E18B56A065C901F7B531916725E827C97344F8B680BBEFDCEA1B87D5F"],
     [complianceSource, "function ContactForm(", "const legalContent", "4AA70FE49BD12F6B09B36D27C93924A8F85142E123EC7019E4D2CCD51A946637"],
@@ -224,11 +217,13 @@ test("rutas schema CSP y redirects permanecen dentro del contrato vigente", () =
   ]);
 });
 
-test("TIA permanece presente como contenido futuro pero sin oferta ni inicio", () => {
+test("TIA presenta la lección de muestra y el acceso a la compra en los tres idiomas", () => {
   const tiaRoutes = ["/cursos/tia-portal", "/en/courses/tia-portal", "/pt/cursos/tia-portal"];
-  for (const title of [tiaCourse.title, englishTiaCourse.title, portugueseTiaCourse.title]) {
-    assert.match(title, /Próximamente|Upcoming|Em preparação/);
-  }
+  assert.match(tiaSource, /const copy = tiaLevelOne\[language\]/);
+  assert.match(tiaSource, /heroPrimary=\{\{ href: [^,]*anchors\.sample/);
+  assert.match(tiaSource, /heroSecondary=\{\{ href: [^,]*anchors\.purchase/);
+  assert.match(tiaSource, /afterHero=\{<CoursePurchaseStrip copy=\{copy\} \/>\}/);
+  assert.doesNotMatch(tiaSource, /CourseWaitlist|sendContactRequest|course-waitlist/);
   for (const route of tiaRoutes) {
     const metadata = getRouteMetadata(route);
     assert.equal(metadata.ogType, "website");
@@ -242,10 +237,10 @@ test("TIA permanece presente como contenido futuro pero sin oferta ni inicio", (
     assert.doesNotMatch(JSON.stringify(metadata), /pay\.hotmart\.com/i);
   }
 
-  assert.match(navItems.find(({ path }) => path === "/cursos").children[2].label, /Próximamente/);
-  assert.match(englishNavItems.find(({ path }) => path === "/en/courses").children[2].label, /Upcoming/);
-  assert.match(portugueseNavItems.find(({ path }) => path === "/pt/cursos").children[2].label, /Em preparação/);
-  assert.match(courses.find(({ id }) => id === "tia").mode, /inscripción todavía no habilitada/i);
+  assert.match(navItems.find(({ path }) => path === "/cursos").children[2].label, /Nivel 1/);
+  assert.match(englishNavItems.find(({ path }) => path === "/en/courses").children[2].label, /Level 1/);
+  assert.match(portugueseNavItems.find(({ path }) => path === "/pt/cursos").children[2].label, /Nível 1/);
+  assert.match(courses.find(({ id }) => id === "tia").mode, /Curso digital.*USD 29.*PDF de apoyo incluido/i);
   assert.equal(technicalResources.find(({ id }) => id === "tia-portal").status, "Recurso informativo disponible");
   assert.doesNotMatch(JSON.stringify(offer), /TIA Portal|S7-1200|S7-1500/i);
 });

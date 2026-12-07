@@ -2,8 +2,10 @@ import { readRuntimeAppSource, readRuntimeStylesSource } from "./helpers/runtime
 import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 import test from "node:test";
+import { getTiaLevelOneCheckoutUrl, tiaLevelOne } from "../src/routes/course-tia-content.js";
 
 const appSource = await readRuntimeAppSource();
+const tiaSource = await readFile(new URL("../src/routes/course-tia.jsx", import.meta.url), "utf8");
 const stylesSource = await readRuntimeStylesSource();
 
 const sourceBetween = (startMarker, endMarker) => {
@@ -14,29 +16,33 @@ const sourceBetween = (startMarker, endMarker) => {
   return appSource.slice(start, end);
 };
 
-test("TIA Portal informa que está en preparación y no ofrece botones de consulta", () => {
-  const pageSource = sourceBetween("function TiaCoursePage()", "const coursePreparationCopy = {");
-  const statusSource = sourceBetween("const coursePreparationCopy = {", "const courseLandingCopy = {");
-  const landingSource = sourceBetween("function CourseLanding(", "function EnglishTiaCoursePage()");
-
-  assert.match(pageSource, /afterHero=\{<CoursePreparationStrip \/>\}/);
-  assert.doesNotMatch(pageSource, /whatsappUrl|mailtoUrl|Comprar o consultar curso|Consultar por el curso/);
-  assert.match(statusSource, /CURSO EN PREPARACIÓN/);
-  assert.match(statusSource, /La inscripción todavía no está habilitada/);
-  assert.match(landingSource, /ctas = \[\]/);
-  assert.match(landingSource, /ctas\.length > 0/);
-  assert.match(landingSource, /afterHero=\{afterHero\}/);
+test("TIA Portal tiene una acción de compra configurable sin lista de espera", () => {
+  const checkout = "https://pay.hotmart.com/P000000000A?off=qa-only";
+  assert.equal(getTiaLevelOneCheckoutUrl(checkout), checkout);
+  assert.equal(getTiaLevelOneCheckoutUrl(undefined), null);
+  assert.equal(getTiaLevelOneCheckoutUrl("not a URL"), null);
+  assert.equal(getTiaLevelOneCheckoutUrl("https://pay.hotmart.com/"), null);
+  assert.equal(getTiaLevelOneCheckoutUrl("https://pay.hotmart.com.example.org/fake"), null);
+  assert.match(tiaSource, /VITE_TIA_LEVEL_ONE_CHECKOUT_URL/);
+  assert.match(tiaSource, /<a[^>]*tia-purchase-action[^>]*href=\{checkoutUrl\}/);
+  assert.match(tiaSource, /<button[^>]*tia-purchase-action[^>]*disabled/);
+  assert.doesNotMatch(tiaSource, /CourseWaitlist|sendContactRequest|course-waitlist/);
 });
 
-test("la tarjeta lateral de TIA completa el espacio con información del programa", () => {
-  const visualSource = sourceBetween("const tiaCourseVisualCopy = {", "function CourseTiaRoutes");
-  const tiaVisualSource = visualSource.slice(visualSource.indexOf('className="course-side-visual tia"'));
+test("la ficha enlaza la lección real de enclavamiento y presenta el precio y el PDF", async () => {
+  const sampleDir = new URL("../public/muestras/tia-portal/", import.meta.url);
+  const lesson = await readFile(new URL("enclavamiento.js", sampleDir), "utf8");
+  for (const image of ["tia-enclavamiento.jpg", "tia-enclavamiento-2.jpg"]) {
+    await access(new URL("img/" + image, sampleDir));
+    assert.match(lesson, new RegExp(image.replace(".", "\\.")));
+  }
 
-  assert.match(tiaVisualSource, /tia-course-side-copy/);
-  assert.match(visualSource, /PROGRAMA EN DESARROLLO/);
-  assert.match(visualSource, /Una base ordenada para trabajar en TIA Portal/);
-  assert.match(tiaVisualSource, /course\?\.learnItems\?\.slice\(0, 3\)/);
-  assert.doesNotMatch(tiaVisualSource, /ladder-lines|status-cluster/);
+  assert.match(tiaSource, /href=\{tiaSamplePath\} target="_blank" rel="noopener"/);
+  assert.doesNotMatch(tiaSource, /LadderDemo/);
+  assert.match(tiaSource, /\{tiaLevelOnePrice\} <span>· \{copy\.payment\}<\/span>/);
+  assert.match(tiaLevelOne.es.companionPdf, /guía práctica en PDF/);
+  assert.deepEqual([...lesson.matchAll(/\{id:'([^']+)',shot:/g)].map(([, id]) => id), ["enclavamiento"]);
+  assert.match(lesson, /Paro prioritario[\s\S]*Marcha prioritaria/);
 });
 
 test("el hero español de App usa la composición de dispositivos con capturas vigentes sin porcentajes probabilísticos", async () => {
@@ -62,8 +68,18 @@ test("el hero de App no activa las capturas históricas con semántica probabil�
   assert.doesNotMatch(previewSource, /clipPath|app-hero-device-silhouette/);
 });
 
-test("el nuevo estado y la información lateral tienen adaptación móvil", () => {
-  assert.match(stylesSource, /\.course-preparation-strip-copy\s*\{[\s\S]*?grid-template-columns:/);
-  assert.match(stylesSource, /@media \(max-width: 760px\)[\s\S]*?\.course-preparation-strip-copy\s*\{[\s\S]*?grid-template-columns:\s*1fr;/);
-  assert.match(stylesSource, /\.tia-course-side-copy li\s*\{[\s\S]*?grid-template-columns:\s*auto minmax\(0, 1fr\);/);
+test("las tres capturas de TIA abren el diálogo de fotografías en la página", async () => {
+  for (const file of ["contacto-na.jpg", "temporizador-ton.jpg", "semaforo-peatonal.jpg"]) {
+    await access(new URL("../src/assets/course-tia-preview/" + file, import.meta.url));
+  }
+  for (const copy of Object.values(tiaLevelOne)) {
+    assert.equal(copy.captures.length, 3);
+    assert.ok(copy.captures.every(({ title, alt }) => title && alt));
+  }
+  assert.match(tiaLevelOne.es.previewIntro, /primera lección del Módulo 2/);
+  assert.match(tiaLevelOne.en.previewIntro, /first lesson in Module 2/);
+  assert.match(tiaLevelOne.pt.previewIntro, /primeira lição do Módulo 2/);
+  assert.match(tiaSource, /aria-haspopup="dialog"/);
+  assert.match(tiaSource, /<ProjectPhotoDialog/);
+  assert.doesNotMatch(tiaSource, /href=\{captureImages/);
 });

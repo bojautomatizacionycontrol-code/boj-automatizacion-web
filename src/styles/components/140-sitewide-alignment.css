@@ -641,115 +641,6 @@
   font-weight: 900;
 }
 
-.course-preparation-strip {
-  border-top: 1px solid rgba(0, 174, 234, 0.18);
-  border-bottom: 1px solid #d6e4ec;
-  background: linear-gradient(90deg, #f8fbfd 0%, #edf7fb 52%, #f8fbfd 100%);
-}
-
-.course-preparation-strip-inner {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 15px;
-  padding-block: 15px;
-}
-
-.course-preparation-strip-icon {
-  display: grid;
-  width: 42px;
-  height: 42px;
-  color: #087ca8;
-  border: 1px solid rgba(0, 174, 234, 0.24);
-  border-radius: 999px;
-  background: #ffffff;
-  box-shadow: 0 8px 20px rgba(2, 83, 120, 0.1);
-  place-items: center;
-}
-
-.course-preparation-strip-copy {
-  display: grid;
-  grid-template-columns: auto minmax(260px, 0.82fr) minmax(300px, 1fr);
-  align-items: center;
-  gap: 12px 20px;
-  min-width: 0;
-}
-
-.course-preparation-strip-copy > span {
-  color: #087ca8;
-  font-size: 0.76rem;
-  font-weight: 900;
-  letter-spacing: 0.1em;
-  white-space: nowrap;
-}
-
-.course-preparation-strip-copy strong {
-  color: #071421;
-  font-size: 1rem;
-  line-height: 1.3;
-}
-
-.course-preparation-strip-copy p {
-  margin: 0;
-  color: #496173;
-  font-size: 0.9rem;
-  line-height: 1.45;
-}
-
-.course-waitlist {
-  grid-column: 1 / -1;
-  display: grid;
-  gap: 10px;
-  padding-top: 14px;
-  border-top: 1px solid rgba(0, 174, 234, 0.18);
-}
-
-.course-waitlist-intro strong {
-  color: #071421;
-  font-size: 0.98rem;
-  line-height: 1.3;
-}
-
-.course-waitlist-intro p {
-  margin: 0;
-  color: #496173;
-  font-size: 0.88rem;
-  line-height: 1.45;
-}
-
-.course-waitlist-fields {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.2fr) auto;
-  gap: 10px;
-  align-items: end;
-}
-
-.course-waitlist-fields label {
-  display: grid;
-  gap: 4px;
-  color: #071421;
-  font-size: 0.8rem;
-  font-weight: 700;
-}
-
-.course-waitlist-fields input,
-.course-waitlist-fields select {
-  min-height: 42px;
-  padding: 0 12px;
-  border: 1px solid #d8e3ec;
-  border-radius: 8px;
-  background: #ffffff;
-  color: #071421;
-  font: inherit;
-  font-size: 0.92rem;
-}
-
-.course-waitlist-fields input:focus,
-.course-waitlist-fields select:focus {
-  border-color: #00aee8;
-  box-shadow: 0 0 0 3px rgba(0, 174, 234, 0.14);
-}
-
 .founder-block,
 .s7-testimonials {
   --s7-cyan-2: #00c8ff;
@@ -795,10 +686,6 @@
 }
 
 @media (max-width: 760px) {
-  .course-waitlist-fields {
-    grid-template-columns: 1fr;
-  }
-
   .founder-block .s7-sales-instructor-grid {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -1367,19 +1254,6 @@
   .contact-grid,
   .course-landing {
     gap: 16px;
-  }
-
-  .course-preparation-strip-inner {
-    align-items: start;
-  }
-
-  .course-preparation-strip-copy {
-    grid-template-columns: 1fr;
-    gap: 5px;
-  }
-
-  .course-preparation-strip-copy > span {
-    white-space: normal;
   }
 
   .form-row {
