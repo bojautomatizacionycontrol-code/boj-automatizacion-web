@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
 
+import { lm2500Path } from "../src/content.js";
 import {
   getRouteMetadata,
   publicRoutePaths,
@@ -53,7 +54,7 @@ function prerenderFixture(route, buildYear) {
   return `<a class="skip-link" href="#main-content">Saltar al contenido principal</a>` +
     `<header><nav aria-label="Navegación principal">` +
     `<a href="/">Inicio</a><a href="/servicios">Servicios</a><a href="/cursos">Cursos</a>` +
-    `<a href="/app">App</a><a href="/contacto">Contacto</a></nav></header>` +
+    `<a href="/app">App</a><a href="/contacto">Contacto</a><a href="${lm2500Path}">Turbina GE LM2500</a></nav></header>` +
     `<main id="main-content"><h1>Contenido técnico de ${route}</h1>` +
     `<p>Diagnóstico industrial, automatización y formación técnica con información útil disponible antes de ejecutar JavaScript.</p>` +
     `<a href="#detalle-tecnico">Ver detalle técnico</a>` +
@@ -85,6 +86,15 @@ async function createGeneratedFixture() {
   await writeFile(join(samplePath, "enclavamiento.js"), sampleScript, "utf8");
   await writeFile(join(samplePath, "img", "tia-enclavamiento.jpg"), "fixture", "utf8");
   await writeFile(join(samplePath, "img", "tia-enclavamiento-2.jpg"), "fixture", "utf8");
+
+  const lm2500Document = `${lm2500Path.slice(1)}.html`;
+  await mkdir(join(directory, "recursos"), { recursive: true });
+  await cp(new URL(`../public/${lm2500Document}`, import.meta.url), join(directory, lm2500Document));
+  await cp(
+    new URL("../public/recursos/lm2500-visor/", import.meta.url),
+    join(directory, "recursos", "lm2500-visor"),
+    { recursive: true }
+  );
 
   const socialImages = new Set(
     [...publicRoutePaths, "/__boj_not_found__"]
@@ -222,12 +232,12 @@ test("aplica presupuestos HTML por documento y para la matriz completa", () => {
   assert.throws(() => validateHtmlBudgets(matrix), /matriz \d+\+404 excede presupuesto HTML/);
 });
 
-test("verifica la matriz física 44+404+muestra TIA, assets, CSP y presupuestos como un único gate", async () => {
+test("verifica la matriz física 44+404+muestra TIA+visor LM2500, assets, CSP y presupuestos como un único gate", async () => {
   const { directory, generated } = await createGeneratedFixture();
   try {
     assert.equal(generated.length, 45);
     const verified = await verifyPrerenderedHtmlBuild(directory);
-    assert.equal(verified.files, 46);
+    assert.equal(verified.files, 47);
     assert.equal(verified.fragments, 90);
     assert.equal(verified.budgets.count, 45);
     assert.equal(verified.csp.generatedFiles, 45);
@@ -256,6 +266,12 @@ test("verifica la matriz física 44+404+muestra TIA, assets, CSP y presupuestos 
     await rm(sampleImagePath);
     await assert.rejects(verifyPrerenderedHtmlBuild(directory), /MUESTRA-TIA: asset inexistente o vacío/);
     await writeFile(sampleImagePath, "fixture", "utf8");
+
+    const lm2500FontPath = join(directory, "recursos", "lm2500-visor", "fonts", "newsreader-var.woff2");
+    const lm2500Font = await readFile(lm2500FontPath);
+    await rm(lm2500FontPath);
+    await assert.rejects(verifyPrerenderedHtmlBuild(directory), /LM2500: asset inexistente o vacío/);
+    await writeFile(lm2500FontPath, lm2500Font);
 
     const notFoundPath = join(directory, "404.html");
     const notFound = await readFile(notFoundPath, "utf8");

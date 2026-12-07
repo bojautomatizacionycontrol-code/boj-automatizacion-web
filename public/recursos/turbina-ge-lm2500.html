@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GE LM2500: anatomía interactiva de la turbina de gas | BOJ Automatización</title>
+<meta name="description" content="Lámina interactiva y gratuita de la turbina de gas LM2500: corte longitudinal con zoom, corte transversal, recorrido del gas, operación con carga, secuencia de arranque y alarmas y disparos simulados.">
+<meta name="author" content="BOJ Automatización &amp; Control">
+<meta name="theme-color" content="#1f8fd6">
+<link rel="canonical" href="https://www.bojautomatizacion.com/recursos/turbina-ge-lm2500">
+<link rel="icon" type="image/png" sizes="64x64" href="/recursos/lm2500-visor/assets/boj-icon-64.png">
+<link rel="apple-touch-icon" href="/recursos/lm2500-visor/assets/boj-icon-180.png">
+<link rel="preload" href="/recursos/lm2500-visor/fonts/plexsans-var.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_LA">
+<meta property="og:site_name" content="BOJ Automatización &amp; Control">
+<meta property="og:title" content="GE LM2500: anatomía interactiva de la turbina de gas">
+<meta property="og:description" content="Lámina interactiva y gratuita de la turbina de gas LM2500: corte longitudinal con zoom, corte transversal, recorrido del gas, operación con carga, secuencia de arranque y alarmas y disparos simulados.">
+<meta property="og:url" content="https://www.bojautomatizacion.com/recursos/turbina-ge-lm2500">
+<meta property="og:image" content="https://www.bojautomatizacion.com/recursos/lm2500-visor/assets/og-lm2500.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Corte longitudinal interactivo de una turbina LM2500">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="stylesheet" href="/recursos/lm2500-visor/visor.css">
+<script defer src="/recursos/lm2500-visor/visor.js"></script>
+</head>
+<body>
+<main class="wrap">
+<nav class="resource-nav" aria-label="Navegación del recurso"><a href="/recursos-tecnicos">← Volver a Recursos técnicos</a></nav>
+<div class="card">
+  <div class="top">
+    <div><a class="brand" href="/"><img src="/recursos/lm2500-visor/assets/boj-logo.png" alt="BOJ Automatización y Control" width="188" height="52"></a><p class="fno">Recurso técnico gratuito · Turbina de gas aeroderivada</p>
+    <h1>Anatomía de una LM2500</h1></div>
+    <p class="lede">Un generador de gas derivado de un motor de avión y una turbina de potencia libre. Recorre sus partes, sigue el gas de la entrada al escape y sube la carga para ver cómo responde.</p>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Explorar la GE LM2500">
+    <button class="tab" role="tab" id="tab-cmp" data-tab="cmp" aria-controls="tc" aria-selected="true" tabindex="0">Componentes</button>
+    <button class="tab" role="tab" id="tab-gas" data-tab="gas" aria-controls="tc" aria-selected="false" tabindex="-1">Recorrido del gas</button>
+    <button class="tab" role="tab" id="tab-op" data-tab="op" aria-controls="tc" aria-selected="false" tabindex="-1">Operación</button>
+    <button class="tab" role="tab" id="tab-arr" data-tab="arr" aria-controls="tc" aria-selected="false" tabindex="-1">Secuencia de arranque</button>
+    <button class="tab" role="tab" id="tab-al" data-tab="al" aria-controls="tc" aria-selected="false" tabindex="-1">Alarmas y disparos</button>
+  </div>
+  <div class="grid">
+    <div class="figbox"><div class="stick">
+      <div class="fig"><svg id="eng" role="img" aria-label="Corte longitudinal detallado de una turbina LM2500: entrada, compresor de 16 etapas con estatores variables, cámara de combustión anular, turbina de alta de 2 etapas, turbina de potencia de 6 etapas, rodamientos, caja de accesorios y escape"></svg><canvas id="flow"></canvas><div class="tip" id="tip" hidden></div></div>
+      <div class="tools">
+        <div class="tg" role="group" aria-label="Encuadre"><button data-z="all">Todo</button><button data-z="cmp">Compresor</button><button data-z="cmb">Combustor</button><button data-z="tur">Turbinas</button><button data-z="agb">Accesorios</button></div>
+        <div class="tg" role="group" aria-label="Zoom"><button data-zs="-1" aria-label="Alejar">−</button><span id="zr">100 %</span><button data-zs="1" aria-label="Acercar">+</button></div>
+        <div class="tg ly" role="group" aria-label="Capas"><label><input type="checkbox" data-l="flow" checked>Flujo</label><label><input type="checkbox" data-l="sens">Sensores</label><label><input type="checkbox" data-l="sump">Sumideros</label><label><input type="checkbox" data-l="spool">Ejes en color</label><label><input type="checkbox" data-l="xs" checked>Corte A–A</label></div>
+        <div class="xbox"><label class="xr">Plano A–A<input type="range" id="xcut" min="0" max="1050" value="480" aria-label="Posición del plano de corte A–A"></label><div class="xs" id="xs"><canvas id="xsc" aria-label="Corte transversal A–A en la posición elegida"></canvas><p id="xst"></p></div></div>
+      </div>
+      <div class="ffoot"><span class="hm">Pasa el mouse por cualquier pieza · Ctrl + rueda o doble clic para acercar · arrastra para mover · arrastra la «A» para cortar</span><span class="ht">Toca una pieza para ver qué es · pellizca o toca dos veces para acercar · arrastra la «A» para cortar<b class="rot"> · Gira el teléfono para ver el dibujo más grande</b></span><span id="fr"></span></div>
+      <p class="cap" id="cap"></p>
+    </div></div>
+    <div class="side" id="side">
+      <p class="k">Potencia en el eje · <span id="state"></span></p>
+      <div class="big" id="pw">25,0<small>MW</small></div>
+      <div class="meter"><i id="pm"></i></div>
+      <p class="sub" id="ps"></p>
+      <div class="thr"><label for="thr">Demanda de carga <b id="tv"></b></label>
+      <input type="range" id="thr" min="0" max="100" step="1" value="100">
+      <div class="ends"><span>Ralentí</span><span>Plena carga</span></div></div>
+      <div id="tc" role="tabpanel" aria-labelledby="tab-cmp"></div>
+    </div>
+  </div>
+</div>
+
+<section class="band">
+  <h2>Tres ideas que ordenan todo lo demás</h2>
+  <div class="cols">
+    <div><h4>Dos máquinas en una</h4><p>El generador de gas (compresor, combustor y turbina de alta) solo produce gas caliente a presión. La turbina de potencia, sin unión mecánica con él, convierte ese gas en par sobre el eje de salida.</p></div>
+    <div><h4>La red fija la velocidad</h4><p>Con el generador sincronizado, la turbina de potencia gira a 3.600 rpm (60 Hz) en todo el rango. Al subir el combustible no cambia la velocidad de salida: cambian el par, NGG y las temperaturas.</p></div>
+    <div><h4>T5.4 es el límite que manda</h4><p>La temperatura de entrada a la turbina de alta es demasiado alta para medirla de forma confiable. El control vigila T5.4, a la entrada de la turbina de potencia, y limita el combustible con ella.</p></div>
+  </div>
+</section>
+<aside class="cta" aria-label="Más de BOJ"><div><h2>¿Trabajas con PLC Siemens S7-300/400?</h2><p>Esta lámina es gratuita. En BOJ también formamos técnicos en diagnóstico y resolución de fallas con STEP 7 Classic, con casos prácticos.</p></div><nav><a class="go" href="/cursos/s7-300-400">Ver el curso</a><a href="/recursos-tecnicos">Más recursos técnicos</a></nav></aside>
+<footer>© 2026 BOJ Automatización &amp; Control · Recurso educativo gratuito. Esquema didáctico: proporciones simplificadas. Los valores de operación son aproximados para un LM2500 en condiciones ISO (15 °C, nivel del mar) y no reemplazan los del manual del fabricante para tu unidad, versión (SAC/DLE, LM2500/LM2500+) y paquete. LM2500 es una marca registrada de General Electric Company. Este es un recurso educativo independiente, sin afiliación ni respaldo de GE. No usar para operar la máquina, ajustar alarmas o disparos ni planificar mantenimiento.<p class="licenses">Tipografías SIL OFL: <a href="/recursos/lm2500-visor/fonts/Newsreader-OFL.txt">Newsreader</a> · <a href="/recursos/lm2500-visor/fonts/IBM-Plex-OFL.txt">IBM Plex Sans y Mono</a>.</p></footer>
+</main>
+
+</body>
+</html>

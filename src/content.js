@@ -1,3 +1,5 @@
+export const lm2500Path = "/recursos/turbina-ge-lm2500";
+
 export const contact = {
   brand: "BOJ Automatización y Control",
   responsible: "Walter Adrián Boj",
@@ -56,7 +58,14 @@ export const navItems = [
   },
   { label: "App S7-PLC", path: "/app" },
   { label: "Obras", path: "/obras" },
-  { label: "Recursos", path: "/recursos-tecnicos" },
+  {
+    label: "Recursos",
+    path: "/recursos-tecnicos",
+    children: [
+      { label: "Biblioteca técnica", path: "/recursos-tecnicos" },
+      { label: "Turbina GE LM2500", path: lm2500Path },
+    ],
+  },
   { label: "Contacto", path: "/contacto" },
 ];
 

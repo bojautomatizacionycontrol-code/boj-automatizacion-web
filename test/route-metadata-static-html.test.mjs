@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
 
+import { lm2500Path } from "../src/content.js";
 import {
   getRouteMetadata,
   indexableRoutePaths,
@@ -77,7 +78,7 @@ test("inventaría 43 rutas indexables y una ruta transaccional noindex", () => {
   const sitemapRoutes = [...sitemapSource.matchAll(/<loc>(.*?)<\/loc>/g)]
     .map((match) => new URL(match[1]).pathname)
     .sort();
-  assert.deepEqual(sitemapRoutes, [...indexableRoutePaths].sort());
+  assert.deepEqual(sitemapRoutes, [...indexableRoutePaths, lm2500Path].sort());
 });
 
 test("produce metadata original completa y canonical propio para cada ruta", () => {
