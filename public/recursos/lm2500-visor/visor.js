@@ -199,7 +199,7 @@ function defs(){return `<defs><linearGradient id="gp" x1="0" x2="1"></linearGrad
 function build(W,HH,T){
   const B=10,s=Math.min((W-28)/1090,(HH-T-B)/450);
   const ox=(W-1090*s)/2+12*s,cy=T+200*s+((HH-T-B)-450*s)/2;
-  G={s,ox,cy,W,HH,ink:getComputedStyle(document.body).color};
+  G={s,ox,cy,W,HH};
   const X=x=>+(ox+x*s).toFixed(2),Y=r=>+(cy-r*s).toFixed(2),S=v=>+(v*s).toFixed(2);
   const P=a=>a.map(([x,r])=>X(x)+','+Y(r)).join(' ');
   const pg=(a,at)=>`<polygon points="${P(a)}" ${at}/>`;
@@ -379,7 +379,7 @@ const ZP={all:null,cmp:[88,432,-20,200],cmb:[396,566,40,175],tur:[524,884,-10,20
 function draw(){
   const W=svg.clientWidth,HH=svg.clientHeight;if(!W||!HH)return;
   const T=W<560?36:72,key=W+'x'+HH;
-  if(key!==SK){SK=key;svg.innerHTML=defs()+`<g id="zg">${build(W,HH,T)}<g id="dyn"></g></g><g id="ov"></g>`;G.dpr=Math.min(2,window.devicePixelRatio||1);G.pal=Object.fromEntries(['case','rotor','blade','vane','frame','acc','line','paper','card','hot'].map(v=>[v,cssc('--'+v)]));cv.width=W*G.dpr;cv.height=HH*G.dpr;VW={k:1,tx:0,ty:0};applyView(false)}
+  if(key!==SK){SK=key;svg.innerHTML=defs()+`<g id="zg">${build(W,HH,T)}<g id="dyn"></g></g><g id="ov"></g>`;G.dpr=Math.min(2,window.devicePixelRatio||1);refreshCanvasColors();cv.width=W*G.dpr;cv.height=HH*G.dpr;VW={k:1,tx:0,ty:0};applyView(false)}
   svg.classList.toggle('spool',L.spool);svg.classList.toggle('sump',L.sump);
   const M=cur();dyn(M);overlay();
   if(hovK){svg.querySelectorAll(`[data-h="${hovK}"]`).forEach(e=>e.classList.add('hov'));if(!tipEl.hidden)showTip(hovK,mpos[0],mpos[1])}
@@ -394,6 +394,45 @@ function secAt(x){
   for(const [a,b,v] of R)if(x>=a&&x<=b)return v;return {k:null};
 }
 function cssc(v){let e=cssc.e;if(!e){e=cssc.e=document.createElement('i');e.style.display='none';document.body.appendChild(e)}e.style.color='var('+v+')';return getComputedStyle(e).color}
+function refreshCanvasColors() {
+  G.ink = getComputedStyle(document.body).color;
+  const colors = ['case', 'rotor', 'blade', 'vane', 'frame', 'acc', 'line', 'paper', 'card', 'hot'];
+  G.pal = Object.fromEntries(colors.map(color => [color, cssc('--' + color)]));
+}
+
+function setupThemePicker() {
+  const picker = $('#theme');
+  const systemDark = matchMedia('(prefers-color-scheme: dark)');
+  const storageKey = 'boj-lm2500-theme';
+  let preference;
+  try {
+    preference = localStorage.getItem(storageKey);
+  } catch {
+    // The selector can still work for this visit when storage is unavailable.
+  }
+
+  function syncTheme() {
+    const theme = preference === 'light' || preference === 'dark'
+      ? preference
+      : (systemDark.matches ? 'dark' : 'light');
+    document.documentElement.dataset.theme = theme;
+    picker.value = theme;
+    if (G) refreshCanvasColors();
+  }
+
+  picker.addEventListener('change', () => {
+    preference = picker.value;
+    syncTheme();
+    try {
+      localStorage.setItem(storageKey, preference);
+    } catch {
+      // Keep the choice until the page is closed.
+    }
+  });
+  systemDark.addEventListener('change', syncTheme);
+  syncTheme();
+}
+
 function xsTitle(){const el=$('#xst');if(!el)return;const sec=secAt(XC),M=cur();let t,v='';
   if(XC>990){t=XC>1040?'Brida de salida':XC>1006?'Acoplamiento flexible':'Eje de salida';v=`NPT ${fmt(M.NPT||0)} rpm`}
   else if(sec.k==='comb'){t='Cámara de combustión · 30 inyectores en el anillo';v=M.flame?`Gas ≈ ${fmt(M.T4)} °C`:'Sin llama'}
@@ -568,5 +607,6 @@ document.addEventListener('change',e=>{const l=e.target.dataset&&e.target.datase
 window.addEventListener('hashchange',()=>{const k=hashTab();if(k&&k!==st.tab){st.tab=k;render()}});
 const ro=new ResizeObserver(()=>draw());ro.observe(svg);
 const VIS=new Set([1]);if('IntersectionObserver' in window){VIS.clear();const io=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?VIS.add(e.target):VIS.delete(e.target)});io.observe($('.fig'));io.observe($('#xs'))}
+setupThemePicker();
 render();requestAnimationFrame(frame);
 }

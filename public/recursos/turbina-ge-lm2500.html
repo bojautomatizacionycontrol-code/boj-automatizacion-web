@@ -27,11 +27,26 @@
 <script defer src="/recursos/lm2500-visor/visor.js"></script>
 </head>
 <body>
-<main class="wrap">
-<nav class="resource-nav" aria-label="Navegación del recurso"><a href="/recursos-tecnicos">← Volver a Recursos técnicos</a></nav>
+<div class="wrap">
+<header class="mast">
+  <a class="brand" href="/"><img src="/recursos/lm2500-visor/assets/boj-logo.png" alt="BOJ Automatización y Control" width="188" height="52"></a>
+  <div class="mast-actions">
+    <nav class="links" aria-label="Navegación del recurso">
+      <a href="/recursos-tecnicos"><span aria-hidden="true">←</span> Biblioteca técnica</a>
+    </nav>
+    <div class="theme-picker">
+      <label for="theme">Fondo</label>
+      <select id="theme">
+        <option value="light">Blanco</option>
+        <option value="dark">Oscuro</option>
+      </select>
+    </div>
+  </div>
+</header>
+<main>
 <div class="card">
   <div class="top">
-    <div><a class="brand" href="/"><img src="/recursos/lm2500-visor/assets/boj-logo.png" alt="BOJ Automatización y Control" width="188" height="52"></a><p class="fno">Recurso técnico gratuito · Turbina de gas aeroderivada</p>
+    <div><p class="fno">Recurso técnico gratuito · Turbina de gas aeroderivada</p>
     <h1>Anatomía de una LM2500</h1></div>
     <p class="lede">Un generador de gas derivado de un motor de avión y una turbina de potencia libre. Recorre sus partes, sigue el gas de la entrada al escape y sube la carga para ver cómo responde.</p>
   </div>
@@ -76,8 +91,9 @@
   </div>
 </section>
 <aside class="cta" aria-label="Más de BOJ"><div><h2>¿Trabajas con PLC Siemens S7-300/400?</h2><p>Esta lámina es gratuita. En BOJ también formamos técnicos en diagnóstico y resolución de fallas con STEP 7 Classic, con casos prácticos.</p></div><nav><a class="go" href="/cursos/s7-300-400">Ver el curso</a><a href="/recursos-tecnicos">Más recursos técnicos</a></nav></aside>
-<footer>© 2026 BOJ Automatización &amp; Control · Recurso educativo gratuito. Esquema didáctico: proporciones simplificadas. Los valores de operación son aproximados para un LM2500 en condiciones ISO (15 °C, nivel del mar) y no reemplazan los del manual del fabricante para tu unidad, versión (SAC/DLE, LM2500/LM2500+) y paquete. LM2500 es una marca registrada de General Electric Company. Este es un recurso educativo independiente, sin afiliación ni respaldo de GE. No usar para operar la máquina, ajustar alarmas o disparos ni planificar mantenimiento.<p class="licenses">Tipografías SIL OFL: <a href="/recursos/lm2500-visor/fonts/Newsreader-OFL.txt">Newsreader</a> · <a href="/recursos/lm2500-visor/fonts/IBM-Plex-OFL.txt">IBM Plex Sans y Mono</a>.</p></footer>
 </main>
+<footer>© 2026 BOJ Automatización &amp; Control · Recurso educativo gratuito. Esquema didáctico: proporciones simplificadas. Los valores de operación son aproximados para un LM2500 en condiciones ISO (15 °C, nivel del mar) y no reemplazan los del manual del fabricante para tu unidad, versión (SAC/DLE, LM2500/LM2500+) y paquete. LM2500 es una marca registrada de General Electric Company. Este es un recurso educativo independiente, sin afiliación ni respaldo de GE. No usar para operar la máquina, ajustar alarmas o disparos ni planificar mantenimiento.<p class="licenses">Tipografías SIL OFL: <a href="/recursos/lm2500-visor/fonts/Newsreader-OFL.txt">Newsreader</a> · <a href="/recursos/lm2500-visor/fonts/IBM-Plex-OFL.txt">IBM Plex Sans y Mono</a>.</p></footer>
+</div>
 
 </body>
 </html>
