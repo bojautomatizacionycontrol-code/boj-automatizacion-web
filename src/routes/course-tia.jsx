@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowRight, BookOpen, ShoppingCart, ZoomIn } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronDown, ShoppingCart, ZoomIn } from "lucide-react";
 import { tiaLevelOnePrice } from "../content.js";
 import ProjectPhotoDialog from "../ProjectPhotoDialog.jsx";
 import "../ProjectPhotoGallery.css";
@@ -194,6 +194,22 @@ function CourseTiaRoutes({ route }) {
             <span className="tia-kicker">{copy.nextKicker}</span>
             <h2>{copy.nextTitle}</h2>
             <p>{copy.nextText}</p>
+          </div>
+        </section>
+        <section id="tia-preguntas" className="tia-section" aria-labelledby="tia-faq-title">
+          <div className="tia-section-heading">
+            <h2 id="tia-faq-title">{copy.faqTitle}</h2>
+          </div>
+          <div className="tia-faq">
+            {copy.faq.map(([question, answer]) => (
+              <details key={question}>
+                <summary>
+                  <span>{question}</span>
+                  <ChevronDown size={18} aria-hidden="true" />
+                </summary>
+                <p>{answer}</p>
+              </details>
+            ))}
           </div>
         </section>
       </div>

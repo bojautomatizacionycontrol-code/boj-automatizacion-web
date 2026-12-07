@@ -66,6 +66,12 @@ export const tiaLevelOne = {
       ["¿Para quién es?", "Para estudiantes, electricistas y técnicos de mantenimiento que están empezando con PLC o que vienen de STEP 7 Classic."],
       ["¿Qué necesito para practicar?", "Para el simulador del curso basta un navegador. Para repetir los pasos del primer proyecto se usan TIA Portal V18 y S7-PLCSIM por separado. No necesitas un PLC físico."],
     ],
+    faqTitle: "Preguntas frecuentes",
+    faq: [
+      ["¿Puedo hacer el curso con otra versión de TIA Portal?", "Las capturas y los pasos están hechos en TIA Portal V18. Con otra versión podés recrear los ejercicios LAD. Pueden cambiar la ubicación de algunos menús y los modelos de CPU disponibles. Si vas a simular en TIA Portal, usá una versión compatible de S7-PLCSIM. El simulador del curso funciona directamente en el navegador."],
+      ["¿El curso me sirve si uso un Siemens S7-1500?", "Sí. La lógica LAD de contactos, bobinas, enclavamientos, temporizadores y contadores también se aplica al S7-1500. Los ejemplos del curso están hechos con un S7-1200. Para recrearlos en un S7-1500, usá STEP 7 Professional, seleccioná tu CPU y ajustá las direcciones de entradas y salidas a tu equipo."],
+      ["¿Cómo abro el curso descargado?", "Descomprimí el ZIP del Nivel 1 y abrí el archivo HTML en tu navegador. La guía práctica viene en PDF para consultarla mientras hacés los ejercicios."],
+    ],
     nextKicker: "CONTINUACIÓN DEL RECORRIDO",
     nextTitle: "Nivel 2 en desarrollo",
     nextText: "El Nivel 2 se está preparando y no forma parte del Nivel 1. Su programa se anunciará por separado.",
@@ -117,6 +123,12 @@ export const tiaLevelOne = {
       ["Who is this for?", "Students, electricians and maintenance technicians getting started with PLCs or moving over from STEP 7 Classic."],
       ["What do I need to practice?", "The course simulator only needs a browser. To reproduce the first project, use TIA Portal V18 and S7-PLCSIM separately. A physical PLC is not required."],
     ],
+    faqTitle: "Frequently asked questions",
+    faq: [
+      ["Can I take the course with a different version of TIA Portal?", "The screenshots and walkthroughs use TIA Portal V18. You can recreate the LAD exercises in another version. Some menus may be in different places and the available CPU models can vary. For simulation in TIA Portal, use a compatible version of S7-PLCSIM. The built-in course simulator runs directly in your browser."],
+      ["Will this course help if I use a Siemens S7-1500?", "Yes. LAD logic for contacts, coils, seal-in circuits, timers and counters also applies to the S7-1500. The course examples use an S7-1200. To recreate them on an S7-1500, use STEP 7 Professional, select your CPU and adjust the input and output addresses for your hardware."],
+      ["How do I open the downloaded course?", "Extract the Level 1 ZIP and open the HTML file in your browser. The practical guide comes as a PDF you can refer to while you work through the exercises."],
+    ],
     nextKicker: "CONTINUE LEARNING",
     nextTitle: "Level 2 is in development",
     nextText: "Level 2 is being developed and is not part of Level 1. Its syllabus will be announced separately.",
@@ -167,6 +179,12 @@ export const tiaLevelOne = {
     scope: [
       ["Para quem é?", "Para estudantes, eletricistas e técnicos de manutenção que estão começando com CLPs ou migrando do STEP 7 Classic."],
       ["O que preciso para praticar?", "Para o simulador do curso, basta um navegador. Para reproduzir o primeiro projeto, use o TIA Portal V18 e o S7-PLCSIM separadamente. Não é necessário um CLP físico."],
+    ],
+    faqTitle: "Perguntas frequentes",
+    faq: [
+      ["Posso fazer o curso com outra versão do TIA Portal?", "As capturas e os passos foram feitos no TIA Portal V18. Você pode recriar os exercícios LAD em outra versão. A localização de alguns menus e os modelos de CPU disponíveis podem variar. Para simular no TIA Portal, use uma versão compatível do S7-PLCSIM. O simulador do curso funciona diretamente no navegador."],
+      ["O curso serve para quem usa um Siemens S7-1500?", "Sim. A lógica LAD de contatos, bobinas, circuitos de selo, temporizadores e contadores também se aplica ao S7-1500. Os exemplos do curso usam um S7-1200. Para recriá-los no S7-1500, use o STEP 7 Professional, selecione sua CPU e ajuste os endereços de entradas e saídas ao seu equipamento."],
+      ["Como abro o curso depois de baixar?", "Descompacte o ZIP do Nível 1 e abra o arquivo HTML no seu navegador. O guia prático vem em PDF para consulta durante os exercícios."],
     ],
     nextKicker: "CONTINUE APRENDENDO",
     nextTitle: "Nível 2 em desenvolvimento",
