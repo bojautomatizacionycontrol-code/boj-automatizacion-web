@@ -607,6 +607,37 @@ document.addEventListener('change',e=>{const l=e.target.dataset&&e.target.datase
 window.addEventListener('hashchange',()=>{const k=hashTab();if(k&&k!==st.tab){st.tab=k;render()}});
 const ro=new ResizeObserver(()=>draw());ro.observe(svg);
 const VIS=new Set([1]);if('IntersectionObserver' in window){VIS.clear();const io=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?VIS.add(e.target):VIS.delete(e.target)});io.observe($('.fig'));io.observe($('#xs'))}
+function setupSiteNavigation() {
+  const header = $('.mast');
+  const toggle = $('.nav-toggle');
+  const resources = $('.nav-resources');
+
+  function setMenuOpen(open) {
+    toggle.setAttribute('aria-expanded', String(open));
+    if (!open) resources.open = false;
+  }
+
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'false';
+    setMenuOpen(open);
+    if (open) header.querySelector('.site-nav a').focus();
+  });
+  header.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    if (resources.open) {
+      resources.open = false;
+      resources.querySelector('summary').focus();
+    } else if (toggle.getAttribute('aria-expanded') === 'true') {
+      setMenuOpen(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener('click', event => {
+    if (!header.contains(event.target)) setMenuOpen(false);
+  });
+}
+
 setupThemePicker();
+setupSiteNavigation();
 render();requestAnimationFrame(frame);
 }
