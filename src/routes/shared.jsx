@@ -286,7 +286,7 @@ function S7Testimonials({ background = "light", language = "es", limit }) {
   );
 }
 
-function PageShell({ eyebrow, title, subtitle, heroImage, heroPrimary, heroSecondary, afterHero, children }) {
+function PageShell({ eyebrow, title, subtitle, heroImage, heroPrimary, heroSecondary, heroAside, afterHero, children }) {
   return (
     <>
       <Hero
@@ -296,6 +296,7 @@ function PageShell({ eyebrow, title, subtitle, heroImage, heroPrimary, heroSecon
         subtitle={subtitle}
         primary={heroPrimary}
         secondary={heroSecondary}
+        aside={heroAside}
       />
       {afterHero}
       <section className="section boj-shell-body">

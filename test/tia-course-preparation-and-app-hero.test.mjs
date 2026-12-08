@@ -1,12 +1,17 @@
 import { readRuntimeAppSource, readRuntimeStylesSource } from "./helpers/runtime-app-source.mjs";
 import assert from "node:assert/strict";
-import { access, readFile } from "node:fs/promises";
+import { access, readFile, readdir } from "node:fs/promises";
 import test from "node:test";
-import { tiaLevelOnePrice, tiaLevelTwoPrice } from "../src/content.js";
-import { getTiaCheckoutUrl, tiaLevelOne, tiaPreviewAnchors } from "../src/routes/course-tia-content.js";
+import { tiaLevelOnePrice, tiaLevelTwoPrice, tiaLevelTwoSamplePath } from "../src/content.js";
+import { getTiaCheckoutUrl, tiaLevelOne, tiaPreviewAnchors, tiaSamplePath } from "../src/routes/course-tia-content.js";
+import { tiaLevelTwo } from "../src/routes/course-tia-level-two-content.js";
 
 const appSource = await readRuntimeAppSource();
-const tiaSource = await readFile(new URL("../src/routes/course-tia.jsx", import.meta.url), "utf8");
+const [tiaSource, tiaLevelTwoSource, tiaSharedSource] = await Promise.all(
+  ["course-tia.jsx", "course-tia-level-two.jsx", "course-tia-shared.jsx"].map((file) =>
+    readFile(new URL("../src/routes/" + file, import.meta.url), "utf8")
+  )
+);
 const stylesSource = await readRuntimeStylesSource();
 
 const sourceBetween = (startMarker, endMarker) => {
@@ -27,14 +32,21 @@ test("cada nivel de TIA Portal tiene precio y checkout independientes", () => {
   assert.equal(tiaLevelOnePrice, "USD 29");
   assert.equal(tiaLevelTwoPrice, "USD 29");
   assert.equal(tiaPreviewAnchors.levelTwo, "tia-nivel-2");
-  assert.match(tiaSource, /levelOneCheckoutUrl = getTiaCheckoutUrl\(import\.meta\.env\.VITE_TIA_LEVEL_ONE_CHECKOUT_URL\)/);
-  assert.match(tiaSource, /levelTwoCheckoutUrl = getTiaCheckoutUrl\(import\.meta\.env\.VITE_TIA_LEVEL_TWO_CHECKOUT_URL\)/);
-  assert.match(tiaSource, /<CoursePurchaseControls checkoutUrl=\{levelOneCheckoutUrl\} copy=\{copy\}/);
-  assert.match(tiaSource, /<CoursePurchaseControls checkoutUrl=\{levelTwoCheckoutUrl\} copy=\{copy\}/);
-  assert.match(tiaSource, /id=\{anchors\.levelTwo\}/);
-  assert.match(tiaSource, /<a[^>]*tia-purchase-action[^>]*href=\{checkoutUrl\}/);
-  assert.match(tiaSource, /<button[^>]*tia-purchase-action[^>]*disabled/);
-  assert.doesNotMatch(tiaSource, /CourseWaitlist|sendContactRequest|course-waitlist/);
+  const checkouts = [
+    [tiaSource, "VITE_TIA_LEVEL_ONE_CHECKOUT_URL", "tiaLevelOnePrice"],
+    [tiaLevelTwoSource, "VITE_TIA_LEVEL_TWO_CHECKOUT_URL", "tiaLevelTwoPrice"],
+  ];
+  for (const [route, environmentVariable, price] of checkouts) {
+    const configured = [...route.matchAll(/getTiaCheckoutUrl\(import\.meta\.env\.(VITE_[A-Z0-9_]+)\)/g)];
+    assert.deepEqual(configured.map(([, name]) => name), [environmentVariable]);
+    assert.ok(route.includes("<CoursePurchaseStrip copy={copy} price={" + price + "} checkoutUrl={checkoutUrl} />"));
+    assert.doesNotMatch(route, /CourseWaitlist|sendContactRequest|course-waitlist|pay\.hotmart\.com/);
+  }
+  assert.match(tiaSource, /id=\{anchors\.levelTwo\}[\s\S]*?href=\{tiaLevelTwoPaths\[language\]\}/);
+  assert.doesNotMatch(tiaSource, /tiaLevelTwoSamplePath|<CourseTiaLevelTwo/);
+  assert.match(tiaSharedSource, /<a[^>]*tia-purchase-action[^>]*href=\{checkoutUrl\}/);
+  assert.match(tiaSharedSource, /<button[^>]*tia-purchase-action[^>]*disabled/);
+  assert.match(tiaSharedSource, /\{price\} <span>· \{copy\.payment\}<\/span>/);
 });
 
 test("la ficha enlaza la lección real de enclavamiento y presenta el precio y el PDF", async () => {
@@ -45,12 +57,36 @@ test("la ficha enlaza la lección real de enclavamiento y presenta el precio y e
     assert.match(lesson, new RegExp(image.replace(".", "\\.")));
   }
 
-  assert.match(tiaSource, /href=\{tiaSamplePath\} target="_blank" rel="noopener"/);
+  assert.equal(tiaSamplePath, "/muestras/tia-portal/enclavamiento");
+  assert.match(tiaSource, /<CourseSample copy=\{copy\} path=\{tiaSamplePath\}/);
+  assert.match(tiaSharedSource, /href=\{path\} target="_blank" rel="noopener"/);
   assert.doesNotMatch(tiaSource, /LadderDemo/);
-  assert.match(tiaSource, /\{tiaLevelOnePrice\} <span>· \{copy\.payment\}<\/span>/);
   assert.match(tiaLevelOne.es.companionPdf, /guía práctica en PDF/);
   assert.deepEqual([...lesson.matchAll(/\{id:'([^']+)',shot:/g)].map(([, id]) => id), ["enclavamiento"]);
   assert.match(lesson, /Paro prioritario[\s\S]*Marcha prioritaria/);
+});
+
+test("el Nivel 2 publica solo la lección real de entradas analógicas y sus recursos de muestra", async () => {
+  assert.equal(tiaLevelTwoSamplePath, "/muestras/tia-portal-nivel-2/entradas-analogicas");
+  assert.match(tiaLevelTwoSource, /<CourseSample copy=\{copy\} path=\{tiaLevelTwoSamplePath\}/);
+  assert.doesNotMatch(tiaLevelTwoSource, /\bpath=\{tiaSamplePath\}|LadderDemo/);
+
+  const sampleDir = new URL("../public/muestras/tia-portal-nivel-2/", import.meta.url);
+  const lesson = await readFile(new URL("entradas-analogicas.js", sampleDir), "utf8");
+  assert.deepEqual([...lesson.matchAll(/LS\.push\(\{id:'([^']+)'/g)].map(([, id]) => id), ["analog-entrada"]);
+  assert.match(lesson, /Módulo 3 · Señales analógicas/);
+  assert.match(lesson, /NORM_X[\s\S]*SCALE_X/);
+  assert.deepEqual((await readdir(sampleDir)).sort(), [
+    "entradas-analogicas.css", "entradas-analogicas.html", "entradas-analogicas.js", "img",
+  ]);
+  const images = ["tia-analog-entrada-2.jpg", "tia-analog-entrada.jpg"];
+  assert.deepEqual((await readdir(new URL("img/", sampleDir))).sort(), images);
+  for (const image of images) assert.ok(lesson.includes(image));
+
+  const galleryDir = new URL("../public/imagenes/cursos/tia-portal-nivel-2/", import.meta.url);
+  assert.deepEqual((await readdir(galleryDir)).sort(), [
+    "bloque-fb-motor.webp", "escalado-analogico.webp", "estacion-de-llenado.webp",
+  ]);
 });
 
 test("el hero español de App usa la composición de dispositivos con capturas vigentes sin porcentajes probabilísticos", async () => {
@@ -76,18 +112,20 @@ test("el hero de App no activa las capturas históricas con semántica probabil�
   assert.doesNotMatch(previewSource, /clipPath|app-hero-device-silhouette/);
 });
 
-test("las tres capturas de TIA abren el diálogo de fotografías en la página", async () => {
+test("cada nivel de TIA abre sus tres capturas en el diálogo de fotografías", async () => {
   for (const file of ["contacto-na.jpg", "temporizador-ton.jpg", "semaforo-peatonal.jpg"]) {
     await access(new URL("../src/assets/course-tia-preview/" + file, import.meta.url));
   }
-  for (const copy of Object.values(tiaLevelOne)) {
-    assert.equal(copy.captures.length, 3);
-    assert.ok(copy.captures.every(({ title, alt }) => title && alt));
+  for (const level of [tiaLevelOne, tiaLevelTwo]) {
+    for (const copy of Object.values(level)) {
+      assert.equal(copy.captures.length, 3);
+      assert.ok(copy.captures.every(({ title, alt }) => title && alt));
+    }
   }
   assert.match(tiaLevelOne.es.previewIntro, /primera lección del Módulo 2/);
   assert.match(tiaLevelOne.en.previewIntro, /first lesson in Module 2/);
   assert.match(tiaLevelOne.pt.previewIntro, /primeira lição do Módulo 2/);
-  assert.match(tiaSource, /aria-haspopup="dialog"/);
-  assert.match(tiaSource, /<ProjectPhotoDialog/);
-  assert.doesNotMatch(tiaSource, /href=\{captureImages/);
+  assert.match(tiaSharedSource, /aria-haspopup="dialog"/);
+  assert.match(tiaSharedSource, /<ProjectPhotoDialog/);
+  assert.doesNotMatch(tiaSharedSource, /href=\{images/);
 });

@@ -1,3 +1,5 @@
+import { tiaLevelTwoPaths } from "./routes/route-families.js";
+
 export const languageRoutePairs = [
   { es: "/", en: "/en", pt: "/pt" },
   { es: "/inicio", en: "/en", pt: "/pt" },
@@ -6,6 +8,7 @@ export const languageRoutePairs = [
   { es: "/cursos", en: "/en/courses", pt: "/pt/cursos" },
   { es: "/cursos/s7-300-400", en: "/en/courses/s7-300-400", pt: "/pt/cursos/s7-300-400" },
   { es: "/cursos/tia-portal", en: "/en/courses/tia-portal", pt: "/pt/cursos/tia-portal" },
+  tiaLevelTwoPaths,
   { es: "/cursos/solidworks", en: "/en/courses/solidworks", pt: "/pt/cursos/solidworks" },
   { es: "/app", en: "/en/app", pt: "/pt/app" },
   { es: "/obras", en: "/en/projects", pt: "/pt/projetos" },
@@ -28,7 +31,8 @@ export const englishNavItems = [
     children: [
       { label: "S7-300/400 diagnostics", path: "/en/courses/s7-300-400" },
       { label: "SolidWorks beginner", path: "/en/courses/solidworks" },
-      { label: "TIA Portal — Levels 1 and 2", path: "/en/courses/tia-portal" },
+      { label: "TIA Portal — Level 1", path: "/en/courses/tia-portal" },
+      { label: "TIA Portal — Level 2", path: tiaLevelTwoPaths.en },
     ],
   },
   { label: "S7-PLC App", path: "/en/app" },
@@ -52,7 +56,8 @@ export const portugueseNavItems = [
     children: [
       { label: "Diagnóstico S7-300/400", path: "/pt/cursos/s7-300-400" },
       { label: "SolidWorks iniciante", path: "/pt/cursos/solidworks" },
-      { label: "TIA Portal — Níveis 1 e 2", path: "/pt/cursos/tia-portal" },
+      { label: "TIA Portal — Nível 1", path: "/pt/cursos/tia-portal" },
+      { label: "TIA Portal — Nível 2", path: tiaLevelTwoPaths.pt },
     ],
   },
   { label: "App S7-PLC", path: "/pt/app" },

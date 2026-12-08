@@ -4,7 +4,8 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 import { englishServices, portugueseServices } from "../src/i18n.js";
-import { tiaLevelOne, tiaLevelTwo } from "../src/routes/course-tia-content.js";
+import { tiaLevelOne } from "../src/routes/course-tia-content.js";
+import { tiaLevelTwo } from "../src/routes/course-tia-level-two-content.js";
 
 const appSource = await readRuntimeAppSource();
 
@@ -94,31 +95,39 @@ test("App reutiliza la galería real y todos los bloques comerciales de español
   assert.doesNotMatch(appSource, /englishApp\.views\.map|portugueseApp\.views\.map/);
 });
 
-test("TIA Portal conserva programa, muestra y continuidad en los tres idiomas", () => {
+test("cada nivel de TIA Portal conserva su programa y muestra en los tres idiomas", () => {
   assert.deepEqual(Object.keys(tiaLevelOne), ["es", "en", "pt"]);
   assert.deepEqual(Object.keys(tiaLevelTwo), ["es", "en", "pt"]);
   const localized = [
-    ["es", /NIVEL 1/, /Español/i, /Nivel 2/, /separado/],
-    ["en", /LEVEL 1/, /Spanish/, /Level 2/, /separately/],
-    ["pt", /NÍVEL 1/, /Espanhol/i, /Nível 2/, /separadamente/],
+    ["es", /NIVEL 1/, /NIVEL 2/, /español/i, /Módulo 3/, /cinco misiones, cuatro preguntas/, /por separado/],
+    ["en", /LEVEL 1/, /LEVEL 2/, /Spanish/, /Module 3/, /five practice tasks, four quiz questions/, /separately/],
+    ["pt", /NÍVEL 1/, /NÍVEL 2/, /espanhol/i, /Módulo 3/, /cinco desafios, quatro perguntas/, /separadamente/],
   ];
-  for (const [locale, level, language, next, separate] of localized) {
-    const copy = tiaLevelOne[locale];
+  for (const [locale, levelOne, levelTwo, language, moduleThree, sampleContents, separate] of localized) {
+    const first = tiaLevelOne[locale];
     const second = tiaLevelTwo[locale];
-    assert.match(copy.eyebrow, level);
-    assert.match(copy.title, /LAD.*TIA Portal/);
-    assert.match(copy.subtitle, /S7-1200.*TIA Portal V18.*S7-PLCSIM/);
-    assert.ok(copy.facts.some(([value]) => language.test(value)));
-    assert.deepEqual(copy.blocks.map(([, lessons]) => lessons.length), [6, 6, 3, 2, 2, 2]);
-    assert.equal(new Set(copy.blocks.flatMap(([, lessons]) => lessons)).size, 21);
-    assert.ok(copy.previewTitle && copy.previewIntro && copy.openLesson && copy.sampleImageAlt);
-    assert.equal(copy.scope.length, 2);
-    assert.match(second.title, next);
-    assert.match(second.syllabus, /7 .*22 /);
-    assert.equal(second.modules.length, 7);
-    assert.match(second.included, language);
-    assert.match(second.companionPdf, /44/);
-    assert.match(second.sale, separate);
+    assert.match(first.eyebrow, levelOne);
+    assert.match(second.eyebrow, levelTwo);
+    assert.match(first.subtitle, /S7-1200.*TIA Portal V18.*S7-PLCSIM/);
+    assert.match(second.subtitle, /S7-1200.*TIA Portal V18/);
+    for (const [copy, totals, count] of [
+      [first, [6, 6, 3, 2, 2, 2], 21],
+      [second, [4, 3, 3, 4, 4, 2, 2], 22],
+    ]) {
+      assert.match(copy.title, /LAD.*TIA Portal/);
+      assert.ok(copy.facts.some(([value]) => language.test(value)));
+      assert.deepEqual(copy.blocks.map(([, lessons]) => lessons.length), totals);
+      assert.equal(new Set(copy.blocks.flatMap(([, lessons]) => lessons)).size, count);
+      assert.ok(copy.previewTitle && copy.previewIntro && copy.openLesson && copy.sampleImageAlt);
+      assert.equal(copy.scope.length, 2);
+    }
+    assert.ok(Object.keys(first).every((key) => key in second));
+    assert.match(second.previewIntro, /NORM_X.*SCALE_X/);
+    assert.match(second.previewIntro, moduleThree);
+    assert.match(second.previewIntro, sampleContents);
+    assert.match(second.companionPdf, language);
+    assert.match(second.pdfIntro, /44/);
+    assert.ok(second.faq.some(([, answer]) => separate.test(answer)));
   }
 });
 

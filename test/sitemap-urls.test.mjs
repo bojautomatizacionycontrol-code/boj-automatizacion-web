@@ -7,9 +7,9 @@ import { getRouteMetadata, indexableRoutePaths, SITE_ORIGIN } from "../src/route
 
 const sitemapSource = await readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8");
 
-test("el sitemap enumera una sola vez las 44 rutas públicas indexables con sus URL canónicas", () => {
+test("el sitemap enumera una sola vez las 47 rutas públicas indexables con sus URL canónicas", () => {
   const entries = [...sitemapSource.matchAll(/<url>(.*?)<\/url>/g)].map((match) => match[1]);
-  assert.equal(entries.length, 44);
+  assert.equal(entries.length, 47);
   assert.equal(entries.length, indexableRoutePaths.length + 1);
   assert.ok(sitemapSource.startsWith('<?xml version="1.0" encoding="UTF-8"?>'));
   assert.ok(sitemapSource.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'));
