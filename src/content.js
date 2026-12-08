@@ -1,4 +1,7 @@
+import { tiaLevelTwoPaths } from "./routes/route-families.js";
+
 export const lm2500Path = "/recursos/turbina-ge-lm2500";
+export const tiaLevelTwoSamplePath = "/muestras/tia-portal-nivel-2/entradas-analogicas";
 
 export const contact = {
   brand: "BOJ Automatización y Control",
@@ -53,7 +56,8 @@ export const navItems = [
     children: [
       { label: "Diagnóstico S7-300/400", path: "/cursos/s7-300-400" },
       { label: "SolidWorks principiante", path: "/cursos/solidworks" },
-      { label: "TIA Portal — Niveles 1 y 2", path: "/cursos/tia-portal" },
+      { label: "TIA Portal — Nivel 1", path: "/cursos/tia-portal" },
+      { label: "TIA Portal — Nivel 2", path: tiaLevelTwoPaths.es },
     ],
   },
   { label: "App S7-PLC", path: "/app" },

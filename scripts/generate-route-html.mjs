@@ -8,7 +8,7 @@ import {
   publicRoutePaths,
   SITE_ORIGIN,
 } from "../src/route-metadata.js";
-import { lm2500Path } from "../src/content.js";
+import { lm2500Path, tiaLevelTwoSamplePath } from "../src/content.js";
 import { tiaSamplePath } from "../src/routes/course-tia-content.js";
 import { serializeJsonLd } from "./csp-policy.mjs";
 
@@ -21,8 +21,9 @@ export const ROOT_SHELL = '<div id="root"></div>';
 export const SSR_HTML_DOCUMENT_BUDGET = Object.freeze({ raw: 96_000, gzip: 18_000 });
 // Incluye SolidWorks y doce obras con galerías reales en los tres idiomas.
 // Se amplía sólo el agregado por el contenido adicional; el límite por documento
-// y la matriz de 44 rutas + 404 conservan sus controles independientes.
-export const SSR_HTML_MATRIX_BUDGET = Object.freeze({ raw: 1_700_000, gzip: 350_000 });
+// y la matriz de 47 rutas + 404 conservan sus controles independientes.
+// Las fichas del Nivel 2 añaden tres documentos localizados. El límite por documento se conserva.
+export const SSR_HTML_MATRIX_BUDGET = Object.freeze({ raw: 1_800_000, gzip: 380_000 });
 
 const NOT_FOUND_ROUTE = "/__boj_not_found__";
 const VOID_ELEMENTS = new Set([
@@ -306,7 +307,9 @@ function validateSameDocumentFragments(markup, route) {
 
 function internalLinkDestinations(markup, route) {
   const current = documentUrlForRoute(route);
-  const publicDestinations = new Set([...publicRoutePaths, tiaSamplePath, lm2500Path].map(normalizeDocumentPath));
+  const publicDestinations = new Set(
+    [...publicRoutePaths, tiaSamplePath, tiaLevelTwoSamplePath, lm2500Path].map(normalizeDocumentPath)
+  );
   const destinations = new Set();
   for (const href of anchorHrefs(markup)) {
     if (!href.trim() || href.trim().startsWith("#")) continue;

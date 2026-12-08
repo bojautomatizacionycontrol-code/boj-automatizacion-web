@@ -42,12 +42,13 @@ function sourceBlock(source, startMarker, endMarker) {
   return source.slice(start, end);
 }
 
-const [appSource, shellSource, sharedEagerSource, complianceSource, tiaSource, contentSource, routeSource, vercelSource, mainSource, packageSource, buildSource] = await Promise.all([
+const [appSource, shellSource, sharedEagerSource, complianceSource, tiaSource, tiaLevelTwoSource, contentSource, routeSource, vercelSource, mainSource, packageSource, buildSource] = await Promise.all([
   readRuntimeAppSource(),
   sourceFile("../src/App.jsx"),
   sourceFile("../src/app/shared-eager.jsx"),
   sourceFile("../src/routes/compliance.jsx"),
   sourceFile("../src/routes/course-tia.jsx"),
+  sourceFile("../src/routes/course-tia-level-two.jsx"),
   sourceFile("../src/content.js"),
   sourceFile("../src/route-metadata.js"),
   sourceFile("../vercel.json"),
@@ -62,23 +63,23 @@ const protectedFileHashes = {
   "../COMMERCIAL_ALIGNMENT_V8_17_24.md": "788988DAECE96A1791BEE3663908DF0715C5A20E683646624DEAF75F3D217BEA",
   "../src/AccessibleDialog.jsx": "4F33B593BA85D5F45E38E994F361B911C776E8F97039654E45A3362FF042505A",
   "../src/accessibility.js": "59DEFB57B8006063543B5282EE57FC7A0FF215050ADCA714389E4FE62F78B892",
-  // Includes localized routes, both TIA levels in the course menu and 14-day trial copy.
-  "../src/i18n.js": "8845081BFB3A94D928BEE84FB451E0F6BD67FA43ADCEE80163C3C73A1EB1F02C",
+  // Rutas localizadas, menú de cursos por nivel y prueba de 14 días.
+  "../src/i18n.js": "F6F03BB1989E743D92556DC87AA6CF8794506E8A4342008F8F6D706953ADB7E9",
   "../src/m1-accessibility.css": "90D00A42DD1EBFE3E734BA572F11890A33685FFB45B9140E4A39C36A5AB4C4FB",
   "../src/app/preserved-analytics-inventory.js": "1EC89D5816FB33278F5A9724CF9AB909687845763DBE05581753086ACE781149",
   "../scripts/csp-policy.mjs": "CCA764C9B1F9F7813EC67CEE235D943B9E1991DA0E7E1B2A6C026BC2FEFD1D86",
-  // El sitemap incluye el visor LM2500 y omite lastmod no verificable por ruta.
-  "../public/sitemap.xml": "289B9166BFBBB0018FA8122FCCC239E8A98AF6529ADD9E2719E44172DED1B15E",
+  // Incluye el visor LM2500 y las fichas localizadas del Nivel 2, sin lastmod por ruta.
+  "../public/sitemap.xml": "EA820413CE8EDEA0308137C9D299A4D82A24E062C96DDCA70F49DA7575D33664",
   "../public/robots.txt": "928DAC7480C646B5F7E1285CF8DC5E8A529EF5AD728F724FFB110AA6E3AB8FAB",
   "../package-lock.json": "9B6B206FDF31963376A261C207D9F11D7319DC2A00DC82582583A7F91897FCC5",
   "./contact-decision-paths.test.mjs": "A3455113BA19591BC447E39F1E29F41D8A2979B5FB2A775091DFBA4BEFA0061D",
-  "./site-language-navigation.test.mjs": "C1456C0AE6FCDC9F6A167C9C172CAA94483DBCA54FF14D38A494AE1461869BCE",
+  "./site-language-navigation.test.mjs": "2813086222EA9E6C6D8CC6D4A65C2CD4FACAC210F3F3BB0FB1C7DEB9DEF38CA4",
   "./web-m1-accessibility-behavior.test.mjs": "DA4F6F57CF72D2973F89525947DC415822B8DE7A51341291927FA922082D36CB",
   "./web-m1-accessible-dialog.test.mjs": "13FC99A086AF10C6CA389B2230BC8E987826D9AF18B7AD2DBF6A0D52ADAE6D30",
   "./web-m1-accessible-navigation.test.mjs": "22B28DD4A72E694E9F7450F336B0510FD7628486B8791DC15CB7B5002A6166C0",
   "./web-m1-contact-accessibility.test.mjs": "B275449C88F3E67E5F1B21EA612F56A3B130D877A6478B958690B2000BB954BF",
   "./web-m1-protected-invariants.test.mjs": "97D08D377792923AC16023A77321B72C441D68D28D89C082A001B571F99B25D6",
-  "./web-m1-tia-future-state.test.mjs": "852548F87011D5507D1491C559FD8CFA953C52284EFF6B222346DC910241CD51",
+  "./web-m1-tia-future-state.test.mjs": "7C240BA73BBF030396AF8F08D2A2DEEAD8E57CE3BC5699ACE63C1211BB64CEAC",
   "./web-m1-visual-accessibility.test.mjs": "1772545D1BC68F4E9D0015B40D47D8657AFBF22079FCFFB1E18F8896FAD68CA3",
 };
 
@@ -194,8 +195,8 @@ test("rutas schema CSP y redirects permanecen dentro del contrato vigente", () =
     sha256(sourceBlock(routeSource, "const appRouteSet = new Set(", "function getNotFoundMetadata(")),
     "495A931220FB1CB70A9CE3FFF9C53F8FFFCBE45360F7C5FD7BEF443AAD624389"
   );
-  assert.equal(publicRoutePaths.length, 44);
-  assert.equal(indexableRoutePaths.length, 43);
+  assert.equal(publicRoutePaths.length, 47);
+  assert.equal(indexableRoutePaths.length, 46);
 
   const cspHeaders = (vercelConfig.headers || []).flatMap((rule) =>
     (rule.headers || [])
@@ -217,29 +218,41 @@ test("rutas schema CSP y redirects permanecen dentro del contrato vigente", () =
   ]);
 });
 
-test("TIA presenta la lección de muestra y el acceso a la compra en los tres idiomas", () => {
-  const tiaRoutes = ["/cursos/tia-portal", "/en/courses/tia-portal", "/pt/cursos/tia-portal"];
+test("cada nivel de TIA presenta su lección y compra en los tres idiomas sin mezclar las ofertas", () => {
+  const localizedCourses = [
+    [navItems, "/cursos", "/cursos/tia-portal", "/cursos/tia-portal-nivel-2", "Nivel"],
+    [englishNavItems, "/en/courses", "/en/courses/tia-portal", "/en/courses/tia-portal-level-2", "Level"],
+    [portugueseNavItems, "/pt/cursos", "/pt/cursos/tia-portal", "/pt/cursos/tia-portal-nivel-2", "Nível"],
+  ];
   assert.match(tiaSource, /const copy = tiaLevelOne\[language\]/);
-  assert.match(tiaSource, /heroPrimary=\{\{ href: [^,]*anchors\.sample/);
-  assert.match(tiaSource, /heroSecondary=\{\{ href: [^,]*anchors\.purchase/);
-  assert.match(tiaSource, /afterHero=\{<CoursePurchaseStrip copy=\{copy\} levelTwo=\{levelTwo\} \/>\}/);
-  assert.doesNotMatch(tiaSource, /CourseWaitlist|sendContactRequest|course-waitlist/);
-  for (const route of tiaRoutes) {
-    const metadata = getRouteMetadata(route);
-    assert.equal(metadata.ogType, "website");
-    // Las migas de pan (BreadcrumbList) son navegación, no oferta: se toleran.
-    assert.deepEqual(
-      metadata.jsonLd["@graph"].map((node) => node["@type"]).filter((type) => type !== "BreadcrumbList"),
-      ["WebPage"]
-    );
-    assert.equal("checkout" in metadata, false);
-    assert.equal("price" in metadata, false);
-    assert.doesNotMatch(JSON.stringify(metadata), /pay\.hotmart\.com/i);
+  assert.match(tiaLevelTwoSource, /const copy = tiaLevelTwo\[language\]/);
+  for (const source of [tiaSource, tiaLevelTwoSource]) {
+    assert.match(source, /heroPrimary=\{\{ href: [^,]*anchors\.sample/);
+    assert.match(source, /heroSecondary=\{\{ href: [^,]*anchors\.purchase/);
+    assert.match(source, /afterHero=\{<CoursePurchaseStrip copy=\{copy\}/);
+    assert.doesNotMatch(source, /CourseWaitlist|sendContactRequest|course-waitlist/);
   }
-
-  assert.match(navItems.find(({ path }) => path === "/cursos").children[2].label, /Niveles 1 y 2/);
-  assert.match(englishNavItems.find(({ path }) => path === "/en/courses").children[2].label, /Levels 1 and 2/);
-  assert.match(portugueseNavItems.find(({ path }) => path === "/pt/cursos").children[2].label, /Níveis 1 e 2/);
+  for (const [menu, catalog, levelOne, levelTwo, label] of localizedCourses) {
+    const items = menu.find(({ path }) => path === catalog).children;
+    assert.deepEqual(items.slice(2), [
+      { label: "TIA Portal — " + label + " 1", path: levelOne },
+      { label: "TIA Portal — " + label + " 2", path: levelTwo },
+    ]);
+    for (const route of [levelOne, levelTwo]) {
+      assert.ok(publicRoutePaths.includes(route));
+      assert.ok(indexableRoutePaths.includes(route));
+      const metadata = getRouteMetadata(route);
+      assert.equal(metadata.ogType, "website");
+      // Las migas de pan son parte de la navegación de ambas fichas.
+      assert.deepEqual(
+        metadata.jsonLd["@graph"].map((node) => node["@type"]).filter((type) => type !== "BreadcrumbList"),
+        ["WebPage"]
+      );
+      assert.equal("checkout" in metadata, false);
+      assert.equal("price" in metadata, false);
+      assert.doesNotMatch(JSON.stringify(metadata), /pay\.hotmart\.com/i);
+    }
+  }
   assert.match(courses.find(({ id }) => id === "tia").mode, /Curso digital.*USD 29.*PDF de apoyo incluido/i);
   assert.equal(technicalResources.find(({ id }) => id === "tia-portal").status, "Recurso informativo disponible");
   assert.doesNotMatch(JSON.stringify(offer), /TIA Portal|S7-1200|S7-1500/i);
