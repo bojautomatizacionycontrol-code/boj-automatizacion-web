@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { dirname, join, posix } from "node:path";
 import test from "node:test";
 
 import { lm2500Path } from "../src/content.js";
@@ -21,20 +21,13 @@ import {
 } from "../scripts/generate-route-html.mjs";
 import { verifyPrerenderedHtmlBuild } from "../scripts/verify-web-m3-build.mjs";
 
-const sampleDirectory = "muestras/tia-portal";
-const sampleTwoDirectory = "muestras/tia-portal-nivel-2";
-const sampleHtml = `<!doctype html>
-<html lang="es"><head>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow">
-  <link rel="stylesheet" href="/${sampleDirectory}/enclavamiento.css">
-  <script src="/${sampleDirectory}/enclavamiento.js" defer></script>
-</head><body><main>
-  <h1>Enclavamiento marcha y paro</h1>
-</main></body></html>`;
-const sampleScript = `const images = [
-  "/${sampleDirectory}/img/tia-enclavamiento.jpg",
-  "/${sampleDirectory}/img/tia-enclavamiento-2.jpg",
-];`;
+const sampleFixtures = [
+  ["muestras/tia-portal/enclavamiento", "tia-enclavamiento-2.jpg", "enclavamiento.css"],
+  ["muestras/tia-portal/temporizador-ton", "tia-ton.jpg", "enclavamiento.css"],
+  ["muestras/tia-portal-nivel-2/entradas-analogicas", "tia-analog-entrada-2.jpg", "entradas-analogicas.css"],
+  ["muestras/tia-portal-nivel-2/fb-db-instancia", "tia-fb-3.jpg", "entradas-analogicas.css"],
+];
+const sampleDirectories = new Set(sampleFixtures.map(([path]) => posix.dirname(path)));
 
 function templateFor(metadata = getRouteMetadata("/")) {
   return `<!doctype html>
@@ -80,19 +73,13 @@ async function createGeneratedFixture() {
   await writeFile(join(directory, "assets", "fixture-body-abcd1234.webp"), "fixture", "utf8");
   await writeFile(join(directory, "favicon-fixture.png"), "fixture", "utf8");
 
-  const samplePath = join(directory, sampleDirectory);
-  await mkdir(join(samplePath, "img"), { recursive: true });
-  await writeFile(join(samplePath, "enclavamiento.html"), sampleHtml, "utf8");
-  await writeFile(join(samplePath, "enclavamiento.css"), "main { margin: auto; }", "utf8");
-  await writeFile(join(samplePath, "enclavamiento.js"), sampleScript, "utf8");
-  await writeFile(join(samplePath, "img", "tia-enclavamiento.jpg"), "fixture", "utf8");
-  await writeFile(join(samplePath, "img", "tia-enclavamiento-2.jpg"), "fixture", "utf8");
-
-  await cp(
-    new URL(`../public/${sampleTwoDirectory}/`, import.meta.url),
-    join(directory, sampleTwoDirectory),
-    { recursive: true }
-  );
+  for (const sampleDirectory of sampleDirectories) {
+    await cp(
+      new URL(`../public/${sampleDirectory}/`, import.meta.url),
+      join(directory, sampleDirectory),
+      { recursive: true }
+    );
+  }
 
   const lm2500Document = `${lm2500Path.slice(1)}.html`;
   await mkdir(join(directory, "recursos"), { recursive: true });
@@ -201,14 +188,13 @@ test("exige estructura no-JS útil: main identificado, H1 único, navegación y 
     () => validatePrerenderMarkup(valid.replace('id="detalle-tecnico"', 'id="detalle-tecnico" aria-hidden="true"'), "/servicios"),
     /destino #detalle-tecnico está oculto/
   );
-  for (const [directory, lesson] of [
-    [sampleDirectory, "enclavamiento"],
-    [sampleTwoDirectory, "entradas-analogicas"],
-  ]) {
+  for (const [path] of sampleFixtures) {
     validatePrerenderMarkup(
-      valid.replace('href="/contacto"', `href="/${directory}/${lesson}"`),
+      valid.replace('href="/contacto"', `href="/${path}"`),
       "/servicios"
     );
+  }
+  for (const directory of sampleDirectories) {
     assert.throws(
       () => validatePrerenderMarkup(valid.replace('href="/contacto"', `href="/${directory}/otra-leccion"`), "/servicios"),
       /enlace interno sin destino publicable/
@@ -244,12 +230,12 @@ test("aplica presupuestos HTML por documento y para la matriz completa", () => {
   assert.throws(() => validateHtmlBudgets(matrix), /matriz \d+\+404 excede presupuesto HTML/);
 });
 
-test("verifica 47 rutas, 404, las dos muestras TIA y el visor LM2500 con assets, CSP y presupuestos", async () => {
+test("verifica 47 rutas, 404, las cuatro muestras TIA y el visor LM2500 con assets, CSP y presupuestos", async () => {
   const { directory, generated } = await createGeneratedFixture();
   try {
     assert.equal(generated.length, 48);
     const verified = await verifyPrerenderedHtmlBuild(directory);
-    assert.equal(verified.files, 51);
+    assert.equal(verified.files, 53);
     assert.equal(verified.fragments, 96);
     assert.equal(verified.budgets.count, 48);
     assert.equal(verified.csp.generatedFiles, 48);
@@ -267,31 +253,35 @@ test("verifica 47 rutas, 404, las dos muestras TIA y el visor LM2500 con assets,
     await assert.rejects(verifyPrerenderedHtmlBuild(directory), /sobrantes=inesperado\.html/);
     await rm(unexpectedPath);
 
-    const samplePath = join(directory, sampleDirectory, "enclavamiento.html");
-    await rm(samplePath);
-    await assert.rejects(verifyPrerenderedHtmlBuild(directory), /faltantes=muestras\/tia-portal\/enclavamiento\.html/);
-    await writeFile(samplePath, sampleHtml.replace("</body>", "<script>bad()</script></body>"), "utf8");
-    await assert.rejects(verifyPrerenderedHtmlBuild(directory), /MUESTRA-TIA: se esperaba únicamente el script externo/);
-    await writeFile(samplePath, sampleHtml, "utf8");
+    for (const [sample, image, stylesheet] of sampleFixtures) {
+      const folder = posix.dirname(sample);
+      const doc = `${sample}.html`;
+      const samplePath = join(directory, doc);
+      const sampleHtml = await readFile(samplePath, "utf8");
+      const message = `MUESTRA-TIA /${sample}:`;
 
-    const sampleImagePath = join(directory, sampleDirectory, "img", "tia-enclavamiento-2.jpg");
-    await rm(sampleImagePath);
-    await assert.rejects(verifyPrerenderedHtmlBuild(directory), /MUESTRA-TIA: asset inexistente o vacío/);
-    await writeFile(sampleImagePath, "fixture", "utf8");
+      await rm(samplePath);
+      await assert.rejects(verifyPrerenderedHtmlBuild(directory), (error) => error.message.includes(`faltantes=${doc}`));
+      await writeFile(samplePath, sampleHtml.replace("</body>", "<script>bad()</script></body>"), "utf8");
+      await assert.rejects(verifyPrerenderedHtmlBuild(directory), (error) =>
+        error.message.startsWith(`${message} se esperaba únicamente el script externo`)
+      );
+      await writeFile(samplePath, sampleHtml.replace(`/${folder}/${stylesheet}`, `/${folder}/otra.css`), "utf8");
+      await assert.rejects(verifyPrerenderedHtmlBuild(directory), (error) =>
+        error.message.startsWith(`${message} se esperaba la hoja de estilos local`)
+      );
+      await writeFile(samplePath, sampleHtml, "utf8");
 
-    const sampleTwoPath = join(directory, sampleTwoDirectory, "entradas-analogicas.html");
-    const sampleTwoHtml = await readFile(sampleTwoPath, "utf8");
-    await rm(sampleTwoPath);
-    await assert.rejects(verifyPrerenderedHtmlBuild(directory), /faltantes=muestras\/tia-portal-nivel-2\/entradas-analogicas\.html/);
-    await writeFile(sampleTwoPath, sampleTwoHtml.replace("</body>", "<script>bad()</script></body>"), "utf8");
-    await assert.rejects(verifyPrerenderedHtmlBuild(directory), /MUESTRA-TIA-NIVEL-2: se esperaba únicamente el script externo/);
-    await writeFile(sampleTwoPath, sampleTwoHtml, "utf8");
-
-    const sampleTwoImagePath = join(directory, sampleTwoDirectory, "img", "tia-analog-entrada-2.jpg");
-    const sampleTwoImage = await readFile(sampleTwoImagePath);
-    await rm(sampleTwoImagePath);
-    await assert.rejects(verifyPrerenderedHtmlBuild(directory), /MUESTRA-TIA-NIVEL-2: asset inexistente o vacío/);
-    await writeFile(sampleTwoImagePath, sampleTwoImage);
+      for (const asset of [`${sample}.js`, `${folder}/img/${image}`]) {
+        const assetPath = join(directory, asset);
+        const bytes = await readFile(assetPath);
+        await rm(assetPath);
+        await assert.rejects(verifyPrerenderedHtmlBuild(directory), (error) =>
+          error.message === `${message} asset inexistente o vacío /${asset}`
+        );
+        await writeFile(assetPath, bytes);
+      }
+    }
 
     const lm2500FontPath = join(directory, "recursos", "lm2500-visor", "fonts", "newsreader-var.woff2");
     const lm2500Font = await readFile(lm2500FontPath);

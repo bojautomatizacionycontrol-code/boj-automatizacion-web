@@ -2,9 +2,9 @@ import { readFile, readdir, stat } from "node:fs/promises";
 import { join, posix, relative } from "node:path";
 import { gzipSync } from "node:zlib";
 
-import { lm2500Path, tiaLevelTwoSamplePath } from "../src/content.js";
+import { lm2500Path } from "../src/content.js";
 import { getRouteMetadata, publicRoutePaths } from "../src/route-metadata.js";
-import { tiaSamplePath } from "../src/routes/course-tia-content.js";
+import { tiaSamplePages } from "../src/routes/course-tia-samples.js";
 import { CSP_SOURCE_INVENTORY, validateBuiltCsp } from "./csp-policy.mjs";
 import {
   getSameDocumentFragmentIds,
@@ -39,22 +39,14 @@ const ROUTE_BUDGET_OVERRIDES = Object.freeze({
   "src/routes/services.jsx": Object.freeze({ raw: 405_000, gzip: 122_000 }),
 });
 const CSS_BUDGET = Object.freeze({ raw: 400_000, gzip: 70_000 });
-const TIA_SAMPLE_STEM = tiaSamplePath.slice(1);
-const TIA_SAMPLE_DIRECTORY = posix.dirname(TIA_SAMPLE_STEM);
-const TIA_SAMPLE_HTML = `${TIA_SAMPLE_STEM}.html`;
-const TIA_SAMPLE_SCRIPT = `${TIA_SAMPLE_STEM}.js`;
-const TIA_SAMPLE_STYLE = `${TIA_SAMPLE_STEM}.css`;
-const TIA_SAMPLE_IMAGES = Object.freeze([
-  `${TIA_SAMPLE_DIRECTORY}/img/tia-enclavamiento.jpg`,
-  `${TIA_SAMPLE_DIRECTORY}/img/tia-enclavamiento-2.jpg`,
-]);
-const TIA_LEVEL_TWO_SAMPLE_STEM = tiaLevelTwoSamplePath.slice(1);
-const TIA_LEVEL_TWO_SAMPLE_DIRECTORY = posix.dirname(TIA_LEVEL_TWO_SAMPLE_STEM);
-const TIA_LEVEL_TWO_SAMPLE_HTML = `${TIA_LEVEL_TWO_SAMPLE_STEM}.html`;
-const TIA_LEVEL_TWO_SAMPLE_IMAGES = [
-  `${TIA_LEVEL_TWO_SAMPLE_DIRECTORY}/img/tia-analog-entrada.jpg`,
-  `${TIA_LEVEL_TWO_SAMPLE_DIRECTORY}/img/tia-analog-entrada-2.jpg`,
-];
+const TIA_SAMPLE_DOCUMENTS = tiaSamplePages.map(({ path, stylesheet, images }) => ({
+  name: `MUESTRA-TIA ${path}`,
+  documentPath: `${path.slice(1)}.html`,
+  scriptPath: `${path.slice(1)}.js`,
+  stylePath: stylesheet.slice(1),
+  referencedAssets: images.map((image) => image.slice(1)),
+  externalStyles: CSP_SOURCE_INVENTORY.externalStyles,
+}));
 const LM2500_HTML = `${lm2500Path.slice(1)}.html`;
 const LM2500_ASSET_DIRECTORY = "recursos/lm2500-visor";
 const LM2500_ASSETS = [
@@ -175,8 +167,7 @@ export async function verifyPrerenderedHtmlBuild(outDir) {
   ];
   const expectedPaths = new Set([
     ...expected.map(({ filePath }) => portableRelativePath(outDir, filePath)),
-    TIA_SAMPLE_HTML,
-    TIA_LEVEL_TWO_SAMPLE_HTML,
+    ...TIA_SAMPLE_DOCUMENTS.map(({ documentPath }) => documentPath),
     LM2500_HTML,
   ]);
   const actualPaths = new Set(await collectHtmlFiles(outDir));
@@ -184,28 +175,13 @@ export async function verifyPrerenderedHtmlBuild(outDir) {
   const unexpected = [...actualPaths].filter((filePath) => !expectedPaths.has(filePath));
   if (missing.length || unexpected.length || actualPaths.size !== expectedPaths.size) {
     throw new Error(
-      `PRERENDER-BUILD: matriz HTML distinta de ${publicRoutePaths.length}+404+2 muestras TIA+visor LM2500; ` +
+      `PRERENDER-BUILD: matriz HTML distinta de ${publicRoutePaths.length}+404+${TIA_SAMPLE_DOCUMENTS.length} muestras TIA+visor LM2500; ` +
       `actual=${actualPaths.size} faltantes=${missing.join(",") || "0"} ` +
       `sobrantes=${unexpected.join(",") || "0"}`
     );
   }
 
-  await verifyStandaloneDocument(outDir, {
-    name: "MUESTRA-TIA",
-    documentPath: TIA_SAMPLE_HTML,
-    scriptPath: TIA_SAMPLE_SCRIPT,
-    stylePath: TIA_SAMPLE_STYLE,
-    referencedAssets: TIA_SAMPLE_IMAGES,
-    externalStyles: CSP_SOURCE_INVENTORY.externalStyles,
-  });
-  await verifyStandaloneDocument(outDir, {
-    name: "MUESTRA-TIA-NIVEL-2",
-    documentPath: TIA_LEVEL_TWO_SAMPLE_HTML,
-    scriptPath: `${TIA_LEVEL_TWO_SAMPLE_STEM}.js`,
-    stylePath: `${TIA_LEVEL_TWO_SAMPLE_STEM}.css`,
-    referencedAssets: TIA_LEVEL_TWO_SAMPLE_IMAGES,
-    externalStyles: CSP_SOURCE_INVENTORY.externalStyles,
-  });
+  for (const sample of TIA_SAMPLE_DOCUMENTS) await verifyStandaloneDocument(outDir, sample);
   await verifyStandaloneDocument(outDir, {
     name: "LM2500",
     documentPath: LM2500_HTML,

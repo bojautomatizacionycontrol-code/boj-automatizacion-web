@@ -8,8 +8,8 @@ import {
   publicRoutePaths,
   SITE_ORIGIN,
 } from "../src/route-metadata.js";
-import { lm2500Path, tiaLevelTwoSamplePath } from "../src/content.js";
-import { tiaSamplePath } from "../src/routes/course-tia-content.js";
+import { lm2500Path } from "../src/content.js";
+import { tiaSamplePages } from "../src/routes/course-tia-samples.js";
 import { serializeJsonLd } from "./csp-policy.mjs";
 
 export const ROUTE_METADATA_START = "<!-- BOJ_ROUTE_METADATA_START -->";
@@ -308,7 +308,7 @@ function validateSameDocumentFragments(markup, route) {
 function internalLinkDestinations(markup, route) {
   const current = documentUrlForRoute(route);
   const publicDestinations = new Set(
-    [...publicRoutePaths, tiaSamplePath, tiaLevelTwoSamplePath, lm2500Path].map(normalizeDocumentPath)
+    [...publicRoutePaths, ...tiaSamplePages.map(({ path }) => path), lm2500Path].map(normalizeDocumentPath)
   );
   const destinations = new Set();
   for (const href of anchorHrefs(markup)) {

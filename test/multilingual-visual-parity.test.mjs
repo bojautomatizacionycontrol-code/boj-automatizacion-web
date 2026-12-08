@@ -95,7 +95,7 @@ test("App reutiliza la galería real y todos los bloques comerciales de español
   assert.doesNotMatch(appSource, /englishApp\.views\.map|portugueseApp\.views\.map/);
 });
 
-test("cada nivel de TIA Portal conserva su programa y muestra en los tres idiomas", () => {
+test("cada nivel de TIA Portal conserva su programa y dos muestras en los tres idiomas", () => {
   assert.deepEqual(Object.keys(tiaLevelOne), ["es", "en", "pt"]);
   assert.deepEqual(Object.keys(tiaLevelTwo), ["es", "en", "pt"]);
   const localized = [
@@ -118,14 +118,23 @@ test("cada nivel de TIA Portal conserva su programa y muestra en los tres idioma
       assert.ok(copy.facts.some(([value]) => language.test(value)));
       assert.deepEqual(copy.blocks.map(([, lessons]) => lessons.length), totals);
       assert.equal(new Set(copy.blocks.flatMap(([, lessons]) => lessons)).size, count);
-      assert.ok(copy.previewTitle && copy.previewIntro && copy.openLesson && copy.sampleImageAlt);
+      assert.ok(copy.heroCaption && copy.heroImageAlt && copy.openLesson && copy.openNewTab);
+      assert.equal(copy.samples.length, 2);
+      assert.ok(copy.samples.every(({ module, title, summary, alt }) => module && title && summary && alt));
       assert.equal(copy.scope.length, 2);
     }
     assert.ok(Object.keys(first).every((key) => key in second));
-    assert.match(second.previewIntro, /NORM_X.*SCALE_X/);
-    assert.match(second.previewIntro, moduleThree);
-    assert.match(second.previewIntro, sampleContents);
-    assert.match(second.companionPdf, language);
+    assert.match(first.samples[0].summary, /Módulo 2|Module 2/);
+    assert.match(first.samples[1].title, /TON/);
+    assert.match(second.samples[0].summary, /NORM_X.*SCALE_X/);
+    assert.match(second.samples[0].module, moduleThree);
+    assert.match(second.samples[0].summary, sampleContents);
+    assert.match(second.samples[1].module, /Módulo 4|Module 4/);
+    assert.match(second.samples[1].summary, /Motor/);
+    assert.match(second.samples[1].title, /DB/i);
+    if (locale !== "es") {
+      assert.ok([first, second].every(({ samples }) => samples.every(({ summary }) => language.test(summary))));
+    }
     assert.match(second.pdfIntro, /44/);
     assert.ok(second.faq.some(([, answer]) => separate.test(answer)));
   }

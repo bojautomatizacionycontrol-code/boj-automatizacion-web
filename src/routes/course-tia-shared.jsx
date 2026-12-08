@@ -1,8 +1,18 @@
 import { useState } from "react";
-import { ArrowRight, ChevronDown, ShoppingCart, ZoomIn } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronDown, MonitorPlay, ShoppingCart, ZoomIn } from "lucide-react";
 import ProjectPhotoDialog from "../ProjectPhotoDialog.jsx";
 import "../ProjectPhotoGallery.css";
+import heroCursoTia from "../assets/hero-curso-tia.jpg";
 import { tiaPreviewAnchors as anchors } from "./course-tia-content.js";
+import { PageShell } from "./shared.jsx";
+
+const sampleTitles = {
+  es: "Dos lecciones gratuitas",
+  en: "Two free lessons",
+  pt: "Duas lições gratuitas",
+};
+
+const contactPaths = { es: "/contacto", en: "/en/contact", pt: "/pt/contato" };
 
 function CoursePurchaseControls({ checkoutUrl, copy }) {
   return (
@@ -26,12 +36,20 @@ function CoursePurchaseControls({ checkoutUrl, copy }) {
 function CoursePurchaseStrip({ copy, price, checkoutUrl }) {
   return (
     <section id={anchors.purchase} className="tia-purchase" aria-label={copy.heroPurchase}>
-      <div className="section-container tia-purchase-inner">
-        <div>
-          <h2>{price} <span>· {copy.payment}</span></h2>
-          <p>{copy.companionPdf} <a className="tia-purchase-guide" href={`#${anchors.pdf}`}>{copy.pdfLink}</a></p>
+      <div className="section-container">
+        <div className="tia-purchase-inner">
+          <div className="tia-purchase-price">
+            <h2>{price}</h2>
+            <p>{copy.payment}</p>
+          </div>
+          <div className="tia-purchase-description">
+            <p>{copy.companionPdf}</p>
+            <a className="tia-purchase-guide" href={`#${anchors.pdf}`}>
+              <BookOpen size={16} aria-hidden="true" /> {copy.pdfLink}
+            </a>
+          </div>
+          <CoursePurchaseControls checkoutUrl={checkoutUrl} copy={copy} />
         </div>
-        <CoursePurchaseControls checkoutUrl={checkoutUrl} copy={copy} />
       </div>
     </section>
   );
@@ -45,27 +63,38 @@ function CourseFacts({ facts }) {
   );
 }
 
-function CourseSample({ copy, path, image }) {
+function CourseSamples({ copy, language, samples }) {
   return (
-    <section id={anchors.sample} className="tia-section tia-lesson-preview" aria-labelledby="tia-preview-title">
-      <div className="tia-lesson-preview-copy">
-        <span className="tia-kicker">{copy.previewKicker}</span>
-        <h2 id="tia-preview-title">{copy.previewTitle}</h2>
-        <p>{copy.previewIntro}</p>
-        <a className="mock-btn mock-btn-primary" href={path} target="_blank" rel="noopener">
-          {copy.openLesson}
-          <ArrowRight size={17} aria-hidden="true" />
-          <span className="visually-hidden"> ({copy.openNewTab})</span>
-        </a>
+    <section id={anchors.sample} className="tia-section" aria-labelledby="tia-preview-title">
+      <div className="tia-section-heading">
+        <h2 id="tia-preview-title">{sampleTitles[language]}</h2>
       </div>
-      <img
-        src={image.src}
-        alt={copy.sampleImageAlt}
-        width={image.width}
-        height={image.height}
-        loading="lazy"
-        decoding="async"
-      />
+      <div className="tia-sample-grid">
+        {samples.map(({ path, image }, index) => {
+          const lesson = copy.samples[index];
+          return (
+            <article className="tia-sample-card" key={path}>
+              <div className="tia-sample-image">
+                <img src={image.src} alt={lesson.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+              </div>
+              <div className="tia-sample-body">
+                <p className="tia-kicker">{lesson.module}</p>
+                <h3>{lesson.title}</h3>
+                <p className="tia-sample-summary">{lesson.summary}</p>
+                <a
+                  className="mock-btn mock-btn-primary"
+                  href={path}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={`${copy.openLesson} · ${lesson.title} (${copy.openNewTab})`}
+                >
+                  {copy.openLesson} <ArrowRight size={17} aria-hidden="true" />
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
     </section>
   );
 }
@@ -151,8 +180,8 @@ function CourseProgram({ copy }) {
 
 function CoursePdf({ copy, cover }) {
   return (
-    <section id={anchors.pdf} className={`tia-section tia-pdf${cover ? " tia-pdf--with-cover" : ""}`} aria-labelledby="tia-pdf-title">
-      {cover ? <img className="tia-guide-cover" src={cover.src} width={cover.width} height={cover.height} alt="" loading="lazy" decoding="async" /> : null}
+    <section id={anchors.pdf} className="tia-section tia-pdf tia-pdf--with-cover" aria-labelledby="tia-pdf-title">
+      <img className="tia-guide-cover" src={cover.src} width={cover.width} height={cover.height} alt="" loading="lazy" decoding="async" />
       <div>
         <div className="tia-section-heading">
           <h2 id="tia-pdf-title">{copy.pdfTitle}</h2>
@@ -200,4 +229,44 @@ function CourseFaq({ copy }) {
   );
 }
 
-export { CourseCaptures, CourseFacts, CourseFaq, CoursePdf, CourseProgram, CoursePurchaseStrip, CourseSample, CourseScope };
+export function CourseTiaPage({ course, copy, language, continuation }) {
+  return (
+    <div className="tia-course-page">
+      <PageShell
+        eyebrow={copy.eyebrow}
+        title={copy.title}
+        subtitle={copy.subtitle}
+        heroImage={heroCursoTia}
+        heroPrimary={{ href: `#${anchors.sample}`, label: copy.heroSample }}
+        heroSecondary={{ href: `#${anchors.purchase}`, label: copy.heroPurchase }}
+        heroAside={(
+          <figure className="tia-hero-figure">
+            <img src={course.hero.src} alt={copy.heroImageAlt} width={course.hero.width} height={course.hero.height} decoding="async" />
+            <figcaption><MonitorPlay size={16} aria-hidden="true" />{copy.heroCaption}</figcaption>
+          </figure>
+        )}
+        afterHero={<CoursePurchaseStrip copy={copy} price={course.price} checkoutUrl={course.checkoutUrl} />}
+      >
+        <div className="tia-course">
+          <CourseFacts facts={copy.facts} />
+          <CourseSamples copy={copy} language={language} samples={course.samples} />
+          <CourseCaptures copy={copy} language={language} images={course.captures} />
+          <CourseProgram copy={copy} />
+          <CoursePdf copy={copy} cover={course.guide} />
+          <CourseScope scope={copy.scope} />
+          <CourseFaq copy={copy} />
+          {continuation}
+          <section className="tia-course-support" aria-labelledby="tia-support-title">
+            <div>
+              <h2 id="tia-support-title">{copy.supportTitle}</h2>
+              <p>{copy.support}</p>
+            </div>
+            <a className="mock-btn mock-btn-outline" href={contactPaths[language]}>
+              {copy.supportAction} <ArrowRight size={17} aria-hidden="true" />
+            </a>
+          </section>
+        </div>
+      </PageShell>
+    </div>
+  );
+}
