@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 import { englishServices, portugueseServices } from "../src/i18n.js";
-import { tiaLevelOne } from "../src/routes/course-tia-content.js";
+import { tiaLevelOne, tiaLevelTwo } from "../src/routes/course-tia-content.js";
 
 const appSource = await readRuntimeAppSource();
 
@@ -96,12 +96,15 @@ test("App reutiliza la galería real y todos los bloques comerciales de español
 
 test("TIA Portal conserva programa, muestra y continuidad en los tres idiomas", () => {
   assert.deepEqual(Object.keys(tiaLevelOne), ["es", "en", "pt"]);
+  assert.deepEqual(Object.keys(tiaLevelTwo), ["es", "en", "pt"]);
   const localized = [
-    [tiaLevelOne.es, /NIVEL 1/, /Español/, /Nivel 2 en desarrollo/],
-    [tiaLevelOne.en, /LEVEL 1/, /Spanish/, /Level 2 is in development/],
-    [tiaLevelOne.pt, /NÍVEL 1/, /Espanhol/, /Nível 2 em desenvolvimento/],
+    ["es", /NIVEL 1/, /Español/i, /Nivel 2/, /separado/],
+    ["en", /LEVEL 1/, /Spanish/, /Level 2/, /separately/],
+    ["pt", /NÍVEL 1/, /Espanhol/i, /Nível 2/, /separadamente/],
   ];
-  for (const [copy, level, language, next] of localized) {
+  for (const [locale, level, language, next, separate] of localized) {
+    const copy = tiaLevelOne[locale];
+    const second = tiaLevelTwo[locale];
     assert.match(copy.eyebrow, level);
     assert.match(copy.title, /LAD.*TIA Portal/);
     assert.match(copy.subtitle, /S7-1200.*TIA Portal V18.*S7-PLCSIM/);
@@ -109,8 +112,13 @@ test("TIA Portal conserva programa, muestra y continuidad en los tres idiomas", 
     assert.deepEqual(copy.blocks.map(([, lessons]) => lessons.length), [6, 6, 3, 2, 2, 2]);
     assert.equal(new Set(copy.blocks.flatMap(([, lessons]) => lessons)).size, 21);
     assert.ok(copy.previewTitle && copy.previewIntro && copy.openLesson && copy.sampleImageAlt);
-    assert.match(copy.nextTitle, next);
     assert.equal(copy.scope.length, 2);
+    assert.match(second.title, next);
+    assert.match(second.syllabus, /7 .*22 /);
+    assert.equal(second.modules.length, 7);
+    assert.match(second.included, language);
+    assert.match(second.companionPdf, /44/);
+    assert.match(second.sale, separate);
   }
 });
 

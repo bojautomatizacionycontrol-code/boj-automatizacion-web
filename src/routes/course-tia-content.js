@@ -1,13 +1,16 @@
+import { tiaLevelTwoAnchor } from "../content.js";
+
 export const tiaPreviewAnchors = {
   sample: "tia-muestra",
   program: "tia-temario",
   purchase: "tia-comprar",
   pdf: "tia-pdf",
+  levelTwo: tiaLevelTwoAnchor,
 };
 
 export const tiaSamplePath = "/muestras/tia-portal/enclavamiento";
 
-export function getTiaLevelOneCheckoutUrl(value) {
+export function getTiaCheckoutUrl(value) {
   if (!value) return null;
   try {
     const url = new URL(value);
@@ -24,7 +27,7 @@ export const tiaLevelOne = {
     title: "Programación LAD en TIA Portal",
     subtitle: "Aprende a programar un PLC Siemens S7-1200 desde cero. Practica Ladder en el navegador y sigue los ejemplos en TIA Portal V18 con S7-PLCSIM.",
     heroSample: "Ver lección de muestra",
-    heroPurchase: "Comprar el curso",
+    heroPurchase: "Comprar Nivel 1",
     payment: "Pago único",
     companionPdf: "Incluye el curso interactivo y la guía práctica en PDF.",
     pdfLink: "Ver qué incluye la guía",
@@ -35,7 +38,7 @@ export const tiaLevelOne = {
       ["Seis ejercicios con soluciones comentadas", "Desde un motor con pilotos hasta una cisterna con bombas alternadas y un semáforo con pulsador peatonal. Cada ejercicio incluye una tabla de variables, pistas y una solución LAD explicada red por red."],
       ["Primera simulación con S7-PLCSIM", "Orientación para preparar STEP 7 en TIA Portal V18 y realizar la primera práctica en S7-PLCSIM."],
     ],
-    buyAction: "Comprar en Hotmart",
+    buyAction: "Comprar Nivel 1 en Hotmart",
     buyPending: "Enlace de compra pendiente.",
     galleryTitle: "Capturas de TIA Portal V18",
     facts: [["21", "lecciones interactivas"], ["PDF", "guía de apoyo para las lecciones"], ["LAD", "simulación en el navegador"], ["Español", "idioma del curso"]],
@@ -72,16 +75,13 @@ export const tiaLevelOne = {
       ["¿El curso me sirve si uso un Siemens S7-1500?", "Sí. La lógica LAD de contactos, bobinas, enclavamientos, temporizadores y contadores también se aplica al S7-1500. Los ejemplos del curso están hechos con un S7-1200. Para recrearlos en un S7-1500, usá STEP 7 Professional, seleccioná tu CPU y ajustá las direcciones de entradas y salidas a tu equipo."],
       ["¿Cómo abro el curso descargado?", "Descomprimí el ZIP del Nivel 1 y abrí el archivo HTML en tu navegador. La guía práctica viene en PDF para consultarla mientras hacés los ejercicios."],
     ],
-    nextKicker: "CONTINUACIÓN DEL RECORRIDO",
-    nextTitle: "Nivel 2 en desarrollo",
-    nextText: "El Nivel 2 se está preparando y no forma parte del Nivel 1. Su programa se anunciará por separado.",
   },
   en: {
     eyebrow: "BOJ COURSE · LEVEL 1",
     title: "LAD programming in TIA Portal",
     subtitle: "Learn to program a Siemens S7-1200 PLC from scratch. Try Ladder logic in your browser and follow the examples in TIA Portal V18 with S7-PLCSIM.",
     heroSample: "See the sample lesson",
-    heroPurchase: "Buy the course",
+    heroPurchase: "Buy Level 1",
     payment: "One-time payment",
     companionPdf: "Includes the interactive course and a practical guide in PDF.",
     pdfLink: "See what’s in the guide",
@@ -92,7 +92,7 @@ export const tiaLevelOne = {
       ["Six exercises with explained solutions", "From a motor with status lights to a tank with alternating pumps and a pedestrian traffic light. Each exercise includes a tag table, hints and a network-by-network LAD solution."],
       ["First simulation with S7-PLCSIM", "Guidance on setting up STEP 7 in TIA Portal V18 and completing a first exercise in S7-PLCSIM."],
     ],
-    buyAction: "Buy on Hotmart",
+    buyAction: "Buy Level 1 on Hotmart",
     buyPending: "Purchase link pending.",
     galleryTitle: "TIA Portal V18 screenshots",
     facts: [["21", "interactive lessons"], ["PDF", "companion guide for the lessons"], ["LAD", "browser-based simulation"], ["Spanish", "course language"]],
@@ -129,16 +129,13 @@ export const tiaLevelOne = {
       ["Will this course help if I use a Siemens S7-1500?", "Yes. LAD logic for contacts, coils, seal-in circuits, timers and counters also applies to the S7-1500. The course examples use an S7-1200. To recreate them on an S7-1500, use STEP 7 Professional, select your CPU and adjust the input and output addresses for your hardware."],
       ["How do I open the downloaded course?", "Extract the Level 1 ZIP and open the HTML file in your browser. The practical guide comes as a PDF you can refer to while you work through the exercises."],
     ],
-    nextKicker: "CONTINUE LEARNING",
-    nextTitle: "Level 2 is in development",
-    nextText: "Level 2 is being developed and is not part of Level 1. Its syllabus will be announced separately.",
   },
   pt: {
     eyebrow: "CURSO BOJ · NÍVEL 1",
     title: "Programação LAD no TIA Portal",
     subtitle: "Aprenda a programar um CLP Siemens S7-1200 do zero. Pratique Ladder no navegador e siga os exemplos no TIA Portal V18 com S7-PLCSIM.",
     heroSample: "Ver lição de amostra",
-    heroPurchase: "Comprar o curso",
+    heroPurchase: "Comprar Nível 1",
     payment: "Pagamento único",
     companionPdf: "Inclui o curso interativo e o guia prático em PDF.",
     pdfLink: "Ver o conteúdo do guia",
@@ -149,7 +146,7 @@ export const tiaLevelOne = {
       ["Seis exercícios com soluções comentadas", "De um motor com sinalização até uma cisterna com bombas alternadas e um semáforo com botão para pedestres. Cada exercício inclui tabela de variáveis, dicas e uma solução LAD explicada rede por rede."],
       ["Primeira simulação com S7-PLCSIM", "Orientação para preparar o STEP 7 no TIA Portal V18 e realizar a primeira prática no S7-PLCSIM."],
     ],
-    buyAction: "Comprar na Hotmart",
+    buyAction: "Comprar Nível 1 na Hotmart",
     buyPending: "Link de compra pendente.",
     galleryTitle: "Capturas do TIA Portal V18",
     facts: [["21", "lições interativas"], ["PDF", "guia de apoio para as lições"], ["LAD", "simulação no navegador"], ["Espanhol", "idioma do curso"]],
@@ -186,8 +183,68 @@ export const tiaLevelOne = {
       ["O curso serve para quem usa um Siemens S7-1500?", "Sim. A lógica LAD de contatos, bobinas, circuitos de selo, temporizadores e contadores também se aplica ao S7-1500. Os exemplos do curso usam um S7-1200. Para recriá-los no S7-1500, use o STEP 7 Professional, selecione sua CPU e ajuste os endereços de entradas e saídas ao seu equipamento."],
       ["Como abro o curso depois de baixar?", "Descompacte o ZIP do Nível 1 e abra o arquivo HTML no seu navegador. O guia prático vem em PDF para consulta durante os exercícios."],
     ],
-    nextKicker: "CONTINUE APRENDENDO",
-    nextTitle: "Nível 2 em desenvolvimento",
-    nextText: "O Nível 2 está sendo preparado e não faz parte do Nível 1. Seu conteúdo será anunciado separadamente.",
+  },
+};
+
+export const tiaLevelTwo = {
+  es: {
+    link: "Explorá el Nivel 2",
+    title: "Nivel 2 · Programación LAD aplicada",
+    intro: "Si ya programás contactos, bobinas, memorias, temporizadores y contadores en LAD, avanzá a señales analógicas, bloques reutilizables y secuencias de máquina.",
+    syllabus: "7 módulos · 22 lecciones",
+    modules: [
+      "Datos y memoria",
+      "Matemática y lógica de palabras",
+      "Señales analógicas",
+      "Programación estructurada con FC, FB, multiinstancias y OB",
+      "Secuencias y operación de máquina",
+      "Herramientas y diagnóstico",
+      "Proyectos integradores de mezcladora y llenadora de botellas",
+    ],
+    included: "Curso descargable en español con simuladores, misiones, cuestionarios y capturas de TIA Portal V18 con S7-1200. Abrí el HTML en el navegador para practicar sin conexión.",
+    companionPdf: "Incluye una guía PDF de 44 páginas con seis ejercicios adicionales y soluciones LAD, referencia técnica y práctica con S7-PLCSIM.",
+    sale: "Se compra por separado del Nivel 1.",
+    buyAction: "Comprar Nivel 2 en Hotmart",
+    buyPending: "La compra del Nivel 2 aún no está habilitada.",
+  },
+  en: {
+    link: "Explore Level 2",
+    title: "Level 2 · Applied LAD programming",
+    intro: "If you already use LAD contacts, coils, memory, timers and counters, move on to analog signals, reusable blocks and machine sequences.",
+    syllabus: "7 modules · 22 lessons",
+    modules: [
+      "Data and memory",
+      "Math and word logic",
+      "Analog signals",
+      "Structured programming with FCs, FBs, multi-instances and OBs",
+      "Machine sequences and operation",
+      "Tools and diagnostics",
+      "Integrated mixer and bottle-filler projects",
+    ],
+    included: "Downloadable Spanish-language course with simulators, practice tasks, quizzes and TIA Portal V18 screenshots for the S7-1200. Open the HTML in your browser to practice offline.",
+    companionPdf: "Includes a 44-page PDF in Spanish with six additional exercises and LAD solutions, a technical reference and S7-PLCSIM practice.",
+    sale: "Sold separately from Level 1.",
+    buyAction: "Buy Level 2 on Hotmart",
+    buyPending: "Level 2 is not yet available to buy.",
+  },
+  pt: {
+    link: "Explore o Nível 2",
+    title: "Nível 2 · Programação LAD aplicada",
+    intro: "Se você já usa contatos, bobinas, memória, temporizadores e contadores em LAD, avance para sinais analógicos, blocos reutilizáveis e sequências de máquina.",
+    syllabus: "7 módulos · 22 lições",
+    modules: [
+      "Dados e memória",
+      "Matemática e lógica de palavras",
+      "Sinais analógicos",
+      "Programação estruturada com FC, FB, instâncias múltiplas e OB",
+      "Sequências e operação de máquina",
+      "Ferramentas e diagnóstico",
+      "Projetos integradores de um misturador e uma enchedora de garrafas",
+    ],
+    included: "Curso para download em espanhol com simuladores, desafios, questionários e capturas do TIA Portal V18 com S7-1200. Abra o HTML no navegador para praticar sem conexão.",
+    companionPdf: "Inclui um guia PDF de 44 páginas em espanhol com seis exercícios adicionais e soluções em LAD, referência técnica e prática com o S7-PLCSIM.",
+    sale: "Vendido separadamente do Nível 1.",
+    buyAction: "Comprar Nível 2 na Hotmart",
+    buyPending: "A compra do Nível 2 ainda não está disponível.",
   },
 };

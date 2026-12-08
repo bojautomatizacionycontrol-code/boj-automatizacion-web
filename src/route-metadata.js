@@ -93,9 +93,9 @@ export const routeMetadata = Object.freeze({
       "Curso de diagnóstico Siemens S7-300/400 con STEP 7 Classic, PROFIBUS y casos reales de planta. PDF en español y portugués de Brasil.",
   },
   "/cursos/tia-portal": {
-    title: "Programación LAD en TIA Portal · Nivel 1 | BOJ",
+    title: "Programación LAD en TIA Portal · Niveles 1 y 2 | BOJ",
     description:
-      "21 lecciones interactivas de LAD en español para TIA Portal V18, S7-1200 y PLCSIM. Incluye PDF. Lección gratis del módulo 2 sobre enclavamiento marcha-paro.",
+      "LAD en TIA Portal V18 con S7-1200 y PLCSIM. Nivel 1 con 21 lecciones y muestra gratis de enclavamiento marcha-paro. Nivel 2 con señales analógicas y secuencias. PDF en ambos.",
   },
   "/cursos/solidworks": {
     title: "Manual de SolidWorks para principiantes · USD 29 | BOJ",
@@ -208,9 +208,9 @@ export const routeMetadata = Object.freeze({
       "Applied Siemens S7-300/400 diagnostics course with STEP 7 Classic, PROFIBUS and field cases. PDFs in Spanish and Brazilian Portuguese.",
   },
   "/en/courses/tia-portal": {
-    title: "LAD programming in TIA Portal · Level 1 | BOJ",
+    title: "LAD programming in TIA Portal · Levels 1 and 2 | BOJ",
     description:
-      "21 interactive LAD lessons in Spanish with TIA Portal V18, S7-1200 and PLCSIM. Includes a PDF. Free module 2 lesson on start/stop seal-in circuits.",
+      "LAD for TIA Portal V18, S7-1200 and PLCSIM. Level 1 has 21 lessons and a free seal-in circuit lesson. Level 2 covers analog signals and sequences. Both include PDFs in Spanish.",
   },
   "/en/courses/solidworks": {
     title: "Beginner SolidWorks manual · USD 29 | BOJ",
@@ -258,9 +258,9 @@ export const routeMetadata = Object.freeze({
       "Curso de diagnóstico Siemens S7-300/400 com STEP 7 Classic, PROFIBUS e casos de campo. PDFs em espanhol e português do Brasil.",
   },
   "/pt/cursos/tia-portal": {
-    title: "Programação LAD no TIA Portal · Nível 1 | BOJ",
+    title: "Programação LAD no TIA Portal · Níveis 1 e 2 | BOJ",
     description:
-      "21 lições interativas de LAD em espanhol com TIA Portal V18, S7-1200 e PLCSIM. Inclui PDF. Lição grátis do módulo 2 sobre selo de partida e parada.",
+      "LAD no TIA Portal V18 com S7-1200 e PLCSIM. Nível 1 com 21 lições e amostra grátis de selo de partida e parada. Nível 2 com sinais analógicos e sequências. Ambos incluem PDF em espanhol.",
   },
   "/pt/cursos/solidworks": {
     title: "Manual de SolidWorks para iniciantes · USD 29 | BOJ",

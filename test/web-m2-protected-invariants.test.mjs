@@ -62,8 +62,8 @@ const protectedFileHashes = {
   "../COMMERCIAL_ALIGNMENT_V8_17_24.md": "788988DAECE96A1791BEE3663908DF0715C5A20E683646624DEAF75F3D217BEA",
   "../src/AccessibleDialog.jsx": "4F33B593BA85D5F45E38E994F361B911C776E8F97039654E45A3362FF042505A",
   "../src/accessibility.js": "59DEFB57B8006063543B5282EE57FC7A0FF215050ADCA714389E4FE62F78B892",
-  // Includes the localized route pair, approved course order and 14-day trial copy.
-  "../src/i18n.js": "F94F215A94C96248600E2410DAFEF79C4B13AD84C376F7852B7BA55BA17798D4",
+  // Includes localized routes, both TIA levels in the course menu and 14-day trial copy.
+  "../src/i18n.js": "8845081BFB3A94D928BEE84FB451E0F6BD67FA43ADCEE80163C3C73A1EB1F02C",
   "../src/m1-accessibility.css": "90D00A42DD1EBFE3E734BA572F11890A33685FFB45B9140E4A39C36A5AB4C4FB",
   "../src/app/preserved-analytics-inventory.js": "1EC89D5816FB33278F5A9724CF9AB909687845763DBE05581753086ACE781149",
   "../scripts/csp-policy.mjs": "CCA764C9B1F9F7813EC67CEE235D943B9E1991DA0E7E1B2A6C026BC2FEFD1D86",
@@ -78,7 +78,7 @@ const protectedFileHashes = {
   "./web-m1-accessible-navigation.test.mjs": "22B28DD4A72E694E9F7450F336B0510FD7628486B8791DC15CB7B5002A6166C0",
   "./web-m1-contact-accessibility.test.mjs": "B275449C88F3E67E5F1B21EA612F56A3B130D877A6478B958690B2000BB954BF",
   "./web-m1-protected-invariants.test.mjs": "97D08D377792923AC16023A77321B72C441D68D28D89C082A001B571F99B25D6",
-  "./web-m1-tia-future-state.test.mjs": "A0B2235216F64700BDA66DD428BFDDCB3F6551189077C10EEC1CD1E1D6FE25B1",
+  "./web-m1-tia-future-state.test.mjs": "852548F87011D5507D1491C559FD8CFA953C52284EFF6B222346DC910241CD51",
   "./web-m1-visual-accessibility.test.mjs": "1772545D1BC68F4E9D0015B40D47D8657AFBF22079FCFFB1E18F8896FAD68CA3",
 };
 
@@ -222,7 +222,7 @@ test("TIA presenta la lección de muestra y el acceso a la compra en los tres id
   assert.match(tiaSource, /const copy = tiaLevelOne\[language\]/);
   assert.match(tiaSource, /heroPrimary=\{\{ href: [^,]*anchors\.sample/);
   assert.match(tiaSource, /heroSecondary=\{\{ href: [^,]*anchors\.purchase/);
-  assert.match(tiaSource, /afterHero=\{<CoursePurchaseStrip copy=\{copy\} \/>\}/);
+  assert.match(tiaSource, /afterHero=\{<CoursePurchaseStrip copy=\{copy\} levelTwo=\{levelTwo\} \/>\}/);
   assert.doesNotMatch(tiaSource, /CourseWaitlist|sendContactRequest|course-waitlist/);
   for (const route of tiaRoutes) {
     const metadata = getRouteMetadata(route);
@@ -237,9 +237,9 @@ test("TIA presenta la lección de muestra y el acceso a la compra en los tres id
     assert.doesNotMatch(JSON.stringify(metadata), /pay\.hotmart\.com/i);
   }
 
-  assert.match(navItems.find(({ path }) => path === "/cursos").children[2].label, /Nivel 1/);
-  assert.match(englishNavItems.find(({ path }) => path === "/en/courses").children[2].label, /Level 1/);
-  assert.match(portugueseNavItems.find(({ path }) => path === "/pt/cursos").children[2].label, /Nível 1/);
+  assert.match(navItems.find(({ path }) => path === "/cursos").children[2].label, /Niveles 1 y 2/);
+  assert.match(englishNavItems.find(({ path }) => path === "/en/courses").children[2].label, /Levels 1 and 2/);
+  assert.match(portugueseNavItems.find(({ path }) => path === "/pt/cursos").children[2].label, /Níveis 1 e 2/);
   assert.match(courses.find(({ id }) => id === "tia").mode, /Curso digital.*USD 29.*PDF de apoyo incluido/i);
   assert.equal(technicalResources.find(({ id }) => id === "tia-portal").status, "Recurso informativo disponible");
   assert.doesNotMatch(JSON.stringify(offer), /TIA Portal|S7-1200|S7-1500/i);

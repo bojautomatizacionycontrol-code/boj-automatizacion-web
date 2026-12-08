@@ -53,7 +53,7 @@ export const navItems = [
     children: [
       { label: "Diagnóstico S7-300/400", path: "/cursos/s7-300-400" },
       { label: "SolidWorks principiante", path: "/cursos/solidworks" },
-      { label: "TIA Portal — Nivel 1", path: "/cursos/tia-portal" },
+      { label: "TIA Portal — Niveles 1 y 2", path: "/cursos/tia-portal" },
     ],
   },
   { label: "App S7-PLC", path: "/app" },
@@ -385,6 +385,8 @@ export const services = [
 ];
 
 export const tiaLevelOnePrice = "USD 29";
+export const tiaLevelTwoPrice = "USD 29";
+export const tiaLevelTwoAnchor = "tia-nivel-2";
 
 export const courses = [
   {
