@@ -84,9 +84,9 @@ export const routeMetadata = Object.freeze({
       "Registro técnico de instrumentación de turbinas de gas: lecturas, calibraciones, rondas, alarmas, intervenciones y documentación PDF. Demostración B2B con datos de ejemplo.",
   },
   "/cursos": {
-    title: "Cursos de PLC Siemens y diseño en SolidWorks | BOJ",
+    title: "Cursos de PLC Siemens y SolidWorks Nivel 1 | BOJ",
     description:
-      "Cursos BOJ de diagnóstico Siemens S7-300/400, programación LAD en TIA Portal en dos niveles y diseño en SolidWorks. Consulta la lección gratuita de TIA Portal.",
+      "Cursos BOJ de diagnóstico Siemens S7-300/400, programación LAD en TIA Portal en dos niveles y diseño en SolidWorks Nivel 1. Consulta la lección gratuita de TIA Portal.",
   },
   "/cursos/s7-300-400": {
     title: "Curso diagnóstico industrial PLC Siemens S7-300/400 | BOJ",
@@ -104,9 +104,9 @@ export const routeMetadata = Object.freeze({
       "Nivel 2 de LAD en TIA Portal V18 para S7-1200. Señales analógicas, FC y FB, diagnóstico y secuencias en 22 lecciones interactivas. Incluye guía PDF.",
   },
   "/cursos/solidworks": {
-    title: "Manual de SolidWorks para principiantes · USD 29 | BOJ",
+    title: "Manual de SolidWorks Nivel 1 · USD 29 | BOJ",
     description:
-      "Manual teórico-práctico de SolidWorks para principiantes: 222 páginas, seis módulos, ejercicios, cuestionarios y 30 días de soporte. Material en español por USD 29.",
+      "Manual teórico-práctico de SolidWorks Nivel 1 en español. Incluye 222 páginas, seis módulos, ejercicios, cuestionarios y 30 días de soporte. USD 29.",
   },
   "/app": {
     title: "BOJ S7-PLC PRO | App de diagnóstico PLC Siemens S7-300/400",
@@ -204,9 +204,9 @@ export const routeMetadata = Object.freeze({
       "Technical records for gas turbine instrumentation: readings, calibrations, rounds, alarms, interventions and PDF documents. Request a B2B demonstration with sample data.",
   },
   "/en/courses": {
-    title: "Siemens PLC and SolidWorks design courses | BOJ",
+    title: "Siemens PLC and SolidWorks Level 1 courses | BOJ",
     description:
-      "BOJ technical training in Siemens S7-300/400 diagnostics, TIA Portal Levels 1 and 2, and SolidWorks for beginners. Try a free TIA Portal lesson.",
+      "BOJ technical training in Siemens S7-300/400 diagnostics, TIA Portal Levels 1 and 2, and SolidWorks Level 1. Try a free TIA Portal lesson.",
   },
   "/en/courses/s7-300-400": {
     title: "Siemens S7-300/400 industrial diagnostics course | BOJ",
@@ -224,9 +224,9 @@ export const routeMetadata = Object.freeze({
       "Level 2 LAD for TIA Portal V18 and S7-1200. Explore analog signals, FCs, FBs, diagnostics and sequences in 22 interactive Spanish lessons. Includes a PDF guide.",
   },
   "/en/courses/solidworks": {
-    title: "Beginner SolidWorks manual · USD 29 | BOJ",
+    title: "SolidWorks Level 1 manual · USD 29 | BOJ",
     description:
-      "Spanish-language beginner SolidWorks manual: 222 pages, six modules, exercises, questionnaires and 30 days of support. Price: USD 29.",
+      "SolidWorks Level 1 manual in Spanish. Includes 222 pages, six modules, exercises, questionnaires and 30 days of support. USD 29.",
   },
   "/en/app": {
     title: "BOJ S7-PLC PRO | Siemens S7-300/400 diagnostics app",
@@ -259,9 +259,9 @@ export const routeMetadata = Object.freeze({
       "Registro técnico da instrumentação de turbinas a gás: leituras, calibrações, rondas, alarmes, intervenções e documentos PDF. Demonstração B2B com dados de exemplo.",
   },
   "/pt/cursos": {
-    title: "Cursos de PLC Siemens e design em SolidWorks | BOJ",
+    title: "Cursos de PLC Siemens e SolidWorks Nível 1 | BOJ",
     description:
-      "Cursos BOJ de diagnóstico Siemens S7-300/400, programação LAD no TIA Portal em dois níveis e SolidWorks para iniciantes. Experimente a lição grátis de TIA Portal.",
+      "Cursos BOJ de diagnóstico Siemens S7-300/400, programação LAD no TIA Portal em dois níveis e SolidWorks Nível 1. Experimente a lição grátis de TIA Portal.",
   },
   "/pt/cursos/s7-300-400": {
     title: "Curso de diagnóstico industrial Siemens S7-300/400 | BOJ",
@@ -279,9 +279,9 @@ export const routeMetadata = Object.freeze({
       "LAD no TIA Portal V18 para S7-1200. Nível 2 com 22 lições em espanhol sobre sinais analógicos, FC, FB, diagnóstico e sequências. Inclui guia em PDF.",
   },
   "/pt/cursos/solidworks": {
-    title: "Manual de SolidWorks para iniciantes · USD 29 | BOJ",
+    title: "Manual de SolidWorks Nível 1 · USD 29 | BOJ",
     description:
-      "Manual de SolidWorks para iniciantes em espanhol: 222 páginas, seis módulos, exercícios, questionários e 30 dias de suporte. Preço: USD 29.",
+      "Manual teórico-prático de SolidWorks Nível 1 em espanhol. Inclui 222 páginas, seis módulos, exercícios, questionários e 30 dias de suporte. USD 29.",
   },
   "/pt/app": {
     title: "BOJ S7-PLC PRO | App de diagnóstico Siemens S7-300/400",

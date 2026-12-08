@@ -54,7 +54,7 @@ export const navItems = [
     path: "/cursos",
     children: [
       { label: "Diagnóstico S7-300/400", path: "/cursos/s7-300-400" },
-      { label: "SolidWorks principiante", path: "/cursos/solidworks" },
+      { label: "SolidWorks — Nivel 1", path: "/cursos/solidworks" },
       { label: "TIA Portal — Nivel 1", path: "/cursos/tia-portal" },
       { label: "TIA Portal — Nivel 2", path: tiaLevelTwoPaths.es },
     ],

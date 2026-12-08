@@ -33,10 +33,14 @@ test("el índice de cursos identifica la portada final y el material terminado",
   assert.doesNotMatch(coursesSource, /SolidWorks[^\n]{0,80}En desarrollo/);
 });
 
-test("los menús usan el nombre corto del curso de SolidWorks en los tres idiomas", () => {
-  assert.match(contentSource, /label: "SolidWorks principiante", path: "\/cursos\/solidworks"/);
-  assert.doesNotMatch(contentSource, /SolidWorks principiante — Material finalizado/);
-  assert.match(i18nSource, /label: "SolidWorks beginner", path: "\/en\/courses\/solidworks"/);
-  assert.match(i18nSource, /label: "SolidWorks iniciante", path: "\/pt\/cursos\/solidworks"/);
-  assert.doesNotMatch(i18nSource, /SolidWorks beginner — Material completed|SolidWorks iniciante — Material finalizado/);
+test("la web identifica el curso de SolidWorks como Nivel 1 en los tres idiomas", () => {
+  for (const title of ["Diseño en SolidWorks · Nivel 1", "SolidWorks Design · Level 1", "Design em SolidWorks · Nível 1"]) {
+    assert.ok(routeSource.includes('title: "' + title + '"'), title);
+    assert.ok(coursesSource.includes('title: "' + title + '"'), title);
+  }
+  assert.match(contentSource, /label: "SolidWorks — Nivel 1", path: "\/cursos\/solidworks"/);
+  assert.doesNotMatch(contentSource, /SolidWorks principiante|SolidWorks — Nivel 1 — Material finalizado/);
+  assert.match(i18nSource, /label: "SolidWorks — Level 1", path: "\/en\/courses\/solidworks"/);
+  assert.match(i18nSource, /label: "SolidWorks — Nível 1", path: "\/pt\/cursos\/solidworks"/);
+  assert.doesNotMatch(i18nSource, /SolidWorks beginner|SolidWorks iniciante|SolidWorks — Level 1 — Material completed|SolidWorks — Nível 1 — Material finalizado/);
 });
