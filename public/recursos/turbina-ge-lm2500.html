@@ -6,11 +6,11 @@
 <title>GE LM2500: anatomía interactiva de la turbina de gas | BOJ Automatización</title>
 <meta name="description" content="Lámina interactiva y gratuita de la turbina de gas LM2500: corte longitudinal con zoom, corte transversal, recorrido del gas, operación con carga, secuencia de arranque y alarmas y disparos simulados.">
 <meta name="author" content="BOJ Automatización &amp; Control">
-<meta name="theme-color" content="#1f8fd6">
+<meta name="theme-color" content="#03080d">
 <link rel="canonical" href="https://www.bojautomatizacion.com/recursos/turbina-ge-lm2500">
 <link rel="icon" type="image/png" sizes="64x64" href="/recursos/lm2500-visor/assets/boj-icon-64.png">
 <link rel="apple-touch-icon" href="/recursos/lm2500-visor/assets/boj-icon-180.png">
-<link rel="preload" href="/recursos/lm2500-visor/fonts/plexsans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/recursos/lm2500-visor/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_LA">
 <meta property="og:site_name" content="BOJ Automatización &amp; Control">
@@ -27,29 +27,53 @@
 <script defer src="/recursos/lm2500-visor/visor.js"></script>
 </head>
 <body>
-<div class="wrap">
+<a class="skip-link" href="#visor">Saltar al visor</a>
 <header class="mast">
-  <a class="brand" href="/"><img src="/recursos/lm2500-visor/assets/boj-logo.png" alt="BOJ Automatización y Control" width="188" height="52"></a>
-  <div class="mast-actions">
-    <nav class="links" aria-label="Navegación del recurso">
-      <a href="/recursos-tecnicos"><span aria-hidden="true">←</span> Biblioteca técnica</a>
+  <div class="mast-inner">
+    <a class="brand" href="/" aria-label="BOJ Automatización y Control · Inicio">
+      <img src="/recursos/lm2500-visor/assets/boj-logo.png" alt="BOJ Automatización y Control" width="438" height="121">
+    </a>
+    <nav class="site-nav" id="site-navigation" aria-label="Navegación principal">
+      <a href="/">Inicio</a>
+      <a href="/servicios">Servicios</a>
+      <a href="/cursos">Cursos</a>
+      <a href="/app">App S7-PLC</a>
+      <a href="/obras">Obras</a>
+      <details class="nav-resources">
+        <summary>Recursos</summary>
+        <div class="resource-links">
+          <a href="/recursos-tecnicos">Biblioteca técnica</a>
+          <a href="/recursos/turbina-ge-lm2500" aria-current="page">Turbina GE LM2500</a>
+        </div>
+      </details>
+      <a href="/contacto">Contacto</a>
     </nav>
-    <div class="theme-picker">
-      <label for="theme">Fondo</label>
-      <select id="theme">
-        <option value="light">Blanco</option>
-        <option value="dark">Oscuro</option>
-      </select>
+    <div class="mast-actions">
+      <div class="theme-picker">
+        <label for="theme">Fondo</label>
+        <select id="theme">
+          <option value="light">Blanco</option>
+          <option value="dark">Oscuro</option>
+        </select>
+      </div>
+      <button type="button" class="nav-toggle" aria-controls="site-navigation" aria-expanded="false">Menú</button>
     </div>
   </div>
 </header>
 <main>
-<div class="card">
-  <div class="top">
-    <div><p class="fno">Recurso técnico gratuito · Turbina de gas aeroderivada</p>
-    <h1>Anatomía de una LM2500</h1></div>
-    <p class="lede">Un generador de gas derivado de un motor de avión y una turbina de potencia libre. Recorre sus partes, sigue el gas de la entrada al escape y sube la carga para ver cómo responde.</p>
+<section class="hero" aria-labelledby="page-title">
+  <div class="container hero-inner">
+    <p class="eyebrow">Recursos técnicos de BOJ</p>
+    <h1 id="page-title">Turbina GE LM2500</h1>
+    <p class="lede">Explorá el corte de la turbina, seguí el recorrido del gas y simulá cambios de carga, el arranque y las alarmas.</p>
+    <div class="hero-actions">
+      <a class="primary-action" href="#visor">Abrir el visor <span aria-hidden="true">↓</span></a>
+      <a class="library-action" href="/recursos-tecnicos">Biblioteca técnica <span aria-hidden="true">→</span></a>
+    </div>
   </div>
+</section>
+<div class="wrap">
+<section class="card" id="visor" tabindex="-1" aria-label="Visor interactivo de la GE LM2500">
   <div class="tabs" role="tablist" aria-label="Explorar la GE LM2500">
     <button class="tab" role="tab" id="tab-cmp" data-tab="cmp" aria-controls="tc" aria-selected="true" tabindex="0">Componentes</button>
     <button class="tab" role="tab" id="tab-gas" data-tab="gas" aria-controls="tc" aria-selected="false" tabindex="-1">Recorrido del gas</button>
@@ -80,20 +104,28 @@
       <div id="tc" role="tabpanel" aria-labelledby="tab-cmp"></div>
     </div>
   </div>
-</div>
+</section>
 
 <section class="band">
-  <h2>Tres ideas que ordenan todo lo demás</h2>
+  <h2>Cómo funciona la LM2500</h2>
   <div class="cols">
-    <div><h4>Dos máquinas en una</h4><p>El generador de gas (compresor, combustor y turbina de alta) solo produce gas caliente a presión. La turbina de potencia, sin unión mecánica con él, convierte ese gas en par sobre el eje de salida.</p></div>
-    <div><h4>La red fija la velocidad</h4><p>Con el generador sincronizado, la turbina de potencia gira a 3.600 rpm (60 Hz) en todo el rango. Al subir el combustible no cambia la velocidad de salida: cambian el par, NGG y las temperaturas.</p></div>
-    <div><h4>T5.4 es el límite que manda</h4><p>La temperatura de entrada a la turbina de alta es demasiado alta para medirla de forma confiable. El control vigila T5.4, a la entrada de la turbina de potencia, y limita el combustible con ella.</p></div>
+    <div><h3>Dos máquinas en una</h3><p>El generador de gas (compresor, combustor y turbina de alta) solo produce gas caliente a presión. La turbina de potencia, sin unión mecánica con él, convierte ese gas en par sobre el eje de salida.</p></div>
+    <div><h3>La red fija la velocidad</h3><p>Con el generador sincronizado, la turbina de potencia gira a 3.600 rpm (60 Hz) en todo el rango. Al subir el combustible no cambia la velocidad de salida: cambian el par, NGG y las temperaturas.</p></div>
+    <div><h3>T5.4 es el límite que manda</h3><p>La temperatura de entrada a la turbina de alta es demasiado alta para medirla de forma confiable. El control vigila T5.4, a la entrada de la turbina de potencia, y limita el combustible con ella.</p></div>
   </div>
 </section>
 <aside class="cta" aria-label="Más de BOJ"><div><h2>¿Trabajas con PLC Siemens S7-300/400?</h2><p>Esta lámina es gratuita. En BOJ también formamos técnicos en diagnóstico y resolución de fallas con STEP 7 Classic, con casos prácticos.</p></div><nav><a class="go" href="/cursos/s7-300-400">Ver el curso</a><a href="/recursos-tecnicos">Más recursos técnicos</a></nav></aside>
-</main>
-<footer>© 2026 BOJ Automatización &amp; Control · Recurso educativo gratuito. Esquema didáctico: proporciones simplificadas. Los valores de operación son aproximados para un LM2500 en condiciones ISO (15 °C, nivel del mar) y no reemplazan los del manual del fabricante para tu unidad, versión (SAC/DLE, LM2500/LM2500+) y paquete. LM2500 es una marca registrada de General Electric Company. Este es un recurso educativo independiente, sin afiliación ni respaldo de GE. No usar para operar la máquina, ajustar alarmas o disparos ni planificar mantenimiento.<p class="licenses">Tipografías SIL OFL: <a href="/recursos/lm2500-visor/fonts/Newsreader-OFL.txt">Newsreader</a> · <a href="/recursos/lm2500-visor/fonts/IBM-Plex-OFL.txt">IBM Plex Sans y Mono</a>.</p></footer>
 </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <a class="footer-brand" href="/">
+      <img src="/recursos/lm2500-visor/assets/boj-logo.png" alt="BOJ Automatización y Control" width="438" height="121">
+    </a>
+    <p>© 2026 BOJ Automatización &amp; Control · Recurso educativo gratuito. Esquema didáctico: proporciones simplificadas. Los valores de operación son aproximados para un LM2500 en condiciones ISO (15 °C, nivel del mar) y no reemplazan los del manual del fabricante para tu unidad, versión (SAC/DLE, LM2500/LM2500+) y paquete. LM2500 es una marca registrada de General Electric Company. Este es un recurso educativo independiente, sin afiliación ni respaldo de GE. No usar para operar la máquina, ajustar alarmas o disparos ni planificar mantenimiento.</p>
+    <p class="licenses">Tipografías SIL OFL · <a href="/recursos/lm2500-visor/fonts/Geist-OFL.txt">Geist</a> · <a href="/recursos/lm2500-visor/fonts/Newsreader-OFL.txt">Newsreader</a> · <a href="/recursos/lm2500-visor/fonts/IBM-Plex-OFL.txt">IBM Plex Sans y Mono</a></p>
+  </div>
+</footer>
 
 </body>
 </html>

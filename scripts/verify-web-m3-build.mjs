@@ -54,6 +54,7 @@ const LM2500_ASSETS = [
   "assets/boj-icon-64.png",
   "assets/boj-logo.png",
   "assets/og-lm2500.jpg",
+  "fonts/geist-latin.woff2",
   "fonts/newsreader-italic-var.woff2",
   "fonts/newsreader-var.woff2",
   "fonts/plexmono-400.woff2",
@@ -194,7 +195,7 @@ export async function verifyPrerenderedHtmlBuild(outDir) {
     scriptPath: `${LM2500_ASSET_DIRECTORY}/visor.js`,
     stylePath: `${LM2500_ASSET_DIRECTORY}/visor.css`,
     referencedAssets: LM2500_ASSETS,
-    licenseFiles: ["Newsreader-OFL.txt", "IBM-Plex-OFL.txt"].map((path) =>
+    licenseFiles: ["Geist-OFL.txt", "Newsreader-OFL.txt", "IBM-Plex-OFL.txt"].map((path) =>
       `${LM2500_ASSET_DIRECTORY}/fonts/${path}`
     ),
   });
