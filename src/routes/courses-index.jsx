@@ -95,13 +95,13 @@ const coursesAvailableCards = [
   {
     icon: "Settings",
     image: solidworksCourseCover,
-    title: "Diseño en SolidWorks: nivel principiante",
+    title: "Diseño en SolidWorks · Nivel 1",
     label: "Manual SolidWorks",
     path: "/cursos/solidworks",
     status: "Material finalizado",
     actionLabel: "Ver material y precio",
     quickFacts: [
-      { icon: "Gauge", title: "Nivel", text: "Principiante" },
+      { icon: "Gauge", title: "Nivel", text: "1" },
       { icon: "ClipboardCheck", title: "Formato", text: "Manual + práctica" },
       { icon: "FileSearch", title: "Precio", text: "USD 29" },
     ],
@@ -145,7 +145,7 @@ function CoursesPage() {
         image={heroCursos}
         eyebrow="Cursos"
         title="Cursos técnicos de PLC Siemens y diseño en SolidWorks"
-        subtitle="Formación en diagnóstico y programación PLC, junto con un manual teórico-práctico de SolidWorks para principiantes."
+        subtitle="Formación en diagnóstico y programación PLC, junto con un manual teórico-práctico de SolidWorks Nivel 1."
         primary={{ label: "Ver cursos", href: "/cursos", onClick: scrollToCourses }}
         secondary={{ label: "Consultar capacitación", href: whatsappUrl("Hola, escribo desde la web de BOJ para consultar por capacitación técnica industrial.") }}
       />
@@ -313,11 +313,11 @@ function EnglishCourseAvailableCard({ type }) {
       }
     : {
         label: "COMPLETED MATERIAL",
-        title: "SolidWorks design: beginner level",
+        title: "SolidWorks Design · Level 1",
         image: solidworksCourseCover,
         path: "/en/courses/solidworks",
         icon: "Settings",
-        facts: [["Level", "Beginner"], ["Format", "Manual + practice"], ["Price", "USD 29"]],
+        facts: [["Level", "1"], ["Format", "Manual + practice"], ["Price", "USD 29"]],
         bullets: ["222-page Spanish-language manual", "Separate exercises and questionnaires folder", "Six modules from sketches to drawings", "30 days of support by email"],
       };
 
@@ -349,7 +349,7 @@ function EnglishCoursesPage() {
         image={heroCursos}
         eyebrow="APPLIED TECHNICAL TRAINING"
         title="Technical training in Siemens PLCs and SolidWorks design"
-        subtitle="Explore S7-300/400 diagnostics, TIA Portal Levels 1 and 2 and a beginner SolidWorks self-study manual."
+        subtitle="Explore S7-300/400 diagnostics, TIA Portal Levels 1 and 2 and a SolidWorks Level 1 self-study manual."
         primary={{ label: "View courses", href: "#en-courses-available" }}
         secondary={{ label: "Ask about training", href: "/en/contact" }}
       />
@@ -423,7 +423,7 @@ function PortugueseCourseAvailableCard({ type }) {
             "Inclui um guia prático em PDF de 44 páginas com seis exercícios adicionais.",
           ],
         }
-      : { label: "MATERIAL FINALIZADO", title: "Design em SolidWorks: nível iniciante", image: solidworksCourseCover, path: "/pt/cursos/solidworks", icon: "Settings", facts: [["Nível", "Iniciante"], ["Formato", "Manual + prática"], ["Preço", "USD 29"]], bullets: ["Manual de 222 páginas em espanhol", "Pasta separada com exercícios e questionários", "Seis módulos dos esboços aos desenhos", "30 dias de suporte por e-mail"] };
+      : { label: "MATERIAL FINALIZADO", title: "Design em SolidWorks · Nível 1", image: solidworksCourseCover, path: "/pt/cursos/solidworks", icon: "Settings", facts: [["Nível", "1"], ["Formato", "Manual + prática"], ["Preço", "USD 29"]], bullets: ["Manual de 222 páginas em espanhol", "Pasta separada com exercícios e questionários", "Seis módulos dos esboços aos desenhos", "30 dias de suporte por e-mail"] };
   return (
     <article className={`course-available-card${isSolidworks ? " course-available-card--solidworks" : ""}`}>
       <div className="course-available-content">
@@ -444,7 +444,7 @@ function PortugueseCourseAvailableCard({ type }) {
 function PortugueseCoursesPage() {
   return (
     <div className="courses-redesign-page portuguese-page" data-language="pt">
-      <Hero image={heroCursos} eyebrow="FORMAÇÃO TÉCNICA APLICADA" title="Cursos técnicos de PLC Siemens e design em SolidWorks" subtitle="Formação em diagnóstico, programação LAD no TIA Portal em dois níveis e design em SolidWorks para iniciantes." primary={{ label: "Ver cursos", href: "#pt-cursos-disponiveis" }} secondary={{ label: "Consultar sobre formação", href: "/pt/contato" }} />
+      <Hero image={heroCursos} eyebrow="FORMAÇÃO TÉCNICA APLICADA" title="Cursos técnicos de PLC Siemens e design em SolidWorks" subtitle="Formação em diagnóstico, programação LAD no TIA Portal em dois níveis e design em SolidWorks Nível 1." primary={{ label: "Ver cursos", href: "#pt-cursos-disponiveis" }} secondary={{ label: "Consultar sobre formação", href: "/pt/contato" }} />
       <section className="courses-light-section"><div className="mock-home-container"><div className="courses-section-heading courses-section-heading-dark"><h2>Formação orientada a decisões em campo</h2></div><div className="courses-benefit-grid">{portugueseCourses.benefits.map((item) => <article className="courses-benefit-card" key={item.title}><Icon name={item.icon} size={30} /><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></div></section>
       <section className="courses-available-section" id="pt-cursos-disponiveis"><div className="mock-home-container"><div className="courses-section-heading"><h2>Formação técnica</h2><p>Escolha o programa de PLC ou design adequado aos seus objetivos de aprendizagem.</p></div><div className="courses-available-list"><PortugueseCourseAvailableCard type="s7" /><PortugueseCourseAvailableCard type="tia" /><PortugueseCourseAvailableCard type="tia2" /><PortugueseCourseAvailableCard type="solidworks" /></div></div></section>
       <section className="courses-light-section courses-learning-section"><div className="mock-home-container"><div className="courses-section-heading courses-section-heading-dark"><h2>O que a formação em PLC ajuda a melhorar</h2></div><div className="courses-learning-grid">{portugueseCourses.learning.map((item) => <article className="courses-learning-card" key={item.text}><Icon name={item.icon} size={28} /><p>{item.text}</p></article>)}</div></div></section>
