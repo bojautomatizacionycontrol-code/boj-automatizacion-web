@@ -42,13 +42,14 @@ function sourceBlock(source, startMarker, endMarker) {
   return source.slice(start, end);
 }
 
-const [appSource, shellSource, sharedEagerSource, complianceSource, tiaSource, tiaLevelTwoSource, contentSource, routeSource, vercelSource, mainSource, packageSource, buildSource] = await Promise.all([
+const [appSource, shellSource, sharedEagerSource, complianceSource, tiaSource, tiaLevelTwoSource, tiaSharedSource, contentSource, routeSource, vercelSource, mainSource, packageSource, buildSource] = await Promise.all([
   readRuntimeAppSource(),
   sourceFile("../src/App.jsx"),
   sourceFile("../src/app/shared-eager.jsx"),
   sourceFile("../src/routes/compliance.jsx"),
   sourceFile("../src/routes/course-tia.jsx"),
   sourceFile("../src/routes/course-tia-level-two.jsx"),
+  sourceFile("../src/routes/course-tia-shared.jsx"),
   sourceFile("../src/content.js"),
   sourceFile("../src/route-metadata.js"),
   sourceFile("../vercel.json"),
@@ -218,20 +219,22 @@ test("rutas schema CSP y redirects permanecen dentro del contrato vigente", () =
   ]);
 });
 
-test("cada nivel de TIA presenta su lección y compra en los tres idiomas sin mezclar las ofertas", () => {
+test("cada nivel de TIA presenta sus muestras y su compra sin mezclar las ofertas", () => {
   const localizedCourses = [
     [navItems, "/cursos", "/cursos/tia-portal", "/cursos/tia-portal-nivel-2", "Nivel"],
     [englishNavItems, "/en/courses", "/en/courses/tia-portal", "/en/courses/tia-portal-level-2", "Level"],
     [portugueseNavItems, "/pt/cursos", "/pt/cursos/tia-portal", "/pt/cursos/tia-portal-nivel-2", "Nível"],
   ];
-  assert.match(tiaSource, /const copy = tiaLevelOne\[language\]/);
-  assert.match(tiaLevelTwoSource, /const copy = tiaLevelTwo\[language\]/);
+  assert.match(tiaSource, /copy=\{tiaLevelOne\[language\]\}/);
+  assert.match(tiaLevelTwoSource, /copy=\{tiaLevelTwo\[language\]\}/);
   for (const source of [tiaSource, tiaLevelTwoSource]) {
-    assert.match(source, /heroPrimary=\{\{ href: [^,]*anchors\.sample/);
-    assert.match(source, /heroSecondary=\{\{ href: [^,]*anchors\.purchase/);
-    assert.match(source, /afterHero=\{<CoursePurchaseStrip copy=\{copy\}/);
-    assert.doesNotMatch(source, /CourseWaitlist|sendContactRequest|course-waitlist/);
+    assert.match(source, /<CourseTiaPage\s+course=\{course\}/);
   }
+  assert.match(tiaSharedSource, /heroPrimary=\{\{ href: [^,]*anchors\.sample/);
+  assert.match(tiaSharedSource, /heroSecondary=\{\{ href: [^,]*anchors\.purchase/);
+  assert.match(tiaSharedSource, /afterHero=\{<CoursePurchaseStrip copy=\{copy\}/);
+  assert.match(tiaSharedSource, /<CourseSamples copy=\{copy\} language=\{language\} samples=\{course\.samples\}/);
+  assert.doesNotMatch(tiaSource + tiaLevelTwoSource + tiaSharedSource, /CourseWaitlist|sendContactRequest|course-waitlist/);
   for (const [menu, catalog, levelOne, levelTwo, label] of localizedCourses) {
     const items = menu.find(({ path }) => path === catalog).children;
     assert.deepEqual(items.slice(2), [

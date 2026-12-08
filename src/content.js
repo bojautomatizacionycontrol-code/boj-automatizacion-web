@@ -1,7 +1,6 @@
 import { tiaLevelTwoPaths } from "./routes/route-families.js";
 
 export const lm2500Path = "/recursos/turbina-ge-lm2500";
-export const tiaLevelTwoSamplePath = "/muestras/tia-portal-nivel-2/entradas-analogicas";
 
 export const contact = {
   brand: "BOJ Automatización y Control",

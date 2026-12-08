@@ -8,8 +8,6 @@ export const tiaPreviewAnchors = {
   levelTwo: tiaLevelTwoAnchor,
 };
 
-export const tiaSamplePath = "/muestras/tia-portal/enclavamiento";
-
 export function getTiaCheckoutUrl(value) {
   if (!value) return null;
   try {
@@ -23,10 +21,12 @@ export function getTiaCheckoutUrl(value) {
 
 export const tiaLevelOne = {
   es: {
+    heroCaption: "Semáforo con cruce peatonal · Simulador del curso",
+    heroImageAlt: "Simulador del semáforo peatonal con su programa LAD e indicadores.",
     eyebrow: "CURSO BOJ · NIVEL 1",
     title: "Programación LAD en TIA Portal",
     subtitle: "Aprende a programar un PLC Siemens S7-1200 desde cero. Practica Ladder en el navegador y sigue los ejemplos en TIA Portal V18 con S7-PLCSIM.",
-    heroSample: "Ver lección de muestra",
+    heroSample: "Ver lecciones de muestra",
     heroPurchase: "Comprar Nivel 1",
     payment: "Pago único",
     companionPdf: "Incluye el curso interactivo y la guía práctica en PDF.",
@@ -42,12 +42,12 @@ export const tiaLevelOne = {
     buyPending: "Enlace de compra pendiente.",
     galleryTitle: "Capturas de TIA Portal V18",
     facts: [["21", "lecciones interactivas"], ["PDF", "guía de apoyo para las lecciones"], ["LAD", "simulación en el navegador"], ["Español", "idioma del curso"]],
-    previewKicker: "MUESTRA GRATUITA",
-    previewTitle: "Enclavamiento de marcha y paro",
-    previewIntro: "Esta es la primera lección del Módulo 2, Memoria y retención, del Nivel 1. Compara el paro prioritario y la marcha prioritaria con el simulador, las tres misiones, el cuestionario y las capturas de TIA Portal V18.",
     openLesson: "Abrir la lección completa",
     openNewTab: "abre en otra pestaña",
-    sampleImageAlt: "Captura de TIA Portal V18 de la lección de enclavamiento con paro prioritario.",
+    samples: [
+      { module: "Módulo 2 · Memoria y retención", title: "Enclavamiento de marcha y paro", summary: "Esta es la primera lección del Módulo 2, Memoria y retención, del Nivel 1. Compara el paro prioritario y la marcha prioritaria con el simulador, las tres misiones, el cuestionario y las capturas de TIA Portal V18.", alt: "Captura de TIA Portal V18 de la lección de enclavamiento con paro prioritario." },
+      { module: "Módulo 3 · Temporizadores", title: "TON: retardo a la conexión", summary: "Poné en marcha el temporizador, observá cuándo se activa su salida y verificá el retardo con tres misiones y dos preguntas.", alt: "Red del temporizador TON en TIA Portal V18." },
+    ],
     openImage: "Ampliar captura",
     captures: [
       { title: "Contacto normalmente abierto", text: "Una entrada de pulsador (%I0.0) gobierna la salida de una lámpara (%Q0.0).", alt: "Red LAD de TIA Portal V18 con el contacto S1 conectado a la bobina H1." },
@@ -75,12 +75,17 @@ export const tiaLevelOne = {
       ["¿El curso me sirve si uso un Siemens S7-1500?", "Sí. La lógica LAD de contactos, bobinas, enclavamientos, temporizadores y contadores también se aplica al S7-1500. Los ejemplos del curso están hechos con un S7-1200. Para recrearlos en un S7-1500, usá STEP 7 Professional, seleccioná tu CPU y ajustá las direcciones de entradas y salidas a tu equipo."],
       ["¿Cómo abro el curso descargado?", "Descomprimí el ZIP del Nivel 1 y abrí el archivo HTML en tu navegador. La guía práctica viene en PDF para consultarla mientras hacés los ejercicios."],
     ],
+    supportTitle: "¿Tenés dudas sobre el Nivel 1?",
+    support: "Si querés saber por dónde empezar o qué necesitás para practicar, escribinos.",
+    supportAction: "Consultar a BOJ",
   },
   en: {
+    heroCaption: "Pedestrian traffic light · Course simulator",
+    heroImageAlt: "Simulator of the pedestrian crossing with its LAD program and indicators.",
     eyebrow: "BOJ COURSE · LEVEL 1",
     title: "LAD programming in TIA Portal",
     subtitle: "Learn to program a Siemens S7-1200 PLC from scratch. Try Ladder logic in your browser and follow the examples in TIA Portal V18 with S7-PLCSIM.",
-    heroSample: "See the sample lesson",
+    heroSample: "See the sample lessons",
     heroPurchase: "Buy Level 1",
     payment: "One-time payment",
     companionPdf: "Includes the interactive course and a practical guide in PDF.",
@@ -96,12 +101,12 @@ export const tiaLevelOne = {
     buyPending: "Purchase link pending.",
     galleryTitle: "TIA Portal V18 screenshots",
     facts: [["21", "interactive lessons"], ["PDF", "companion guide for the lessons"], ["LAD", "browser-based simulation"], ["Spanish", "course language"]],
-    previewKicker: "FREE PREVIEW",
-    previewTitle: "Start/stop seal-in circuit",
-    previewIntro: "This is the first lesson in Module 2, Memory and Retention, of Level 1. Compare stop-priority and start-priority circuits with the simulator, three practice tasks, a quiz and TIA Portal V18 screenshots. The lesson is in Spanish.",
     openLesson: "Open the full lesson in Spanish",
     openNewTab: "opens in a new tab",
-    sampleImageAlt: "TIA Portal V18 screenshot of the stop-priority seal-in circuit lesson.",
+    samples: [
+      { module: "Module 2 · Memory and retention", title: "Start/stop seal-in circuit", summary: "This is the first lesson in Module 2, Memory and Retention, of Level 1. Compare stop-priority and start-priority circuits with the simulator, three practice tasks, a quiz and TIA Portal V18 screenshots. The lesson is in Spanish.", alt: "TIA Portal V18 screenshot of the stop-priority seal-in circuit lesson." },
+      { module: "Module 3 · Timers", title: "TON: on-delay timer", summary: "Start the timer, watch when its output switches on, and check the delay in three missions and two questions. The lesson is in Spanish.", alt: "TON timer network in TIA Portal V18." },
+    ],
     openImage: "Enlarge screenshot",
     captures: [
       { title: "Normally open contact", text: "A pushbutton input (%I0.0) controls a lamp output (%Q0.0).", alt: "TIA Portal V18 LAD network with the S1 contact connected to the H1 coil." },
@@ -129,12 +134,17 @@ export const tiaLevelOne = {
       ["Will this course help if I use a Siemens S7-1500?", "Yes. LAD logic for contacts, coils, seal-in circuits, timers and counters also applies to the S7-1500. The course examples use an S7-1200. To recreate them on an S7-1500, use STEP 7 Professional, select your CPU and adjust the input and output addresses for your hardware."],
       ["How do I open the downloaded course?", "Extract the Level 1 ZIP and open the HTML file in your browser. The practical guide comes as a PDF you can refer to while you work through the exercises."],
     ],
+    supportTitle: "Questions about Level 1?",
+    support: "Contact us if you want to know where to start or what you need to practice.",
+    supportAction: "Ask BOJ",
   },
   pt: {
+    heroCaption: "Semáforo com travessia de pedestres · Simulador do curso",
+    heroImageAlt: "Simulador do semáforo de pedestres com o programa LAD e os indicadores.",
     eyebrow: "CURSO BOJ · NÍVEL 1",
     title: "Programação LAD no TIA Portal",
     subtitle: "Aprenda a programar um CLP Siemens S7-1200 do zero. Pratique Ladder no navegador e siga os exemplos no TIA Portal V18 com S7-PLCSIM.",
-    heroSample: "Ver lição de amostra",
+    heroSample: "Ver as lições de amostra",
     heroPurchase: "Comprar Nível 1",
     payment: "Pagamento único",
     companionPdf: "Inclui o curso interativo e o guia prático em PDF.",
@@ -150,12 +160,12 @@ export const tiaLevelOne = {
     buyPending: "Link de compra pendente.",
     galleryTitle: "Capturas do TIA Portal V18",
     facts: [["21", "lições interativas"], ["PDF", "guia de apoio para as lições"], ["LAD", "simulação no navegador"], ["Espanhol", "idioma do curso"]],
-    previewKicker: "AMOSTRA GRATUITA",
-    previewTitle: "Selo de partida e parada",
-    previewIntro: "Esta é a primeira lição do Módulo 2, Memória e retenção, do Nível 1. Compare a prioridade de parada e de partida com o simulador, três desafios, um questionário e capturas do TIA Portal V18. A lição está em espanhol.",
     openLesson: "Abrir a lição completa em espanhol",
     openNewTab: "abre em uma nova guia",
-    sampleImageAlt: "Captura do TIA Portal V18 da lição de selo com prioridade de parada.",
+    samples: [
+      { module: "Módulo 2 · Memória e retenção", title: "Selo de partida e parada", summary: "Esta é a primeira lição do Módulo 2, Memória e retenção, do Nível 1. Compare a prioridade de parada e de partida com o simulador, três desafios, um questionário e capturas do TIA Portal V18. A lição está em espanhol.", alt: "Captura do TIA Portal V18 da lição de selo com prioridade de parada." },
+      { module: "Módulo 3 · Temporizadores", title: "TON: retardo na energização", summary: "Acione o temporizador, observe quando a saída liga e confira o retardo em três desafios e duas perguntas. A lição está em espanhol.", alt: "Rede com temporizador TON no TIA Portal V18." },
+    ],
     openImage: "Ampliar captura",
     captures: [
       { title: "Contato normalmente aberto", text: "Uma entrada de botão (%I0.0) comanda a saída de uma lâmpada (%Q0.0).", alt: "Rede LAD do TIA Portal V18 com o contato S1 ligado à bobina H1." },
@@ -183,5 +193,8 @@ export const tiaLevelOne = {
       ["O curso serve para quem usa um Siemens S7-1500?", "Sim. A lógica LAD de contatos, bobinas, circuitos de selo, temporizadores e contadores também se aplica ao S7-1500. Os exemplos do curso usam um S7-1200. Para recriá-los no S7-1500, use o STEP 7 Professional, selecione sua CPU e ajuste os endereços de entradas e saídas ao seu equipamento."],
       ["Como abro o curso depois de baixar?", "Descompacte o ZIP do Nível 1 e abra o arquivo HTML no seu navegador. O guia prático vem em PDF para consulta durante os exercícios."],
     ],
+    supportTitle: "Tem dúvidas sobre o Nível 1?",
+    support: "Fale com a gente se quiser saber por onde começar ou o que precisa para praticar.",
+    supportAction: "Consultar a BOJ",
   },
 };
