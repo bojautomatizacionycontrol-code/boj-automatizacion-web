@@ -2,7 +2,8 @@ import { readRuntimeAppSource, readRuntimeStylesSource } from "./helpers/runtime
 import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 import test from "node:test";
-import { getTiaLevelOneCheckoutUrl, tiaLevelOne } from "../src/routes/course-tia-content.js";
+import { tiaLevelOnePrice, tiaLevelTwoPrice } from "../src/content.js";
+import { getTiaCheckoutUrl, tiaLevelOne, tiaPreviewAnchors } from "../src/routes/course-tia-content.js";
 
 const appSource = await readRuntimeAppSource();
 const tiaSource = await readFile(new URL("../src/routes/course-tia.jsx", import.meta.url), "utf8");
@@ -16,14 +17,21 @@ const sourceBetween = (startMarker, endMarker) => {
   return appSource.slice(start, end);
 };
 
-test("TIA Portal tiene una acción de compra configurable sin lista de espera", () => {
+test("cada nivel de TIA Portal tiene precio y checkout independientes", () => {
   const checkout = "https://pay.hotmart.com/P000000000A?off=qa-only";
-  assert.equal(getTiaLevelOneCheckoutUrl(checkout), checkout);
-  assert.equal(getTiaLevelOneCheckoutUrl(undefined), null);
-  assert.equal(getTiaLevelOneCheckoutUrl("not a URL"), null);
-  assert.equal(getTiaLevelOneCheckoutUrl("https://pay.hotmart.com/"), null);
-  assert.equal(getTiaLevelOneCheckoutUrl("https://pay.hotmart.com.example.org/fake"), null);
-  assert.match(tiaSource, /VITE_TIA_LEVEL_ONE_CHECKOUT_URL/);
+  assert.equal(getTiaCheckoutUrl(checkout), checkout);
+  assert.equal(getTiaCheckoutUrl(undefined), null);
+  assert.equal(getTiaCheckoutUrl("not a URL"), null);
+  assert.equal(getTiaCheckoutUrl("https://pay.hotmart.com/"), null);
+  assert.equal(getTiaCheckoutUrl("https://pay.hotmart.com.example.org/fake"), null);
+  assert.equal(tiaLevelOnePrice, "USD 29");
+  assert.equal(tiaLevelTwoPrice, "USD 29");
+  assert.equal(tiaPreviewAnchors.levelTwo, "tia-nivel-2");
+  assert.match(tiaSource, /levelOneCheckoutUrl = getTiaCheckoutUrl\(import\.meta\.env\.VITE_TIA_LEVEL_ONE_CHECKOUT_URL\)/);
+  assert.match(tiaSource, /levelTwoCheckoutUrl = getTiaCheckoutUrl\(import\.meta\.env\.VITE_TIA_LEVEL_TWO_CHECKOUT_URL\)/);
+  assert.match(tiaSource, /<CoursePurchaseControls checkoutUrl=\{levelOneCheckoutUrl\} copy=\{copy\}/);
+  assert.match(tiaSource, /<CoursePurchaseControls checkoutUrl=\{levelTwoCheckoutUrl\} copy=\{copy\}/);
+  assert.match(tiaSource, /id=\{anchors\.levelTwo\}/);
   assert.match(tiaSource, /<a[^>]*tia-purchase-action[^>]*href=\{checkoutUrl\}/);
   assert.match(tiaSource, /<button[^>]*tia-purchase-action[^>]*disabled/);
   assert.doesNotMatch(tiaSource, /CourseWaitlist|sendContactRequest|course-waitlist/);

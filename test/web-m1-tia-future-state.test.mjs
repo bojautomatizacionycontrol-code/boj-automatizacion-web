@@ -27,24 +27,25 @@ test("la navegación ordena Diagnóstico, SolidWorks y TIA y conserva los rótul
     "/pt/cursos/solidworks",
     "/pt/cursos/tia-portal",
   ]);
-  assert.equal(spanishCourses[2].label, "TIA Portal — Nivel 1");
-  assert.equal(englishCourses[2].label, "TIA Portal — Level 1");
-  assert.equal(portugueseCourses[2].label, "TIA Portal — Nível 1");
+  assert.equal(spanishCourses[2].label, "TIA Portal — Niveles 1 y 2");
+  assert.equal(englishCourses[2].label, "TIA Portal — Levels 1 and 2");
+  assert.equal(portugueseCourses[2].label, "TIA Portal — Níveis 1 e 2");
 });
 
-test("la metadata identifica el PDF de apoyo y la lección gratuita de enclavamiento", () => {
+test("la metadata identifica ambos niveles y conserva la muestra gratuita de enclavamiento", () => {
   const expectations = [
-    { title: /Nivel 1/, content: /21 lecciones interactivas de LAD en español/, sample: /Lección gratis del módulo 2 sobre enclavamiento marcha-paro/ },
-    { title: /Level 1/, content: /21 interactive LAD lessons in Spanish/, sample: /Free module 2 lesson on start\/stop seal-in circuits/ },
-    { title: /Nível 1/, content: /21 lições interativas de LAD em espanhol/, sample: /Lição grátis do módulo 2 sobre selo de partida e parada/ },
+    { title: /Niveles 1 y 2/, basics: /Nivel 1.*21 lecciones/, sample: /muestra gratis de enclavamiento marcha-paro/, next: /Nivel 2.*señales analógicas.*secuencias/ },
+    { title: /Levels 1 and 2/, basics: /Level 1.*21 lessons/, sample: /free seal-in circuit lesson/, next: /Level 2.*analog signals.*sequences/ },
+    { title: /Níveis 1 e 2/, basics: /Nível 1.*21 lições/, sample: /amostra grátis de selo de partida e parada/, next: /Nível 2.*sinais analógicos.*sequências/ },
   ];
   for (const [index, route] of tiaRoutes.entries()) {
     const metadata = getRouteMetadata(route);
-    const { title, content, sample } = expectations[index];
+    const { title, basics, sample, next } = expectations[index];
     assert.match(metadata.title, title);
-    assert.match(metadata.description, content);
+    assert.match(metadata.description, basics);
     assert.match(metadata.description, sample);
-    assert.match(metadata.description, /Incluye PDF|Includes a PDF|Inclui PDF/);
+    assert.match(metadata.description, next);
+    assert.match(metadata.description, /PDF/);
     assert.match(metadata.description, /LAD.*TIA Portal V18.*S7-1200.*PLCSIM/);
     assert.doesNotMatch(metadata.description, /S7-1500|S7-1200\/1500|HMI|IHM|inscripci[oó]n|inscriç|enrollment|próximamente|coming soon|em breve/i);
     assert.equal(metadata.ogType, "website");

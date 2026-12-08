@@ -28,7 +28,7 @@ export const englishNavItems = [
     children: [
       { label: "S7-300/400 diagnostics", path: "/en/courses/s7-300-400" },
       { label: "SolidWorks beginner", path: "/en/courses/solidworks" },
-      { label: "TIA Portal — Level 1", path: "/en/courses/tia-portal" },
+      { label: "TIA Portal — Levels 1 and 2", path: "/en/courses/tia-portal" },
     ],
   },
   { label: "S7-PLC App", path: "/en/app" },
@@ -52,7 +52,7 @@ export const portugueseNavItems = [
     children: [
       { label: "Diagnóstico S7-300/400", path: "/pt/cursos/s7-300-400" },
       { label: "SolidWorks iniciante", path: "/pt/cursos/solidworks" },
-      { label: "TIA Portal — Nível 1", path: "/pt/cursos/tia-portal" },
+      { label: "TIA Portal — Níveis 1 e 2", path: "/pt/cursos/tia-portal" },
     ],
   },
   { label: "App S7-PLC", path: "/pt/app" },

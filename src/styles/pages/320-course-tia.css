@@ -1,4 +1,4 @@
-/* Public preview for BOJ TIA Portal Level 1. */
+/* BOJ TIA Portal programs and public preview. */
 .tia-level-one {
   --tia-ink: #071f32;
   --tia-muted: #38546a;
@@ -40,7 +40,21 @@
   cursor: default;
   box-shadow: none;
 }
-.tia-purchase .tia-purchase-pending { font-size: .85rem; }
+.tia-purchase-pending { font-size: .85rem; }
+
+.tia-purchase-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+}
+
+.tia-purchase-navigation > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
 
 .tia-facts {
   display: grid;
@@ -207,22 +221,46 @@
   padding-top: 26px;
 }
 
-.tia-scope h2,
-.tia-next h2 { font-size: clamp(1.25rem, 2.25vw, 1.65rem); line-height: 1.2; }
-.tia-scope p,
-.tia-next p { margin-top: 7px; color: var(--tia-muted); }
+.tia-scope h2 { font-size: clamp(1.25rem, 2.25vw, 1.65rem); line-height: 1.2; }
+.tia-scope p { margin-top: 7px; color: var(--tia-muted); }
 
 .tia-next {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 18px;
-  padding: clamp(18px, 3vw, 34px);
+  padding: clamp(18px, 3vw, 36px);
   border-radius: 14px;
   border: 1px solid var(--tia-line);
   background: #edf7fc;
 }
-.tia-next > svg { align-self: start; color: var(--tia-accent); margin-top: 4px; }
+
+.tia-next-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+  gap: clamp(18px, 4vw, 40px);
+  align-items: start;
+}
+
+.tia-next-layout h3 { font-size: 1.18rem; line-height: 1.25; }
+
+.tia-next-modules {
+  display: grid;
+  gap: 5px;
+  margin: 10px 0 0;
+  padding-inline-start: 23px;
+  color: var(--tia-muted);
+}
+
+.tia-next-offer {
+  display: grid;
+  gap: 8px;
+  padding: clamp(16px, 2.1vw, 24px);
+  border: 1px solid var(--tia-line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.tia-next-offer h3 { font-size: clamp(1.35rem, 2.3vw, 1.8rem); }
+.tia-next-offer h3 span { font-size: .7em; font-weight: 650; }
+.tia-next-offer p { color: var(--tia-muted); }
+.tia-next-offer .tia-purchase-controls { margin-top: 6px; gap: 6px; }
 
 @media (max-width: 860px) {
   .tia-captures,
@@ -239,7 +277,7 @@
   .tia-blocks,
   .tia-scope { grid-template-columns: minmax(0, 1fr); }
 
-  .tia-next { grid-template-columns: minmax(0, 1fr); }
+  .tia-next-layout { grid-template-columns: minmax(0, 1fr); }
 }
 
 .tia-purchase-guide,
