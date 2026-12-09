@@ -830,6 +830,8 @@
 
 /* The source cover is portrait; show the publication rather than stretching it into a landscape photo. */
 .course-available-card--solidworks .course-available-visual {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
   align-content: center;
   justify-items: center;
   gap: 16px;
@@ -1026,7 +1028,6 @@
   .course-available-card--solidworks .course-available-visual img {
     height: 280px;
   }
-
 }
 
 @media (prefers-reduced-motion: no-preference) {
