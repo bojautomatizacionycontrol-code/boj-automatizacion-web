@@ -1024,9 +1024,16 @@
   .solidworks-module > ul {
     margin: 0 15px 17px;
   }
+}
+
+@media (max-width: 640px) {
+  .course-available-card--solidworks .course-available-visual {
+    min-height: 0;
+    padding: 0 24px 18px;
+  }
 
   .course-available-card--solidworks .course-available-visual img {
-    height: 280px;
+    height: 164px;
   }
 }
 
