@@ -152,6 +152,12 @@
   border-bottom: 1px solid rgba(230, 240, 248, 0.14);
 }
 
+@media (min-width: 901px) {
+  .course-available-card--solidworks .course-quick-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .course-quick-facts > div {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -274,24 +280,6 @@
     linear-gradient(180deg, rgba(2, 11, 20, 0.02) 0%, rgba(2, 11, 20, 0.14) 52%, rgba(2, 11, 20, 0.58) 100%);
 }
 
-.course-available-visual strong {
-  position: relative;
-  z-index: 2;
-  max-width: 255px;
-  margin: 0 0 42px;
-  padding: 12px 14px;
-  border: 1px solid rgba(230, 240, 248, 0.12);
-  border-radius: 10px;
-  background: linear-gradient(135deg, rgba(2, 11, 20, 0.56), rgba(2, 11, 20, 0.22));
-  color: #ffffff;
-  font-size: clamp(1.28rem, 1.65vw, 1.72rem);
-  line-height: 1.08;
-  font-weight: 850;
-  text-align: right;
-  text-shadow: 0 2px 16px rgba(2, 11, 20, 0.62);
-  backdrop-filter: blur(3px);
-}
-
 .course-available-visual .mock-btn {
   position: relative;
   z-index: 2;
@@ -361,9 +349,6 @@
     min-height: 240px;
   }
 
-  .course-available-visual strong {
-    margin-bottom: 42px;
-  }
 }
 
 @media (max-width: 900px) {
@@ -406,12 +391,6 @@
     min-height: 220px;
     justify-items: stretch;
     padding: 22px;
-  }
-
-  .course-available-visual strong {
-    max-width: 100%;
-    margin-bottom: 38px;
-    text-align: left;
   }
 
   .course-available-visual .mock-btn {

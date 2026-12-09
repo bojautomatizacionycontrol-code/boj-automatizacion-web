@@ -45,10 +45,8 @@ function CourseHeroPreview() {
     <aside className="course-hero-preview" aria-label="Vista previa de la oferta del curso">
       <div className="course-hero-preview-media">
         <img src={manualPreviewImages[0]} alt="Portada del manual de diagnóstico S7-300/400" width="1100" height="1556" decoding="async" />
-        <span>Manual técnico profesional</span>
       </div>
       <div className="course-hero-preview-copy">
-        <span>CURSO + APP PRO</span>
         <strong>{offer.course.price}</strong>
         <small>Pago único · Acceso permanente al curso</small>
         <ul>
@@ -69,7 +67,6 @@ function S7MethodStrip() {
     <section className="s7-sales-section s7-method" data-surface="light">
       <div className="s7-sales-container">
         <div className="s7-sales-section-heading">
-          <p className="s7-sales-kicker">El Método BOJ</p>
           <h2>Del síntoma a la causa probable, con evidencia. No con prueba y error.</h2>
           <p className="s7-method-lead">
             La misma secuencia que aplico en planta hace más de 15 años, ordenada para que la uses cuando la
@@ -395,7 +392,6 @@ function S7SalesLanding({ course, eyebrow }) {
       <section className="s7-sales-section s7-sales-includes" id="curso-s7-incluye" data-surface="light">
         <div className="s7-sales-container">
           <div className="s7-sales-section-heading">
-            <p className="s7-sales-kicker">Qué incluye</p>
             <h2>Aprende el método con el curso en PDF y aplícalo con la app frente al tablero.</h2>
           </div>
 
@@ -497,7 +493,6 @@ function S7SalesLanding({ course, eyebrow }) {
       <section className="s7-sales-section s7-sales-program" id="curso-s7-programa" data-surface="light">
         <div className="s7-sales-container">
           <div className="s7-sales-section-heading">
-            <p className="s7-sales-kicker">Programa del curso</p>
             <h2>El temario sigue la lógica real de un diagnóstico en planta.</h2>
           </div>
           <ol className="s7-sales-program-grid">
@@ -514,7 +509,6 @@ function S7SalesLanding({ course, eyebrow }) {
       <section className="s7-sales-section s7-sales-dark s7-sales-audience" data-surface="dark">
         <div className="s7-sales-container">
           <div className="s7-sales-section-heading s7-sales-section-heading-compact">
-            <p className="s7-sales-kicker">Para quién es</p>
             <h2>Pensado para quienes tienen que resolver fallas reales con presión de producción, poco tiempo y síntomas incompletos.</h2>
           </div>
           <div className="s7-sales-audience-grid">
@@ -541,7 +535,6 @@ function S7SalesLanding({ course, eyebrow }) {
             decoding="async"
           />
           <div className="s7-sales-instructor-copy">
-            <p className="s7-sales-kicker">Quién te enseña</p>
             <h2>Walter Adrián Boj</h2>
             <p>
               Especialista en automatización industrial y diagnóstico de PLC Siemens, con más de 15 años en planta:
@@ -558,7 +551,6 @@ function S7SalesLanding({ course, eyebrow }) {
       <section className="s7-sales-section s7-sales-offer" id="curso-s7-compra" data-surface="dark">
         <div className="s7-sales-container">
           <div className="s7-sales-offer-heading">
-            <p className="s7-sales-kicker">Accede al curso + BOJ S7-PLC PRO</p>
             <h2>Una oferta técnica para ordenar el diagnóstico antes de intervenir.</h2>
             <p>Aprende a ordenar síntomas, lecturas y verificaciones antes de cambiar hardware, reiniciar equipos o intervenir sin evidencia suficiente.</p>
           </div>
@@ -566,10 +558,7 @@ function S7SalesLanding({ course, eyebrow }) {
           <div className="s7-sales-offer-panel">
             <div className="s7-sales-offer-summary">
               <div className="s7-sales-offer-product">
-                <span className="s7-sales-launch">
-                  <CheckCircle2 size={15} aria-hidden="true" /> Pago único · curso con acceso permanente
-                </span>
-                <p className="s7-sales-kicker">Curso + licencia</p>
+
                 <h2>Curso Diagnóstico S7-300/400 + APP PRO</h2>
                 <span className="s7-sales-offer-tagline">Curso en PDF permanente + App PRO por 1 mes para 1 dispositivo</span>
               </div>
@@ -597,7 +586,6 @@ function S7SalesLanding({ course, eyebrow }) {
 
             <div className="s7-sales-offer-content">
               <div className="s7-sales-offer-content-heading">
-                <p className="s7-sales-kicker">Contenido de la oferta</p>
                 <h3>Todo lo que recibes</h3>
               </div>
 
@@ -640,7 +628,6 @@ function S7SalesLanding({ course, eyebrow }) {
             {purchaseTarget.isFlowValidated ? (
               <div className="s7-sales-offer-process">
                 <div className="s7-sales-offer-process-heading">
-                  <p className="s7-sales-kicker">Compra y acceso</p>
                   <h3>Cómo funciona</h3>
                 </div>
                 <ol className="s7-sales-howto">
@@ -704,7 +691,6 @@ function S7SalesLanding({ course, eyebrow }) {
       <section className="s7-sales-section s7-sales-dark s7-sales-problem" data-surface="dark">
         <div className="s7-sales-container s7-sales-problem-grid">
           <div className="s7-sales-section-copy">
-            <p className="s7-sales-kicker">Qué problema resuelve</p>
             <h2>No es un curso de programación. Es para diagnosticar fallas reales en condiciones de planta.</h2>
             <p>Aprende a pensar como un técnico experto cuando la máquina está detenida y la presión operativa es alta.</p>
           </div>
@@ -723,7 +709,6 @@ function S7SalesLanding({ course, eyebrow }) {
       <section className="s7-sales-section s7-sales-mistakes s7-sales-mistakes-light" data-surface="light">
         <div className="s7-sales-container s7-sales-problem-grid">
           <div className="s7-sales-section-copy">
-            <p className="s7-sales-kicker">Errores que este curso ayuda a evitar</p>
             <h2>Diagnosticar con método evita decisiones costosas.</h2>
           </div>
           <div className="s7-sales-problem-cards s7-sales-mistakes-cards">
@@ -742,8 +727,7 @@ function S7SalesLanding({ course, eyebrow }) {
       <section className="s7-sales-section s7-sales-faq" data-surface="light">
         <div className="s7-sales-container">
           <div className="s7-sales-section-heading">
-            <p className="s7-sales-kicker">Preguntas frecuentes</p>
-            <h2>Antes de comprar el curso</h2>
+            <h2>Preguntas frecuentes</h2>
           </div>
           <div className="s7-sales-faq-grid">
             {courseFaqColumns.map((column, columnIndex) => (
@@ -792,7 +776,6 @@ function S7SalesLanding({ course, eyebrow }) {
                   Probar APP durante 14 días
                 </a>
               </div>
-              <p className="s7-sales-final-note"><span>Acceso digital · Curso + APP PRO</span></p>
             </div>
           </div>
         </div>
@@ -816,12 +799,9 @@ const localizedS7SalesCopy = {
     note: "One-time payment · Permanent course access · 1 month of BOJ S7-PLC PRO · 1 device",
     heroPreviewAria: "Course offer preview",
     manualAlt: "Cover of the S7-300/400 diagnostics manual",
-    manualLabel: "Professional technical manual",
-    bundleLabel: "COURSE + PRO APP",
     paymentMeta: "One-time payment · Permanent course access",
     heroBullets: ["Applied diagnostics method", "1 month of BOJ S7-PLC PRO"],
     learningKicker: "What you will learn",
-    includesKicker: "What is included",
     includesTitle: "Applied training plus a professional tool for clearer Siemens S7-300/400 diagnostics.",
     courseCardTitle: "Applied S7-300/400 course",
     manualPreview: "Preview the first 8 pages of the manual",
@@ -832,20 +812,15 @@ const localizedS7SalesCopy = {
     appFeaturesTitle: "With the PRO App you can:",
     appFeatures: ["Diagnose by symptoms, LEDs, network, modules and signals", "Review prioritized technical hypotheses", "Follow step-by-step checks", "Use it offline for up to 2 days", "Access it from a browser or install it as an app"],
     confidence: "Connect to the PLC with confidence and diagnose with professional judgment.",
-    programKicker: "Course program",
     programTitle: "The syllabus follows the real logic of an industrial diagnosis.",
-    audienceKicker: "Who it is for",
     audienceTitle: "For people who solve real faults under production pressure, with limited time and incomplete symptoms.",
     audienceNote: "It does not replace field experience: it organizes and reinforces it.",
     audienceExtra: ["Industrial electricians", "Technical training centers"],
-    instructorKicker: "Your instructor",
     instructorText: "Walter Adrián Boj is an industrial automation and Siemens PLC diagnostics specialist with more than 15 years of plant experience in maintenance, programming, industrial networks, migrations and real S7-300/400 faults.",
     profile: "View professional profile",
-    offerKicker: "Access the course + BOJ S7-PLC PRO",
     offerTitle: "A technical offer for organizing the diagnosis before intervening.",
     offerText: "A stopped machine can cost more than this training. The objective is to investigate before changing hardware, restarting equipment or intervening without evidence.",
     oneTime: "One-time payment",
-    permanent: "Permanent course access",
     offerProduct: "S7-300/400 Diagnostics Course + PRO APP",
     offerTagline: "Includes 1 month of BOJ S7-PLC PRO",
     offerAccess: "Permanent course access + PRO tool for 1 month.",
@@ -856,7 +831,6 @@ const localizedS7SalesCopy = {
     plansLead: "Will you use the app regularly or with a team?",
     plansLink: "View PRO plans",
     plansHref: "/en/app",
-    methodKicker: "The BOJ Method",
     methodTitle: "From the symptom to a probable cause, with evidence instead of trial and error.",
     methodText: "A repeatable sequence created from real plant work for situations where the machine is stopped and time is limited.",
     methodSteps: [
@@ -865,16 +839,12 @@ const localizedS7SalesCopy = {
       ["Brain", "Prioritize", "Build a defensible technical hypothesis."],
       ["ShieldCheck", "Verify", "Check the evidence before intervening."],
     ],
-    problemKicker: "What problem it solves",
     problemTitle: "This is not a generic programming course. It is designed for real plant diagnostics.",
     problemText: "Develop a clearer technical response when production pressure is high.",
-    mistakesKicker: "Mistakes this course helps prevent",
     mistakesTitle: "A structured diagnosis avoids costly decisions.",
     mistakes: ["Losing time through trial and error", "Changing modules without a clear hypothesis", "Misreading LEDs and CPU states", "Missing PROFIBUS network faults", "Failing to record symptoms and evidence", "Making the problem worse through an unplanned intervention"],
-    faqKicker: "Frequently asked questions",
-    faqTitle: "Before purchasing the course",
+    faqTitle: "Frequently asked questions",
     finalText: "If you work with Siemens S7-300/400 PLCs and need clearer diagnostic judgment, this course gives you a method, structure and technical support for better interventions.",
-    digitalNote: "Digital access · Course + PRO App",
   },
   pt: {
     pageClass: "portuguese-page",
@@ -890,12 +860,9 @@ const localizedS7SalesCopy = {
     note: "Pagamento único · Acesso permanente · 1 mês de BOJ S7-PLC PRO · 1 dispositivo",
     heroPreviewAria: "Resumo da oferta do curso",
     manualAlt: "Capa do manual de diagnóstico S7-300/400",
-    manualLabel: "Manual técnico profissional",
-    bundleLabel: "CURSO + APP PRO",
     paymentMeta: "Pagamento único · Acesso permanente ao curso",
     heroBullets: ["Método de diagnóstico aplicado", "1 mês de BOJ S7-PLC PRO"],
     learningKicker: "O que você vai aprender",
-    includesKicker: "O que está incluído",
     includesTitle: "Formação aplicada e uma ferramenta profissional para diagnosticar Siemens S7-300/400 com mais critério.",
     courseCardTitle: "Curso aplicado S7-300/400",
     manualPreview: "Consulte as primeiras 8 páginas do manual",
@@ -906,20 +873,15 @@ const localizedS7SalesCopy = {
     appFeaturesTitle: "Com o App PRO você pode:",
     appFeatures: ["Diagnosticar por sintomas, LEDs, rede, módulos e sinais", "Revisar hipóteses técnicas priorizadas", "Seguir verificações passo a passo", "Usar offline por até 2 dias", "Acessar pelo navegador ou instalar como app"],
     confidence: "Conecte-se ao PLC com confiança e diagnostique com critério profissional.",
-    programKicker: "Programa do curso",
     programTitle: "O conteúdo segue a lógica real de um diagnóstico em planta.",
-    audienceKicker: "Para quem é",
     audienceTitle: "Para quem resolve falhas reais sob pressão de produção, com pouco tempo e sintomas incompletos.",
     audienceNote: "Não substitui a experiência em campo: organiza e reforça essa experiência.",
     audienceExtra: ["Eletricistas industriais", "Centros de formação técnica"],
-    instructorKicker: "Quem ensina",
     instructorText: "Walter Adrián Boj é especialista em automação industrial e diagnóstico de PLC Siemens, com mais de 15 anos de experiência em planta, manutenção, programação, redes industriais, migrações e falhas reais em S7-300/400.",
     profile: "Ver perfil profissional",
-    offerKicker: "Acesse o curso + BOJ S7-PLC PRO",
     offerTitle: "Uma oferta técnica para organizar o diagnóstico antes de intervir.",
     offerText: "Uma máquina parada pode custar mais do que esta formação. O objetivo é investigar antes de trocar hardware, reiniciar equipamentos ou intervir sem evidências.",
     oneTime: "Pagamento único",
-    permanent: "Acesso permanente ao curso",
     offerProduct: "Curso Diagnóstico S7-300/400 + APP PRO",
     offerTagline: "Inclui 1 mês de BOJ S7-PLC PRO",
     offerAccess: "Acesso permanente ao curso + ferramenta PRO por 1 mês.",
@@ -930,7 +892,6 @@ const localizedS7SalesCopy = {
     plansLead: "Vai usar o app com frequência ou em equipe?",
     plansLink: "Ver planos PRO",
     plansHref: "/pt/app",
-    methodKicker: "O Método BOJ",
     methodTitle: "Do sintoma à causa provável, com evidências em vez de tentativa e erro.",
     methodText: "Uma sequência repetível criada em trabalhos reais de planta para situações em que a máquina está parada e o tempo é limitado.",
     methodSteps: [
@@ -939,16 +900,12 @@ const localizedS7SalesCopy = {
       ["Brain", "Priorizar", "Construa uma hipótese técnica defensável."],
       ["ShieldCheck", "Verificar", "Confirme as evidências antes de intervir."],
     ],
-    problemKicker: "Que problema resolve",
     problemTitle: "Não é um curso genérico de programação. Foi desenvolvido para diagnósticos reais de planta.",
     problemText: "Construa uma resposta técnica mais clara quando a pressão de produção for alta.",
-    mistakesKicker: "Erros que este curso ajuda a evitar",
     mistakesTitle: "Um diagnóstico estruturado evita decisões caras.",
     mistakes: ["Perder tempo por tentativa e erro", "Trocar módulos sem uma hipótese clara", "Interpretar incorretamente LEDs e estados da CPU", "Não detectar falhas na rede PROFIBUS", "Não registrar sintomas e evidências", "Agravar o problema com uma intervenção sem planejamento"],
-    faqKicker: "Perguntas frequentes",
-    faqTitle: "Antes de comprar o curso",
+    faqTitle: "Perguntas frequentes",
     finalText: "Se você trabalha com PLC Siemens S7-300/400 e precisa de mais critério no diagnóstico, este curso oferece método, estrutura e apoio técnico para intervir melhor.",
-    digitalNote: "Acesso digital · Curso + App PRO",
   },
 };
 
@@ -957,7 +914,6 @@ function LocalizedS7MethodStrip({ copy, language }) {
     <section className={`s7-sales-section s7-method localized-s7-method-${language}`} data-surface="light">
       <div className="s7-sales-container">
         <div className="s7-sales-section-heading">
-          <p className="s7-sales-kicker">{copy.methodKicker}</p>
           <h2>{copy.methodTitle}</h2>
           <p className="s7-method-lead">{copy.methodText}</p>
         </div>
@@ -1008,8 +964,8 @@ function LocalizedS7SalesLanding({ language, courseCopy }) {
         note={copy.note}
         aside={(
           <aside className="course-hero-preview" aria-label={copy.heroPreviewAria}>
-            <div className="course-hero-preview-media"><img src={manualPreviewImages[0]} alt={copy.manualAlt} width="1100" height="1556" decoding="async" /><span>{copy.manualLabel}</span></div>
-            <div className="course-hero-preview-copy"><span>{copy.bundleLabel}</span><strong>{offer.course.price}</strong><small>{copy.paymentMeta}</small><ul>{copy.heroBullets.map((item) => <li key={item}><CheckCircle2 size={15} />{item}</li>)}</ul></div>
+            <div className="course-hero-preview-media"><img src={manualPreviewImages[0]} alt={copy.manualAlt} width="1100" height="1556" decoding="async" /></div>
+            <div className="course-hero-preview-copy"><strong>{offer.course.price}</strong><small>{copy.paymentMeta}</small><ul>{copy.heroBullets.map((item) => <li key={item}><CheckCircle2 size={15} />{item}</li>)}</ul></div>
           </aside>
         )}
       />
@@ -1027,7 +983,7 @@ function LocalizedS7SalesLanding({ language, courseCopy }) {
 
       <section className={`s7-sales-section s7-sales-includes localized-s7-${language}`} id={copy.includesId} data-surface="light">
         <div className="s7-sales-container">
-          <div className="s7-sales-section-heading"><p className="s7-sales-kicker">{copy.includesKicker}</p><h2>{copy.includesTitle}</h2></div>
+          <div className="s7-sales-section-heading"><h2>{copy.includesTitle}</h2></div>
           <div className="s7-sales-include-grid">
             <article className="s7-sales-include-card s7-sales-include-course">
               <span className="s7-sales-include-number">1</span><h3>{copy.courseCardTitle}</h3>
@@ -1051,23 +1007,23 @@ function LocalizedS7SalesLanding({ language, courseCopy }) {
       <div className="s7-sales-confidence" data-surface="dark"><div className="s7-sales-container"><ShieldCheck size={26} /><p>{copy.confidence}</p></div></div>
 
       <section className={`s7-sales-section s7-sales-program localized-s7-${language}`} id={copy.programId} data-surface="light">
-        <div className="s7-sales-container"><div className="s7-sales-section-heading"><p className="s7-sales-kicker">{copy.programKicker}</p><h2>{copy.programTitle}</h2></div><ol className="s7-sales-program-grid">{courseCopy.modules.map((module, index) => <li className="s7-sales-program-item" key={module}><span className="s7-sales-program-num">{String(index + 1).padStart(2, "0")}</span><span>{module}</span></li>)}</ol></div>
+        <div className="s7-sales-container"><div className="s7-sales-section-heading"><h2>{copy.programTitle}</h2></div><ol className="s7-sales-program-grid">{courseCopy.modules.map((module, index) => <li className="s7-sales-program-item" key={module}><span className="s7-sales-program-num">{String(index + 1).padStart(2, "0")}</span><span>{module}</span></li>)}</ol></div>
       </section>
 
       <section className={`s7-sales-section s7-sales-dark s7-sales-audience localized-s7-${language}`} data-surface="dark">
-        <div className="s7-sales-container"><div className="s7-sales-section-heading s7-sales-section-heading-compact"><p className="s7-sales-kicker">{copy.audienceKicker}</p><h2>{copy.audienceTitle}</h2></div><div className="s7-sales-audience-grid">{audience.map((item, index) => <article className="s7-sales-audience-card" key={item}><Icon name={audienceIcons[index]} size={42} /><h3>{item}</h3></article>)}</div><p className="s7-sales-audience-note">{copy.audienceNote}</p></div>
+        <div className="s7-sales-container"><div className="s7-sales-section-heading s7-sales-section-heading-compact"><h2>{copy.audienceTitle}</h2></div><div className="s7-sales-audience-grid">{audience.map((item, index) => <article className="s7-sales-audience-card" key={item}><Icon name={audienceIcons[index]} size={42} /><h3>{item}</h3></article>)}</div><p className="s7-sales-audience-note">{copy.audienceNote}</p></div>
       </section>
 
       <section className={`s7-sales-section s7-sales-instructor localized-s7-${language}`} data-surface="light">
-        <div className="s7-sales-container s7-sales-instructor-grid"><img className="s7-sales-instructor-avatar" src={walterBojAvatar} alt="Walter Adrián Boj" width="1086" height="1448" loading="lazy" decoding="async" /><div className="s7-sales-instructor-copy"><p className="s7-sales-kicker">{copy.instructorKicker}</p><h2>Walter Adrián Boj</h2><p>{copy.instructorText}</p><a className="s7-sales-btn s7-sales-btn-secondary" href={contact.linkedin} target="_blank" rel="noreferrer">{copy.profile}</a></div></div>
+        <div className="s7-sales-container s7-sales-instructor-grid"><img className="s7-sales-instructor-avatar" src={walterBojAvatar} alt="Walter Adrián Boj" width="1086" height="1448" loading="lazy" decoding="async" /><div className="s7-sales-instructor-copy"><h2>Walter Adrián Boj</h2><p>{copy.instructorText}</p><a className="s7-sales-btn s7-sales-btn-secondary" href={contact.linkedin} target="_blank" rel="noreferrer">{copy.profile}</a></div></div>
       </section>
 
       <section className={`s7-sales-section s7-sales-offer localized-s7-${language}`} id={copy.purchaseId} data-surface="dark">
         <div className="s7-sales-container">
-          <div className="s7-sales-offer-heading"><p className="s7-sales-kicker">{copy.offerKicker}</p><h2>{copy.offerTitle}</h2><p>{copy.offerText}</p></div>
+          <div className="s7-sales-offer-heading"><h2>{copy.offerTitle}</h2><p>{copy.offerText}</p></div>
           <div className="s7-sales-offer-panel">
-            <div className="s7-sales-offer-summary"><div className="s7-sales-offer-product"><span className="s7-sales-launch"><CheckCircle2 size={15} aria-hidden="true" /> {copy.oneTime} · {copy.permanent}</span><p className="s7-sales-kicker">{copy.bundleLabel}</p><h2>{copy.offerProduct}</h2><span className="s7-sales-offer-tagline">{copy.offerTagline}</span></div><div className="s7-sales-offer-price"><span className="s7-sales-offer-regular">{copy.oneTime}</span><strong>{offer.course.price}</strong><p>{copy.offerAccess}</p></div></div>
-            <div className="s7-sales-offer-content"><div className="s7-sales-offer-content-heading"><p className="s7-sales-kicker">{copy.includesKicker}</p><h3>{copy.offerContent}</h3></div><div className="s7-sales-offer-groups"><div className="s7-sales-offer-group"><div className="s7-sales-offer-group-heading"><GraduationCap size={22} /><h4>{copy.courseCardTitle}</h4></div><ul className="s7-sales-offer-list">{courseCopy.includes.map((item) => <li key={item}><CheckCircle2 size={18} aria-hidden="true" /><span>{item}</span></li>)}</ul></div><div className="s7-sales-offer-group s7-sales-offer-group-app"><div className="s7-sales-offer-group-heading"><Smartphone size={22} /><h4>{copy.appIncluded}</h4></div><ul className="s7-sales-offer-list">{copy.appFeatures.slice(0, 3).map((item) => <li key={item}><CheckCircle2 size={18} aria-hidden="true" /><span>{item}</span></li>)}</ul></div></div></div>
+            <div className="s7-sales-offer-summary"><div className="s7-sales-offer-product"><h2>{copy.offerProduct}</h2><span className="s7-sales-offer-tagline">{copy.offerTagline}</span></div><div className="s7-sales-offer-price"><span className="s7-sales-offer-regular">{copy.oneTime}</span><strong>{offer.course.price}</strong><p>{copy.offerAccess}</p></div></div>
+            <div className="s7-sales-offer-content"><div className="s7-sales-offer-content-heading"><h3>{copy.offerContent}</h3></div><div className="s7-sales-offer-groups"><div className="s7-sales-offer-group"><div className="s7-sales-offer-group-heading"><GraduationCap size={22} /><h4>{copy.courseCardTitle}</h4></div><ul className="s7-sales-offer-list">{courseCopy.includes.map((item) => <li key={item}><CheckCircle2 size={18} aria-hidden="true" /><span>{item}</span></li>)}</ul></div><div className="s7-sales-offer-group s7-sales-offer-group-app"><div className="s7-sales-offer-group-heading"><Smartphone size={22} /><h4>{copy.appIncluded}</h4></div><ul className="s7-sales-offer-list">{copy.appFeatures.slice(0, 3).map((item) => <li key={item}><CheckCircle2 size={18} aria-hidden="true" /><span>{item}</span></li>)}</ul></div></div></div>
             <div className="s7-sales-offer-decision"><div className="s7-sales-offer-actions"><a className="s7-sales-btn s7-sales-btn-primary" href={checkoutUrl} target="_blank" rel="noreferrer" onClick={checkoutAction(`${language}_course_offer`)}>{copy.buy}</a><a className="s7-sales-btn s7-sales-btn-secondary" href={appProductUrl} target="_blank" rel="noreferrer" onClick={() => track("app_trial_click", { source: "course_offer", language })}>{copy.trial}</a></div><div className="s7-sales-offer-decision-copy"><p className="s7-sales-offer-guarantee"><ShieldCheck size={18} aria-hidden="true" />{copy.note}</p><p className="s7-sales-offer-crosslink">{copy.plansLead} <a href={copy.plansHref}>{copy.plansLink}</a>.</p><p className="s7-sales-offer-note">{copy.offerNote}</p></div></div>
           </div>
         </div>
@@ -1076,21 +1032,21 @@ function LocalizedS7SalesLanding({ language, courseCopy }) {
       <LocalizedS7MethodStrip copy={copy} language={language} />
 
       <section className={`s7-sales-section s7-sales-dark s7-sales-problem localized-s7-${language}`} data-surface="dark">
-        <div className="s7-sales-container s7-sales-problem-grid"><div className="s7-sales-section-copy"><p className="s7-sales-kicker">{copy.problemKicker}</p><h2>{copy.problemTitle}</h2><p>{copy.problemText}</p></div><div className="s7-sales-problem-cards">{problemCards.map((item) => <article className="s7-sales-light-card" key={item.title}><Icon name={item.icon} size={46} /><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></div>
+        <div className="s7-sales-container s7-sales-problem-grid"><div className="s7-sales-section-copy"><h2>{copy.problemTitle}</h2><p>{copy.problemText}</p></div><div className="s7-sales-problem-cards">{problemCards.map((item) => <article className="s7-sales-light-card" key={item.title}><Icon name={item.icon} size={46} /><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></div>
       </section>
 
       <section className={`s7-sales-section s7-sales-mistakes s7-sales-mistakes-light localized-s7-${language}`} data-surface="light">
-        <div className="s7-sales-container s7-sales-problem-grid"><div className="s7-sales-section-copy"><p className="s7-sales-kicker">{copy.mistakesKicker}</p><h2>{copy.mistakesTitle}</h2></div><div className="s7-sales-problem-cards s7-sales-mistakes-cards">{copy.mistakes.map((item) => <article className="s7-sales-light-card" key={item}><TriangleAlert size={46} aria-hidden="true" /><h3>{item}</h3></article>)}</div></div>
+        <div className="s7-sales-container s7-sales-problem-grid"><div className="s7-sales-section-copy"><h2>{copy.mistakesTitle}</h2></div><div className="s7-sales-problem-cards s7-sales-mistakes-cards">{copy.mistakes.map((item) => <article className="s7-sales-light-card" key={item}><TriangleAlert size={46} aria-hidden="true" /><h3>{item}</h3></article>)}</div></div>
       </section>
 
       <S7Testimonials background="dark" language={language} />
 
       <section className={`s7-sales-section s7-sales-faq localized-s7-${language}`} data-surface="light">
-        <div className="s7-sales-container"><div className="s7-sales-section-heading"><p className="s7-sales-kicker">{copy.faqKicker}</p><h2>{copy.faqTitle}</h2></div><div className="s7-sales-faq-grid">{faqColumns.map((column, columnIndex) => <div className="s7-sales-faq-column" key={`${language}-faq-${columnIndex + 1}`}>{column.map((item) => <details className="s7-sales-faq-item" key={item.question}><summary><span>{item.question}</span><ChevronDown size={18} aria-hidden="true" /></summary><p>{item.answer}</p></details>)}</div>)}</div></div>
+        <div className="s7-sales-container"><div className="s7-sales-section-heading"><h2>{copy.faqTitle}</h2></div><div className="s7-sales-faq-grid">{faqColumns.map((column, columnIndex) => <div className="s7-sales-faq-column" key={`${language}-faq-${columnIndex + 1}`}>{column.map((item) => <details className="s7-sales-faq-item" key={item.question}><summary><span>{item.question}</span><ChevronDown size={18} aria-hidden="true" /></summary><p>{item.answer}</p></details>)}</div>)}</div></div>
       </section>
 
       <section className={`s7-sales-final-cta localized-s7-${language}`} data-surface="dark">
-        <div className="s7-sales-container"><div className="s7-sales-final-cta-panel"><div className="s7-sales-final-intro"><p className="s7-sales-final-headline">{copy.finalText}</p><span className="s7-sales-final-divider" aria-hidden="true" /><p className="s7-sales-final-guarantee"><ShieldCheck size={18} aria-hidden="true" />{copy.note}</p></div><div className="s7-sales-final-col"><a className="s7-sales-btn s7-sales-btn-primary s7-sales-final-primary" href={checkoutUrl} target="_blank" rel="noreferrer" onClick={checkoutAction(`${language}_course_final`)}>{copy.buy} — {offer.course.price}</a><div className="s7-sales-final-secondary-row"><a className="s7-sales-btn s7-sales-btn-secondary" href={`#${copy.includesId}`}>{copy.viewIncludes}</a><a className="s7-sales-btn s7-sales-btn-secondary" href={appProductUrl} target="_blank" rel="noreferrer">{copy.trial}</a></div><p className="s7-sales-final-note"><span>{copy.digitalNote}</span></p></div></div></div>
+        <div className="s7-sales-container"><div className="s7-sales-final-cta-panel"><div className="s7-sales-final-intro"><p className="s7-sales-final-headline">{copy.finalText}</p><span className="s7-sales-final-divider" aria-hidden="true" /><p className="s7-sales-final-guarantee"><ShieldCheck size={18} aria-hidden="true" />{copy.note}</p></div><div className="s7-sales-final-col"><a className="s7-sales-btn s7-sales-btn-primary s7-sales-final-primary" href={checkoutUrl} target="_blank" rel="noreferrer" onClick={checkoutAction(`${language}_course_final`)}>{copy.buy} — {offer.course.price}</a><div className="s7-sales-final-secondary-row"><a className="s7-sales-btn s7-sales-btn-secondary" href={`#${copy.includesId}`}>{copy.viewIncludes}</a><a className="s7-sales-btn s7-sales-btn-secondary" href={appProductUrl} target="_blank" rel="noreferrer">{copy.trial}</a></div></div></div></div>
       </section>
     </div>
   );

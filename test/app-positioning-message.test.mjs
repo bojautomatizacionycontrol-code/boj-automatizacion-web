@@ -8,7 +8,6 @@ const stylesSource = await readRuntimeStylesSource();
 
 test("el hero explica qué hace la app y su relación con STEP 7", () => {
   const expectedCopy = [
-    "APP WEB DE DIAGNÓSTICO EN CAMPO",
     "Diagnóstico guiado para PLC Siemens S7-300/400",
     "BOJ S7-PLC PRO parte de los LEDs, síntomas y condiciones que tú observas.",
     "La app no lee datos ni envía comandos al PLC.",
@@ -40,7 +39,6 @@ test("presenta una explicación integrada en dos etapas antes del flujo operativ
   assert.equal(appPageSource.match(/className="app-pro-positioning-section"/g)?.length, 1);
 
   const expectedCopy = [
-    "DOS ETAPAS, UN MISMO DIAGNÓSTICO",
     "Orienta el diagnóstico primero. Profundiza sólo cuando sea necesario.",
     "Orientación con BOJ S7-PLC",
     "Comprobación con STEP 7",
@@ -56,7 +54,7 @@ test("presenta una explicación integrada en dos etapas antes del flujo operativ
 
   assert.equal(positioningSource.match(/className="app-pro-positioning-route-step"/g)?.length, 2);
   assert.equal(positioningSource.match(/className="app-pro-positioning-route-decision"/g)?.length, 1);
-  assert.doesNotMatch(positioningSource, /app-pro-positioning-card/);
+  assert.doesNotMatch(positioningSource, /app-pro-positioning-(?:card|eyebrow)|<small>/);
   assert.doesNotMatch(positioningSource, /pay\.hotmart\.com|target="_blank"|href=/);
 });
 

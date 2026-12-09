@@ -12,7 +12,7 @@ const servicesSource = appSource.slice(servicesStart, servicesEnd);
 
 test("servicios abre con una propuesta clara y una orientacion inicial", () => {
   assert.ok(servicesStart >= 0 && servicesEnd > servicesStart);
-  assert.match(servicesSource, /eyebrow="Servicios industriales"/);
+  assert.doesNotMatch(servicesSource, /eyebrow=|services-intake-eyebrow|<span>0[1-3]<\/span>/);
   assert.match(servicesSource, /title="Diagnóstico e ingeniería para resolver fallas y sostener la operación"/);
   assert.match(servicesSource, /href:\s*"\/servicios#areas-de-servicio"/);
   assert.match(servicesSource, /className="services-intake-card"/);

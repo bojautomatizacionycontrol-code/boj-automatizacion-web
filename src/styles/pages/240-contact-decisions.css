@@ -91,15 +91,6 @@
   place-items: center;
 }
 
-.contact-route-kicker {
-  color: var(--contact-route-accent);
-  font-size: 0.7rem;
-  font-weight: 850;
-  letter-spacing: 0.11em;
-  line-height: 1.2;
-  text-transform: uppercase;
-}
-
 .contact-route-card h3 {
   margin: 0.45rem 0 0.65rem;
   font-size: clamp(1.15rem, 1.6vw, 1.4rem);

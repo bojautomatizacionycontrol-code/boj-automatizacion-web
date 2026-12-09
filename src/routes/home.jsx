@@ -104,11 +104,8 @@ const homeClientNames = [
 
 const inCompanyTrainingCopy = {
   es: {
-    eyebrow: "FORMACIÓN TÉCNICA EN PLANTA",
     title: "Capacitaciones In Company",
     intro: "Formación técnica aplicada dentro de la planta para elevar el nivel del personal de mantenimiento, mejorar la respuesta ante fallas y contribuir a reducir pérdidas asociadas a tiempos excesivos de parada.",
-    proof: "Capacitación In Company",
-    format: "Formación técnica aplicada",
     cta: "Consultar capacitación para mi empresa",
     ctaAria: "Consultar capacitación para mi empresa por WhatsApp; abre en una pestaña nueva",
     message: "Hola, quiero consultar por una capacitación In Company para el personal de mantenimiento de mi empresa.",
@@ -132,11 +129,8 @@ const inCompanyTrainingCopy = {
     ],
   },
   en: {
-    eyebrow: "ON-SITE TECHNICAL TRAINING",
     title: "In-company training",
     intro: "Applied technical training delivered inside the plant to strengthen maintenance teams, improve fault response and help reduce losses associated with excessive machine downtime.",
-    proof: "In-company training",
-    format: "Applied technical training",
     cta: "Ask about training for my company",
     ctaAria: "Ask about training for my company on WhatsApp; opens in a new tab",
     message: "Hello, I would like to ask about in-company training for my maintenance team.",
@@ -160,11 +154,8 @@ const inCompanyTrainingCopy = {
     ],
   },
   pt: {
-    eyebrow: "TREINAMENTO TÉCNICO NA PLANTA",
     title: "Treinamentos In Company",
     intro: "Formação técnica aplicada dentro da planta para elevar o nível das equipes de manutenção, melhorar a resposta a falhas e contribuir para reduzir perdas associadas a paradas excessivas de máquina.",
-    proof: "Treinamento In Company",
-    format: "Formação técnica aplicada",
     cta: "Consultar treinamento para minha empresa",
     ctaAria: "Consultar treinamento para minha empresa pelo WhatsApp; abre em uma nova aba",
     message: "Olá, gostaria de consultar sobre um treinamento In Company para a equipe de manutenção da minha empresa.",
@@ -213,7 +204,6 @@ function HomeHeroNavigator() {
 
   return (
     <div className="home-hero-navigator">
-      <span className="home-hero-navigator-eyebrow">ELIGE TU PUNTO DE ENTRADA</span>
       <h2>¿Qué necesitas resolver?</h2>
       <nav aria-label="Accesos a las soluciones principales">
         {paths.map((path) => (
@@ -242,7 +232,6 @@ function HomeLandingRedesign() {
     <div className="mock-home">
       <Hero
         image={heroInicio}
-        eyebrow="Automatización y diagnóstico industrial"
         title="Diagnóstico de fallas y automatización industrial en PLC Siemens"
         subtitle="Más de 15 años resolviendo fallas, paradas y puestas en marcha en planta. Servicios de automatización, un curso aplicado de diagnóstico y la app BOJ S7-PLC para mantenimiento industrial."
         primary={{ label: "Solicitar diagnóstico", href: whatsappUrl("Hola, escribo desde la web de BOJ para solicitar un diagnóstico industrial.") }}
@@ -363,7 +352,6 @@ function HomeInCompanyTraining({ language = "es" }) {
     <section className="mock-section home-in-company" data-home-section="in-company-training" aria-labelledby={headingId}>
       <div className="mock-home-container">
         <div className="home-in-company-heading">
-          <span>{copy.eyebrow}</span>
           <h2 id={headingId}>{copy.title}</h2>
           <p>{copy.intro}</p>
         </div>
@@ -372,11 +360,9 @@ function HomeInCompanyTraining({ language = "es" }) {
             <article className={`home-in-company-card home-in-company-card--${training.id}`} key={training.id}>
               <div className="home-in-company-media">
                 <M2Picture src={training.image} alt={training.alt} loading="lazy" decoding="async" />
-                <span className="home-in-company-proof"><Icon name="GraduationCap" size={15} aria-hidden="true" />{copy.proof}</span>
                 <span className="home-in-company-client">{training.client}</span>
               </div>
               <div className="home-in-company-body">
-                <span className="home-in-company-format">{copy.format}</span>
                 <h3>{training.title}</h3>
                 <p>{training.text}</p>
               </div>
@@ -456,7 +442,6 @@ function AppDiagnosticMockup({ language = "es" }) {
 function EnglishHomeHeroNavigator() {
   return (
     <div className="home-hero-navigator">
-      <span className="home-hero-navigator-eyebrow">CHOOSE YOUR STARTING POINT</span>
       <h2>What do you need to solve?</h2>
       <nav aria-label="Main solutions">
         {englishHome.navigator.map((path) => (
@@ -481,7 +466,6 @@ function EnglishHomePage() {
     <div className="mock-home english-page" data-language="en">
       <Hero
         image={heroInicio}
-        eyebrow="INDUSTRIAL AUTOMATION AND DIAGNOSTICS"
         title="Siemens PLC troubleshooting and industrial automation"
         subtitle="More than 15 years working with plant faults, commissioning and industrial control systems. Technical services, applied training and BOJ S7-PLC diagnostic support for maintenance teams."
         primary={{
@@ -543,10 +527,9 @@ function EnglishHomePage() {
       <section className="mock-section mock-app">
         <div className="mock-home-container mock-app-grid">
           <div className="mock-app-copy">
-            <span className="section-badge">BOJ S7-PLC PRO</span>
             <h2>A clearer first response before opening STEP 7</h2>
             <p>
-              Enter CPU states, LEDs and field symptoms. The app organizes technical hypotheses and suggests what to verify first.
+              Enter CPU states, LEDs and field symptoms. BOJ S7-PLC PRO organizes technical hypotheses and suggests what to verify first.
             </p>
             <ul>
               <li>Symptom-based workflow</li>
@@ -588,7 +571,6 @@ function EnglishHomePage() {
 function PortugueseHomeHeroNavigator() {
   return (
     <div className="home-hero-navigator">
-      <span className="home-hero-navigator-eyebrow">ESCOLHA SEU PONTO DE PARTIDA</span>
       <h2>O que você precisa resolver?</h2>
       <nav aria-label="Soluções principais">
         {portugueseHome.navigator.map((path) => (
@@ -604,7 +586,6 @@ function PortugueseHomePage() {
     <div className="mock-home portuguese-page" data-language="pt">
       <Hero
         image={heroInicio}
-        eyebrow="AUTOMAÇÃO E DIAGNÓSTICO INDUSTRIAL"
         title="Diagnóstico de PLC Siemens e automação industrial"
         subtitle="Mais de 15 anos de experiência em falhas de planta, comissionamento e sistemas de controle industrial. Serviços técnicos, formação aplicada e suporte de diagnóstico BOJ S7-PLC para equipes de manutenção."
         primary={{ label: "Solicitar diagnóstico", href: whatsappUrl("Olá, estou entrando em contato com a BOJ para solicitar suporte em um caso de diagnóstico industrial."), external: true }}
@@ -615,7 +596,7 @@ function PortugueseHomePage() {
       <section className="mock-section mock-problems"><div className="mock-home-container"><h2>Problemas que ajudamos a resolver</h2><p className="mock-problems-subtitle">Partimos do sintoma real: uma CPU parada, uma rede instável, sinais inconsistentes ou um equipamento que já não responde como deveria.</p><div className="mock-problems-grid">{portugueseHome.problems.map((problem) => <article className="mock-problem-item" key={problem.text}><Icon name={problem.icon} size={36} /><span>{problem.text}</span></article>)}</div></div></section>
       <section className="mock-tech-strip"><div className="mock-home-container"><h2>Foco técnico</h2><p className="mock-tech-subtitle">Tecnologias industriais e áreas abrangidas pelo nosso trabalho.</p><div className="mock-tech-grid">{portugueseHome.specialties.map((item) => <article className="mock-tech-card" key={item.title}><Icon name={item.icon} size={48} /><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></div></section>
       <FounderBlock language="pt" id="pt-home-founder" />
-      <section className="mock-section mock-app"><div className="mock-home-container mock-app-grid"><div className="mock-app-copy"><span className="section-badge">BOJ S7-PLC PRO</span><h2>Uma primeira resposta mais clara antes de abrir o STEP 7</h2><p>Informe estados da CPU, LEDs e sintomas de campo. O app organiza hipóteses técnicas e sugere o que verificar primeiro.</p><ul><li>Fluxo orientado por sintomas</li><li>Hipóteses técnicas priorizadas</li><li>Orientação para verificação em campo</li></ul><a className="mock-btn mock-btn-primary" href="/pt/app">Conhecer o app <ArrowRight size={18} /></a></div><AppDiagnosticMockup language="pt" /></div></section>
+      <section className="mock-section mock-app"><div className="mock-home-container mock-app-grid"><div className="mock-app-copy"><h2>Uma primeira resposta mais clara antes de abrir o STEP 7</h2><p>Informe estados da CPU, LEDs e sintomas de campo. O BOJ S7-PLC PRO organiza hipóteses técnicas e sugere o que verificar primeiro.</p><ul><li>Fluxo orientado por sintomas</li><li>Hipóteses técnicas priorizadas</li><li>Orientação para verificação em campo</li></ul><a className="mock-btn mock-btn-primary" href="/pt/app">Conhecer o app <ArrowRight size={18} /></a></div><AppDiagnosticMockup language="pt" /></div></section>
       <HomeInCompanyTraining language="pt" />
       <S7Testimonials language="pt" limit={2} />
       <section className="mock-final-cta"><img src={plantVisual} alt="" aria-hidden="true" width="800" height="531" loading="lazy" decoding="async" /><div className="mock-final-overlay" aria-hidden="true" /><div className="mock-home-container mock-final-content"><h2>Sua planta tem uma falha, uma máquina parada ou uma equipe que precisa de capacitação?</h2><p>Conte-nos o que está acontecendo e ajudaremos a identificar o próximo passo adequado.</p><div className="mock-final-actions"><a className="mock-btn mock-btn-whatsapp" href={whatsappUrl("Olá, gostaria de conversar sobre uma falha industrial, um projeto de automação ou uma necessidade de capacitação técnica.")}><Phone size={18} /> Falar pelo WhatsApp</a><a className="mock-btn mock-btn-outline" href="/pt/contato"><Mail size={18} /> Enviar consulta técnica</a></div></div></section>

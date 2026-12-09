@@ -8,18 +8,11 @@ const appSource = await readRuntimeAppSource();
 const styleSource = await readRuntimeStylesSource();
 test.after(closeWorksSsrRuntime);
 
-test("Cursos diferencia visuales ilustrativos y disponibilidad", () => {
-  const illustrativeLabels = appSource.match(/className="visual-disclaimer">Imagen ilustrativa/g) ?? [];
-
-  assert.equal(illustrativeLabels.length, 1);
-  assert.match(appSource, /course\.path === "\/cursos\/solidworks" \? "Portada final" : "Imagen ilustrativa"/);
-  assert.match(appSource, /status: "Material finalizado"/);
+test("Cursos conserva el botón de las tarjetas sin sellos ni texto superpuesto", () => {
+  assert.equal((appSource.match(/<div className="course-available-visual">/g) ?? []).length, 3);
+  assert.doesNotMatch(appSource, /course-status-badge|className="visual-disclaimer"|<strong>\{course\.label\}<\/strong>/);
+  assert.doesNotMatch(styleSource, /\.course-status-badge|\.course-available-visual (?:strong|\.visual-disclaimer)/);
   assert.match(appSource, /actionLabel: "Ver material y precio"/);
-  assert.match(appSource, /className="course-status-badge"/);
-  assert.match(appSource, /course\.upcoming \? "Próximamente" : "Disponible"/);
-  assert.match(styleSource, /\.course-status-badge\s*\{/);
-  assert.match(styleSource, /\.course-available-visual \.visual-disclaimer/);
-  assert.match(styleSource, /\.resource-card-visual \.visual-disclaimer/);
 });
 
 test("Obras prioriza tres casos y mantiene accesible el archivo completo en cada idioma", async () => {

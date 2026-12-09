@@ -321,7 +321,6 @@ function AppHeroDiagnosticPreview({ language = "es" }) {
 
 const appQuickAccessCopy = {
   es: {
-    eyebrow: "EMPIEZA SIN COMPLICACIONES",
     title: "Prueba el flujo y elige la licencia cuando estés listo.",
     trial: "Prueba gratuita",
     trialDuration: "14 días",
@@ -334,7 +333,6 @@ const appQuickAccessCopy = {
     plansHref: "#planes-pro",
   },
   en: {
-    eyebrow: "START WITHOUT COMPLICATIONS",
     title: "Try the workflow and choose a license when you are ready.",
     trial: "Free trial",
     trialDuration: "14 days",
@@ -347,7 +345,6 @@ const appQuickAccessCopy = {
     plansHref: "#en-pro-plans",
   },
   pt: {
-    eyebrow: "COMECE SEM COMPLICAÇÕES",
     title: "Teste o fluxo e escolha a licença quando estiver pronto.",
     trial: "Teste gratuito",
     trialDuration: "14 dias",
@@ -375,7 +372,6 @@ function AppQuickCommercialAccess({ language = "es" }) {
     <section className="app-pro-quick-access" aria-labelledby={`app-pro-quick-access-title-${language}`}>
       <div className="mock-home-container app-pro-quick-access-inner">
         <div className="app-pro-quick-access-heading">
-          <span>{copy.eyebrow}</span>
           <h2 id={`app-pro-quick-access-title-${language}`}>{copy.title}</h2>
         </div>
         <dl className="app-pro-quick-access-facts">
@@ -413,7 +409,6 @@ function AppQuickCommercialAccess({ language = "es" }) {
 
 const localizedPlanGuideCopy = {
   en: {
-    eyebrow: "QUICK DECISION",
     title: "Which option fits the way you work?",
     link: "View plan",
     idPrefix: "en-plan-",
@@ -426,7 +421,6 @@ const localizedPlanGuideCopy = {
     ],
   },
   pt: {
-    eyebrow: "DECISÃO RÁPIDA",
     title: "Qual opção combina melhor com a sua forma de trabalho?",
     link: "Ver plano",
     idPrefix: "pt-plano-",
@@ -447,7 +441,6 @@ function LocalizedAppPlanGuide({ language }) {
   return (
     <nav className="app-pro-plan-guide" aria-labelledby={`app-pro-plan-guide-title-${language}`}>
       <div className="app-pro-plan-guide-heading">
-        <span>{copy.eyebrow}</span>
         <h3 id={`app-pro-plan-guide-title-${language}`}>{copy.title}</h3>
       </div>
       <ul>
@@ -605,7 +598,6 @@ function AppPage() {
     <div className="app-pro-page">
       <Hero
         image={appProHeroLaptopVisual}
-        eyebrow="APP WEB DE DIAGNÓSTICO EN CAMPO"
         title="Diagnóstico guiado para PLC Siemens S7-300/400"
         subtitle="BOJ S7-PLC PRO parte de los LEDs, síntomas y condiciones que tú observas. Organiza hipótesis según la evidencia disponible y propone qué verificar en campo o con STEP 7 antes de intervenir."
         primary={{
@@ -633,7 +625,6 @@ function AppPage() {
       <section className="app-pro-positioning-section" aria-labelledby="app-pro-positioning-title">
         <div className="mock-home-container">
           <div className="app-pro-positioning-heading">
-            <span className="app-pro-positioning-eyebrow">DOS ETAPAS, UN MISMO DIAGNÓSTICO</span>
             <h2 id="app-pro-positioning-title">Orienta el diagnóstico primero. Profundiza sólo cuando sea necesario.</h2>
             <p>
               BOJ S7-PLC PRO organiza la primera respuesta en campo y te ayuda a llegar al diagnóstico online con una
@@ -646,7 +637,6 @@ function AppPage() {
               <span className="app-pro-positioning-route-number">01</span>
               <Icon name="Smartphone" size={27} />
               <div>
-                <small>PRIMERA RESPUESTA</small>
                 <h3>Orientación con BOJ S7-PLC</h3>
                 <p>Registra síntomas, LEDs y condiciones de campo desde el teléfono móvil, la tableta o el navegador. La app conserva el contexto y prioriza qué verificar primero.</p>
               </div>
@@ -656,7 +646,6 @@ function AppPage() {
               <span className="app-pro-positioning-route-number">02</span>
               <Icon name="MonitorCog" size={27} />
               <div>
-                <small>EVIDENCIA ONLINE</small>
                 <h3>Comprobación con STEP 7</h3>
                 <p>Llegas con una hipótesis técnica y una búsqueda más acotada para revisar hardware, eventos, bloques o registros.</p>
               </div>
@@ -665,7 +654,6 @@ function AppPage() {
             <div className="app-pro-positioning-route-decision">
               <Icon name="ShieldCheck" size={27} />
               <div>
-                <small>DECISIÓN SEGURA</small>
                 <strong>El técnico evalúa la evidencia antes de intervenir.</strong>
               </div>
             </div>
@@ -683,7 +671,6 @@ function AppPage() {
         <div className="mock-home-container app-pro-problems-how-grid">
           <div className="app-pro-problems-panel">
             <div className="app-pro-panel-heading">
-              <span className="app-pro-section-kicker">DIAGNÓSTICO EN CAMPO</span>
               <h2>Problemas que ayuda a resolver</h2>
               <p>Identifica el tipo de falla y ordena la búsqueda antes de intervenir el equipo.</p>
             </div>
@@ -699,7 +686,6 @@ function AppPage() {
           </div>
           <div className="app-pro-how-panel">
             <div className="app-pro-panel-heading">
-              <span className="app-pro-section-kicker">FLUJO DE TRABAJO</span>
               <h2>Cómo funciona</h2>
               <p>Del síntoma a una hipótesis priorizada y una verificación concreta en campo.</p>
             </div>
@@ -729,7 +715,6 @@ function AppPage() {
       <section className="app-pro-dark-section app-pro-includes-section">
         <div className="mock-home-container">
           <div className="app-pro-section-heading">
-            <span className="app-pro-section-kicker">HERRAMIENTAS DE DIAGNÓSTICO</span>
             <h2>Qué incluye BOJ S7-PLC PRO</h2>
             <p>Un entorno práctico para consultar, contrastar y documentar el diagnóstico desde el navegador.</p>
           </div>
@@ -749,7 +734,6 @@ function AppPage() {
         <div className="mock-home-container app-pro-real-language-grid app-pro-real-language-grid--guided">
           <div className="app-pro-real-gallery-shell">
             <div className="app-pro-real-gallery-heading">
-              <span className="app-pro-real-gallery-eyebrow">RECORRIDO REAL DE LA APP</span>
               <h2>Tres vistas reales del flujo profesional</h2>
               <p>Observa cómo la herramienta recibe el síntoma, guía una comprobación concreta y prepara el registro técnico.</p>
             </div>
@@ -825,7 +809,6 @@ function AppPage() {
       <section className="app-pro-plans-section" id="planes-pro">
         <div className="mock-home-container">
           <div className="app-pro-section-heading">
-            <span className="app-pro-section-kicker">LICENCIAS Y MODALIDADES</span>
             <h2>Elige tu licencia PRO</h2>
             <p>Compara la renovación, la duración, los dispositivos y el uso sin conexión antes de elegir.</p>
             <p className="app-pro-plans-crosslink">
@@ -835,7 +818,6 @@ function AppPage() {
           </div>
           <aside className="app-pro-training-strip" aria-labelledby="app-pro-training-title">
             <div className="app-pro-training-copy">
-              <span className="app-pro-training-eyebrow">FORMACIÓN TÉCNICA</span>
               <h3 id="app-pro-training-title">¿También necesitas formación?</h3>
               <p>Curso autoguiado en PDF con acceso permanente + 1 mes de BOJ S7-PLC PRO para 1 dispositivo. Aprendes el método y lo aplicas con la app. Los PDF están disponibles en español y portugués de Brasil.</p>
             </div>
@@ -848,7 +830,6 @@ function AppPage() {
           </aside>
           <nav className="app-pro-plan-guide" aria-labelledby="app-pro-plan-guide-title">
             <div className="app-pro-plan-guide-heading">
-              <span>DECISIÓN RÁPIDA</span>
               <h3 id="app-pro-plan-guide-title">¿Cuál encaja mejor con tu forma de trabajo?</h3>
             </div>
             <ul>
@@ -874,7 +855,6 @@ function AppPage() {
                 key={plan.title}
                 tabIndex={-1}
               >
-                {plan.badge ? <span className="app-pro-plan-badge">{plan.badge}</span> : null}
                 <h3>{plan.title}</h3>
                 <strong>{plan.price}</strong>
                 <span className="app-pro-plan-meta">{plan.meta}</span>
@@ -1094,7 +1074,6 @@ function EnglishAppPage() {
     <div className="app-pro-page english-page" data-language="en">
       <Hero
         image={appProHeroLaptopVisual}
-        eyebrow="FIRST-LINE FIELD DIAGNOSTICS"
         title="Before opening STEP 7, identify what you need to verify"
         subtitle="Enter the symptoms, LEDs and conditions observed at the control panel. BOJ S7-PLC PRO organizes possible causes and helps you decide whether to investigate the CPU, network, modules, power, signals or logic."
         primary={{ label: "Start the 14-day free trial", href: appProductUrl, external: true, onClick: () => track("app_trial_click", { source: "app_en_hero" }) }}
@@ -1110,16 +1089,15 @@ function EnglishAppPage() {
       <section className="app-pro-positioning-section">
         <div className="mock-home-container">
           <div className="app-pro-positioning-heading">
-            <span className="app-pro-positioning-eyebrow">TWO STAGES, ONE DIAGNOSTIC PROCESS</span>
             <h2>Orient the first response. Go deeper only when the evidence requires it.</h2>
             <p>BOJ S7-PLC helps the field technician arrive at online diagnostics with a narrower and more useful search.</p>
           </div>
           <div className="app-pro-positioning-route" role="group" aria-label="Diagnostic workflow">
-            <div className="app-pro-positioning-route-step"><span className="app-pro-positioning-route-number">01</span><Icon name="Smartphone" size={27} /><div><small>FIRST RESPONSE</small><h3>Guidance with BOJ S7-PLC</h3><p>Record symptoms, LEDs and field conditions from a phone, tablet or browser.</p></div></div>
+            <div className="app-pro-positioning-route-step"><span className="app-pro-positioning-route-number">01</span><Icon name="Smartphone" size={27} /><div><h3>Guidance with BOJ S7-PLC</h3><p>Record symptoms, LEDs and field conditions from a phone, tablet or browser.</p></div></div>
             <ArrowRight className="app-pro-positioning-route-arrow" size={24} />
-            <div className="app-pro-positioning-route-step"><span className="app-pro-positioning-route-number">02</span><Icon name="MonitorCog" size={27} /><div><small>ONLINE EVIDENCE</small><h3>Diagnostics with STEP 7</h3><p>Review hardware, events, blocks or registers with a more focused hypothesis.</p></div></div>
+            <div className="app-pro-positioning-route-step"><span className="app-pro-positioning-route-number">02</span><Icon name="MonitorCog" size={27} /><div><h3>Diagnostics with STEP 7</h3><p>Review hardware, events, blocks or registers with a more focused hypothesis.</p></div></div>
             <ArrowRight className="app-pro-positioning-route-arrow" size={24} />
-            <div className="app-pro-positioning-route-decision"><Icon name="ShieldCheck" size={27} /><div><small>TECHNICAL DECISION</small><strong>The technician evaluates the evidence before intervening.</strong></div></div>
+            <div className="app-pro-positioning-route-decision"><Icon name="ShieldCheck" size={27} /><div><strong>The technician evaluates the evidence before intervening.</strong></div></div>
           </div>
           <p className="app-pro-positioning-summary"><strong>BOJ S7-PLC guides.</strong><span>STEP 7 provides online evidence.</span><span>The technician verifies and decides.</span></p>
         </div>
@@ -1128,11 +1106,11 @@ function EnglishAppPage() {
       <section className="app-pro-problems-how-section">
         <div className="mock-home-container app-pro-problems-how-grid">
           <div className="app-pro-problems-panel">
-            <div className="app-pro-panel-heading"><span className="app-pro-section-kicker">FIELD DIAGNOSTICS</span><h2>Problems it helps organize</h2><p>Identify the fault category before changing hardware or intervening in the process.</p></div>
+            <div className="app-pro-panel-heading"><h2>Problems it helps organize</h2><p>Identify the fault category before changing hardware or intervening in the process.</p></div>
             <div className="app-pro-problem-grid">{englishApp.problems.map((item) => <article className="app-pro-problem-item" key={item.title}><Icon name={item.icon} size={26} /><h3>{item.title}</h3><p>{item.text}</p></article>)}</div>
           </div>
           <div className="app-pro-how-panel">
-            <div className="app-pro-panel-heading"><span className="app-pro-section-kicker">WORKFLOW</span><h2>How it works</h2><p>From a symptom to prioritized hypotheses and practical field checks.</p></div>
+            <div className="app-pro-panel-heading"><h2>How it works</h2><p>From a symptom to prioritized hypotheses and practical field checks.</p></div>
             <div className="app-pro-how-steps">
               {englishApp.steps.map((item, index) => (
                 <div className="app-pro-how-step-wrap" key={item.title}>
@@ -1147,7 +1125,7 @@ function EnglishAppPage() {
 
       <section className="app-pro-dark-section app-pro-includes-section">
         <div className="mock-home-container">
-          <div className="app-pro-section-heading"><span className="app-pro-section-kicker">DIAGNOSTIC TOOLS</span><h2>What BOJ S7-PLC PRO includes</h2><p>A practical environment for reviewing and documenting first-line diagnostics.</p></div>
+          <div className="app-pro-section-heading"><h2>What BOJ S7-PLC PRO includes</h2><p>A practical environment for reviewing and documenting first-line diagnostics.</p></div>
           <div className="app-pro-include-grid">{englishApp.includes.map((item) => <article className="app-pro-include-card" key={item.title}><Icon name={item.icon} size={30} /><h3>{item.title}</h3><p>{item.text}</p></article>)}</div>
         </div>
       </section>
@@ -1156,7 +1134,6 @@ function EnglishAppPage() {
         <div className="mock-home-container app-pro-real-language-grid app-pro-real-language-grid--guided">
           <div className="app-pro-real-gallery-shell">
             <div className="app-pro-real-gallery-heading">
-              <span className="app-pro-real-gallery-eyebrow">REAL APP WORKFLOW</span>
               <h2>Three real views of the professional workflow</h2>
               <p>See how the tool receives the symptom, guides one concrete check and prepares the technical record.</p>
             </div>
@@ -1192,20 +1169,18 @@ function EnglishAppPage() {
       <section className="app-pro-plans-section" id="en-pro-plans">
         <div className="mock-home-container">
           <div className="app-pro-section-heading">
-            <span className="app-pro-section-kicker">LICENSES AND OPTIONS</span>
             <h2>Choose your PRO license</h2>
             <p>Compare renewal, duration, devices and offline availability before choosing.</p>
             <p className="app-pro-plans-crosslink"><strong>Professional</strong> and <strong>Business</strong> include the <a href="/en/courses/s7-300-400">S7-300/400 diagnostics course</a>.</p>
           </div>
           <aside className="app-pro-training-strip">
-            <div className="app-pro-training-copy"><span className="app-pro-training-eyebrow">TECHNICAL TRAINING</span><h3>Learn the method, then apply it in the app</h3><p>Self-paced S7-300/400 diagnostics course with permanent access to PDFs in Spanish and Brazilian Portuguese, plus one month of BOJ S7-PLC PRO for one device.</p></div>
+            <div className="app-pro-training-copy"><h3>Learn the method, then apply it in the app</h3><p>Self-paced S7-300/400 diagnostics course with permanent access to PDFs in Spanish and Brazilian Portuguese, plus one month of BOJ S7-PLC PRO for one device.</p></div>
             <div className="app-pro-training-action"><strong>{offer.course.price} · One-time payment</strong><a className="mock-btn mock-btn-outline" href="/en/courses/s7-300-400">View course content <ArrowRight size={17} /></a></div>
           </aside>
           <LocalizedAppPlanGuide language="en" />
           <div className="app-pro-plan-grid">
             {pricingCards.map((plan) => (
               <article className={`app-pro-plan-card${plan.badge ? " featured" : ""}${plan.sourceTitle === "Prueba gratuita" ? " trial" : ""}`} id={`en-plan-${plan.sourceTitle.toLowerCase().replaceAll(" ", "-")}`} key={plan.sourceTitle}>
-                {plan.badge ? <span className="app-pro-plan-badge">{plan.badge}</span> : null}
                 <h3>{plan.title}</h3><strong>{plan.price}</strong><span className="app-pro-plan-meta">{plan.meta}</span>
                 <ul>{plan.bullets.map((item) => <li key={item}><CheckCircle2 size={15} />{item}</li>)}</ul>
                 <a className="mock-btn mock-btn-primary" href={plan.url} target="_blank" rel="noreferrer" onClick={() => track("plan_click", { plan: plan.sourceTitle, language: "en" })}>{plan.button} <ExternalLink size={17} /></a>
@@ -1264,23 +1239,22 @@ function PortugueseAppPage() {
 
   return (
     <div className="app-pro-page portuguese-page" data-language="pt">
-      <Hero image={appProHeroLaptopVisual} eyebrow="DIAGNÓSTICO DE PRIMEIRA LINHA EM CAMPO" title="Antes de abrir o STEP 7, identifique o que precisa verificar" subtitle="Informe os sintomas, LEDs e condições observadas no painel. O BOJ S7-PLC PRO organiza as possíveis causas e ajuda a decidir se você deve investigar a CPU, a rede, os módulos, a alimentação, os sinais ou a lógica." primary={{ label: "Iniciar teste gratuito de 14 dias", href: appProductUrl, external: true, onClick: () => track("app_trial_click", { source: "app_pt_hero" }) }} secondary={{ label: "Ver planos PRO", href: "#pt-planos-pro" }} note="O app não se conecta diretamente ao PLC e não substitui o STEP 7 nem o critério técnico qualificado." aside={<PortugueseAppHeroDiagnosticPreview />} />
+      <Hero image={appProHeroLaptopVisual} title="Antes de abrir o STEP 7, identifique o que precisa verificar" subtitle="Informe os sintomas, LEDs e condições observadas no painel. O BOJ S7-PLC PRO organiza as possíveis causas e ajuda a decidir se você deve investigar a CPU, a rede, os módulos, a alimentação, os sinais ou a lógica." primary={{ label: "Iniciar teste gratuito de 14 dias", href: appProductUrl, external: true, onClick: () => track("app_trial_click", { source: "app_pt_hero" }) }} secondary={{ label: "Ver planos PRO", href: "#pt-planos-pro" }} note="O app não se conecta diretamente ao PLC e não substitui o STEP 7 nem o critério técnico qualificado." aside={<PortugueseAppHeroDiagnosticPreview />} />
 
       <S7ProofStrip language="pt" />
 
       <AppQuickCommercialAccess language="pt" />
 
-      <section className="app-pro-positioning-section"><div className="mock-home-container"><div className="app-pro-positioning-heading"><span className="app-pro-positioning-eyebrow">DUAS ETAPAS, UM PROCESSO DE DIAGNÓSTICO</span><h2>Oriente a primeira resposta. Aprofunde somente quando as evidências exigirem.</h2><p>O BOJ S7-PLC ajuda o técnico de campo a chegar ao diagnóstico online com uma busca mais delimitada e útil.</p></div><div className="app-pro-positioning-route" role="group" aria-label="Fluxo de diagnóstico"><div className="app-pro-positioning-route-step"><span className="app-pro-positioning-route-number">01</span><Icon name="Smartphone" size={27} /><div><small>PRIMEIRA RESPOSTA</small><h3>Orientação com BOJ S7-PLC</h3><p>Registre sintomas, LEDs e condições de campo por um celular ou tablet, ou pelo navegador.</p></div></div><ArrowRight className="app-pro-positioning-route-arrow" size={24} /><div className="app-pro-positioning-route-step"><span className="app-pro-positioning-route-number">02</span><Icon name="MonitorCog" size={27} /><div><small>EVIDÊNCIA ONLINE</small><h3>Diagnóstico com STEP 7</h3><p>Revise hardware, eventos, blocos ou registros com uma hipótese mais focada.</p></div></div><ArrowRight className="app-pro-positioning-route-arrow" size={24} /><div className="app-pro-positioning-route-decision"><Icon name="ShieldCheck" size={27} /><div><small>DECISÃO TÉCNICA</small><strong>O técnico avalia as evidências antes de intervir.</strong></div></div></div><p className="app-pro-positioning-summary"><strong>O BOJ S7-PLC orienta.</strong><span>O STEP 7 fornece evidências online.</span><span>O técnico verifica e decide.</span></p></div></section>
+      <section className="app-pro-positioning-section"><div className="mock-home-container"><div className="app-pro-positioning-heading"><h2>Oriente a primeira resposta. Aprofunde somente quando as evidências exigirem.</h2><p>O BOJ S7-PLC ajuda o técnico de campo a chegar ao diagnóstico online com uma busca mais delimitada e útil.</p></div><div className="app-pro-positioning-route" role="group" aria-label="Fluxo de diagnóstico"><div className="app-pro-positioning-route-step"><span className="app-pro-positioning-route-number">01</span><Icon name="Smartphone" size={27} /><div><h3>Orientação com BOJ S7-PLC</h3><p>Registre sintomas, LEDs e condições de campo por um celular ou tablet, ou pelo navegador.</p></div></div><ArrowRight className="app-pro-positioning-route-arrow" size={24} /><div className="app-pro-positioning-route-step"><span className="app-pro-positioning-route-number">02</span><Icon name="MonitorCog" size={27} /><div><h3>Diagnóstico com STEP 7</h3><p>Revise hardware, eventos, blocos ou registros com uma hipótese mais focada.</p></div></div><ArrowRight className="app-pro-positioning-route-arrow" size={24} /><div className="app-pro-positioning-route-decision"><Icon name="ShieldCheck" size={27} /><div><strong>O técnico avalia as evidências antes de intervir.</strong></div></div></div><p className="app-pro-positioning-summary"><strong>O BOJ S7-PLC orienta.</strong><span>O STEP 7 fornece evidências online.</span><span>O técnico verifica e decide.</span></p></div></section>
 
-      <section className="app-pro-problems-how-section"><div className="mock-home-container app-pro-problems-how-grid"><div className="app-pro-problems-panel"><div className="app-pro-panel-heading"><span className="app-pro-section-kicker">DIAGNÓSTICO EM CAMPO</span><h2>Problemas que ajuda a organizar</h2><p>Identifique a categoria da falha antes de trocar hardware ou intervir no processo.</p></div><div className="app-pro-problem-grid">{portugueseApp.problems.map((item) => <article className="app-pro-problem-item" key={item.title}><Icon name={item.icon} size={26} /><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></div><div className="app-pro-how-panel"><div className="app-pro-panel-heading"><span className="app-pro-section-kicker">FLUXO DE TRABALHO</span><h2>Como funciona</h2><p>De um sintoma a hipóteses priorizadas e verificações práticas em campo.</p></div><div className="app-pro-how-steps">{portugueseApp.steps.map((item, index) => <div className="app-pro-how-step-wrap" key={item.title}><article className="app-pro-how-step"><span className="app-pro-step-number">{index + 1}</span><div className="app-pro-step-icon-circle"><Icon name={item.icon} size={28} /></div><h3>{item.title}</h3><p>{item.text}</p></article>{index < portugueseApp.steps.length - 1 ? <span className="app-pro-step-arrow"><ArrowRight size={24} /></span> : null}</div>)}</div></div></div></section>
+      <section className="app-pro-problems-how-section"><div className="mock-home-container app-pro-problems-how-grid"><div className="app-pro-problems-panel"><div className="app-pro-panel-heading"><h2>Problemas que ajuda a organizar</h2><p>Identifique a categoria da falha antes de trocar hardware ou intervir no processo.</p></div><div className="app-pro-problem-grid">{portugueseApp.problems.map((item) => <article className="app-pro-problem-item" key={item.title}><Icon name={item.icon} size={26} /><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></div><div className="app-pro-how-panel"><div className="app-pro-panel-heading"><h2>Como funciona</h2><p>De um sintoma a hipóteses priorizadas e verificações práticas em campo.</p></div><div className="app-pro-how-steps">{portugueseApp.steps.map((item, index) => <div className="app-pro-how-step-wrap" key={item.title}><article className="app-pro-how-step"><span className="app-pro-step-number">{index + 1}</span><div className="app-pro-step-icon-circle"><Icon name={item.icon} size={28} /></div><h3>{item.title}</h3><p>{item.text}</p></article>{index < portugueseApp.steps.length - 1 ? <span className="app-pro-step-arrow"><ArrowRight size={24} /></span> : null}</div>)}</div></div></div></section>
 
-      <section className="app-pro-dark-section app-pro-includes-section"><div className="mock-home-container"><div className="app-pro-section-heading"><span className="app-pro-section-kicker">FERRAMENTAS DE DIAGNÓSTICO</span><h2>O que o BOJ S7-PLC PRO inclui</h2><p>Um ambiente prático para revisar e documentar diagnósticos de primeira linha.</p></div><div className="app-pro-include-grid">{portugueseApp.includes.map((item) => <article className="app-pro-include-card" key={item.title}><Icon name={item.icon} size={30} /><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></div></section>
+      <section className="app-pro-dark-section app-pro-includes-section"><div className="mock-home-container"><div className="app-pro-section-heading"><h2>O que o BOJ S7-PLC PRO inclui</h2><p>Um ambiente prático para revisar e documentar diagnósticos de primeira linha.</p></div><div className="app-pro-include-grid">{portugueseApp.includes.map((item) => <article className="app-pro-include-card" key={item.title}><Icon name={item.icon} size={30} /><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></div></section>
 
       <section className="app-pro-real-language-section">
         <div className="mock-home-container app-pro-real-language-grid app-pro-real-language-grid--guided">
           <div className="app-pro-real-gallery-shell">
             <div className="app-pro-real-gallery-heading">
-              <span className="app-pro-real-gallery-eyebrow">FLUXO REAL DO APP</span>
               <h2>Três vistas reais do fluxo profissional</h2>
               <p>Veja como a ferramenta recebe o sintoma, orienta uma verificação concreta e prepara o registro técnico.</p>
             </div>
@@ -1306,7 +1280,7 @@ function PortugueseAppPage() {
 
       <AccessibleDialog open={Boolean(activeScreenshot)} onClose={() => setActiveScreenshot(null)} labelledBy="pt-app-lightbox-title" className="app-pro-lightbox" panelClassName="app-pro-lightbox-panel"><button className="app-pro-lightbox-close" type="button" onClick={() => setActiveScreenshot(null)} aria-label="Fechar captura ampliada" data-dialog-initial-focus><X size={20} /></button><img src={activeScreenshot?.image} alt={activeScreenshot?.title || ""} width={activeScreenshot?.width || 1474} height={activeScreenshot?.height || 588} decoding="async" /><div className="app-pro-lightbox-copy"><div><h2 id="pt-app-lightbox-title">{activeScreenshot?.title}</h2><p>{activeScreenshot?.text}</p></div><AppRealViewDialogNavigation views={portugueseAppRealViews} activeView={activeScreenshot} onChange={setActiveScreenshot} previousLabel="Captura anterior" nextLabel="Próxima captura" ofLabel="de" /></div></AccessibleDialog>
 
-      <section className="app-pro-plans-section" id="pt-planos-pro"><div className="mock-home-container"><div className="app-pro-section-heading"><span className="app-pro-section-kicker">LICENÇAS E OPÇÕES</span><h2>Escolha sua licença PRO</h2><p>Compare renovação, duração, dispositivos e disponibilidade offline antes de escolher.</p><p className="app-pro-plans-crosslink"><strong>Profissional</strong> e <strong>Empresarial</strong> incluem o <a href="/pt/cursos/s7-300-400">curso de diagnóstico S7-300/400</a>.</p></div><aside className="app-pro-training-strip"><div className="app-pro-training-copy"><span className="app-pro-training-eyebrow">FORMAÇÃO TÉCNICA</span><h3>Aprenda o método e aplique-o no app</h3><p>Curso autoguiado de diagnóstico S7-300/400 com acesso permanente aos PDFs em espanhol e português do Brasil, mais um mês de BOJ S7-PLC PRO para um dispositivo.</p></div><div className="app-pro-training-action"><strong>{offer.course.price} · Pagamento único</strong><a className="mock-btn mock-btn-outline" href="/pt/cursos/s7-300-400">Ver conteúdo do curso <ArrowRight size={17} /></a></div></aside><LocalizedAppPlanGuide language="pt" /><div className="app-pro-plan-grid">{pricingCards.map((plan) => <article className={`app-pro-plan-card${plan.badge ? " featured" : ""}${plan.sourceTitle === "Prueba gratuita" ? " trial" : ""}`} id={`pt-plano-${plan.sourceTitle.toLowerCase().replaceAll(" ", "-")}`} key={plan.sourceTitle}>{plan.badge ? <span className="app-pro-plan-badge">{plan.badge}</span> : null}<h3>{plan.title}</h3><strong>{plan.price}</strong><span className="app-pro-plan-meta">{plan.meta}</span><ul>{plan.bullets.map((item) => <li key={item}><CheckCircle2 size={15} />{item}</li>)}</ul><a className="mock-btn mock-btn-primary" href={plan.url} target="_blank" rel="noreferrer" onClick={() => track("plan_click", { plan: plan.sourceTitle, language: "pt" })}>{plan.button} <ExternalLink size={17} /></a></article>)}</div><ul className="app-pro-purchase-confidence" aria-label="Informações da compra"><li><CheckCircle2 size={17} />Compra processada pela Hotmart</li><li><CheckCircle2 size={17} />Preço e modalidade exibidos antes da confirmação</li><li><CheckCircle2 size={17} />A ativação usa o e-mail informado durante a compra</li></ul><article className="app-pro-institutional"><Icon name="Landmark" size={34} /><div><h3>Empresas e centros de formação: condições personalizadas</h3><p>Condições especiais para organizações, programas de capacitação técnica e equipes com vários usuários.</p></div><a className="mock-btn mock-btn-outline" href="/pt/contato">Solicitar informações <ArrowRight size={17} /></a></article></div></section>
+      <section className="app-pro-plans-section" id="pt-planos-pro"><div className="mock-home-container"><div className="app-pro-section-heading"><h2>Escolha sua licença PRO</h2><p>Compare renovação, duração, dispositivos e disponibilidade offline antes de escolher.</p><p className="app-pro-plans-crosslink"><strong>Profissional</strong> e <strong>Empresarial</strong> incluem o <a href="/pt/cursos/s7-300-400">curso de diagnóstico S7-300/400</a>.</p></div><aside className="app-pro-training-strip"><div className="app-pro-training-copy"><h3>Aprenda o método e aplique-o no app</h3><p>Curso autoguiado de diagnóstico S7-300/400 com acesso permanente aos PDFs em espanhol e português do Brasil, mais um mês de BOJ S7-PLC PRO para um dispositivo.</p></div><div className="app-pro-training-action"><strong>{offer.course.price} · Pagamento único</strong><a className="mock-btn mock-btn-outline" href="/pt/cursos/s7-300-400">Ver conteúdo do curso <ArrowRight size={17} /></a></div></aside><LocalizedAppPlanGuide language="pt" /><div className="app-pro-plan-grid">{pricingCards.map((plan) => <article className={`app-pro-plan-card${plan.badge ? " featured" : ""}${plan.sourceTitle === "Prueba gratuita" ? " trial" : ""}`} id={`pt-plano-${plan.sourceTitle.toLowerCase().replaceAll(" ", "-")}`} key={plan.sourceTitle}><h3>{plan.title}</h3><strong>{plan.price}</strong><span className="app-pro-plan-meta">{plan.meta}</span><ul>{plan.bullets.map((item) => <li key={item}><CheckCircle2 size={15} />{item}</li>)}</ul><a className="mock-btn mock-btn-primary" href={plan.url} target="_blank" rel="noreferrer" onClick={() => track("plan_click", { plan: plan.sourceTitle, language: "pt" })}>{plan.button} <ExternalLink size={17} /></a></article>)}</div><ul className="app-pro-purchase-confidence" aria-label="Informações da compra"><li><CheckCircle2 size={17} />Compra processada pela Hotmart</li><li><CheckCircle2 size={17} />Preço e modalidade exibidos antes da confirmação</li><li><CheckCircle2 size={17} />A ativação usa o e-mail informado durante a compra</li></ul><article className="app-pro-institutional"><Icon name="Landmark" size={34} /><div><h3>Empresas e centros de formação: condições personalizadas</h3><p>Condições especiais para organizações, programas de capacitação técnica e equipes com vários usuários.</p></div><a className="mock-btn mock-btn-outline" href="/pt/contato">Solicitar informações <ArrowRight size={17} /></a></article></div></section>
 
       <LocalizedAppObjection language="pt" />
 

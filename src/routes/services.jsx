@@ -23,7 +23,6 @@ import { LedesmaCase } from "./ledesma-case.jsx";
 
 const serviceEngagementCopy = {
   es: {
-    kicker: "CÓMO TRABAJAMOS",
     title: "Del primer mensaje a la intervención",
     intro: "Alcance, agenda, entregables y costo se confirman por propuesta escrita antes de intervenir.",
     steps: [
@@ -45,7 +44,6 @@ const serviceEngagementCopy = {
     ],
   },
   en: {
-    kicker: "HOW WE WORK",
     title: "From the first message to the intervention",
     intro: "Scope, schedule, deliverables and cost are confirmed in a written proposal before any intervention.",
     steps: [
@@ -67,7 +65,6 @@ const serviceEngagementCopy = {
     ],
   },
   pt: {
-    kicker: "COMO TRABALHAMOS",
     title: "Da primeira mensagem à intervenção",
     intro: "Escopo, agenda, entregáveis e custo são confirmados em proposta escrita antes de intervir.",
     steps: [
@@ -96,7 +93,6 @@ function ServicesEngagement({ language = "es" }) {
     <section className="services-engagement-section" aria-labelledby={`services-engagement-${language}`}>
       <div className="mock-home-container">
         <div className="services-section-heading services-workflow-heading">
-          <span className="services-section-kicker">{copy.kicker}</span>
           <h2 id={`services-engagement-${language}`}>{copy.title}</h2>
           <p>{copy.intro}</p>
         </div>
@@ -116,23 +112,20 @@ function ServicesEngagement({ language = "es" }) {
 
 const copilotServiceCopy = {
   es: {
-    eyebrow: "Software B2B para generación",
     title: "Copiloto de Turbinas",
-    text: "Historial de instrumentación, rondas y documentación técnica reunidos por máquina y por tag. Conoce el flujo en un entorno de demostración con datos de ejemplo.",
+    text: "Software B2B para generación. Historial de instrumentación, rondas y documentación técnica reunidos por máquina y por tag. Conoce el flujo en un entorno de demostración con datos de ejemplo.",
     action: "Conocer Copiloto",
     href: "/servicios/copiloto-de-turbinas",
   },
   en: {
-    eyebrow: "B2B software for generation",
     title: "Turbine Copilot",
-    text: "Instrument history, inspection rounds and technical documents organized by unit and tag. Explore the workflow in a demonstration environment with sample data.",
+    text: "B2B software for generation. Instrument history, inspection rounds and technical documents organized by unit and tag. Explore the workflow in a demonstration environment with sample data.",
     action: "Explore Turbine Copilot",
     href: "/en/services/turbine-copilot",
   },
   pt: {
-    eyebrow: "Software B2B para geração",
     title: "Copiloto de Turbinas",
-    text: "Histórico de instrumentação, rondas e documentos técnicos organizados por máquina e tag. Conheça o fluxo em um ambiente de demonstração com dados de exemplo.",
+    text: "Software B2B para geração. Histórico de instrumentação, rondas e documentos técnicos organizados por máquina e tag. Conheça o fluxo em um ambiente de demonstração com dados de exemplo.",
     action: "Conhecer o Copiloto",
     href: "/pt/servicos/copiloto-de-turbinas",
   },
@@ -144,9 +137,8 @@ function CopilotServiceTeaser({ language }) {
     <section className="services-copilot-feature" aria-labelledby={`services-copilot-${language}`}>
       <div className="mock-home-container services-copilot-feature-inner">
         <div>
-          <p>{copy.eyebrow}</p>
           <h2 id={`services-copilot-${language}`}>{copy.title}</h2>
-          <span>{copy.text}</span>
+          <p>{copy.text}</p>
         </div>
         <a href={copy.href}>{copy.action}<ArrowRight size={18} aria-hidden="true" /></a>
       </div>
@@ -323,32 +315,27 @@ function ServicesPage() {
     <div className="services-redesign-page">
       <Hero
         image={heroServicios}
-        eyebrow="Servicios industriales"
         title="Diagnóstico e ingeniería para resolver fallas y sostener la operación"
         subtitle="PLC, HMI, SCADA, redes, tableros e instrumentación. Relevamos el problema, ordenamos la causa probable y definimos el próximo paso técnico con evidencia de campo."
         primary={{ label: "Solicitar diagnóstico", href: whatsappUrl("Hola, escribo desde la web de BOJ para solicitar un diagnóstico industrial.") }}
         secondary={{ label: "Ver qué podemos resolver", href: "/servicios#areas-de-servicio", onClick: scrollToServiceDetails }}
         aside={(
           <aside className="services-intake-card" aria-label="Datos útiles para iniciar un diagnóstico">
-            <p className="services-intake-eyebrow">Para orientar el primer contacto</p>
             <h2>¿Qué está pasando en planta?</h2>
             <ul>
               <li>
-                <span>01</span>
                 <div>
                   <strong>Falla o parada</strong>
                   <p>PLC, HMI, red, señal o accionamiento.</p>
                 </div>
               </li>
               <li>
-                <span>02</span>
                 <div>
                   <strong>Equipo involucrado</strong>
                   <p>Marca, modelo y sector del proceso.</p>
                 </div>
               </li>
               <li>
-                <span>03</span>
                 <div>
                   <strong>Evidencia disponible</strong>
                   <p>Fotos, alarmas, backup o descripción breve.</p>
@@ -549,19 +536,17 @@ function EnglishServicesPage() {
     <div className="services-redesign-page english-page" data-language="en">
       <Hero
         image={heroServicios}
-        eyebrow="INDUSTRIAL SERVICES"
         title="Diagnostics and engineering to restore and improve plant operation"
         subtitle="PLC, HMI, SCADA, industrial networks, control panels and instrumentation. We organize the evidence, narrow down the likely cause and define the next technical step."
         primary={{ label: "Request diagnostics", href: whatsappUrl("Hello, I need support with an industrial diagnostics or automation case."), external: true }}
         secondary={{ label: "Explore services", href: "#en-service-areas" }}
         aside={(
           <aside className="services-intake-card" aria-label="Information that helps start a diagnostic assessment">
-            <p className="services-intake-eyebrow">Useful information for the first contact</p>
             <h2>What is happening in the plant?</h2>
             <ul>
-              <li><span>01</span><div><strong>Fault or stoppage</strong><p>PLC, HMI, network, signal or actuator.</p></div></li>
-              <li><span>02</span><div><strong>Equipment involved</strong><p>Brand, model and process area.</p></div></li>
-              <li><span>03</span><div><strong>Available evidence</strong><p>Photos, alarms, backup or a short description.</p></div></li>
+              <li><div><strong>Fault or stoppage</strong><p>PLC, HMI, network, signal or actuator.</p></div></li>
+              <li><div><strong>Equipment involved</strong><p>Brand, model and process area.</p></div></li>
+              <li><div><strong>Available evidence</strong><p>Photos, alarms, backup or a short description.</p></div></li>
             </ul>
             <p className="services-intake-note"><ClipboardCheck size={18} /><span>This is enough to organize scope, risk and the next technical action.</span></p>
           </aside>
@@ -691,7 +676,7 @@ function EnglishProjectsPage() {
 function PortugueseServicesPage() {
   return (
     <div className="services-redesign-page portuguese-page" data-language="pt">
-      <Hero image={heroServicios} eyebrow="SERVIÇOS INDUSTRIAIS" title="Diagnóstico e engenharia para restabelecer e melhorar a operação da planta" subtitle="PLC, IHM, SCADA, redes industriais, painéis de controle e instrumentação. Organizamos as evidências, delimitamos a causa provável e definimos o próximo passo técnico." primary={{ label: "Solicitar diagnóstico", href: whatsappUrl("Olá, preciso de suporte em um caso de diagnóstico ou automação industrial."), external: true }} secondary={{ label: "Conhecer os serviços", href: "#pt-areas-servico" }} aside={<aside className="services-intake-card" aria-label="Informações úteis para iniciar uma avaliação de diagnóstico"><p className="services-intake-eyebrow">Informações úteis para o primeiro contato</p><h2>O que está acontecendo na planta?</h2><ul><li><span>01</span><div><strong>Falha ou parada</strong><p>PLC, IHM, rede, sinal ou atuador.</p></div></li><li><span>02</span><div><strong>Equipamento envolvido</strong><p>Marca, modelo e área do processo.</p></div></li><li><span>03</span><div><strong>Evidências disponíveis</strong><p>Fotos, alarmes, backup ou uma breve descrição.</p></div></li></ul><p className="services-intake-note"><ClipboardCheck size={18} /><span>Isso é suficiente para organizar escopo, risco e a próxima ação técnica.</span></p></aside>} />
+      <Hero image={heroServicios} title="Diagnóstico e engenharia para restabelecer e melhorar a operação da planta" subtitle="PLC, IHM, SCADA, redes industriais, painéis de controle e instrumentação. Organizamos as evidências, delimitamos a causa provável e definimos o próximo passo técnico." primary={{ label: "Solicitar diagnóstico", href: whatsappUrl("Olá, preciso de suporte em um caso de diagnóstico ou automação industrial."), external: true }} secondary={{ label: "Conhecer os serviços", href: "#pt-areas-servico" }} aside={<aside className="services-intake-card" aria-label="Informações úteis para iniciar uma avaliação de diagnóstico"><h2>O que está acontecendo na planta?</h2><ul><li><div><strong>Falha ou parada</strong><p>PLC, IHM, rede, sinal ou atuador.</p></div></li><li><div><strong>Equipamento envolvido</strong><p>Marca, modelo e área do processo.</p></div></li><li><div><strong>Evidências disponíveis</strong><p>Fotos, alarmes, backup ou uma breve descrição.</p></div></li></ul><p className="services-intake-note"><ClipboardCheck size={18} /><span>Isso é suficiente para organizar escopo, risco e a próxima ação técnica.</span></p></aside>} />
       <section className="services-redesign-section services-areas-section" id="pt-areas-servico" data-surface="light"><div className="mock-home-container"><div className="services-section-heading services-area-heading"><h2>O que você precisa resolver?</h2><p>Escolha o ponto de partida que melhor representa a situação atual.</p></div><div className="services-area-grid">{portugueseServices.areas.map((card) => <article className="services-area-card" key={card.title}><Icon name={card.icon} size={30} /><h3>{card.title}</h3><p>{card.text}</p></article>)}</div></div></section>
       <section className="services-redesign-section services-main-section" data-surface="dark"><div className="mock-home-container"><div className="services-section-heading services-main-heading"><h2>Como podemos apoiar sua operação</h2><p>Escopo, aplicações típicas e resultado esperado de cada serviço principal.</p></div><div className="services-main-grid">{portugueseServices.primary.map((service) => <article className="services-primary-card" key={service.title}><div className="services-primary-head"><span><Icon name={service.icon} size={34} /></span><div><h3>{service.title}</h3><p>{service.description}</p></div></div><div className="services-primary-body"><ServiceInfoBlock title="Aplicações"><ul>{service.applications.map((item) => <li key={item}>{item}</li>)}</ul></ServiceInfoBlock><ServiceInfoBlock title="Resultado esperado"><p>{service.result}</p></ServiceInfoBlock><ServiceInfoBlock title="Quando entrar em contato"><p>{service.when}</p></ServiceInfoBlock></div><a className="services-consult-link" href={whatsappUrl(`Olá, gostaria de conversar sobre ${service.title.toLowerCase()}.`)}>Consultar este serviço <ArrowRight size={16} /></a></article>)}</div></div></section>
       <section className="services-field-section" data-surface="light"><div className="mock-home-container"><div className="services-section-heading services-field-heading"><h2>Experiência em ambientes industriais</h2><p>Trabalho realizado onde continuidade operacional, partida segura e diagnóstico confiável são essenciais.</p></div><div className="services-field-grid">{portugueseServices.field.map((card) => <article className="services-field-card" key={card.title}><Icon name={card.icon} size={30} /><h3>{card.title}</h3><p>{card.text}</p></article>)}</div></div></section>
@@ -716,43 +701,40 @@ function WorksPage() {
 
 const worksPageCopy = {
   es: {
-    eyebrow: "Obras", title: "Obras y trabajos realizados en entornos industriales",
+    title: "Obras y trabajos realizados en entornos industriales",
     subtitle: "Casos de ingeniería, programación PLC, HMI, SCADA, tableros, migraciones y puesta en marcha presentados con problema inicial, intervención y resultado.",
     primary: "Solicitar diagnóstico", primaryText: "Hola, escribo desde la web de BOJ para consultar por una obra o intervención industrial similar.",
     secondary: "Ver servicios", servicesPath: "/servicios",
     archive: (count) => `Ver ${count} obras adicionales`, archiveText: "Casos completos con problema, intervención y resultado",
     ctaTitle: "Intervenciones técnicas para problemas reales de planta", ctaText: "El análisis puede partir del problema operativo, revisar el estado técnico actual y definir una solución con alcance claro, pruebas y puesta en marcha.",
-    ctaPrimary: "Consultar por una obra similar", work: "OBRA", realPhoto: "Fotografía real", illustration: "Imagen ilustrativa",
-    openPhoto: "Abrir fotografía", morePhotos: "Más fotografías", problem: "Problema inicial", intervention: "Intervención", result: "Resultado", related: "Otros trabajos realizados en CALSA",
-    prepEyebrow: "Portfolio técnico con obras reales", prepTitle: "Experiencia presentada como problema, intervención y resultado",
+    ctaPrimary: "Consultar por una obra similar",
+    openPhoto: "Abrir fotografía", openImage: "Abrir vista de referencia", referenceImage: "Vista de referencia", morePhotos: "Más fotografías", problem: "Problema inicial", intervention: "Intervención", result: "Resultado", related: "Otros trabajos realizados en CALSA",
+    prepTitle: "Experiencia presentada como problema, intervención y resultado",
     prepText: "Cada caso resume una situación real de planta: qué necesitaba el sistema, cómo se intervino y qué valor técnico quedó para operación o mantenimiento.",
-    slots: ["Ingeniería", "PLC / HMI / SCADA", "Puesta en marcha"],
   },
   en: {
-    eyebrow: "INDUSTRIAL PROJECTS", title: "Engineering and automation work completed in real plants",
+    title: "Engineering and automation work completed in real plants",
     subtitle: "Selected cases involving PLC programming, HMI, SCADA, control panels, migrations and commissioning.",
     primary: "Discuss a similar project", primaryText: "Hello, I would like to discuss an industrial automation project similar to your previous work.",
     secondary: "View services", servicesPath: "/en/services",
     archive: (count) => `View ${count} additional projects`, archiveText: "Complete cases with the initial problem, work performed and result",
     ctaTitle: "Technical work for real plant problems", ctaText: "Tell us what the system is doing, what equipment is involved and what evidence is available.",
-    ctaPrimary: "Discuss a similar project", work: "PROJECT", realPhoto: "Actual project photograph", illustration: "Illustrative image",
-    openPhoto: "Open photograph", morePhotos: "More photographs", problem: "Initial problem", intervention: "Intervention", result: "Result", related: "Other work completed at CALSA",
-    prepEyebrow: "REAL PROJECT EXPERIENCE", prepTitle: "Each case is presented as a problem, intervention and result",
+    ctaPrimary: "Discuss a similar project",
+    openPhoto: "Open photograph", openImage: "Open reference view", referenceImage: "Reference view", morePhotos: "More photographs", problem: "Initial problem", intervention: "Intervention", result: "Result", related: "Other work completed at CALSA",
+    prepTitle: "Each case is presented as a problem, intervention and result",
     prepText: "Each case describes work carried out in a real plant, with photographs of the installation and the intervention.",
-    slots: ["Engineering", "PLC / HMI / SCADA", "Commissioning"],
   },
   pt: {
-    eyebrow: "PROJETOS INDUSTRIAIS", title: "Trabalhos de engenharia e automação realizados em plantas reais",
+    title: "Trabalhos de engenharia e automação realizados em plantas reais",
     subtitle: "Casos selecionados de programação de PLC, IHM, SCADA, painéis de controle, migrações e comissionamento.",
     primary: "Consultar projeto semelhante", primaryText: "Olá, gostaria de conversar sobre um projeto de automação industrial semelhante aos projetos apresentados.",
     secondary: "Ver serviços", servicesPath: "/pt/servicos",
     archive: (count) => `Ver ${count} projetos adicionais`, archiveText: "Casos completos com problema inicial, intervenção e resultado",
     ctaTitle: "Trabalho técnico para problemas reais de planta", ctaText: "Conte-nos o que o sistema está fazendo, quais equipamentos estão envolvidos e quais evidências estão disponíveis.",
-    ctaPrimary: "Consultar projeto semelhante", work: "PROJETO", realPhoto: "Fotografia real", illustration: "Imagem ilustrativa",
-    openPhoto: "Abrir fotografia", morePhotos: "Mais fotografias", problem: "Problema inicial", intervention: "Intervenção", result: "Resultado", related: "Outros trabalhos realizados na CALSA",
-    prepEyebrow: "EXPERIÊNCIA EM PROJETOS REAIS", prepTitle: "Cada caso apresenta o problema, a intervenção e o resultado",
+    ctaPrimary: "Consultar projeto semelhante",
+    openPhoto: "Abrir fotografia", openImage: "Abrir vista de referência", referenceImage: "Vista de referência", morePhotos: "Mais fotografias", problem: "Problema inicial", intervention: "Intervenção", result: "Resultado", related: "Outros trabalhos realizados na CALSA",
+    prepTitle: "Cada caso apresenta o problema, a intervenção e o resultado",
     prepText: "Cada caso descreve trabalhos realizados em uma planta real, com fotografias da instalação e da intervenção.",
-    slots: ["Engenharia", "PLC / IHM / SCADA", "Comissionamento"],
   },
 };
 
@@ -763,7 +745,6 @@ function LocalizedWorksPage({ language = "es" }) {
   const additionalProjects = localizedProjects.slice(3);
   return (
     <PageShell
-      eyebrow={copy.eyebrow}
       title={copy.title}
       subtitle={copy.subtitle}
       heroImage={heroObras}
@@ -792,29 +773,30 @@ function ProjectCard({ project, index, language = "es" }) {
   const copy = worksPageCopy[language] || worksPageCopy.es;
   const sourceIndex = project.sourceIndex ?? index - 1;
   const visual = project.photo || getServiceWorkImage(projectWorkImageFiles[sourceIndex]) || projectVisuals[sourceIndex % projectVisuals.length];
-  const photos = project.photos?.length ? project.photos : [{ src: visual, alt: project.photoAlt || project.title, caption: project.title }];
+  const visualCaption = project.realPhoto ? project.title : `${copy.referenceImage} · ${project.title}`;
+  const visualAlt = project.realPhoto ? (project.photoAlt || project.title) : visualCaption;
+  const photos = project.photos?.length ? project.photos : [{ src: visual, alt: visualAlt, caption: visualCaption }];
   return (
     <ProjectPhotoGallery photos={photos} language={language}>
       {(openPhoto) => (
         <article className="project-card">
           <div className="project-media work-photo-media">
-            <button type="button" className="work-photo-opener" onClick={() => openPhoto(0)} aria-label={`${copy.openPhoto}: ${project.title}`}>
-              <M2Picture className="project-photo" src={visual} alt={project.photoAlt || project.title} width="1280" height="960" loading="lazy" decoding="async" />
+            <button type="button" className="work-photo-opener" onClick={() => openPhoto(0)} aria-label={`${project.realPhoto ? copy.openPhoto : copy.openImage}: ${project.title}`}>
+              <M2Picture className="project-photo" src={visual} alt={visualAlt} width="1280" height="960" loading="lazy" decoding="async" />
             </button>
-            <span>{copy.work} {String(index).padStart(2, "0")}</span>
-            <span className="works-image-disclaimer">{project.realPhoto ? copy.realPhoto : copy.illustration}</span>
             <div className="project-media-overlay">
               {project.year ? <strong>{project.year}</strong> : null}
               <small>{project.client}</small>
             </div>
           </div>
           <div className="project-body">
+            {!project.realPhoto ? <p>{copy.referenceImage}</p> : null}
             <div className="project-title-row"><h2>{project.title}</h2></div>
             {project.sector || project.role ? <p className="project-meta-line">{[project.sector, project.role].filter(Boolean).join(" · ")}</p> : null}
             <p>{project.description}</p>
             {project.highlights?.length ? <ul className="project-highlights">{project.highlights.map((item) => <li key={item}><CheckCircle2 size={15} aria-hidden="true" /> {item}</li>)}</ul> : null}
             {project.relatedWorks?.length ? <div><h3>{copy.related}</h3><ul className="project-highlights">{project.relatedWorks.map((item) => <li key={item}><CheckCircle2 size={15} aria-hidden="true" /> {item}</li>)}</ul></div> : null}
-            <div className="tag-list">{project.technologies.map((tech) => <span key={tech}>{tech}</span>)}</div>
+            <p>{project.technologies.join(" · ")}</p>
             {photos.length > 1 ? (
               <div className="work-photo-thumbnails" role="group" aria-label={copy.morePhotos}>
                 {photos.slice(1).map((photo, photoIndex) => <button type="button" key={photo.src} onClick={() => openPhoto(photoIndex + 1)} aria-label={`${copy.openPhoto}: ${photo.caption || photo.alt}`}><img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" width="130" height="88" /><span>{photo.caption}</span></button>)}
@@ -836,8 +818,7 @@ function PortfolioPrep({ language = "es" }) {
   const copy = worksPageCopy[language] || worksPageCopy.es;
   return (
     <section className="portfolio-prep">
-      <div><p className="eyebrow">{copy.prepEyebrow}</p><h2>{copy.prepTitle}</h2><p>{copy.prepText}</p></div>
-      <div className="asset-slots">{copy.slots.map((slot) => <span key={slot}>{slot}</span>)}</div>
+      <div><h2>{copy.prepTitle}</h2><p>{copy.prepText}</p></div>
     </section>
   );
 }

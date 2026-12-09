@@ -66,15 +66,6 @@
   backdrop-filter: blur(8px);
 }
 
-.services-intake-eyebrow {
-  margin: 0 0 0.45rem;
-  color: #45d5ff;
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-}
-
 .services-intake-card h2 {
   margin: 0;
   color: #fff;
@@ -88,26 +79,6 @@
   margin: 1.25rem 0;
   padding: 0;
   list-style: none;
-}
-
-.services-intake-card li {
-  display: grid;
-  grid-template-columns: 2.4rem minmax(0, 1fr);
-  align-items: start;
-  gap: 0.8rem;
-}
-
-.services-intake-card li > span {
-  display: grid;
-  width: 2.4rem;
-  height: 2.4rem;
-  color: #45d5ff;
-  font-size: 0.72rem;
-  font-weight: 800;
-  border: 1px solid rgba(69, 213, 255, 0.35);
-  border-radius: 999px;
-  background: rgba(69, 213, 255, 0.08);
-  place-items: center;
 }
 
 .services-intake-card strong {
@@ -181,13 +152,4 @@
     border-radius: 13px;
   }
 
-  .services-intake-card li {
-    grid-template-columns: 2.15rem minmax(0, 1fr);
-    gap: 0.65rem;
-  }
-
-  .services-intake-card li > span {
-    width: 2.15rem;
-    height: 2.15rem;
-  }
 }

@@ -569,20 +569,6 @@
   box-shadow: 0 0 0 1px rgba(213, 154, 48, 0.45), 0 0 24px rgba(0, 174, 234, 0.16);
 }
 
-.app-pro-plan-badge {
-  position: absolute;
-  top: -13px;
-  right: 16px;
-  padding: 4px 10px;
-  border: 1px solid rgba(0, 174, 234, 0.5);
-  border-radius: 3px;
-  background: var(--boj-cyan);
-  color: var(--boj-white);
-  font-size: 0.66rem;
-  font-weight: 900;
-  text-transform: uppercase;
-}
-
 .app-pro-plan-card h3 {
   margin: 0;
   color: var(--boj-white);
@@ -1190,17 +1176,6 @@
   padding: 22px 18px 18px;
 }
 
-.app-pro-plan-card.featured {
-  padding-top: 34px;
-}
-
-.app-pro-plan-badge {
-  top: 10px;
-  right: 14px;
-  font-size: 0.62rem;
-  letter-spacing: 0.03em;
-}
-
 .app-pro-plan-card ul {
   margin: 16px 0 18px;
 }
@@ -1267,11 +1242,6 @@
     padding: 22px 18px 18px;
   }
 
-  .app-pro-plan-badge {
-    position: static;
-    align-self: center;
-    margin-bottom: 10px;
-  }
 }
 
 /* APP trust block photo sizing */
@@ -1432,10 +1402,6 @@
   padding: 24px 18px 18px;
 }
 
-.app-pro-plan-card.featured {
-  padding-top: 38px;
-}
-
 .app-pro-plan-card h3 {
   line-height: 1.2;
 }
@@ -1458,12 +1424,6 @@
   width: 100%;
   margin-top: auto;
   white-space: normal;
-}
-
-.app-pro-plan-badge {
-  top: 12px;
-  right: 14px;
-  white-space: nowrap;
 }
 
 .app-pro-institutional {
@@ -1575,12 +1535,6 @@
   .app-pro-plan-card.featured {
     min-height: 0;
     padding: 22px 18px 18px;
-  }
-
-  .app-pro-plan-badge {
-    position: static;
-    align-self: center;
-    margin-bottom: 10px;
   }
 
   .app-pro-institutional {
@@ -2175,10 +2129,6 @@
   .app-pro-plan-card,
   .app-pro-plan-card.featured {
     padding: 16px 14px 14px;
-  }
-
-  .app-pro-plan-card.featured {
-    padding-top: 18px;
   }
 
   .app-pro-plan-card h3 {
@@ -4131,21 +4081,6 @@
   box-shadow: none;
 }
 
-.app-pro-plan-badge {
-  position: absolute;
-  top: -13px;
-  right: 16px;
-  padding: 5px 11px;
-  border: 1px solid rgba(226, 164, 60, 0.78);
-  border-radius: 4px;
-  background: #e2a43c;
-  color: #091521;
-  font-size: 0.76rem;
-  font-weight: 950;
-  line-height: 1;
-  text-transform: uppercase;
-}
-
 .app-pro-plan-card h3 {
   min-height: 24px;
   margin: 0;
@@ -5115,17 +5050,8 @@
   margin-bottom: 20px;
 }
 
-.app-pro-page .app-pro-real-gallery-eyebrow {
-  display: block;
-  color: #007fae;
-  font-size: 0.76rem;
-  font-weight: 900;
-  letter-spacing: 0.12em;
-  line-height: 1.2;
-}
-
 .app-pro-page .app-pro-real-gallery-heading h2 {
-  margin: 7px 0 8px;
+  margin: 0 0 8px;
   color: var(--app-ink);
   font-size: clamp(1.8rem, 3vw, 2.55rem);
   line-height: 1.08;

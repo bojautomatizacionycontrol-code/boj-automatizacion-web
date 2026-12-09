@@ -24,10 +24,9 @@ test("la oferta separa resumen, contenido, proceso y decisión comercial", () =>
   assert.ok(contentIndex < processIndex);
   assert.ok(processIndex < decisionIndex);
   assert.ok(decisionIndex < anchorIndex);
-  assert.match(offerSource, /Contenido de la oferta/);
   assert.match(offerSource, /Todo lo que recibes/);
-  assert.match(offerSource, /Compra y acceso/);
   assert.match(offerSource, /Cómo funciona/);
+  assert.doesNotMatch(offerSource, /className="s7-sales-kicker"/);
 });
 
 test("la oferta agrupa todo el contenido vigente sin duplicarlo ni eliminarlo", () => {

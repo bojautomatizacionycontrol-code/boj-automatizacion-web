@@ -9,7 +9,6 @@ import {
   DraftingCompass,
   FileText,
   FolderOpen,
-  GraduationCap,
   Languages,
   Layers3,
   Mail,
@@ -83,7 +82,6 @@ const modulesByLanguage = {
 
 const copyByLanguage = {
   es: {
-    eyebrow: "Manual CAD · Nivel 1",
     title: "Diseño en SolidWorks · Nivel 1",
     productFormat: "Manual teórico-práctico + ejercicios y cuestionarios",
     lead: "Aprende desde cero a construir piezas, ensamblajes sencillos y planos técnicos con una secuencia clara, ejemplos reales de la interfaz y práctica descargable.",
@@ -94,12 +92,9 @@ const copyByLanguage = {
     inquiryAction: "Consultar antes de comprar",
     inquirySubject: "Consulta sobre el manual de SolidWorks · Nivel 1",
     coverAlt: "Portada del manual de diseño en SolidWorks, de Sabrina Daniela Chaile",
-    coverCaption: "Portada final del manual teórico-práctico.",
-    statusEyebrow: "Estado del producto",
     statusTitle: "Material finalizado y disponible en Hotmart.",
     statusText: "El manual, los ejercicios y los cuestionarios están listos. La compra y la entrega digital se gestionan mediante Hotmart.",
-    previewEyebrow: "Capturas reales del contenido",
-    previewTitle: "Mira cómo está trabajado antes de decidir.",
+    previewTitle: "Muestra del manual",
     previewText: "No es una maqueta ni una imagen ilustrativa: estas páginas pertenecen al material terminado y muestran la progresión desde los fundamentos hasta la práctica, los ensamblajes y los planos.",
     previewAlt: "Vista previa real del manual de SolidWorks",
     previewPages: [{ label: "Objetivos del nivel" }, { label: "Práctica guiada paso a paso" }, { label: "Ensamblajes y relaciones de posición" }, { label: "Planos y documentación técnica" }],
@@ -109,7 +104,6 @@ const copyByLanguage = {
       { icon: "language", label: "Idioma", value: "Español" },
       { icon: "version", label: "Versión utilizada", value: "SOLIDWORKS 2024 SP3.1" },
     ],
-    offerEyebrow: "Qué recibes",
     offerTitle: "Un paquete de aprendizaje para estudiar y practicar a tu ritmo.",
     offerIntro: "El manual es el eje principal y se entrega acompañado por los archivos prácticos que utiliza durante el recorrido.",
     includes: [
@@ -127,23 +121,19 @@ const copyByLanguage = {
     refundNote: "Política de reembolso gestionada por Hotmart; las condiciones aplicables se mostrarán en el checkout.",
     notIncludedTitle: "Información importante antes de comprar",
     notIncluded: ["No incluye certificado.", "No incluye el software SolidWorks ni su licencia."],
-    audienceEyebrow: "A quién está dirigido",
-    audienceTitle: "Una base útil para distintos puntos de partida.",
+    audienceTitle: "¿Para quién es?",
     audiences: [
       { title: "Estudiantes y principiantes", text: "Para dar los primeros pasos en CAD y comprender la lógica del modelado 3D." },
       { title: "Técnicos y proyectistas", text: "Para representar piezas, realizar cambios sencillos y preparar documentación técnica." },
       { title: "Diseñadores y emprendedores", text: "Para desarrollar conceptos y piezas en 3D destinados a proyectos, fabricación o presentación." },
     ],
     audienceNote: "No se requiere experiencia previa en CAD. Ayuda contar con nociones básicas de dibujo técnico y manejo general de computadora.",
-    programEyebrow: "Contenido del manual",
     programTitle: "Seis módulos, en un orden que construye criterio.",
     programIntro: "El material avanza desde el entorno de trabajo y los bocetos hasta el modelado, la edición, los ensamblajes y la documentación técnica.",
     moduleToggle: "Ver contenidos",
-    outcomesEyebrow: "Qué podrás realizar",
     outcomesTitle: "Una base concreta para modelar y documentar proyectos simples.",
     outcomes: ["Crear y administrar archivos de SolidWorks.", "Construir bocetos definidos y piezas con operaciones básicas.", "Editar modelos y analizar errores iniciales.", "Armar ensamblajes sencillos.", "Preparar planos básicos y exportar archivos."],
     materialNote: "Los ejercicios prácticos y cuestionarios se entregan en la carpeta separada Ejercicios_NivelPrincipiante, tal como se indica dentro del manual.",
-    closeEyebrow: "Material finalizado",
     closeTitle: "Todo preparado para empezar.",
     closeText: "Compra el material a través de Hotmart o escríbenos si necesitas aclarar algo antes de decidir.",
     allCourses: "Ver todos los cursos",
@@ -151,7 +141,6 @@ const copyByLanguage = {
     independentNote: "Material independiente. SOLIDWORKS es una marca de sus respectivos titulares; este manual no está afiliado ni avalado por Dassault Systèmes o SOLIDWORKS Corporation.",
   },
   en: {
-    eyebrow: "CAD manual · Level 1",
     title: "SolidWorks Design · Level 1",
     productFormat: "Theory-and-practice manual + exercises and questionnaires",
     lead: "Learn from scratch how to build parts, simple assemblies and technical drawings through a clear sequence, real interface examples and downloadable practice material.",
@@ -162,12 +151,9 @@ const copyByLanguage = {
     inquiryAction: "Ask before buying",
     inquirySubject: "Inquiry about the SolidWorks Level 1 manual",
     coverAlt: "Cover of the Spanish SolidWorks design manual by Sabrina Daniela Chaile",
-    coverCaption: "Final cover of the theory-and-practice manual.",
-    statusEyebrow: "Product status",
     statusTitle: "Completed material, available on Hotmart.",
     statusText: "The manual, exercises and questionnaires are ready. Purchase and digital delivery are handled through Hotmart.",
-    previewEyebrow: "Real content previews",
-    previewTitle: "See how the material is built before deciding.",
+    previewTitle: "Manual preview",
     previewText: "These are not mockups or illustrative images. They are real pages from the finished Spanish-language material, showing the progression from fundamentals to practice, assemblies and drawings.",
     previewAlt: "Real preview of the Spanish SolidWorks manual",
     previewPages: [{ label: "Level goals" }, { label: "Step-by-step guided practice" }, { label: "Assemblies and mates" }, { label: "Drawings and technical documentation" }],
@@ -177,7 +163,6 @@ const copyByLanguage = {
       { icon: "language", label: "Material language", value: "Spanish" },
       { icon: "version", label: "Version used", value: "SOLIDWORKS 2024 SP3.1" },
     ],
-    offerEyebrow: "What you receive",
     offerTitle: "A self-study package designed for learning and practice.",
     offerIntro: "The manual is the core resource and is delivered with the practical files used throughout the learning path.",
     includes: [
@@ -195,23 +180,19 @@ const copyByLanguage = {
     refundNote: "Refund policy managed through Hotmart; applicable terms will be shown at checkout.",
     notIncludedTitle: "Important information before buying",
     notIncluded: ["No certificate is included.", "SolidWorks software and its license are not included."],
-    audienceEyebrow: "Who it is for",
-    audienceTitle: "A useful foundation for different starting points.",
+    audienceTitle: "Who is it for?",
     audiences: [
       { title: "Students and CAD beginners", text: "For a first step into CAD and the logic of 3D modeling." },
       { title: "Technicians and drafters", text: "For representing parts, making simple changes and preparing technical documents." },
       { title: "Designers and entrepreneurs", text: "For developing 3D concepts and parts for projects, manufacturing or presentations." },
     ],
     audienceNote: "No previous CAD experience is required. Basic technical drawing and general computer skills are helpful.",
-    programEyebrow: "Manual content",
     programTitle: "Six modules in a sequence designed to build sound practice.",
     programIntro: "The Spanish-language material progresses from the workspace and sketches to modeling, editing, assemblies and technical documentation.",
     moduleToggle: "View topics",
-    outcomesEyebrow: "What you will be able to do",
     outcomesTitle: "A practical foundation for simple models and technical documents.",
     outcomes: ["Create and manage SolidWorks files.", "Build defined sketches and parts with basic features.", "Edit models and investigate introductory errors.", "Create simple assemblies.", "Prepare basic drawings and export files."],
     materialNote: "Practical exercises and questionnaires are delivered in the separate Ejercicios_NivelPrincipiante folder, as indicated in the manual.",
-    closeEyebrow: "Completed material",
     closeTitle: "Everything is ready to begin.",
     closeText: "Purchase the material through Hotmart or contact us if you need clarification before deciding.",
     allCourses: "View all courses",
@@ -219,7 +200,6 @@ const copyByLanguage = {
     independentNote: "Independent material. SOLIDWORKS is a trademark of its respective owners; this manual is not affiliated with or endorsed by Dassault Systèmes or SOLIDWORKS Corporation.",
   },
   pt: {
-    eyebrow: "Manual CAD · Nível 1",
     title: "Design em SolidWorks · Nível 1",
     productFormat: "Manual teórico-prático + exercícios e questionários",
     lead: "Aprenda desde o início a criar peças, montagens simples e desenhos técnicos com uma sequência clara, exemplos reais da interface e material prático para download.",
@@ -230,12 +210,9 @@ const copyByLanguage = {
     inquiryAction: "Consultar antes de comprar",
     inquirySubject: "Consulta sobre o manual de SolidWorks · Nível 1",
     coverAlt: "Capa do manual de design em SolidWorks em espanhol, de Sabrina Daniela Chaile",
-    coverCaption: "Capa final do manual teórico-prático.",
-    statusEyebrow: "Status do produto",
     statusTitle: "Material finalizado e disponível na Hotmart.",
     statusText: "O manual, os exercícios e os questionários estão prontos. A compra e a entrega digital são gerenciadas pela Hotmart.",
-    previewEyebrow: "Prévia real do conteúdo",
-    previewTitle: "Veja como o material foi elaborado antes de decidir.",
+    previewTitle: "Prévia do manual",
     previewText: "Não são mockups nem imagens ilustrativas. São páginas reais do material finalizado em espanhol, mostrando a progressão dos fundamentos à prática, às montagens e aos desenhos.",
     previewAlt: "Prévia real do manual de SolidWorks em espanhol",
     previewPages: [{ label: "Objetivos do nível" }, { label: "Prática guiada passo a passo" }, { label: "Montagens e relações de posição" }, { label: "Desenhos e documentação técnica" }],
@@ -245,7 +222,6 @@ const copyByLanguage = {
       { icon: "language", label: "Idioma do material", value: "Espanhol" },
       { icon: "version", label: "Versão utilizada", value: "SOLIDWORKS 2024 SP3.1" },
     ],
-    offerEyebrow: "O que você recebe",
     offerTitle: "Um pacote de aprendizagem para estudar e praticar no seu ritmo.",
     offerIntro: "O manual é o recurso principal e é entregue com os arquivos práticos utilizados durante o percurso.",
     includes: [
@@ -263,23 +239,19 @@ const copyByLanguage = {
     refundNote: "Política de reembolso gerenciada pela Hotmart; as condições aplicáveis serão exibidas no checkout.",
     notIncludedTitle: "Informações importantes antes da compra",
     notIncluded: ["Não inclui certificado.", "Não inclui o software SolidWorks nem sua licença."],
-    audienceEyebrow: "Para quem é",
-    audienceTitle: "Uma base útil para diferentes pontos de partida.",
+    audienceTitle: "Para quem é?",
     audiences: [
       { title: "Estudantes e iniciantes em CAD", text: "Para os primeiros passos em CAD e na lógica da modelagem 3D." },
       { title: "Técnicos e projetistas", text: "Para representar peças, fazer alterações simples e preparar documentação técnica." },
       { title: "Designers e empreendedores", text: "Para desenvolver conceitos e peças em 3D para projetos, fabricação ou apresentação." },
     ],
     audienceNote: "Não é necessária experiência prévia em CAD. Noções básicas de desenho técnico e informática ajudam.",
-    programEyebrow: "Conteúdo do manual",
     programTitle: "Seis módulos em uma sequência que constrói critério.",
     programIntro: "O material em espanhol avança do ambiente de trabalho e dos esboços à modelagem, edição, montagens e documentação técnica.",
     moduleToggle: "Ver temas",
-    outcomesEyebrow: "O que você poderá fazer",
     outcomesTitle: "Uma base concreta para modelos simples e documentos técnicos.",
     outcomes: ["Criar e administrar arquivos do SolidWorks.", "Construir esboços definidos e peças com recursos básicos.", "Editar modelos e analisar erros iniciais.", "Criar montagens simples.", "Preparar desenhos básicos e exportar arquivos."],
     materialNote: "Os exercícios práticos e questionários são entregues na pasta separada Ejercicios_NivelPrincipiante, conforme indicado no manual.",
-    closeEyebrow: "Material finalizado",
     closeTitle: "Tudo pronto para começar.",
     closeText: "Compre o material pela Hotmart ou entre em contato se precisar esclarecer alguma dúvida antes de decidir.",
     allCourses: "Ver todos os cursos",
@@ -303,7 +275,6 @@ function SolidWorksCoursePage({ route = "/cursos/solidworks" }) {
       <section className="solidworks-hero" aria-labelledby="solidworks-title">
         <div className="section-container solidworks-hero-grid">
           <div className="solidworks-hero-copy">
-            <span className="solidworks-eyebrow"><GraduationCap size={18} aria-hidden="true" />{copy.eyebrow}</span>
             <h1 id="solidworks-title">{copy.title}</h1>
             <p className="solidworks-product-format">{copy.productFormat}</p>
             <p className="solidworks-hero-lead">{copy.lead}</p>
@@ -321,15 +292,14 @@ function SolidWorksCoursePage({ route = "/cursos/solidworks" }) {
           </div>
           <figure className="solidworks-cover">
             <div className="solidworks-cover-frame"><img src={courseCover} alt={copy.coverAlt} width="1101" height="1556" loading="eager" decoding="async" /></div>
-            <figcaption>{copy.coverCaption}</figcaption>
           </figure>
         </div>
       </section>
 
-      <section className="solidworks-status" aria-label={copy.statusEyebrow}>
+      <section className="solidworks-status" aria-labelledby="solidworks-status-title">
         <div className="section-container solidworks-status-inner">
           <span className="solidworks-status-mark" aria-hidden="true" />
-          <div className="solidworks-status-copy"><span className="solidworks-kicker">{copy.statusEyebrow}</span><h2>{copy.statusTitle}</h2><p>{copy.statusText}</p></div>
+          <div className="solidworks-status-copy"><h2 id="solidworks-status-title">{copy.statusTitle}</h2><p>{copy.statusText}</p></div>
           <div className="solidworks-status-price"><span>{copy.priceLabel}</span><strong>{copy.price}</strong></div>
         </div>
       </section>
@@ -337,7 +307,6 @@ function SolidWorksCoursePage({ route = "/cursos/solidworks" }) {
       <section className="solidworks-preview" id="material">
         <div className="section-container solidworks-preview-grid">
           <div className="solidworks-preview-copy">
-            <span className="solidworks-kicker">{copy.previewEyebrow}</span>
             <h2>{copy.previewTitle}</h2>
             <p>{copy.previewText}</p>
             <dl className="solidworks-preview-facts">
@@ -355,7 +324,7 @@ function SolidWorksCoursePage({ route = "/cursos/solidworks" }) {
 
       <section className="solidworks-offer" id="incluye">
         <div className="section-container">
-          <div className="solidworks-section-heading"><span className="solidworks-kicker">{copy.offerEyebrow}</span><h2>{copy.offerTitle}</h2><p>{copy.offerIntro}</p></div>
+          <div className="solidworks-section-heading"><h2>{copy.offerTitle}</h2><p>{copy.offerIntro}</p></div>
           <div className="solidworks-offer-grid">
             <div className="solidworks-includes-list">
               {copy.includes.map((item, index) => {
@@ -382,9 +351,9 @@ function SolidWorksCoursePage({ route = "/cursos/solidworks" }) {
 
       <section className="solidworks-audience">
         <div className="section-container">
-          <div className="solidworks-section-heading"><span className="solidworks-kicker">{copy.audienceEyebrow}</span><h2>{copy.audienceTitle}</h2></div>
+          <div className="solidworks-section-heading"><h2>{copy.audienceTitle}</h2></div>
           <div className="solidworks-audience-grid">
-            {copy.audiences.map((audience, index) => <article className="solidworks-audience-card" key={audience.title}><span>0{index + 1}</span><h3>{audience.title}</h3><p>{audience.text}</p></article>)}
+            {copy.audiences.map((audience) => <article className="solidworks-audience-card" key={audience.title}><h3>{audience.title}</h3><p>{audience.text}</p></article>)}
           </div>
           <p className="solidworks-audience-note"><CircleHelp size={18} aria-hidden="true" />{copy.audienceNote}</p>
         </div>
@@ -392,7 +361,7 @@ function SolidWorksCoursePage({ route = "/cursos/solidworks" }) {
 
       <section className="solidworks-program" id="programa">
         <div className="section-container">
-          <div className="solidworks-section-heading"><span className="solidworks-kicker">{copy.programEyebrow}</span><h2>{copy.programTitle}</h2><p>{copy.programIntro}</p></div>
+          <div className="solidworks-section-heading"><h2>{copy.programTitle}</h2><p>{copy.programIntro}</p></div>
           <div className="solidworks-module-list">
             {modules.map((module, index) => {
               const ModuleIcon = moduleIcons[index];
@@ -407,14 +376,13 @@ function SolidWorksCoursePage({ route = "/cursos/solidworks" }) {
 
       <section className="solidworks-outcomes">
         <div className="section-container solidworks-outcomes-grid">
-          <div><span className="solidworks-kicker">{copy.outcomesEyebrow}</span><h2>{copy.outcomesTitle}</h2></div>
+          <div><h2>{copy.outcomesTitle}</h2></div>
           <div><ul>{copy.outcomes.map((outcome) => <li key={outcome}><CheckCircle2 size={20} aria-hidden="true" />{outcome}</li>)}</ul><p>{copy.materialNote}</p></div>
         </div>
       </section>
 
       <section className="solidworks-close">
         <div className="section-container solidworks-close-inner">
-          <span className="solidworks-kicker">{copy.closeEyebrow}</span>
           <h2>{copy.closeTitle}</h2>
           <p>{copy.closeText}</p>
           <div className="solidworks-hero-actions">

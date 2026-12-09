@@ -12,16 +12,18 @@ const indexSource = await readFile(new URL("../index.html", import.meta.url), "u
 
 test.after(closeWorksSsrRuntime);
 
-test("Obras identifica las fotografías reales y conserva el alcance en los tres idiomas", async () => {
+test("Obras conserva fotos reales, descripciones accesibles y alcance en los tres idiomas", async () => {
   const projectStart = appSource.indexOf("function ProjectCard(");
   const projectEnd = appSource.indexOf("function PortfolioPrep(", projectStart);
   const cardSource = appSource.slice(projectStart, projectEnd);
-  assert.ok(/project\.realPhoto \? copy\.realPhoto : copy\.illustration/.test(cardSource), "Una ilustración no debe recibir automáticamente la etiqueta de foto real");
+  assert.match(cardSource, /project\.realPhoto \? copy\.openPhoto : copy\.openImage/);
+  assert.match(cardSource, /!\s*project\.realPhoto \? <p>\{copy\.referenceImage\}<\/p>/);
+  assert.match(cardSource, /alt=\{visualAlt\}/);
 
   const expectedCopy = {
-    es: { title: "Obras y trabajos realizados en entornos industriales", photo: "Fotografía real", illustration: "Imagen ilustrativa", telemetry: "Tableros de telemetría para estaciones de GNC" },
-    en: { title: "Engineering and automation work completed in real plants", photo: "Actual project photograph", illustration: "Illustrative image", telemetry: "Telemetry panels for CNG filling stations" },
-    pt: { title: "Trabalhos de engenharia e automação realizados em plantas reais", photo: "Fotografia real", illustration: "Imagem ilustrativa", telemetry: "Painéis de telemetria para postos de GNV" },
+    es: { title: "Obras y trabajos realizados en entornos industriales", reference: "Vista de referencia", telemetry: "Tableros de telemetría para estaciones de GNC" },
+    en: { title: "Engineering and automation work completed in real plants", reference: "Reference view", telemetry: "Telemetry panels for CNG filling stations" },
+    pt: { title: "Trabalhos de engenharia e automação realizados em plantas reais", reference: "Vista de referência", telemetry: "Painéis de telemetria para postos de GNV" },
   };
 
   for (const [language, copy] of Object.entries(expectedCopy)) {
@@ -29,13 +31,16 @@ test("Obras identifica las fotografías reales y conserva el alcance en los tres
     const html = await renderActualWorksPage(language);
     assert.ok(html.includes(copy.title), `${language}: título localizado`);
     assert.ok(html.includes(copy.telemetry), `${language}: caso de telemetría localizado`);
-    assert.equal((html.match(/class="works-image-disclaimer"/g) || []).length, projects.length - 1, `${language}: cada ficha común debe identificar su fotografía`);
-    assert.equal(html.split(`class="works-image-disclaimer">${copy.photo}`).length - 1, projects.length - 1, `${language}: etiquetas de fotografías reales`);
-    assert.ok(!html.includes(copy.illustration), `${language}: las fotografías de campo no deben presentarse como ilustraciones`);
+    assert.doesNotMatch(html, /works-image-disclaimer|ledesma-case-badge/);
+    assert.ok(!html.includes(copy.reference), `${language}: las fotografías de campo no deben presentarse como vistas de referencia`);
 
     for (const project of projects) {
       assert.ok(project.realPhoto && project.photo, `${language}: fotografía real asignada a ${project.title}`);
       assert.ok(project.photoAlt?.trim().length > 10, `${language}: descripción accesible de ${project.title}`);
+      if (!project.caseId) {
+        const escapedAlt = project.photoAlt.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("'", "&#x27;");
+        assert.ok(html.includes(`alt="${escapedAlt}"`), `${language}: la descripción alternativa llega a la foto de ${project.title}`);
+      }
     }
     assert.equal(projects[1].client, "Pluspetrol", `${language}: nombre del cliente confirmado`);
     assert.equal(projects.filter((project) => project.client === "GASNOR").length, 2, `${language}: banco y telemetría son obras distintas`);
@@ -61,11 +66,14 @@ test("el curso se describe sin limitar el material a dos PDF", () => {
   assert.ok(courseJsonLd["@graph"].some((node) => node["@type"] === "Course"));
 });
 
-test("las imágenes de Recursos se identifican como ilustrativas y preservan el estado accesible", () => {
-  assert.match(appSource, /className="resource-card-visual"/);
-  assert.doesNotMatch(appSource, /className="resource-card-visual" aria-hidden="true"/);
-  assert.match(appSource, /<img src=\{visual\} alt="" aria-hidden="true" width=\{dimensions\.width\} height=\{dimensions\.height\} loading="lazy" decoding="async" \/>/);
-  assert.match(appSource, /className="resource-card-fallback" aria-hidden="true"/);
-  assert.match(appSource, /className="visual-disclaimer">Imagen ilustrativa<\/span>/);
-  assert.match(appSource, /className="resource-status">\{resource\.status\}<\/span>/);
+test("Recursos conserva el acceso y la información de cada recurso sin etiquetas decorativas", () => {
+  const start = appSource.indexOf("function TechnicalResourceCard(");
+  const end = appSource.indexOf("function TechnicalResourceVisual(", start);
+  const resourceSource = appSource.slice(start, end);
+  assert.match(resourceSource, /className="resource-card-visual"/);
+  assert.match(resourceSource, /<img src=\{visual\} alt=\{resource\.visualAlt \|\| ""\} width=\{dimensions\.width\} height=\{dimensions\.height\} loading="lazy" decoding="async" \/>/);
+  assert.match(resourceSource, /<PrimaryLink href=\{resource\.path\}>/);
+  assert.match(resourceSource, /resource\.meta\.join/);
+  assert.match(resourceSource, /Orientación técnica: verifica siempre en campo/);
+  assert.doesNotMatch(resourceSource, /visual-disclaimer|resource-status|article-kicker/);
 });

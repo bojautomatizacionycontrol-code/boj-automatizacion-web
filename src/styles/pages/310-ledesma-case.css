@@ -29,18 +29,6 @@
   line-height: 1.5;
 }
 
-.ledesma-case-badge {
-  padding: 6px 11px;
-  border: 1px solid #c0e2e9;
-  border-radius: 999px;
-  background: #ecf9fc;
-  color: #00647a;
-  font-size: 0.73rem;
-  font-weight: 800;
-  letter-spacing: 0.045em;
-  text-transform: uppercase;
-}
-
 .ledesma-case-location {
   color: #243e4b;
   font-weight: 800;
@@ -168,18 +156,14 @@
 .ledesma-case-technologies {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 8px 24px;
   margin: 20px 0 0;
-  padding: 0;
-  list-style: none;
+  padding-inline-start: 18px;
+  list-style: disc;
 }
 
 .ledesma-case-technologies li {
   max-width: 100%;
-  padding: 6px 10px;
-  border: 1px solid #cee0e7;
-  border-radius: 6px;
-  background: #f4fafc;
   color: #335967;
   font-size: 0.76rem;
   font-weight: 700;

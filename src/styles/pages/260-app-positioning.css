@@ -16,26 +16,8 @@
   text-align: center;
 }
 
-.app-pro-positioning-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  color: #58d2f7;
-  font-size: 0.74rem;
-  font-weight: 900;
-  letter-spacing: 0.14em;
-  line-height: 1.2;
-}
-
-.app-pro-positioning-eyebrow::before {
-  width: 24px;
-  height: 2px;
-  background: currentColor;
-  content: "";
-}
-
 .app-pro-positioning-heading h2 {
-  margin: 0.85rem 0 0.9rem;
+  margin: 0 0 0.9rem;
   color: #ffffff;
   font-size: clamp(2rem, 4vw, 3.35rem);
   line-height: 1.04;
@@ -91,11 +73,6 @@
 
   .app-pro-positioning-heading {
     text-align: left;
-  }
-
-  .app-pro-positioning-eyebrow {
-    align-items: flex-start;
-    font-size: 0.67rem;
   }
 
   .app-pro-positioning-heading h2 {

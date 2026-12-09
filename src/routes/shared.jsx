@@ -206,9 +206,9 @@ function S7ProofStrip({ language = "es" }) {
 }
 
 const s7TestimonialsCopy = {
-  es: { kicker: "Lo que dicen los técnicos", title: "Experiencias reales en planta.", previous: "Anterior", next: "Siguiente", pause: "Pausar", resume: "Reanudar" },
-  en: { kicker: "What technicians say", title: "Real experience in the field.", source: "Original testimonial in Spanish", previous: "Previous", next: "Next", pause: "Pause", resume: "Resume" },
-  pt: { kicker: "O que dizem os técnicos", title: "Experiências reais em campo.", source: "Depoimento original em espanhol", previous: "Anterior", next: "Próximo", pause: "Pausar", resume: "Retomar" },
+  es: { title: "Experiencias reales en planta.", previous: "Anterior", next: "Siguiente", pause: "Pausar", resume: "Reanudar" },
+  en: { title: "Real experience in the field.", source: "Original testimonial in Spanish", previous: "Previous", next: "Next", pause: "Pause", resume: "Resume" },
+  pt: { title: "Experiências reais em campo.", source: "Depoimento original em espanhol", previous: "Anterior", next: "Próximo", pause: "Pausar", resume: "Retomar" },
 };
 
 function S7Testimonials({ background = "light", language = "es", limit }) {
@@ -249,7 +249,6 @@ function S7Testimonials({ background = "light", language = "es", limit }) {
     >
       <div className="s7-sales-container">
         <div className="s7-sales-centered-heading">
-          <p className="s7-sales-kicker">{copy.kicker}</p>
           <h2>{copy.title}</h2>
         </div>
         <div className="s7-testimonials-stage" aria-live={manuallyPaused ? "polite" : "off"}>

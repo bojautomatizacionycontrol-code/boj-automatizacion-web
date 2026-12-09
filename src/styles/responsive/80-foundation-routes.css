@@ -165,7 +165,6 @@
   .project-result-grid,
   .trust-grid,
   .training-strip,
-  .asset-slots,
   .resources-index-grid {
     grid-template-columns: 1fr;
   }
@@ -232,7 +231,6 @@
   .official-links-panel,
   .resources-intro-panel,
   .technical-resource-body,
-  .resource-visual-panel.fallback,
   .contact-panel,
   .contact-form,
   .route-cta,
