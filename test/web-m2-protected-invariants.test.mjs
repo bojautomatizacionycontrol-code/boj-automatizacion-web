@@ -231,7 +231,7 @@ test("cada nivel de TIA presenta sus muestras y su compra sin mezclar las oferta
     assert.match(source, /<CourseTiaPage\s+course=\{course\}/);
   }
   assert.match(tiaSharedSource, /heroPrimary=\{\{ href: [^,]*anchors\.sample/);
-  assert.match(tiaSharedSource, /heroSecondary=\{\{ href: [^,]*anchors\.purchase/);
+  assert.doesNotMatch(tiaSharedSource, /heroSecondary=\{\{ href: [^,]*anchors\.purchase/);
   assert.match(tiaSharedSource, /afterHero=\{<CoursePurchaseStrip copy=\{copy\}/);
   assert.match(tiaSharedSource, /<CourseSamples copy=\{copy\} language=\{language\} samples=\{course\.samples\}/);
   assert.doesNotMatch(tiaSource + tiaLevelTwoSource + tiaSharedSource, /CourseWaitlist|sendContactRequest|course-waitlist/);
