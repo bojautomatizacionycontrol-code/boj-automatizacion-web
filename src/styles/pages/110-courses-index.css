@@ -384,16 +384,46 @@
   }
 
   .course-available-title-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+  }
+
+  .course-available-title-row > span {
+    width: 42px;
+    height: 42px;
+  }
+
+  .course-available-title-row > span svg {
+    width: 24px;
+    height: 24px;
   }
 
   .course-available-visual {
-    min-height: 220px;
     justify-items: stretch;
-    padding: 22px;
+    padding: 18px 24px;
+  }
+
+  .course-available-card:not(.course-available-card--solidworks) .course-available-visual {
+    min-height: 148px;
+  }
+
+  .course-available-visual img,
+  .course-available-visual::before {
+    left: 0;
+    width: 100%;
+  }
+
+  .course-available-visual::before {
+    background: linear-gradient(180deg, rgba(3, 16, 27, 0.14), rgba(3, 16, 27, 0.72));
+  }
+
+  .course-available-visual > div {
+    display: none;
   }
 
   .course-available-visual .mock-btn {
     width: 100%;
+    min-width: 0;
   }
 }
