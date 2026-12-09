@@ -12,6 +12,12 @@ const sampleTitles = {
   pt: "Duas lições gratuitas",
 };
 
+const paymentOptions = {
+  es: "Elegí en Hotmart entre 1, 2 o 3 pagos con tarjeta, según disponibilidad en tu país.",
+  en: "Choose 1, 2 or 3 card payments on Hotmart, subject to availability in your country.",
+  pt: "Escolha entre 1, 2 ou 3 pagamentos no cartão na Hotmart, conforme a disponibilidade no seu país.",
+};
+
 const contactPaths = { es: "/contacto", en: "/en/contact", pt: "/pt/contato" };
 
 function CoursePurchaseControls({ checkoutUrl, copy }) {
@@ -33,9 +39,9 @@ function CoursePurchaseControls({ checkoutUrl, copy }) {
   );
 }
 
-function CoursePurchaseStrip({ copy, price, checkoutUrl }) {
+function CoursePurchaseStrip({ copy, price, checkoutUrl, language }) {
   return (
-    <section id={anchors.purchase} className="tia-purchase" aria-label={copy.heroPurchase}>
+    <section id={anchors.purchase} className="tia-purchase" aria-label={copy.buyAction}>
       <div className="section-container">
         <div className="tia-purchase-inner">
           <div className="tia-purchase-price">
@@ -44,6 +50,7 @@ function CoursePurchaseStrip({ copy, price, checkoutUrl }) {
           </div>
           <div className="tia-purchase-description">
             <p>{copy.companionPdf}</p>
+            {checkoutUrl && <p>{paymentOptions[language]}</p>}
             <a className="tia-purchase-guide" href={`#${anchors.pdf}`}>
               <BookOpen size={16} aria-hidden="true" /> {copy.pdfLink}
             </a>
@@ -237,14 +244,13 @@ export function CourseTiaPage({ course, copy, language, continuation }) {
         subtitle={copy.subtitle}
         heroImage={heroCursoTia}
         heroPrimary={{ href: `#${anchors.sample}`, label: copy.heroSample }}
-        heroSecondary={{ href: `#${anchors.purchase}`, label: copy.heroPurchase }}
         heroAside={(
           <figure className="tia-hero-figure">
             <img src={course.hero.src} alt={copy.heroImageAlt} width={course.hero.width} height={course.hero.height} decoding="async" />
             <figcaption><MonitorPlay size={16} aria-hidden="true" />{copy.heroCaption}</figcaption>
           </figure>
         )}
-        afterHero={<CoursePurchaseStrip copy={copy} price={course.price} checkoutUrl={course.checkoutUrl} />}
+        afterHero={<CoursePurchaseStrip copy={copy} price={course.price} checkoutUrl={course.checkoutUrl} language={language} />}
       >
         <div className="tia-course">
           <CourseFacts facts={copy.facts} />

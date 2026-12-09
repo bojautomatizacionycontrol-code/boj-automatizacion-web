@@ -47,8 +47,13 @@ test("cada nivel de TIA Portal tiene precio y checkout independientes", () => {
   assert.match(tiaSource, /id=\{anchors\.levelTwo\}[\s\S]*?href=\{tiaLevelTwoPaths\[language\]\}/);
   assert.doesNotMatch(tiaSource, /tiaLevelTwoSamples|<CourseTiaLevelTwo/);
   assert.doesNotMatch(tiaLevelTwoSource, /tiaLevelOneSamples/);
-  assert.match(tiaSharedSource, /<CoursePurchaseStrip copy=\{copy\} price=\{course\.price\} checkoutUrl=\{course\.checkoutUrl\}/);
-  assert.match(tiaSharedSource, /<a[^>]*tia-purchase-action[^>]*href=\{checkoutUrl\}/);
+  assert.match(tiaSharedSource, /<CoursePurchaseStrip copy=\{copy\} price=\{course\.price\} checkoutUrl=\{course\.checkoutUrl\} language=\{language\}/);
+  assert.equal((tiaSharedSource.match(/<a[^>]*tia-purchase-action[^>]*href=\{checkoutUrl\}/g) ?? []).length, 1);
+  assert.match(tiaSharedSource, /checkoutUrl && <p>\{paymentOptions\[language\]\}<\/p>/);
+  for (const [language, label] of [["es", "Al contado"], ["en", "Pay in full"], ["pt", "À vista"]]) {
+    assert.equal(tiaLevelOne[language].payment, label);
+    assert.equal(tiaLevelTwo[language].payment, label);
+  }
   assert.match(tiaSharedSource, /<button[^>]*tia-purchase-action[^>]*disabled/);
   assert.match(tiaSharedSource, /<h2>\{price\}<\/h2>\s*<p>\{copy\.payment\}<\/p>/);
 });

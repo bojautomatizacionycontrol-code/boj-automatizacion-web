@@ -62,7 +62,7 @@ const coursesAvailableCards = [
     quickFacts: [
       { icon: "Gauge", title: "Programa", text: "21 lecciones" },
       { icon: "MonitorCog", title: "Formato", text: "Material interactivo en español" },
-      { icon: "FileSearch", title: "Precio", text: `${tiaLevelOnePrice} · Pago único` },
+      { icon: "FileSearch", title: "Precio", text: `${tiaLevelOnePrice} · Al contado` },
     ],
     bullets: [
       "Practica los fundamentos de LAD con TIA Portal V18, Siemens S7-1200 y S7-PLCSIM.",
@@ -80,7 +80,7 @@ const coursesAvailableCards = [
     quickFacts: [
       { icon: "Gauge", title: "Programa", text: "22 lecciones en 7 módulos" },
       { icon: "MonitorCog", title: "Formato", text: "Material interactivo en español" },
-      { icon: "FileSearch", title: "Precio", text: `${tiaLevelTwoPrice} · Pago único` },
+      { icon: "FileSearch", title: "Precio", text: `${tiaLevelTwoPrice} · Al contado` },
     ],
     bullets: [
       "Trabajá con señales analógicas, bloques FC y FB, y secuencias de máquina.",
@@ -275,7 +275,7 @@ function EnglishCourseAvailableCard({ type }) {
         image: courseTiaPortalVisual,
         path: "/en/courses/tia-portal",
         icon: "MonitorCog",
-        facts: [["Syllabus", "21 lessons"], ["Format", "Interactive material in Spanish"], ["Price", `${tiaLevelOnePrice} · One-time payment`]],
+        facts: [["Syllabus", "21 lessons"], ["Format", "Interactive material in Spanish"], ["Price", `${tiaLevelOnePrice} · Pay in full`]],
         actionLabel: "View Level 1",
         bullets: [
           "Practice LAD fundamentals with TIA Portal V18, Siemens S7-1200 and S7-PLCSIM.",
@@ -288,7 +288,7 @@ function EnglishCourseAvailableCard({ type }) {
         image: courseTiaLevelTwoVisual,
         path: tiaLevelTwoPaths.en,
         icon: "MonitorCog",
-        facts: [["Syllabus", "22 lessons in 7 modules"], ["Format", "Interactive material in Spanish"], ["Price", `${tiaLevelTwoPrice} · One-time payment`]],
+        facts: [["Syllabus", "22 lessons in 7 modules"], ["Format", "Interactive material in Spanish"], ["Price", `${tiaLevelTwoPrice} · Pay in full`]],
         actionLabel: "View Level 2",
         bullets: [
           "Work with analog signals, FCs, FBs and machine sequences.",
@@ -380,7 +380,7 @@ function PortugueseCourseAvailableCard({ type }) {
           image: courseTiaPortalVisual,
           path: "/pt/cursos/tia-portal",
           icon: "MonitorCog",
-          facts: [["Programa", "21 lições"], ["Formato", "Material interativo em espanhol"], ["Preço", `${tiaLevelOnePrice} · Pagamento único`]],
+          facts: [["Programa", "21 lições"], ["Formato", "Material interativo em espanhol"], ["Preço", `${tiaLevelOnePrice} · À vista`]],
           actionLabel: "Ver Nível 1",
           bullets: [
             "Pratique os fundamentos de LAD com TIA Portal V18, Siemens S7-1200 e S7-PLCSIM.",
@@ -394,7 +394,7 @@ function PortugueseCourseAvailableCard({ type }) {
           image: courseTiaLevelTwoVisual,
           path: tiaLevelTwoPaths.pt,
           icon: "MonitorCog",
-          facts: [["Programa", "22 lições em 7 módulos"], ["Formato", "Material interativo em espanhol"], ["Preço", `${tiaLevelTwoPrice} · Pagamento único`]],
+          facts: [["Programa", "22 lições em 7 módulos"], ["Formato", "Material interativo em espanhol"], ["Preço", `${tiaLevelTwoPrice} · À vista`]],
           actionLabel: "Ver Nível 2",
           bullets: [
             "Trabalhe com sinais analógicos, blocos FC e FB e sequências de máquina.",
