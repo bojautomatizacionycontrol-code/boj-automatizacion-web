@@ -131,7 +131,7 @@ test("separa Curso + licencia de la grilla principal y publica una única franja
   assert.notEqual(trainingEnd, -1);
   assert.notEqual(guideStart, -1);
   assert.equal(spanishAppPageSource.match(/className="app-pro-training-strip"/g)?.length, 1);
-  assert.match(trainingSource, /FORMACIÓN TÉCNICA/);
+  assert.doesNotMatch(trainingSource, /app-pro-training-eyebrow/);
   assert.match(trainingSource, /¿También necesitas formación\?/);
   assert.match(
     trainingSource,
@@ -164,7 +164,7 @@ test("actualiza el curso a 65 USD, pago único y su oferta exacta", () => {
   assert.equal(offer.course.checkout.appMonths, 1);
   assert.equal(offer.course.checkout.devices, 1);
   assert.equal("promotionEndsAt" in offer.course, false);
-  assert.match(appSource, /Pago único · curso con acceso permanente/);
+  assert.match(appSource, /Pago único · Acceso permanente al curso/);
   assert.doesNotMatch(appSource, /Precio de lanzamiento/);
   const courseSchema = getRouteMetadata("/cursos/s7-300-400").jsonLd["@graph"]
     .find((node) => node["@type"] === "Course");

@@ -1,10 +1,6 @@
 
 .route-cta,
 .portfolio-prep {
-  display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(320px, 1fr);
-  gap: 24px;
-  align-items: center;
   margin-bottom: 28px;
   padding: 24px;
   border: 1px solid var(--line);
@@ -21,6 +17,9 @@
 }
 
 .route-cta {
+  display: grid;
+  align-items: center;
+  gap: 24px;
   margin: 30px 0 0;
   grid-template-columns: minmax(0, 1fr) auto;
 }
@@ -103,33 +102,6 @@
   opacity: 0.86;
 }
 
-.resource-card-fallback {
-  min-height: 180px;
-  display: grid;
-  place-items: center;
-  gap: 8px;
-  color: var(--cyan);
-  font-weight: 900;
-}
-
-.resource-status {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  display: inline-flex;
-  align-items: center;
-  min-height: 28px;
-  padding: 6px 10px;
-  border: 1px solid rgba(98, 210, 255, 0.28);
-  border-radius: 999px;
-  color: #dff7ff;
-  background: rgba(3, 8, 13, 0.78);
-  backdrop-filter: blur(10px);
-  font-size: 0.72rem;
-  font-weight: 900;
-  text-transform: uppercase;
-}
-
 .technical-resource-body {
   display: flex;
   flex: 1;
@@ -153,17 +125,6 @@
   align-self: flex-start;
 }
 
-.article-tags.compact {
-  gap: 7px;
-  margin-bottom: 0;
-}
-
-.article-tags.compact span {
-  min-height: 24px;
-  padding: 5px 8px;
-  font-size: 0.68rem;
-}
-
 .resource-article {
   max-width: 1080px;
 }
@@ -176,24 +137,6 @@
   background:
     linear-gradient(135deg, rgba(20, 149, 255, 0.08), rgba(255, 138, 42, 0.035)),
     rgba(3, 8, 13, 0.55);
-}
-
-.resource-visual-panel.fallback {
-  display: flex;
-  gap: 16px;
-  align-items: center;
-  padding: 24px;
-  color: #dbe9f2;
-}
-
-.resource-visual-panel.fallback svg {
-  color: var(--cyan);
-}
-
-.resource-visual-panel.fallback span {
-  display: block;
-  margin-top: 4px;
-  color: var(--muted);
 }
 
 .resource-main-image {
@@ -225,27 +168,14 @@
   background: rgba(3, 8, 13, 0.8);
 }
 
-.article-kicker,
-.article-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 18px;
+.resource-topics {
+  font-size: 0.9rem;
+  line-height: 1.6;
 }
 
-.article-kicker span,
-.article-tags span {
-  display: inline-flex;
-  align-items: center;
-  min-height: 28px;
-  padding: 6px 10px;
-  border: 1px solid rgba(98, 210, 255, 0.24);
-  border-radius: 999px;
-  color: var(--cyan);
-  background: rgba(98, 210, 255, 0.07);
-  font-size: 0.76rem;
-  font-weight: 900;
-  text-transform: uppercase;
+.resource-field-note {
+  margin-bottom: 12px;
+  font-weight: 700;
 }
 
 .technical-article > h2 {

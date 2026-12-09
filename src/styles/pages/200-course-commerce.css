@@ -163,11 +163,6 @@ h3,
   border-right: 1px solid rgba(207, 227, 239, 0.18);
 }
 
-.s7-sales-offer-product .s7-sales-launch {
-  max-width: 100%;
-  line-height: 1.25;
-}
-
 .s7-sales-offer-summary .s7-sales-offer-price {
   display: grid;
   grid-template-columns: minmax(170px, 0.72fr) minmax(260px, 1.28fr);
@@ -560,30 +555,6 @@ h3,
 
 .s7-sales-final-secondary-row .s7-sales-btn-secondary {
   width: 100%;
-}
-
-.s7-sales-final-cta-panel .s7-sales-final-note {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 4px 0 0;
-  color: rgba(207, 225, 238, 0.62);
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
-.s7-sales-final-cta-panel .s7-sales-final-note span {
-  flex: none;
-  white-space: nowrap;
-}
-
-.s7-sales-final-cta-panel .s7-sales-final-note::before,
-.s7-sales-final-cta-panel .s7-sales-final-note::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: rgba(0, 200, 255, 0.16);
 }
 
 @media (max-width: 900px) {

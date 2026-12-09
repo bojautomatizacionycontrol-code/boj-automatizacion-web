@@ -26,9 +26,9 @@ test("SolidWorks presenta la oferta confirmada y habilita el checkout oficial de
   assert.doesNotMatch(routeSource, /Programa en desarrollo|Inscripción aún no habilitada|Portada preliminar/);
 });
 
-test("el índice de cursos identifica la portada final y el material terminado", () => {
-  assert.match(coursesSource, /status: "Material finalizado"/);
-  assert.match(coursesSource, /"Portada final"/);
+test("el catálogo muestra la portada del manual junto al botón de SolidWorks", () => {
+  assert.match(coursesSource, /image: solidworksCourseCover,\s+title: "Diseño en SolidWorks · Nivel 1"/);
+  assert.doesNotMatch(coursesSource, /status: "Material finalizado"|"Portada final"/);
   assert.match(coursesSource, /actionLabel: "Ver material y precio"/);
   assert.doesNotMatch(coursesSource, /SolidWorks[^\n]{0,80}En desarrollo/);
 });

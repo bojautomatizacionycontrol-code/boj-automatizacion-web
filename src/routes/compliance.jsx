@@ -21,7 +21,6 @@ const quickServices = [
 
 const contactDecisionPaths = [
   {
-    eyebrow: "Urgencia en planta",
     title: "Falla o línea detenida",
     description:
       "Si la producción está afectada, comparte el síntoma, el equipo involucrado y la prioridad. Coordinamos la disponibilidad y el siguiente paso.",
@@ -34,7 +33,6 @@ const contactDecisionPaths = [
     external: true,
   },
   {
-    eyebrow: "Ingeniería",
     title: "Proyecto, migración o tablero",
     description:
       "Cuéntanos cuál es la instalación actual, el alcance y el objetivo para organizar una primera revisión técnica sin perder contexto.",
@@ -44,7 +42,6 @@ const contactDecisionPaths = [
     href: "#consulta-tecnica",
   },
   {
-    eyebrow: "Formación y software",
     title: "Curso, App PRO o licencias",
     description:
       "Indica si buscas formación, acceso individual o una solución para un equipo técnico y te orientaremos hacia la opción adecuada.",
@@ -140,7 +137,6 @@ const localizedContactCopy = {
     quickServices: ["Fault diagnostics", "Industrial automation", "Technical courses", "In-company training", "Migrations", "Industrial networks", "Diagnostics app"],
     paths: [
       {
-        eyebrow: "Urgent plant issue",
         title: "Fault or stopped line",
         description: "If production is affected, share the symptom, equipment involved and priority so we can coordinate availability and the next step.",
         action: "Prioritize on WhatsApp",
@@ -150,7 +146,6 @@ const localizedContactCopy = {
         external: true,
       },
       {
-        eyebrow: "Engineering",
         title: "Project, migration or control panel",
         description: "Describe the current installation, scope and objective so we can organize a useful first technical review.",
         action: "Complete the form",
@@ -159,7 +154,6 @@ const localizedContactCopy = {
         href: "#en-contact-form",
       },
       {
-        eyebrow: "Training and software",
         title: "Course, PRO App or licenses",
         description: "Tell us whether you need training, individual access or a solution for a technical team.",
         action: "Complete the form",
@@ -174,7 +168,6 @@ const localizedContactCopy = {
     quickServices: ["Diagnóstico de falhas", "Automação industrial", "Cursos técnicos", "Capacitação in-company", "Migrações", "Redes industriais", "App de diagnóstico"],
     paths: [
       {
-        eyebrow: "Urgência na planta",
         title: "Falha ou linha parada",
         description: "Se a produção foi afetada, informe o sintoma, o equipamento envolvido e a prioridade para coordenarmos a disponibilidade e o próximo passo.",
         action: "Priorizar pelo WhatsApp",
@@ -184,7 +177,6 @@ const localizedContactCopy = {
         external: true,
       },
       {
-        eyebrow: "Engenharia",
         title: "Projeto, migração ou painel",
         description: "Descreva a instalação atual, o escopo e o objetivo para organizarmos uma primeira análise técnica útil.",
         action: "Preencher o formulário",
@@ -193,7 +185,6 @@ const localizedContactCopy = {
         href: "#pt-formulario-contato",
       },
       {
-        eyebrow: "Formação e software",
         title: "Curso, App PRO ou licenças",
         description: "Informe se procura formação, acesso individual ou uma solução para uma equipe técnica.",
         action: "Preencher o formulário",
@@ -218,7 +209,6 @@ function LocalizedContactDecisionGrid({ language }) {
           rel={path.external ? "noreferrer" : undefined}
         >
           <span className="contact-route-icon" aria-hidden="true"><Icon name={path.icon} size={22} /></span>
-          <span className="contact-route-kicker">{path.eyebrow}</span>
           <h3>{path.title}</h3>
           <p>{path.description}</p>
           <span className="contact-route-action">{path.action} <ArrowRight size={17} aria-hidden="true" /></span>
@@ -306,14 +296,13 @@ function EnglishContactPage() {
   const checklist = ["PLC or HMI brand and model", "CPU state and visible LEDs", "Main symptom", "Whether the fault is permanent or intermittent", "Photos or online screenshots, if available"];
   return (
     <PageShell
-      eyebrow="CONTACT"
       title="Tell us about the technical problem or solution you need"
       subtitle="Contact BOJ about plant faults, automation projects, technical training or BOJ S7-PLC licensing."
       heroImage={heroContacto}
       heroPrimary={{ label: "Contact us on WhatsApp", href: whatsappUrl("Hello, I am contacting BOJ from the English website."), external: true }}
       heroSecondary={{ label: "Complete the form", href: "#en-contact-form" }}
     >
-      <section className="contact-direct contact-decision-intro"><div><p className="eyebrow">START HERE</p><h2>Share the context that best describes your situation</h2><p>A short description helps us separate an urgent plant fault from an engineering, training or licensing inquiry.</p></div></section>
+      <section className="contact-direct contact-decision-intro"><div><h2>Share the context that best describes your situation</h2><p>A short description helps us separate an urgent plant fault from an engineering, training or licensing inquiry.</p></div></section>
       <LocalizedContactDecisionGrid language="en" />
       <div className="contact-grid">
         <div className="contact-panel">
@@ -390,7 +379,6 @@ function PortugueseContactPage() {
   const checklist = ["Marca e modelo do PLC ou da IHM", "Estado da CPU e LEDs visíveis", "Sintoma principal", "Se a falha é permanente ou intermitente", "Fotos ou capturas online, se disponíveis"];
   return (
     <PageShell
-      eyebrow="CONTATO"
       title="Conte-nos qual problema técnico ou solução você precisa"
       subtitle="Entre em contato com a BOJ sobre falhas de planta, projetos de automação, formação técnica ou licenças BOJ S7-PLC."
       heroImage={heroContacto}
@@ -399,7 +387,6 @@ function PortugueseContactPage() {
     >
       <section className="contact-direct contact-decision-intro">
         <div>
-          <p className="eyebrow">COMECE AQUI</p>
           <h2>Compartilhe o contexto que melhor descreve sua situação</h2>
           <p>Uma breve descrição nos ajuda a diferenciar uma falha urgente de planta de uma consulta de engenharia, formação ou licenciamento.</p>
         </div>
@@ -444,7 +431,6 @@ function GraciasPage() {
 
   return (
     <PageShell
-      eyebrow="Compra"
       title="Estamos procesando tu operación"
       subtitle="Revisa el correo electrónico utilizado durante la compra. Si el pago todavía está pendiente, recibirás las instrucciones cuando se confirme."
     >
@@ -487,7 +473,6 @@ function GraciasPage() {
 function ContactPage() {
   return (
     <PageShell
-      eyebrow="Contacto"
       title="Hablemos del problema técnico o la solución que necesitas"
       subtitle="Elige el tipo de consulta y comparte el contexto esencial. Atendemos urgencias de planta, proyectos de automatización, cursos y licencias BOJ S7-PLC PRO."
       heroImage={heroContacto}
@@ -496,7 +481,6 @@ function ContactPage() {
     >
       <section className="contact-direct contact-decision-intro">
         <div>
-          <p className="eyebrow">Empieza aquí</p>
           <h2>Elige la consulta que mejor describe tu situación</h2>
           <p>
             Así llegamos a la primera conversación con el contexto correcto, sin hacerte repetir
@@ -519,7 +503,6 @@ function ContactPage() {
               <span className="contact-route-icon" aria-hidden="true">
                 <Icon size={22} />
               </span>
-              <span className="contact-route-kicker">{path.eyebrow}</span>
               <h3>{path.title}</h3>
               <p>{path.description}</p>
               <span className="contact-route-action">

@@ -11,7 +11,6 @@ import { ProjectPhotoGallery } from "../ProjectPhotoGallery.jsx";
 
 const caseCopy = {
   es: {
-    photographs: "Fotografías reales",
     period: "Febrero–agosto de 2024",
     equipment: "Equipo intervenido",
     work: "Trabajo realizado",
@@ -38,7 +37,6 @@ const caseCopy = {
     },
   },
   en: {
-    photographs: "Actual project photographs",
     period: "February–August 2024",
     equipment: "Equipment involved",
     work: "Work performed",
@@ -65,7 +63,6 @@ const caseCopy = {
     },
   },
   pt: {
-    photographs: "Fotografias reais",
     period: "Fevereiro–agosto de 2024",
     equipment: "Equipamentos envolvidos",
     work: "Trabalho realizado",
@@ -144,7 +141,6 @@ export function LedesmaCase({ project, language = "es" }) {
     <article className="ledesma-case" aria-labelledby={headingId}>
       <div className="ledesma-case-header">
         <div className="ledesma-case-meta">
-          <span className="ledesma-case-badge">{copy.photographs}</span>
           <span className="ledesma-case-location">Ledesma</span>
           <span className="ledesma-case-period">{copy.period}</span>
         </div>

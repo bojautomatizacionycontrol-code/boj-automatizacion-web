@@ -54,8 +54,7 @@ export const tiaLevelOne = {
       { title: "Temporizador TON", text: "Un retardo de 3 segundos muestra cuándo se activa la salida del temporizador.", alt: "Bloque TON en TIA Portal V18 con tiempo preseleccionado de tres segundos." },
       { title: "Semáforo con cruce peatonal", text: "Este proyecto reúne etapas y temporizadores en una secuencia.", alt: "Proyecto LAD de semáforo en TIA Portal V18 con las redes de la secuencia." },
     ],
-    programKicker: "TEMARIO DEL NIVEL 1",
-    programTitle: "Del primer proyecto a una secuencia completa",
+    programTitle: "Temario del Nivel 1",
     programIntro: "Seis bloques para avanzar de la lógica básica a dos proyectos integradores.",
     blocks: [
       ["Fundamentos", ["PLC y ciclo de scan", "Primer proyecto S7-1200 con S7-PLCSIM", "Contacto NA", "Contacto NC", "Serie y paralelo", "Bobinas"]],
@@ -113,8 +112,7 @@ export const tiaLevelOne = {
       { title: "TON timer", text: "A three-second delay shows when the timer output turns on.", alt: "TIA Portal V18 TON block with a three-second preset time." },
       { title: "Pedestrian traffic light", text: "This project brings steps and timers together in a sequence.", alt: "TIA Portal V18 LAD traffic light project with sequence networks." },
     ],
-    programKicker: "LEVEL 1 SYLLABUS",
-    programTitle: "From your first project to a complete sequence",
+    programTitle: "Level 1 syllabus",
     programIntro: "Six sections take you from basic logic to two integrated projects.",
     blocks: [
       ["Fundamentals", ["PLC and scan cycle", "First S7-1200 project with S7-PLCSIM", "Normally open contact", "Normally closed contact", "Series and parallel logic", "Coils"]],
@@ -172,8 +170,7 @@ export const tiaLevelOne = {
       { title: "Temporizador TON", text: "Um atraso de três segundos mostra quando a saída do temporizador é ativada.", alt: "Bloco TON no TIA Portal V18 com tempo predefinido de três segundos." },
       { title: "Semáforo com travessia de pedestres", text: "Este projeto reúne etapas e temporizadores em uma sequência.", alt: "Projeto LAD de semáforo no TIA Portal V18 com as redes da sequência." },
     ],
-    programKicker: "CONTEÚDO DO NÍVEL 1",
-    programTitle: "Do primeiro projeto a uma sequência completa",
+    programTitle: "Conteúdo do Nível 1",
     programIntro: "Seis blocos para avançar da lógica básica a dois projetos integradores.",
     blocks: [
       ["Fundamentos", ["CLP e ciclo de varredura", "Primeiro projeto S7-1200 com S7-PLCSIM", "Contato NA", "Contato NF", "Série e paralelo", "Bobinas"]],

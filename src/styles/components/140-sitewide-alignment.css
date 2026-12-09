@@ -1049,10 +1049,6 @@
   font-size: max(0.875rem, 14px);
 }
 
-.app-pro-plan-badge {
-  font-size: max(0.75rem, 12px);
-}
-
 .app-pro-faq-grid {
   gap: 10px 12px;
 }

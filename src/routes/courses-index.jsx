@@ -39,7 +39,6 @@ const coursesAvailableCards = [
     icon: "ClipboardCheck",
     image: courseS7400Visual,
     title: "Diagnóstico y resolución de fallas en PLC Siemens S7-300/400",
-    label: "Diagnóstico S7-300/400",
     path: "/cursos/s7-300-400",
     quickFacts: [
       { icon: "Gauge", title: "Nivel", text: "Intermedio técnico" },
@@ -57,9 +56,8 @@ const coursesAvailableCards = [
     icon: "MonitorCog",
     image: courseTiaPortalVisual,
     title: "Programación LAD en TIA Portal · Nivel 1",
-    label: "LECCIÓN GRATUITA",
     path: "/cursos/tia-portal",
-    status: "Curso digital",
+
     actionLabel: "Ver Nivel 1",
     quickFacts: [
       { icon: "Gauge", title: "Programa", text: "21 lecciones" },
@@ -75,11 +73,9 @@ const coursesAvailableCards = [
   {
     icon: "MonitorCog",
     image: courseTiaLevelTwoVisual,
-    imageLabel: "Captura del curso",
     title: "Programación LAD en TIA Portal · Nivel 2",
-    label: "LECCIÓN GRATUITA DE ANALÓGICAS",
+
     path: tiaLevelTwoPaths.es,
-    status: "Curso digital",
     actionLabel: "Ver Nivel 2",
     quickFacts: [
       { icon: "Gauge", title: "Programa", text: "22 lecciones en 7 módulos" },
@@ -96,12 +92,10 @@ const coursesAvailableCards = [
     icon: "Settings",
     image: solidworksCourseCover,
     title: "Diseño en SolidWorks · Nivel 1",
-    label: "Manual SolidWorks",
     path: "/cursos/solidworks",
-    status: "Material finalizado",
+
     actionLabel: "Ver material y precio",
     quickFacts: [
-      { icon: "Gauge", title: "Nivel", text: "1" },
       { icon: "ClipboardCheck", title: "Formato", text: "Manual + práctica" },
       { icon: "FileSearch", title: "Precio", text: "USD 29" },
     ],
@@ -143,7 +137,6 @@ function CoursesPage() {
     <div className="courses-redesign-page">
       <Hero
         image={heroCursos}
-        eyebrow="Cursos"
         title="Cursos técnicos de PLC Siemens y diseño en SolidWorks"
         subtitle="Formación en diagnóstico y programación PLC, junto con un manual teórico-práctico de SolidWorks Nivel 1."
         primary={{ label: "Ver cursos", href: "/cursos", onClick: scrollToCourses }}
@@ -174,7 +167,7 @@ function CoursesPage() {
           </div>
           <div className="courses-available-list">
             {coursesAvailableCards.map((course) => (
-              <CourseAvailableCard key={course.label} course={course} />
+              <CourseAvailableCard key={course.path} course={course} />
             ))}
           </div>
         </div>
@@ -231,7 +224,7 @@ function CourseAvailableCard({ course }) {
         </div>
         <div className="course-quick-facts">
           {course.quickFacts.map((fact) => (
-            <div key={`${course.label}-${fact.title}`}>
+            <div key={fact.title}>
               <Icon name={fact.icon} size={18} />
               <p>
                 <strong>{fact.title}:</strong> {fact.text}
@@ -257,13 +250,8 @@ function CourseAvailableCard({ course }) {
       <div className="course-available-visual">
         <M2Picture src={course.image} alt="" aria-hidden="true" loading="lazy" {...courseCardImageDimensions[course.image]} />
         <div aria-hidden="true" />
-        <span className="visual-disclaimer">{course.imageLabel || (course.path === "/cursos/solidworks" ? "Portada final" : "Imagen ilustrativa")}</span>
-        <strong>{course.label}</strong>
-        <span className="course-status-badge">
-          {course.status || (course.upcoming ? "Próximamente" : "Disponible")}
-        </span>
         <a className="mock-btn mock-btn-primary" href={course.path}>
-          {course.actionLabel || (course.upcoming ? "Ver adelanto" : "Ver curso")} <ArrowRight size={18} />
+          {course.actionLabel || "Ver curso"} <ArrowRight size={18} />
         </a>
       </div>
     </article>
@@ -275,7 +263,6 @@ function EnglishCourseAvailableCard({ type }) {
   const isSolidworks = type === "solidworks";
   const course = isS7
     ? {
-        label: "AVAILABLE NOW",
         title: "Industrial diagnostics for Siemens S7-300/400",
         image: courseS7400Visual,
         path: "/en/courses/s7-300-400",
@@ -284,7 +271,6 @@ function EnglishCourseAvailableCard({ type }) {
         bullets: ["STEP 7 Classic and SIMATIC Manager", "CPU states, SF/BF and Diagnostic Buffer", "PROFIBUS, modules and field signals"],
       }
     : type === "tia" ? {
-        label: "FREE LESSON",
         title: "LAD programming in TIA Portal · Level 1",
         image: courseTiaPortalVisual,
         path: "/en/courses/tia-portal",
@@ -298,7 +284,6 @@ function EnglishCourseAvailableCard({ type }) {
         ],
       }
     : type === "tia2" ? {
-        label: "FREE ANALOG INPUTS LESSON",
         title: "LAD programming in TIA Portal · Level 2",
         image: courseTiaLevelTwoVisual,
         path: tiaLevelTwoPaths.en,
@@ -312,12 +297,11 @@ function EnglishCourseAvailableCard({ type }) {
         ],
       }
     : {
-        label: "COMPLETED MATERIAL",
         title: "SolidWorks Design · Level 1",
         image: solidworksCourseCover,
         path: "/en/courses/solidworks",
         icon: "Settings",
-        facts: [["Level", "1"], ["Format", "Manual + practice"], ["Price", "USD 29"]],
+        facts: [["Format", "Manual + practice"], ["Price", "USD 29"]],
         bullets: ["222-page Spanish-language manual", "Separate exercises and questionnaires folder", "Six modules from sketches to drawings", "30 days of support by email"],
       };
 
@@ -334,9 +318,7 @@ function EnglishCourseAvailableCard({ type }) {
       </div>
       <div className="course-available-visual">
         <M2Picture src={course.image} alt="" aria-hidden="true" loading="lazy" {...courseCardImageDimensions[course.image]} />
-        <strong>{course.label}</strong>
-          <span className="course-status-badge">{isS7 ? "Available" : isSolidworks ? "Material completed" : "Digital course"}</span>
-          <a className="mock-btn mock-btn-primary" href={course.path}>{course.actionLabel || (isSolidworks ? "View material and price" : "View course")} <ArrowRight size={18} /></a>
+        <a className="mock-btn mock-btn-primary" href={course.path}>{course.actionLabel || (isSolidworks ? "View material and price" : "View course")} <ArrowRight size={18} /></a>
       </div>
     </article>
   );
@@ -347,7 +329,6 @@ function EnglishCoursesPage() {
     <div className="courses-redesign-page english-page" data-language="en">
       <Hero
         image={heroCursos}
-        eyebrow="APPLIED TECHNICAL TRAINING"
         title="Technical training in Siemens PLCs and SolidWorks design"
         subtitle="Explore S7-300/400 diagnostics, TIA Portal Levels 1 and 2 and a SolidWorks Level 1 self-study manual."
         primary={{ label: "View courses", href: "#en-courses-available" }}
@@ -392,10 +373,9 @@ function PortugueseCourseAvailableCard({ type }) {
   const isS7 = type === "s7";
   const isSolidworks = type === "solidworks";
   const course = isS7
-    ? { label: "DISPONÍVEL AGORA", title: "Diagnóstico industrial para Siemens S7-300/400", image: courseS7400Visual, path: "/pt/cursos/s7-300-400", icon: "Cpu", facts: [["Formato", "Online"], ["Idioma dos PDFs", "Espanhol e português do Brasil"], ["Acesso", "Permanente"], ["Inclui", "1 mês de App PRO"]], bullets: ["STEP 7 Classic e SIMATIC Manager", "Estados da CPU, SF/BF e Diagnostic Buffer", "PROFIBUS, módulos e sinais de campo"] }
+    ? { title: "Diagnóstico industrial para Siemens S7-300/400", image: courseS7400Visual, path: "/pt/cursos/s7-300-400", icon: "Cpu", facts: [["Formato", "Online"], ["Idioma dos PDFs", "Espanhol e português do Brasil"], ["Acesso", "Permanente"], ["Inclui", "1 mês de App PRO"]], bullets: ["STEP 7 Classic e SIMATIC Manager", "Estados da CPU, SF/BF e Diagnostic Buffer", "PROFIBUS, módulos e sinais de campo"] }
     : type === "tia"
       ? {
-          label: "LIÇÃO GRATUITA",
           title: "Programação LAD no TIA Portal · Nível 1",
           image: courseTiaPortalVisual,
           path: "/pt/cursos/tia-portal",
@@ -410,7 +390,6 @@ function PortugueseCourseAvailableCard({ type }) {
         }
     : type === "tia2"
       ? {
-          label: "LIÇÃO GRÁTIS DE ENTRADAS ANALÓGICAS",
           title: "Programação LAD no TIA Portal · Nível 2",
           image: courseTiaLevelTwoVisual,
           path: tiaLevelTwoPaths.pt,
@@ -423,7 +402,7 @@ function PortugueseCourseAvailableCard({ type }) {
             "Inclui um guia prático em PDF de 44 páginas com seis exercícios adicionais.",
           ],
         }
-      : { label: "MATERIAL FINALIZADO", title: "Design em SolidWorks · Nível 1", image: solidworksCourseCover, path: "/pt/cursos/solidworks", icon: "Settings", facts: [["Nível", "1"], ["Formato", "Manual + prática"], ["Preço", "USD 29"]], bullets: ["Manual de 222 páginas em espanhol", "Pasta separada com exercícios e questionários", "Seis módulos dos esboços aos desenhos", "30 dias de suporte por e-mail"] };
+      : { title: "Design em SolidWorks · Nível 1", image: solidworksCourseCover, path: "/pt/cursos/solidworks", icon: "Settings", facts: [["Formato", "Manual + prática"], ["Preço", "USD 29"]], bullets: ["Manual de 222 páginas em espanhol", "Pasta separada com exercícios e questionários", "Seis módulos dos esboços aos desenhos", "30 dias de suporte por e-mail"] };
   return (
     <article className={`course-available-card${isSolidworks ? " course-available-card--solidworks" : ""}`}>
       <div className="course-available-content">
@@ -433,8 +412,6 @@ function PortugueseCourseAvailableCard({ type }) {
       </div>
       <div className="course-available-visual">
         <M2Picture src={course.image} alt="" aria-hidden="true" loading="lazy" {...courseCardImageDimensions[course.image]} />
-        <strong>{course.label}</strong>
-        <span className="course-status-badge">{isS7 ? "Disponível" : isSolidworks ? "Material finalizado" : "Curso digital"}</span>
         <a className="mock-btn mock-btn-primary" href={course.path}>{course.actionLabel || (isSolidworks ? "Ver material e preço" : "Ver curso")} <ArrowRight size={18} /></a>
       </div>
     </article>
@@ -444,7 +421,7 @@ function PortugueseCourseAvailableCard({ type }) {
 function PortugueseCoursesPage() {
   return (
     <div className="courses-redesign-page portuguese-page" data-language="pt">
-      <Hero image={heroCursos} eyebrow="FORMAÇÃO TÉCNICA APLICADA" title="Cursos técnicos de PLC Siemens e design em SolidWorks" subtitle="Formação em diagnóstico, programação LAD no TIA Portal em dois níveis e design em SolidWorks Nível 1." primary={{ label: "Ver cursos", href: "#pt-cursos-disponiveis" }} secondary={{ label: "Consultar sobre formação", href: "/pt/contato" }} />
+      <Hero image={heroCursos} title="Cursos técnicos de PLC Siemens e design em SolidWorks" subtitle="Formação em diagnóstico, programação LAD no TIA Portal em dois níveis e design em SolidWorks Nível 1." primary={{ label: "Ver cursos", href: "#pt-cursos-disponiveis" }} secondary={{ label: "Consultar sobre formação", href: "/pt/contato" }} />
       <section className="courses-light-section"><div className="mock-home-container"><div className="courses-section-heading courses-section-heading-dark"><h2>Formação orientada a decisões em campo</h2></div><div className="courses-benefit-grid">{portugueseCourses.benefits.map((item) => <article className="courses-benefit-card" key={item.title}><Icon name={item.icon} size={30} /><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></div></section>
       <section className="courses-available-section" id="pt-cursos-disponiveis"><div className="mock-home-container"><div className="courses-section-heading"><h2>Formação técnica</h2><p>Escolha o programa de PLC ou design adequado aos seus objetivos de aprendizagem.</p></div><div className="courses-available-list"><PortugueseCourseAvailableCard type="s7" /><PortugueseCourseAvailableCard type="tia" /><PortugueseCourseAvailableCard type="tia2" /><PortugueseCourseAvailableCard type="solidworks" /></div></div></section>
       <section className="courses-light-section courses-learning-section"><div className="mock-home-container"><div className="courses-section-heading courses-section-heading-dark"><h2>O que a formação em PLC ajuda a melhorar</h2></div><div className="courses-learning-grid">{portugueseCourses.learning.map((item) => <article className="courses-learning-card" key={item.text}><Icon name={item.icon} size={28} /><p>{item.text}</p></article>)}</div></div></section>

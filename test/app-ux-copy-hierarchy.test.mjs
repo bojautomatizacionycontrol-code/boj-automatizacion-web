@@ -15,13 +15,13 @@ test("App PRO presents the approved editorial hierarchy", () => {
   const appPageEnd = appSource.indexOf("function EnglishAppHeroDiagnosticPreview()", appPageStart);
   const appPageSource = appSource.slice(appPageStart, appPageEnd);
   const expectedCopy = [
-    "DIAGNÓSTICO EN CAMPO",
+    "<h2>Problemas que ayuda a resolver</h2>",
     "Identifica el tipo de falla y ordena la búsqueda antes de intervenir el equipo.",
-    "FLUJO DE TRABAJO",
+    "<h2>Cómo funciona</h2>",
     "Del síntoma a una hipótesis priorizada y una verificación concreta en campo.",
-    "HERRAMIENTAS DE DIAGNÓSTICO",
+    "<h2>Qué incluye BOJ S7-PLC PRO</h2>",
     "Un entorno práctico para consultar, contrastar y documentar el diagnóstico desde el navegador.",
-    "LICENCIAS Y MODALIDADES",
+    "<h2>Elige tu licencia PRO</h2>",
     "Compara la renovación, la duración, los dispositivos y el uso sin conexión antes de elegir.",
   ];
 
@@ -29,11 +29,7 @@ test("App PRO presents the approved editorial hierarchy", () => {
     assert.ok(appPageSource.includes(copy), `Missing approved App PRO copy: ${copy}`);
   }
 
-  assert.equal(
-    (appPageSource.match(/className="app-pro-section-kicker"/g) ?? []).length,
-    4,
-    "The App PRO page must expose four section kickers",
-  );
+  assert.doesNotMatch(appSource, /app-pro-section-kicker|app-pro-plan-badge/);
   assert.equal(
     (appPageSource.match(/className="app-pro-panel-heading"/g) ?? []).length,
     2,
@@ -43,8 +39,6 @@ test("App PRO presents the approved editorial hierarchy", () => {
 
 test("App PRO hierarchy styles remain responsive and motion-safe", () => {
   const requiredSelectors = [
-    ".app-pro-section-kicker {",
-    ".app-pro-section-kicker::before {",
     ".app-pro-panel-heading {",
     ".app-pro-includes-section .app-pro-include-card:hover {",
     "@media (max-width: 1180px)",

@@ -159,7 +159,6 @@ function CourseProgram({ copy }) {
   return (
     <section id={anchors.program} className="tia-section" aria-labelledby="tia-program-title">
       <div className="tia-section-heading">
-        <span className="tia-kicker">{copy.programKicker}</span>
         <h2 id="tia-program-title">{copy.programTitle}</h2>
         <p>{copy.programIntro}</p>
       </div>

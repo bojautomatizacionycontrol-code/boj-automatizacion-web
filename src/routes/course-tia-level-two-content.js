@@ -37,8 +37,7 @@ export const tiaLevelTwo = {
       { title: "Interfaz del bloque Motor", text: "La interfaz del FB muestra qué datos entran, qué resultados devuelve y qué variables conserva entre llamadas.", alt: "Interfaz de Motor FB1 con sus entradas, salidas y variables estáticas en TIA Portal V18." },
       { title: "Alarmas de una estación de llenado", text: "El OB1 del proyecto final llama al FB de alarmas para supervisar el térmico de la cinta y el tiempo de llenado.", alt: "Redes LAD del proyecto de llenado con llamadas al FB Alarma en TIA Portal V18." },
     ],
-    programKicker: "TEMARIO DEL NIVEL 2",
-    programTitle: "De los datos al programa de una máquina",
+    programTitle: "Temario del Nivel 2",
     programIntro: "Siete módulos para organizar variables, interpretar señales y aplicar lo aprendido en una mezcladora y una estación de llenado.",
     blocks: [
       ["Datos y memoria", [
@@ -132,8 +131,7 @@ export const tiaLevelTwo = {
       { title: "Motor function block interface", text: "The FB interface shows what data it takes in, what it returns and which variables it keeps between calls.", alt: "Motor FB1 interface with input, output and static variables in TIA Portal V18." },
       { title: "Filling station alarms", text: "The final project’s OB1 calls the alarm FB to monitor the conveyor overload relay and the filling time.", alt: "LAD networks for the filling project with calls to the alarm FB in TIA Portal V18." },
     ],
-    programKicker: "LEVEL 2 SYLLABUS",
-    programTitle: "From handling data to programming a machine",
+    programTitle: "Level 2 syllabus",
     programIntro: "Seven modules take you from organizing variables and reading signals to programming a mixer and a filling station.",
     blocks: [
       ["Data and memory", [
@@ -227,8 +225,7 @@ export const tiaLevelTwo = {
       { title: "Interface do bloco de função Motor", text: "A interface do FB mostra quais dados ele recebe, quais resultados devolve e quais variáveis mantém entre chamadas.", alt: "Interface do Motor FB1 com entradas, saídas e variáveis estáticas no TIA Portal V18." },
       { title: "Alarmes de uma estação de enchimento", text: "O OB1 do projeto final chama o FB de alarmes para monitorar o relé térmico da esteira e o tempo de enchimento.", alt: "Redes LAD do projeto de enchimento com chamadas ao FB de alarmes no TIA Portal V18." },
     ],
-    programKicker: "CONTEÚDO DO NÍVEL 2",
-    programTitle: "Dos dados ao programa de uma máquina",
+    programTitle: "Conteúdo do Nível 2",
     programIntro: "Sete módulos para organizar variáveis, interpretar sinais e aplicar o aprendizado em um misturador e em uma estação de enchimento.",
     blocks: [
       ["Dados e memória", [

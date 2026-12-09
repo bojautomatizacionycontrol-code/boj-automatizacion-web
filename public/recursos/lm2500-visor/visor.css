@@ -185,14 +185,6 @@ body {
   opacity: .12;
 }
 .hero-inner { padding-block: clamp(28px, 3.8vw, 52px); }
-.eyebrow {
-  margin: 0 0 7px;
-  color: var(--site-cyan);
-  font-size: .75rem;
-  font-weight: 750;
-  letter-spacing: .11em;
-  text-transform: uppercase;
-}
 .hero h1 {
   margin: 0;
   font-size: clamp(2.2rem, 5vw, 4rem);

@@ -12,7 +12,7 @@ import microWinResourceVisual from "../assets/MicroWin-1.png";
 import logoSoftComfortResourceVisual from "../assets/Logo comfort - 1.jpg";
 import winccResourceVisual from "../assets/WinCC-1.jfif";
 import { M2Picture, m2ImageSpecs, registerM2Images, whatsappUrl } from "../app/shared-eager.jsx";
-import { CheckItem, Icon, NotFound, PageShell, PrimaryLink, RouteCTA } from "./shared.jsx";
+import { CheckItem, NotFound, PageShell, PrimaryLink, RouteCTA } from "./shared.jsx";
 
 // La captura de estado de CPU reutiliza las variantes AVIF/WebP generadas para Inicio.
 registerM2Images(import.meta.glob("../assets/m2/app-estado-cpu-desktop-*.{avif,webp}", { eager: true, import: "default" }));
@@ -57,7 +57,6 @@ function getResourceVisualDimensions(image) {
 function TechnicalResourcesPage() {
   return (
     <PageShell
-      eyebrow="Recursos técnicos"
       title="Biblioteca técnica Siemens para automatización industrial"
       subtitle="Guías de diagnóstico de fallas para S7-300/400 y recursos aplicados sobre STEP 7 SIMATIC Manager, TIA Portal, MicroWIN, LOGO! Soft Comfort y SIMATIC WinCC."
       heroImage={heroRecursos}
@@ -66,7 +65,6 @@ function TechnicalResourcesPage() {
     >
       <section className="resources-intro-panel">
         <div>
-          <p className="eyebrow">Consulta técnica orientada a planta</p>
           <h2>Software, diagnóstico y mantenimiento explicados con criterio industrial</h2>
           <p>
             Esta sección reúne recursos para técnicos de mantenimiento, instrumentistas,
@@ -84,7 +82,6 @@ function TechnicalResourcesPage() {
 
       <section className="inner-section resources-index-section">
         <SectionHeader
-          eyebrow="Guías de diagnóstico"
           title="Del síntoma a la verificación, paso a paso"
           text={<>Tres guías escritas con la misma lógica que usamos en planta: qué estás viendo, qué registrar antes de tocar, causas en orden y cómo verificarlas. Para aplicar este enfoque frente al tablero, conoce la <a href="/app">app de diagnóstico guiado BOJ S7-PLC PRO</a>.</>}
         />
@@ -97,7 +94,6 @@ function TechnicalResourcesPage() {
 
       <section className="inner-section resources-index-section">
         <SectionHeader
-          eyebrow="Biblioteca"
           title="Recursos disponibles"
           text="Cada recurso abre una página interna con explicación técnica, aplicaciones típicas, importancia para mantenimiento y enlaces oficiales Siemens."
         />
@@ -119,30 +115,15 @@ function TechnicalResourceCard({ resource }) {
 
   return (
     <article className="technical-resource-card">
-      <div className="resource-card-visual">
-        {visual ? (
-          <img src={visual} alt="" aria-hidden="true" width={dimensions.width} height={dimensions.height} loading="lazy" decoding="async" />
-        ) : (
-          <div className="resource-card-fallback" aria-hidden="true">
-            <Icon name="MonitorCog" />
-            <span>Visual técnico editable</span>
-          </div>
-        )}
-        {resource.visualLabel ? (
-          <span className="visual-disclaimer">{resource.visualLabel}</span>
-        ) : (
-          <span className="visual-disclaimer">Imagen ilustrativa</span>
-        )}
-        <span className="resource-status">{resource.status}</span>
-      </div>
+      {visual ? (
+        <div className="resource-card-visual">
+          <img src={visual} alt={resource.visualAlt || ""} width={dimensions.width} height={dimensions.height} loading="lazy" decoding="async" />
+        </div>
+      ) : null}
       <div className="technical-resource-body">
         <h3>{resource.title}</h3>
         <p>{resource.description}</p>
-        <div className="article-tags compact">
-          {resource.meta.map((item) => (
-            <span key={item}>{item}</span>
-          ))}
-        </div>
+        <p className="resource-topics">{resource.meta.join(" · ")}</p>
         <PrimaryLink href={resource.path}>
           Ver recurso <ArrowRight size={17} />
         </PrimaryLink>
@@ -157,18 +138,11 @@ function TechnicalArticlePage({ route }) {
   const isGuide = resource.kind === "guide";
 
   return (
-    <PageShell eyebrow={isGuide ? "Guía de diagnóstico" : "Recurso técnico"} title={resource.title} subtitle={resource.subtitle}>
+    <PageShell title={resource.title} subtitle={resource.subtitle}>
       <article className="technical-article resource-article">
-        <div className="article-kicker">
-          <span>{resource.status}</span>
-          <span>{isGuide ? "Orientación técnica: verifica siempre en campo" : "Aplicado a mantenimiento industrial"}</span>
-        </div>
+        {isGuide ? <p className="resource-field-note">Orientación técnica: verifica siempre en campo</p> : null}
         <p className="article-lead">{resource.description}</p>
-        <div className="article-tags">
-          {resource.meta.map((item) => (
-            <span key={item}>{item}</span>
-          ))}
-        </div>
+        <p className="resource-topics">{resource.meta.join(" · ")}</p>
 
         <TechnicalResourceVisual resource={resource} />
 
@@ -212,17 +186,7 @@ function TechnicalResourceVisual({ resource }) {
   const visuals = resourceVisuals[resource.visualKey] || [];
   const mainDimensions = getResourceVisualDimensions(visuals[0]);
 
-  if (!visuals.length) {
-    return (
-      <div className="resource-visual-panel fallback">
-        <Icon name="MonitorCog" size={34} />
-        <div>
-          <strong>Espacio visual técnico</strong>
-          <span>Preparado para cargar capturas reales desde la carpeta assets.</span>
-        </div>
-      </div>
-    );
-  }
+  if (!visuals.length) return null;
 
   return (
     <div className={`resource-visual-panel ${visuals.length > 1 ? "has-collage" : ""}`}>
@@ -263,7 +227,6 @@ function OfficialLinksBlock({ links }) {
   return (
     <section className="official-links-panel">
       <div>
-        <p className="eyebrow">Fuentes y enlaces oficiales</p>
         <h2>Documentación, soporte técnico y referencias del fabricante</h2>
         <p>
           Para descargas, documentación y soporte técnico, se recomienda consultar siempre fuentes
@@ -310,10 +273,9 @@ function CourseCTA() {
   );
 }
 
-function SectionHeader({ eyebrow, title, text }) {
+function SectionHeader({ title, text }) {
   return (
     <div className="section-header">
-      {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
       <h2>{title}</h2>
       {text ? <p>{text}</p> : null}
     </div>

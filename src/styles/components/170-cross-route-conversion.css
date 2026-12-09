@@ -79,17 +79,8 @@
   text-align: center;
 }
 
-.home-in-company-heading > span,
-.home-in-company-format {
-  color: #087eaa;
-  font-size: 0.76rem;
-  font-weight: 850;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-}
-
 .home-in-company-heading h2 {
-  margin: 8px 0 12px;
+  margin: 0 0 12px;
   color: var(--mock-ink);
   font-size: clamp(2rem, 4vw, 3rem);
   line-height: 1.05;
@@ -156,32 +147,10 @@
   object-position: center 43%;
 }
 
-.home-in-company-proof,
 .home-in-company-client {
   position: absolute;
   z-index: 1;
   color: #ffffff;
-}
-
-.home-in-company-proof {
-  top: 14px;
-  left: 14px;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 11px;
-  border: 1px solid rgba(124, 224, 255, 0.42);
-  border-radius: 999px;
-  background: rgba(2, 20, 31, 0.84);
-  font-size: 0.71rem;
-  font-weight: 800;
-  letter-spacing: 0.03em;
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-}
-
-.home-in-company-proof svg {
-  color: #4ad6ff;
 }
 
 .home-in-company-client {
@@ -276,13 +245,6 @@
 
   .home-in-company-card {
     border-radius: 14px;
-  }
-
-  .home-in-company-proof {
-    top: 10px;
-    left: 10px;
-    padding: 6px 9px;
-    font-size: 0.66rem;
   }
 
   .home-in-company-client {
@@ -623,55 +585,6 @@
 .project-media span {
   color: #ffffff;
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
-}
-
-.mock-obras-media .works-image-disclaimer,
-.project-media .works-image-disclaimer,
-.course-available-visual .visual-disclaimer,
-.resource-card-visual .visual-disclaimer {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  bottom: auto;
-  left: auto;
-  z-index: 4;
-  display: inline-flex;
-  align-items: center;
-  min-height: 28px;
-  padding: 5px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.44);
-  border-radius: 999px;
-  background: rgba(2, 11, 20, 0.8);
-  color: #ffffff;
-  font-size: 0.68rem;
-  font-weight: 850;
-  letter-spacing: 0.06em;
-  line-height: 1;
-  text-transform: uppercase;
-  text-shadow: none;
-  backdrop-filter: blur(6px);
-}
-
-.course-status-badge {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  z-index: 4;
-  display: inline-flex;
-  align-items: center;
-  min-height: 28px;
-  padding: 5px 10px;
-  border: 1px solid rgba(98, 210, 255, 0.48);
-  border-radius: 999px;
-  background: rgba(2, 11, 20, 0.84);
-  color: #dff7ff;
-  font-size: 0.68rem;
-  font-weight: 850;
-  letter-spacing: 0.06em;
-  line-height: 1;
-  text-transform: uppercase;
-  text-shadow: none;
-  backdrop-filter: blur(6px);
 }
 
 .works-archive {

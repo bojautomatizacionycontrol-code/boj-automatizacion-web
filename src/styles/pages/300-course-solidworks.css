@@ -14,16 +14,6 @@
   margin-top: 0;
 }
 
-.solidworks-kicker,
-.solidworks-eyebrow {
-  color: var(--sw-cyan);
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.115em;
-  line-height: 1.35;
-  text-transform: uppercase;
-}
-
 .solidworks-hero {
   position: relative;
   overflow: hidden;
@@ -57,13 +47,6 @@
 
 .solidworks-hero-copy {
   max-width: 690px;
-}
-
-.solidworks-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 23px;
 }
 
 .solidworks-hero h1 {
@@ -208,14 +191,6 @@
   height: auto;
 }
 
-.solidworks-cover figcaption {
-  position: relative;
-  margin-top: 14px;
-  color: #9cbdcf;
-  font-size: 0.76rem;
-  text-align: center;
-}
-
 .solidworks-status {
   padding: 24px 0;
   border-block: 1px solid rgba(73, 194, 228, 0.29);
@@ -295,13 +270,6 @@
 .solidworks-outcomes {
   color: var(--sw-ink);
   background: #f5f9fc;
-}
-
-.solidworks-preview .solidworks-kicker,
-.solidworks-offer .solidworks-kicker,
-.solidworks-program .solidworks-kicker,
-.solidworks-outcomes .solidworks-kicker {
-  color: #006c91;
 }
 
 .solidworks-preview-grid,
@@ -637,15 +605,8 @@
   box-shadow: inset 0 1px rgba(255, 255, 255, 0.035);
 }
 
-.solidworks-audience-card > span {
-  color: #57d7f6;
-  font-size: 0.84rem;
-  font-weight: 850;
-  letter-spacing: 0.08em;
-}
-
 .solidworks-audience-card h3 {
-  margin: 22px 0 9px;
+  margin: 0 0 9px;
   color: #fff;
   font-size: 1.16rem;
   line-height: 1.3;
@@ -871,7 +832,7 @@
 .course-available-card--solidworks .course-available-visual {
   align-content: center;
   justify-items: center;
-  min-height: 355px;
+  gap: 16px;
   padding: 22px;
   background: radial-gradient(circle at 55% 50%, rgba(23, 156, 196, 0.20), rgba(2, 11, 20, 0) 66%);
 }
@@ -893,25 +854,6 @@
 .course-available-card--solidworks .course-available-visual::before,
 .course-available-card--solidworks .course-available-visual > div {
   display: none;
-}
-
-.course-available-card--solidworks .course-available-visual strong {
-  position: absolute;
-  right: 16px;
-  bottom: 15px;
-  margin: 0;
-  padding: 8px 10px;
-  font-size: 0.88rem;
-  line-height: 1.2;
-}
-
-.course-available-card--solidworks .course-available-visual .mock-btn {
-  position: absolute;
-  left: 16px;
-  bottom: 15px;
-  min-width: 0;
-  padding: 8px 11px;
-  font-size: 0.83rem;
 }
 
 @media (max-width: 960px) {
@@ -1081,23 +1023,10 @@
     margin: 0 15px 17px;
   }
 
-  .course-available-card--solidworks .course-available-visual {
-    min-height: 350px;
-    padding-bottom: 54px;
-  }
-
   .course-available-card--solidworks .course-available-visual img {
     height: 280px;
   }
 
-  .course-available-card--solidworks .course-available-visual strong {
-    display: none;
-  }
-
-  .course-available-card--solidworks .course-available-visual .mock-btn {
-    right: 16px;
-    bottom: 10px;
-  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

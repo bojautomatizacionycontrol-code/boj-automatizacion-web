@@ -165,26 +165,6 @@
   margin-bottom: 30px;
 }
 
-.asset-slots {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-}
-
-.asset-slots span {
-  min-height: 104px;
-  display: grid;
-  place-items: center;
-  border: 1px dashed rgba(98, 210, 255, 0.36);
-  border-radius: 8px;
-  color: var(--muted);
-  background:
-    linear-gradient(135deg, rgba(98, 210, 255, 0.08), rgba(255, 138, 42, 0.05)),
-    rgba(255, 255, 255, 0.025);
-  font-weight: 900;
-  text-align: center;
-}
-
 .project-card {
   display: grid;
   grid-template-columns: minmax(260px, 0.45fr) minmax(0, 1fr);
@@ -262,13 +242,6 @@
   grid-template-columns: 1fr minmax(110px, 150px);
   gap: 16px;
   align-items: start;
-}
-
-.tag-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 22px 0;
 }
 
 .project-result-grid {
