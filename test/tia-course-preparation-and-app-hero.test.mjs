@@ -156,7 +156,17 @@ test("cada nivel de TIA abre sus tres capturas en el diálogo de fotografías", 
     }
   }
   assert.match(tiaSharedSource, /className="tia-hero-figure"/);
-  assert.match(tiaSharedSource, /<CoursePdf copy=\{copy\} cover=\{course\.guide\}/);
+  assert.match(tiaSharedSource, /<CoursePdf copy=\{copy\} images=\{course\.guidePreview\} language=\{language\}/);
+  assert.match(tiaSharedSource, /<DeferredManualFlipbook[\s\S]*?images=\{images\}[\s\S]*?variant="card"/);
+  for (const [level, source, copies, expected] of [
+    [1, tiaSource, tiaLevelOne, ["03", "04", "08", "10", "16"]],
+    [2, tiaLevelTwoSource, tiaLevelTwo, ["03", "04", "11", "12", "16"]],
+  ]) {
+    const folder = new URL(`../src/assets/tia-guide-preview/level-${level}/`, import.meta.url);
+    assert.deepEqual((await readdir(folder)).sort(), expected.map((page) => `page-${page}.jpg`));
+    for (const page of expected) assert.ok(source.includes(`tia-guide-preview/level-${level}/page-${page}.jpg`));
+    for (const copy of Object.values(copies)) assert.equal(copy.pdfSamplePages.length, expected.length + 1);
+  }
   assert.match(tiaSharedSource, /aria-haspopup="dialog"/);
   assert.match(tiaSharedSource, /<ProjectPhotoDialog/);
   assert.doesNotMatch(tiaSharedSource, /href=\{images/);

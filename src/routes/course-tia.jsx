@@ -2,6 +2,11 @@ import { ArrowRight } from "lucide-react";
 import { tiaLevelOnePrice } from "../content.js";
 import simulation from "../assets/tia-portal-nivel-1-hero.webp";
 import guide from "../assets/tia-portal-nivel-1-guia.webp";
+import guideIndex from "../assets/tia-guide-preview/level-1/page-03.jpg";
+import guideUsage from "../assets/tia-guide-preview/level-1/page-04.jpg";
+import guideAddresses from "../assets/tia-guide-preview/level-1/page-08.jpg";
+import guideTimers from "../assets/tia-guide-preview/level-1/page-10.jpg";
+import guideExercise from "../assets/tia-guide-preview/level-1/page-16.jpg";
 import contactCapture from "../assets/course-tia-preview/contacto-na.jpg";
 import timerCapture from "../assets/course-tia-preview/temporizador-ton.jpg";
 import trafficCapture from "../assets/course-tia-preview/semaforo-peatonal.jpg";
@@ -15,7 +20,7 @@ const course = {
   price: tiaLevelOnePrice,
   checkoutUrl: getTiaCheckoutUrl(import.meta.env.VITE_TIA_LEVEL_ONE_CHECKOUT_URL),
   hero: { src: simulation, width: 1440, height: 810 },
-  guide: { src: guide, width: 849, height: 1200 },
+  guidePreview: [guide, guideIndex, guideUsage, guideAddresses, guideTimers, guideExercise],
   captures: captureImages,
   samples: [
     { path: tiaLevelOneSamples[0].path, image: { src: tiaLevelOneSamples[0].images[0], width: 1366, height: 704 } },

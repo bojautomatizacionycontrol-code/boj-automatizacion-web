@@ -12,6 +12,7 @@ export const tiaLevelTwo = {
     pdfLink: "Ver qué incluye la guía",
     pdfTitle: "Guía práctica y ejercicios",
     pdfIntro: "Un PDF de 44 páginas para consultar durante las lecciones y seguir practicando en TIA Portal.",
+    pdfSamplePages: ["Portada", "Índice", "Cómo usar el Nivel 2", "Señales analógicas", "Bloques OB, FC y FB", "Ejercicio de contador por turnos"],
     pdfContents: [
       ["Referencia rápida", "Tipos de datos, DB, operaciones con palabras, señales analógicas, bloques de programa y herramientas de diagnóstico."],
       ["Seis ejercicios con soluciones LAD", "Desde un contador por turnos hasta un tanque con transmisor de 4–20 mA y una prensa por pasos. Incluye tablas de variables, pistas y soluciones explicadas segmento por segmento."],
@@ -105,6 +106,7 @@ export const tiaLevelTwo = {
     pdfLink: "See what’s in the guide",
     pdfTitle: "Practical guide and exercises",
     pdfIntro: "A 44-page PDF in Spanish to keep handy during the lessons and use for further practice in TIA Portal.",
+    pdfSamplePages: ["Cover", "Contents", "How to use Level 2", "Analog signals", "OB, FC and FB blocks", "Shift counter exercise"],
     pdfContents: [
       ["Quick reference", "Data types, DBs, word operations, analog signals, program blocks and diagnostic tools."],
       ["Six exercises with LAD solutions", "From a shift production counter to a tank with a 4–20 mA transmitter and a step-controlled press. Includes tag tables, hints and network-by-network explanations."],
@@ -198,6 +200,7 @@ export const tiaLevelTwo = {
     pdfLink: "Ver o conteúdo do guia",
     pdfTitle: "Guia prático e exercícios",
     pdfIntro: "Um PDF de 44 páginas em espanhol para consultar durante as lições e seguir praticando no TIA Portal.",
+    pdfSamplePages: ["Capa", "Índice", "Como usar o Nível 2", "Sinais analógicos", "Blocos OB, FC e FB", "Exercício de contador por turnos"],
     pdfContents: [
       ["Referência rápida", "Tipos de dados, DB, operações com palavras, sinais analógicos, blocos de programa e ferramentas de diagnóstico."],
       ["Seis exercícios com soluções em LAD", "De um contador de produção por turnos a um tanque com transmissor de 4–20 mA e uma prensa por etapas. Inclui tabelas de variáveis, dicas e soluções explicadas rede por rede."],

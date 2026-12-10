@@ -448,23 +448,38 @@
   gap: 8px 24px;
 }
 
-.tia-pdf--with-cover {
+.tia-pdf--with-preview {
   display: grid;
-  grid-template-columns: minmax(125px, 220px) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(22px, 4vw, 52px);
+  grid-template-columns: minmax(0, 250px) minmax(0, 1fr);
+  grid-template-areas: "preview heading" "preview topics";
+  align-items: start;
+  column-gap: clamp(22px, 4vw, 52px);
   background: radial-gradient(ellipse at top left, #dceef8, #f6fbfe 55%);
 }
 
-.tia-guide-cover {
+.tia-pdf--with-preview > .tia-section-heading { grid-area: heading; }
+.tia-pdf--with-preview > .tia-pdf-topics { grid-area: topics; }
+
+.tia-guide-preview {
+  grid-area: preview;
+  align-self: center;
+  width: min(250px, 100%);
   justify-self: center;
-  display: block;
-  width: 100%;
-  max-width: 220px;
-  height: auto;
-  border: 1px solid #204458;
-  border-radius: 8px;
-  box-shadow: 0 14px 28px #071f3233;
+}
+
+.tia-guide-preview .s7-flip-card { margin: 0; }
+.tia-guide-preview .s7-flip-stage { box-shadow: 0 14px 28px #071f322b; }
+.tia-guide-preview .s7-flip-page img { object-fit: contain; }
+.tia-guide-preview .s7-flip-zoom { opacity: 1; }
+
+.tia-guide-preview .s7-flip-bar {
+  min-height: 44px;
+}
+
+.tia-guide-preview .s7-flip-counter {
+  color: #095677;
+  border-color: #aacbd9;
+  background: #f5fbfe;
 }
 
 .tia-course-support {
@@ -488,12 +503,20 @@
   .tia-hero-figure { max-width: 660px; }
   .tia-purchase-inner { grid-template-columns: auto minmax(0, 1fr); }
   .tia-purchase-controls { grid-column: 1 / -1; }
-  .tia-pdf--with-cover .tia-pdf-topics { grid-template-columns: minmax(0, 1fr); }
+  .tia-pdf--with-preview .tia-pdf-topics { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 720px) {
+  .tia-pdf--with-preview {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "heading" "preview" "topics";
+  }
+
+  .tia-guide-preview { margin-bottom: 20px; }
 }
 
 @media (max-width: 560px) {
   .tia-purchase-inner,
-  .tia-pdf--with-cover,
   .tia-block:last-child:nth-child(7) ul { grid-template-columns: minmax(0, 1fr); }
 
   .tia-purchase-description {
@@ -503,6 +526,5 @@
   }
   .tia-purchase-action { justify-content: center; width: 100%; }
   .tia-sample-body a { justify-content: center; width: 100%; }
-  .tia-guide-cover { max-width: 155px; }
   .tia-course-support a { justify-content: center; width: 100%; }
 }

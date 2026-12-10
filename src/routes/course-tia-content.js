@@ -32,6 +32,7 @@ export const tiaLevelOne = {
     pdfLink: "Ver qué incluye la guía",
     pdfTitle: "Guía práctica y ejercicios",
     pdfIntro: "Un PDF de 34 páginas para consultar mientras programás, con una ruta de estudio para las 21 lecciones del curso.",
+    pdfSamplePages: ["Portada", "Índice", "Cómo usar el curso", "Direcciones y tipos de datos", "Temporizadores IEC", "Ejercicio de conteo de lotes"],
     pdfContents: [
       ["Referencia rápida de LAD", "Direcciones y tipos de datos, contactos, bobinas, temporizadores, contadores, comparadores, marcas de sistema y atajos de TIA Portal."],
       ["Seis ejercicios con soluciones comentadas", "Desde un motor con pilotos hasta una cisterna con bombas alternadas y un semáforo con pulsador peatonal. Cada ejercicio incluye una tabla de variables, pistas y una solución LAD explicada red por red."],
@@ -89,6 +90,7 @@ export const tiaLevelOne = {
     pdfLink: "See what’s in the guide",
     pdfTitle: "Practical guide and exercises",
     pdfIntro: "A 34-page PDF in Spanish to keep handy while programming, with a study path for the course’s 21 lessons.",
+    pdfSamplePages: ["Cover", "Contents", "How to use the course", "Addresses and data types", "IEC timers", "Batch counting exercise"],
     pdfContents: [
       ["Quick LAD reference", "Addresses and data types, contacts, coils, timers, counters, comparators, system memory bits and TIA Portal shortcuts."],
       ["Six exercises with explained solutions", "From a motor with status lights to a tank with alternating pumps and a pedestrian traffic light. Each exercise includes a tag table, hints and a network-by-network LAD solution."],
@@ -146,6 +148,7 @@ export const tiaLevelOne = {
     pdfLink: "Ver o conteúdo do guia",
     pdfTitle: "Guia prático e exercícios",
     pdfIntro: "Um PDF de 34 páginas em espanhol para consultar enquanto programa, com um roteiro de estudo para as 21 lições do curso.",
+    pdfSamplePages: ["Capa", "Índice", "Como usar o curso", "Endereços e tipos de dados", "Temporizadores IEC", "Exercício de contagem de lotes"],
     pdfContents: [
       ["Referência rápida de LAD", "Endereços e tipos de dados, contatos, bobinas, temporizadores, contadores, comparadores, bits de sistema e atalhos do TIA Portal."],
       ["Seis exercícios com soluções comentadas", "De um motor com sinalização até uma cisterna com bombas alternadas e um semáforo com botão para pedestres. Cada exercício inclui tabela de variáveis, dicas e uma solução LAD explicada rede por rede."],

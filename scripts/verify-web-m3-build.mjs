@@ -246,17 +246,21 @@ export async function verifyWebM3Build(outDir) {
 
   const manualEntryKey = "src/components/ManualFlipbook.jsx";
   const manualEntry = requireRecord(manifest, manualEntryKey);
-  const manualConsumers = ["src/routes/course-s7.jsx", "src/routes/course-solidworks.jsx"];
+  const manualConsumers = [
+    "src/routes/course-s7.jsx",
+    "src/routes/course-solidworks.jsx",
+    "src/routes/course-tia.jsx",
+    "src/routes/course-tia-level-two.jsx",
+  ];
   for (const routeEntryKey of manualConsumers) {
-    const routeEntry = requireRecord(manifest, routeEntryKey);
-    const defersDirectly = routeEntry.dynamicImports?.includes(manualEntryKey);
-    const defersThroughSharedLoader = routeEntry.imports?.some((importedKey) =>
-      manifest[importedKey]?.dynamicImports?.includes(manualEntryKey)
+    const staticFiles = collectStaticFiles(manifest, routeEntryKey);
+    const defersManual = Object.values(manifest).some((record) =>
+      staticFiles.has(record.file) && record.dynamicImports?.includes(manualEntryKey)
     );
-    if (!manualEntry.isDynamicEntry || (!defersDirectly && !defersThroughSharedLoader)) {
+    if (!manualEntry.isDynamicEntry || !defersManual) {
       throw new Error(`WEB-M3-BUDGET: ManualFlipbook debe permanecer diferido en ${routeEntryKey}`);
     }
-    if (collectStaticFiles(manifest, routeEntryKey).has(manualEntry.file)) {
+    if (staticFiles.has(manualEntry.file)) {
       throw new Error(`WEB-M3-BUDGET: ManualFlipbook entró en la carga inicial de ${routeEntryKey}`);
     }
   }

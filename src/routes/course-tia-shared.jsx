@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ArrowRight, BookOpen, ChevronDown, MonitorPlay, ShoppingCart, ZoomIn } from "lucide-react";
+import DeferredManualFlipbook from "../components/DeferredManualFlipbook.jsx";
 import ProjectPhotoDialog from "../ProjectPhotoDialog.jsx";
 import "../ProjectPhotoGallery.css";
 import heroCursoTia from "../assets/hero-curso-tia.jpg";
@@ -184,24 +185,31 @@ function CourseProgram({ copy }) {
   );
 }
 
-function CoursePdf({ copy, cover }) {
+function CoursePdf({ copy, images, language }) {
   return (
-    <section id={anchors.pdf} className="tia-section tia-pdf tia-pdf--with-cover" aria-labelledby="tia-pdf-title">
-      <img className="tia-guide-cover" src={cover.src} width={cover.width} height={cover.height} alt="" loading="lazy" decoding="async" />
-      <div>
-        <div className="tia-section-heading">
-          <h2 id="tia-pdf-title">{copy.pdfTitle}</h2>
-          <p>{copy.pdfIntro}</p>
-        </div>
-        <ul className="tia-pdf-topics">
-          {copy.pdfContents.map(([title, text]) => (
-            <li key={title}>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </li>
-          ))}
-        </ul>
+    <section id={anchors.pdf} className="tia-section tia-pdf tia-pdf--with-preview" aria-labelledby="tia-pdf-title">
+      <div className="tia-section-heading">
+        <h2 id="tia-pdf-title">{copy.pdfTitle}</h2>
+        <p>{copy.pdfIntro}</p>
       </div>
+      <div className="tia-guide-preview">
+        <DeferredManualFlipbook
+          images={images}
+          pages={copy.pdfSamplePages.map((label) => ({ label }))}
+          variant="card"
+          language={language}
+          altPrefix={copy.pdfTitle}
+          placeholderContent={<img src={images[0]} width="849" height="1200" alt="" loading="lazy" decoding="async" />}
+        />
+      </div>
+      <ul className="tia-pdf-topics">
+        {copy.pdfContents.map(([title, text]) => (
+          <li key={title}>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -257,7 +265,7 @@ export function CourseTiaPage({ course, copy, language, continuation }) {
           <CourseSamples copy={copy} language={language} samples={course.samples} />
           <CourseCaptures copy={copy} language={language} images={course.captures} />
           <CourseProgram copy={copy} />
-          <CoursePdf copy={copy} cover={course.guide} />
+          <CoursePdf copy={copy} images={course.guidePreview} language={language} />
           <CourseScope scope={copy.scope} />
           <CourseFaq copy={copy} />
           {continuation}

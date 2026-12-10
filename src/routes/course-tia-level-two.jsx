@@ -1,6 +1,11 @@
 import { tiaLevelTwoPrice } from "../content.js";
 import simulation from "../assets/tia-portal-nivel-2-hero.webp";
 import guide from "../assets/tia-portal-nivel-2-guia.webp";
+import guideIndex from "../assets/tia-guide-preview/level-2/page-03.jpg";
+import guideUsage from "../assets/tia-guide-preview/level-2/page-04.jpg";
+import guideAnalog from "../assets/tia-guide-preview/level-2/page-11.jpg";
+import guideBlocks from "../assets/tia-guide-preview/level-2/page-12.jpg";
+import guideExercise from "../assets/tia-guide-preview/level-2/page-16.jpg";
 import { getTiaCheckoutUrl } from "./course-tia-content.js";
 import { tiaLevelTwo } from "./course-tia-level-two-content.js";
 import { tiaLevelTwoSamples } from "./course-tia-samples.js";
@@ -13,7 +18,7 @@ const course = {
   price: tiaLevelTwoPrice,
   checkoutUrl: getTiaCheckoutUrl(import.meta.env.VITE_TIA_LEVEL_TWO_CHECKOUT_URL),
   hero: { src: simulation, width: 1440, height: 810 },
-  guide: { src: guide, width: 849, height: 1200 },
+  guidePreview: [guide, guideIndex, guideUsage, guideAnalog, guideBlocks, guideExercise],
   captures: captureImages,
   samples: tiaLevelTwoSamples.map(({ path }, index) => ({ path, image: captureImages[index] })),
 };
