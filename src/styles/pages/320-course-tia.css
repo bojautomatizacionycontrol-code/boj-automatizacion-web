@@ -288,6 +288,25 @@
 .tia-scope h2 { font-size: clamp(1.25rem, 2.25vw, 1.65rem); line-height: 1.2; }
 .tia-scope p { margin-top: 7px; color: var(--tia-muted); }
 
+.tia-scope-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.tia-scope-actions .mock-btn {
+  border: 1px solid var(--tia-line);
+  padding: 8px 14px;
+  background: #f6fbfe;
+  color: var(--tia-accent);
+  font-size: .88rem;
+  text-align: center;
+}
+
+.tia-scope-actions .mock-btn:hover { background: #e5f4fb; }
+.tia-scope-actions .mock-btn svg { flex: none; }
+
 @media (max-width: 860px) {
   .tia-captures,
   .tia-blocks { grid-template-columns: repeat(2, minmax(0, 1fr)); }

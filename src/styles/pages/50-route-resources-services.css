@@ -129,6 +129,26 @@
   max-width: 1080px;
 }
 
+.resource-tia-download {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+  margin-top: 20px;
+  padding: clamp(15px, 2.5vw, 24px);
+  border: 1px solid #bbdcea;
+  border-radius: 12px;
+  background: #eaf6fc;
+  color: #122f43;
+  scroll-margin-top: 7rem;
+}
+
+.resource-tia-download > div { flex: 1 1 330px; }
+.resource-tia-download h2 { font-size: clamp(1.2rem, 2.2vw, 1.55rem); }
+.resource-tia-download p { margin: 6px 0 0; }
+.resource-tia-download .mock-btn { padding: 8px 15px; text-align: center; }
+.resource-tia-download .mock-btn svg { flex: none; }
+
 .resource-visual-panel {
   overflow: hidden;
   margin: 24px 0 4px;

@@ -13,6 +13,7 @@ import logoSoftComfortResourceVisual from "../assets/Logo comfort - 1.jpg";
 import winccResourceVisual from "../assets/WinCC-1.jfif";
 import { M2Picture, m2ImageSpecs, registerM2Images, whatsappUrl } from "../app/shared-eager.jsx";
 import { CheckItem, NotFound, PageShell, PrimaryLink, RouteCTA } from "./shared.jsx";
+import { tiaPortalResourcePath, tiaV18DownloadAnchor, tiaV18OfficialUrl } from "./tia-portal-links.js";
 
 // La captura de estado de CPU reutiliza las variantes AVIF/WebP generadas para Inicio.
 registerM2Images(import.meta.glob("../assets/m2/app-estado-cpu-desktop-*.{avif,webp}", { eager: true, import: "default" }));
@@ -143,6 +144,18 @@ function TechnicalArticlePage({ route }) {
         {isGuide ? <p className="resource-field-note">Orientación técnica: verifica siempre en campo</p> : null}
         <p className="article-lead">{resource.description}</p>
         <p className="resource-topics">{resource.meta.join(" · ")}</p>
+
+        {resource.path === tiaPortalResourcePath ? (
+          <section id={tiaV18DownloadAnchor} className="resource-tia-download" aria-labelledby="tia-v18-download-title">
+            <div>
+              <h2 id="tia-v18-download-title">Descargas de TIA Portal V18</h2>
+              <p>Siemens reúne los instaladores de STEP 7 y S7-PLCSIM V18 en su página de soporte. La descarga requiere una cuenta registrada y la prueba dura 21 días.</p>
+            </div>
+            <a className="mock-btn mock-btn-primary" href={tiaV18OfficialUrl} target="_blank" rel="noreferrer">
+              Descargar TIA Portal V18 en Siemens <ExternalLink size={16} aria-hidden="true" />
+            </a>
+          </section>
+        ) : null}
 
         <TechnicalResourceVisual resource={resource} />
 

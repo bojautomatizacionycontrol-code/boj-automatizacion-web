@@ -1,11 +1,12 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { ArrowRight, BookOpen, ChevronDown, MonitorPlay, ShoppingCart, ZoomIn } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronDown, ExternalLink, MonitorPlay, ShoppingCart, ZoomIn } from "lucide-react";
 import { m2ImageSpecs, registerM2Images } from "../app/shared-eager.jsx";
 import tiaHeroBackdrop from "../assets/m2/tia-portal-v18-1366.webp";
 import DeferredManualFlipbook from "../components/DeferredManualFlipbook.jsx";
 import "../ProjectPhotoGallery.css";
 import { tiaPreviewAnchors as anchors } from "./course-tia-content.js";
 import { PageShell } from "./shared.jsx";
+import { tiaPortalResourcePath, tiaV18DownloadAnchor, tiaV18OfficialUrl } from "./tia-portal-links.js";
 
 const ProjectPhotoDialog = lazy(() => import("../ProjectPhotoDialog.jsx"));
 
@@ -218,10 +219,32 @@ function CoursePdf({ copy, images, language }) {
   );
 }
 
-function CourseScope({ scope }) {
+const practiceLinks = {
+  es: { resources: "Recursos de TIA Portal", download: "Descargar TIA Portal V18 en Siemens" },
+  en: { resources: "TIA Portal resources (Spanish)", download: "Download TIA Portal V18 from Siemens" },
+  pt: { resources: "Recursos do TIA Portal (espanhol)", download: "Baixar TIA Portal V18 na Siemens" },
+};
+
+function CourseScope({ scope, language }) {
+  const links = practiceLinks[language];
   return (
     <div className="tia-scope">
-      {scope.map(([title, text]) => <section key={title}><h2>{title}</h2><p>{text}</p></section>)}
+      {scope.map(([title, text], index) => (
+        <section key={title}>
+          <h2>{title}</h2>
+          <p>{text}</p>
+          {index === 1 ? (
+            <div className="tia-scope-actions">
+              <a className="mock-btn" href={`${tiaPortalResourcePath}#${tiaV18DownloadAnchor}`} hrefLang="es">
+                {links.resources} <ArrowRight size={16} aria-hidden="true" />
+              </a>
+              <a className="mock-btn" href={tiaV18OfficialUrl} target="_blank" rel="noreferrer">
+                {links.download} <ExternalLink size={16} aria-hidden="true" />
+              </a>
+            </div>
+          ) : null}
+        </section>
+      ))}
     </div>
   );
 }
@@ -377,7 +400,7 @@ export function CourseTiaPage({ course, copy, language, continuation }) {
           <CourseCaptures copy={copy} language={language} images={course.captures} />
           <CourseProgram copy={copy} />
           <CoursePdf copy={copy} images={course.guidePreview} language={language} />
-          <CourseScope scope={copy.scope} />
+          <CourseScope scope={copy.scope} language={language} />
           <CourseFaq copy={copy} />
           {continuation}
           <section className="tia-course-support" aria-labelledby="tia-support-title">
