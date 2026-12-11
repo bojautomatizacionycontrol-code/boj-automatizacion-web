@@ -1,12 +1,11 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { ArrowRight, BookOpen, ChevronDown, ExternalLink, MonitorPlay, ShoppingCart, ZoomIn } from "lucide-react";
-import { m2ImageSpecs, registerM2Images } from "../app/shared-eager.jsx";
-import tiaHeroBackdrop from "../assets/m2/tia-portal-v18-1366.webp";
 import DeferredManualFlipbook from "../components/DeferredManualFlipbook.jsx";
 import "../ProjectPhotoGallery.css";
 import { tiaPreviewAnchors as anchors } from "./course-tia-content.js";
 import { PageShell } from "./shared.jsx";
 import { tiaPortalResourcePath, tiaV18DownloadAnchor, tiaV18OfficialUrl } from "./tia-portal-links.js";
+import { tiaHeroBackdrop } from "./tia-portal-visuals.js";
 
 const ProjectPhotoDialog = lazy(() => import("../ProjectPhotoDialog.jsx"));
 
@@ -269,16 +268,6 @@ function CourseFaq({ copy }) {
     </section>
   );
 }
-
-registerM2Images(import.meta.glob("../assets/m2/tia-portal-v18-*.webp", { eager: true, import: "default" }));
-m2ImageSpecs.set(tiaHeroBackdrop, {
-  stem: "tia-portal-v18",
-  width: 1366,
-  height: 704,
-  widths: [640, 1366],
-  formats: ["webp"],
-  sizes: "100vw",
-});
 
 const heroPreviewCopy = {
   es: { label: "Muestras del curso", previous: "Imagen anterior", next: "Imagen siguiente", pause: "Pausar imágenes", play: "Reanudar imágenes" },

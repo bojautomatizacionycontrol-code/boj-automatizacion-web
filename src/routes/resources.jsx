@@ -1,4 +1,4 @@
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowRight, Download, ExternalLink, MonitorPlay } from "lucide-react";
 import { technicalResources } from "../content.js";
 import { diagnosticGuides } from "./diagnostic-guides.js";
 import heroRecursos from "../assets/hero-recursos.jpg";
@@ -8,12 +8,14 @@ import step7ManagerVisual from "../assets/11.png";
 import step7HwConfigVisual from "../assets/12.png";
 import step7LadderVisual from "../assets/13.png";
 import tiaPortalResourceVisual from "../assets/TIA_Portal_1.png";
+import tiaPortalLadderVisual from "../assets/course-tia-preview/semaforo-peatonal.jpg";
 import microWinResourceVisual from "../assets/MicroWin-1.png";
 import logoSoftComfortResourceVisual from "../assets/Logo comfort - 1.jpg";
 import winccResourceVisual from "../assets/WinCC-1.jfif";
 import { M2Picture, m2ImageSpecs, registerM2Images, whatsappUrl } from "../app/shared-eager.jsx";
 import { CheckItem, NotFound, PageShell, PrimaryLink, RouteCTA } from "./shared.jsx";
 import { tiaPortalResourcePath, tiaV18DownloadAnchor, tiaV18OfficialUrl } from "./tia-portal-links.js";
+import { tiaHeroBackdrop } from "./tia-portal-visuals.js";
 
 // La captura de estado de CPU reutiliza las variantes AVIF/WebP generadas para Inicio.
 registerM2Images(import.meta.glob("../assets/m2/app-estado-cpu-desktop-*.{avif,webp}", { eager: true, import: "default" }));
@@ -133,64 +135,96 @@ function TechnicalResourceCard({ resource }) {
   );
 }
 
+const tiaResourceArticleId = "contenido-tia-portal";
+
+function TiaPortalResourcePage({ title, children }) {
+  return (
+    <div className="resource-tia-page">
+      <PageShell
+        title={title}
+        subtitle="Programación LAD, configuración de hardware y diagnóstico para PLC Siemens S7-1200 y S7-1500."
+        heroImage={tiaHeroBackdrop}
+        heroPrimary={{ label: "Ver descargas de la V18", href: `#${tiaV18DownloadAnchor}` }}
+        heroSecondary={{ label: "Ver contenido técnico", href: `#${tiaResourceArticleId}` }}
+        heroAside={(
+          <figure className="resource-tia-hero-preview">
+            <img src={tiaPortalLadderVisual} alt="Editor de TIA Portal V18 con el árbol del proyecto y una red LAD con temporizador TON en el bloque Main." width="1366" height="704" decoding="async" />
+            <figcaption><MonitorPlay size={16} aria-hidden="true" /> Proyecto de semáforo en TIA Portal V18</figcaption>
+          </figure>
+        )}
+        afterHero={(
+          <div className="resource-tia-download-strip">
+            <section id={tiaV18DownloadAnchor} className="section-container resource-tia-download" aria-labelledby="tia-v18-download-title">
+              <span className="resource-tia-download-icon" aria-hidden="true"><Download size={25} /></span>
+              <div className="resource-tia-download-copy">
+                <h2 id="tia-v18-download-title">Descargas de TIA Portal V18</h2>
+                <p>Instaladores oficiales de STEP 7 y S7-PLCSIM V18. Siemens requiere una cuenta registrada y ofrece una prueba de 21 días.</p>
+              </div>
+              <a className="mock-btn mock-btn-primary" href={tiaV18OfficialUrl} target="_blank" rel="noreferrer">
+                Descargar TIA Portal V18 en Siemens <ExternalLink size={16} aria-hidden="true" />
+              </a>
+            </section>
+          </div>
+        )}
+      >
+        {children}
+      </PageShell>
+    </div>
+  );
+}
+
 function TechnicalArticlePage({ route }) {
   const resource = allResources.find((item) => item.path === route);
   if (!resource) return <NotFound />;
   const isGuide = resource.kind === "guide";
+  const isTiaPortal = resource.path === tiaPortalResourcePath;
 
-  return (
-    <PageShell title={resource.title} subtitle={resource.subtitle}>
-      <article className="technical-article resource-article">
-        {isGuide ? <p className="resource-field-note">Orientación técnica: verifica siempre en campo</p> : null}
-        <p className="article-lead">{resource.description}</p>
-        <p className="resource-topics">{resource.meta.join(" · ")}</p>
+  const article = (
+    <article className="technical-article resource-article" id={isTiaPortal ? tiaResourceArticleId : undefined}>
+      {isGuide ? <p className="resource-field-note">Orientación técnica: verifica siempre en campo</p> : null}
+      <p className="article-lead">{resource.description}</p>
+      <p className="resource-topics">{resource.meta.join(" · ")}</p>
 
-        {resource.path === tiaPortalResourcePath ? (
-          <section id={tiaV18DownloadAnchor} className="resource-tia-download" aria-labelledby="tia-v18-download-title">
-            <div>
-              <h2 id="tia-v18-download-title">Descargas de TIA Portal V18</h2>
-              <p>Siemens reúne los instaladores de STEP 7 y S7-PLCSIM V18 en su página de soporte. La descarga requiere una cuenta registrada y la prueba dura 21 días.</p>
+      <TechnicalResourceVisual resource={resource} />
+      {resource.sections.map((section) => (
+        <section className="article-section" key={section.title}>
+          <h2>{section.title}</h2>
+          <p>{section.text}</p>
+          {section.items ? (
+            <ul className="article-list">
+              {section.items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          ) : null}
+          {section.steps ? (
+            <ol className="article-list article-steps">
+              {section.steps.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ol>
+          ) : null}
+          {section.note ? (
+            <div className="diagnostic-checklist">
+              <h3>{section.note.title}</h3>
+              {section.note.items.map((item) => (
+                <CheckItem key={item}>{item}</CheckItem>
+              ))}
             </div>
-            <a className="mock-btn mock-btn-primary" href={tiaV18OfficialUrl} target="_blank" rel="noreferrer">
-              Descargar TIA Portal V18 en Siemens <ExternalLink size={16} aria-hidden="true" />
-            </a>
-          </section>
-        ) : null}
+          ) : null}
+        </section>
+      ))}
 
-        <TechnicalResourceVisual resource={resource} />
+      <OfficialLinksBlock links={resource.officialLinks} />
+      {isGuide ? <DiagnosticCTA /> : <CourseCTA />}
+    </article>
+  );
 
-        {resource.sections.map((section) => (
-          <section className="article-section" key={section.title}>
-            <h2>{section.title}</h2>
-            <p>{section.text}</p>
-            {section.items ? (
-              <ul className="article-list">
-                {section.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            ) : null}
-            {section.steps ? (
-              <ol className="article-list article-steps">
-                {section.steps.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ol>
-            ) : null}
-            {section.note ? (
-              <div className="diagnostic-checklist">
-                <h3>{section.note.title}</h3>
-                {section.note.items.map((item) => (
-                  <CheckItem key={item}>{item}</CheckItem>
-                ))}
-              </div>
-            ) : null}
-          </section>
-        ))}
-
-        <OfficialLinksBlock links={resource.officialLinks} />
-        {isGuide ? <DiagnosticCTA /> : <CourseCTA />}
-      </article>
+  return isTiaPortal ? (
+    <TiaPortalResourcePage title={resource.title}>{article}</TiaPortalResourcePage>
+  ) : (
+    <PageShell title={resource.title} subtitle={resource.subtitle}>
+      {article}
     </PageShell>
   );
 }
