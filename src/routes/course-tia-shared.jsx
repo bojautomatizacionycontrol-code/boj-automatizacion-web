@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, BookOpen, ChevronDown, MonitorPlay, ShoppingCart, ZoomIn } from "lucide-react";
+import { m2ImageSpecs, registerM2Images } from "../app/shared-eager.jsx";
+import tiaHeroBackdrop from "../assets/m2/tia-portal-v18-1366.webp";
 import DeferredManualFlipbook from "../components/DeferredManualFlipbook.jsx";
 import ProjectPhotoDialog from "../ProjectPhotoDialog.jsx";
 import "../ProjectPhotoGallery.css";
-import heroCursoTia from "../assets/hero-curso-tia.jpg";
 import { tiaPreviewAnchors as anchors } from "./course-tia-content.js";
 import { PageShell } from "./shared.jsx";
 
@@ -243,6 +244,94 @@ function CourseFaq({ copy }) {
   );
 }
 
+registerM2Images(import.meta.glob("../assets/m2/tia-portal-v18-*.webp", { eager: true, import: "default" }));
+m2ImageSpecs.set(tiaHeroBackdrop, {
+  stem: "tia-portal-v18",
+  width: 1366,
+  height: 704,
+  widths: [640, 1366],
+  formats: ["webp"],
+  sizes: "100vw",
+});
+
+const heroPreviewCopy = {
+  es: { label: "Muestras del curso", cover: "Portada de la guía del curso", previous: "Imagen anterior", next: "Imagen siguiente", pause: "Pausar imágenes", play: "Reanudar imágenes" },
+  en: { label: "Course previews", cover: "Course guide cover", previous: "Previous image", next: "Next image", pause: "Pause slideshow", play: "Resume slideshow" },
+  pt: { label: "Amostras do curso", cover: "Capa do guia do curso", previous: "Imagem anterior", next: "Próxima imagem", pause: "Pausar imagens", play: "Retomar imagens" },
+};
+
+function CourseHeroPreview({ course, copy, language }) {
+  const labels = heroPreviewCopy[language];
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const slides = [
+    ...course.heroImages.map((image, index) => ({ ...image, ...copy.heroSlides[index] })),
+    { src: course.guidePreview[0], width: 849, height: 1200, alt: labels.cover, caption: copy.pdfTitle },
+  ];
+  const slideCount = slides.length;
+  const coverIsActive = activeIndex === slideCount - 1;
+  const CaptionIcon = coverIsActive ? BookOpen : MonitorPlay;
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function respectMotionPreference() {
+      if (preference.matches) setPaused(true);
+    }
+    respectMotionPreference();
+    preference.addEventListener("change", respectMotionPreference);
+    return () => preference.removeEventListener("change", respectMotionPreference);
+  }, []);
+
+  useEffect(() => {
+    if (paused || hovered) return undefined;
+    const timer = window.setInterval(() => {
+      if (!document.hidden) setActiveIndex((index) => (index + 1) % slideCount);
+    }, 7000);
+    return () => window.clearInterval(timer);
+  }, [paused, hovered, slideCount]);
+
+  function move(direction) {
+    setPaused(true);
+    setActiveIndex((index) => (index + direction + slideCount) % slideCount);
+  }
+
+  return (
+    <figure
+      className="tia-hero-figure"
+      aria-label={labels.label}
+      onPointerEnter={(event) => { if (event.pointerType === "mouse") setHovered(true); }}
+      onPointerLeave={() => setHovered(false)}
+      onFocus={(event) => { if (event.target.matches(":focus-visible")) setPaused(true); }}
+    >
+      <div className="tia-hero-media">
+        {slides.map(({ src, alt, width, height }, index) => (
+          <div key={src} className="tia-hero-slide" aria-hidden={index !== activeIndex}>
+            <img src={src} alt={alt} width={width} height={height} loading={index === 0 ? "eager" : "lazy"} decoding="async" />
+          </div>
+        ))}
+      </div>
+      <figcaption>
+        <span className="tia-hero-caption" aria-live={paused ? "polite" : "off"}>
+          <CaptionIcon size={17} aria-hidden="true" />
+          {slides[activeIndex].caption}
+        </span>
+        <span className="tia-hero-controls">
+          <button type="button" aria-label={paused ? labels.play : labels.pause} onClick={() => setPaused((value) => !value)}>
+            <span aria-hidden="true">{paused ? "▶" : "Ⅱ"}</span>
+          </button>
+          <button type="button" aria-label={labels.previous} onClick={() => move(-1)}>
+            <span aria-hidden="true">‹</span>
+          </button>
+          <button type="button" aria-label={labels.next} onClick={() => move(1)}>
+            <span aria-hidden="true">›</span>
+          </button>
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
+
 export function CourseTiaPage({ course, copy, language, continuation }) {
   return (
     <div className="tia-course-page">
@@ -250,14 +339,9 @@ export function CourseTiaPage({ course, copy, language, continuation }) {
         eyebrow={copy.eyebrow}
         title={copy.title}
         subtitle={copy.subtitle}
-        heroImage={heroCursoTia}
+        heroImage={tiaHeroBackdrop}
         heroPrimary={{ href: `#${anchors.sample}`, label: copy.heroSample }}
-        heroAside={(
-          <figure className="tia-hero-figure">
-            <img src={course.hero.src} alt={copy.heroImageAlt} width={course.hero.width} height={course.hero.height} decoding="async" />
-            <figcaption><MonitorPlay size={16} aria-hidden="true" />{copy.heroCaption}</figcaption>
-          </figure>
-        )}
+        heroAside={<CourseHeroPreview course={course} copy={copy} language={language} />}
         afterHero={<CoursePurchaseStrip copy={copy} price={course.price} checkoutUrl={course.checkoutUrl} language={language} />}
       >
         <div className="tia-course">

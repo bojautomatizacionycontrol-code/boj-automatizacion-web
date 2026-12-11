@@ -118,7 +118,9 @@ test("cada nivel de TIA Portal conserva su programa y dos muestras en los tres i
       assert.ok(copy.facts.some(([value]) => language.test(value)));
       assert.deepEqual(copy.blocks.map(([, lessons]) => lessons.length), totals);
       assert.equal(new Set(copy.blocks.flatMap(([, lessons]) => lessons)).size, count);
-      assert.ok(copy.heroCaption && copy.heroImageAlt && copy.openLesson && copy.openNewTab);
+      assert.equal(copy.heroSlides.length, 2);
+      assert.ok(copy.heroSlides.every(({ caption, alt }) => caption && alt));
+      assert.ok(copy.openLesson && copy.openNewTab);
       assert.equal(copy.samples.length, 2);
       assert.ok(copy.samples.every(({ module, title, summary, alt }) => module && title && summary && alt));
       assert.equal(copy.scope.length, 2);

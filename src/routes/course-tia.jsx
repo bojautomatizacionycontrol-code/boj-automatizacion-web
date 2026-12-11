@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { tiaLevelOnePrice } from "../content.js";
 import simulation from "../assets/tia-portal-nivel-1-hero.webp";
+import timerSimulation from "../assets/tia-portal-nivel-1-ton.webp";
 import guide from "../assets/tia-portal-nivel-1-guia.webp";
 import guideIndex from "../assets/tia-guide-preview/level-1/page-03.jpg";
 import guideUsage from "../assets/tia-guide-preview/level-1/page-04.jpg";
@@ -19,7 +20,10 @@ const captureImages = [contactCapture, timerCapture, trafficCapture].map((src) =
 const course = {
   price: tiaLevelOnePrice,
   checkoutUrl: getTiaCheckoutUrl(import.meta.env.VITE_TIA_LEVEL_ONE_CHECKOUT_URL),
-  hero: { src: simulation, width: 1440, height: 810 },
+  heroImages: [
+    { src: timerSimulation, width: 1672, height: 931 },
+    { src: simulation, width: 1440, height: 810 },
+  ],
   guidePreview: [guide, guideIndex, guideUsage, guideAddresses, guideTimers, guideExercise],
   captures: captureImages,
   samples: [

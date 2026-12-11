@@ -1,5 +1,6 @@
 import { tiaLevelTwoPrice } from "../content.js";
 import simulation from "../assets/tia-portal-nivel-2-hero.webp";
+import analogSimulation from "../assets/tia-portal-nivel-2-analogicas.webp";
 import guide from "../assets/tia-portal-nivel-2-guia.webp";
 import guideIndex from "../assets/tia-guide-preview/level-2/page-03.jpg";
 import guideUsage from "../assets/tia-guide-preview/level-2/page-04.jpg";
@@ -17,7 +18,10 @@ const captureImages = ["escalado-analogico", "bloque-fb-motor", "estacion-de-lle
 const course = {
   price: tiaLevelTwoPrice,
   checkoutUrl: getTiaCheckoutUrl(import.meta.env.VITE_TIA_LEVEL_TWO_CHECKOUT_URL),
-  hero: { src: simulation, width: 1440, height: 810 },
+  heroImages: [
+    { src: simulation, width: 1440, height: 810 },
+    { src: analogSimulation, width: 1194, height: 869 },
+  ],
   guidePreview: [guide, guideIndex, guideUsage, guideAnalog, guideBlocks, guideExercise],
   captures: captureImages,
   samples: tiaLevelTwoSamples.map(({ path }, index) => ({ path, image: captureImages[index] })),

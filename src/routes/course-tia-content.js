@@ -21,8 +21,10 @@ export function getTiaCheckoutUrl(value) {
 
 export const tiaLevelOne = {
   es: {
-    heroCaption: "Semáforo con cruce peatonal · Simulador del curso",
-    heroImageAlt: "Simulador del semáforo peatonal con su programa LAD e indicadores.",
+    heroSlides: [
+      { caption: "Temporizador TON", alt: "Simulador del arranque retardado de un motor con la red LAD del TON y el diagrama de tiempos." },
+      { caption: "Semáforo con cruce peatonal", alt: "Simulador del semáforo peatonal con su programa LAD e indicadores." },
+    ],
     eyebrow: "CURSO BOJ · NIVEL 1",
     title: "Programación LAD en TIA Portal",
     subtitle: "Aprende a programar un PLC Siemens S7-1200 desde cero. Practica Ladder en el navegador y sigue los ejemplos en TIA Portal V18 con S7-PLCSIM.",
@@ -79,8 +81,10 @@ export const tiaLevelOne = {
     supportAction: "Consultar a BOJ",
   },
   en: {
-    heroCaption: "Pedestrian traffic light · Course simulator",
-    heroImageAlt: "Simulator of the pedestrian crossing with its LAD program and indicators.",
+    heroSlides: [
+      { caption: "TON timer", alt: "Delayed motor start simulator showing a TON ladder rung and a timing diagram." },
+      { caption: "Pedestrian traffic light", alt: "Simulator of the pedestrian crossing with its LAD program and indicators." },
+    ],
     eyebrow: "BOJ COURSE · LEVEL 1",
     title: "LAD programming in TIA Portal",
     subtitle: "Learn to program a Siemens S7-1200 PLC from scratch. Try Ladder logic in your browser and follow the examples in TIA Portal V18 with S7-PLCSIM.",
@@ -137,8 +141,10 @@ export const tiaLevelOne = {
     supportAction: "Ask BOJ",
   },
   pt: {
-    heroCaption: "Semáforo com travessia de pedestres · Simulador do curso",
-    heroImageAlt: "Simulador do semáforo de pedestres com o programa LAD e os indicadores.",
+    heroSlides: [
+      { caption: "Temporizador TON", alt: "Simulador da partida temporizada de um motor com a rede LAD do TON e o diagrama de tempos." },
+      { caption: "Semáforo com travessia de pedestres", alt: "Simulador do semáforo de pedestres com o programa LAD e os indicadores." },
+    ],
     eyebrow: "CURSO BOJ · NÍVEL 1",
     title: "Programação LAD no TIA Portal",
     subtitle: "Aprenda a programar um CLP Siemens S7-1200 do zero. Pratique Ladder no navegador e siga os exemplos no TIA Portal V18 com S7-PLCSIM.",
