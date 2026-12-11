@@ -460,6 +460,30 @@
   box-shadow: 0 0 0 1px #78a6bb55, 0 7px 18px #0005;
 }
 
+.tia-hero-zoom {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-items: end;
+  justify-items: end;
+  padding: 10px;
+  border: 0;
+  background: transparent;
+  color: #e5f6ff;
+  cursor: zoom-in;
+}
+
+.tia-hero-zoom svg {
+  box-sizing: content-box;
+  padding: 7px;
+  border: 1px solid #496e83;
+  border-radius: 8px;
+  background: #122a3cee;
+}
+
+.tia-hero-zoom:hover svg { border-color: #4fccec; }
+.tia-hero-zoom:focus-visible { outline: 2px solid #7ce5ff; outline-offset: -4px; }
+
 .tia-hero-figure figcaption {
   display: flex;
   align-items: center;

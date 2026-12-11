@@ -108,6 +108,12 @@ function CourseSamples({ copy, language, samples }) {
   );
 }
 
+function navigateImagesByKey(event, move) {
+  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+  event.preventDefault();
+  move(event.key === "ArrowLeft" ? -1 : 1);
+}
+
 function CourseCaptures({ copy, language, images }) {
   const [activeIndex, setActiveIndex] = useState(null);
   const captures = copy.captures;
@@ -116,12 +122,6 @@ function CourseCaptures({ copy, language, images }) {
     setActiveIndex((index) => index === null
       ? null
       : (index + offset + captures.length) % captures.length);
-  }
-
-  function handleGalleryKeyDown(event) {
-    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-    event.preventDefault();
-    moveCapture(event.key === "ArrowLeft" ? -1 : 1);
   }
 
   return (
@@ -157,7 +157,7 @@ function CourseCaptures({ copy, language, images }) {
           language={language}
           onClose={() => setActiveIndex(null)}
           onMove={moveCapture}
-          onDialogKeyDown={handleGalleryKeyDown}
+          onDialogKeyDown={(event) => navigateImagesByKey(event, moveCapture)}
         />
       ) : null}
     </section>
@@ -265,11 +265,13 @@ function CourseHeroPreview({ course, copy, language }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   const slides = [
     ...course.heroImages.map((image, index) => ({ ...image, ...copy.heroSlides[index] })),
     { src: course.guidePreview[0], width: 849, height: 1200, alt: labels.cover, caption: copy.pdfTitle },
   ];
   const slideCount = slides.length;
+  const slide = slides[activeIndex];
   const coverIsActive = activeIndex === slideCount - 1;
   const CaptionIcon = coverIsActive ? BookOpen : MonitorPlay;
 
@@ -287,7 +289,7 @@ function CourseHeroPreview({ course, copy, language }) {
     if (paused || hovered) return undefined;
     const timer = window.setInterval(() => {
       if (!document.hidden) setActiveIndex((index) => (index + 1) % slideCount);
-    }, 7000);
+    }, 2000);
     return () => window.clearInterval(timer);
   }, [paused, hovered, slideCount]);
 
@@ -296,39 +298,63 @@ function CourseHeroPreview({ course, copy, language }) {
     setActiveIndex((index) => (index + direction + slideCount) % slideCount);
   }
 
+  function expand(event) {
+    event.currentTarget.focus({ preventScroll: true });
+    setPaused(true);
+    setActiveIndex(activeIndex);
+    setExpanded(true);
+  }
+
   return (
-    <figure
-      className="tia-hero-figure"
-      aria-label={labels.label}
-      onPointerEnter={(event) => { if (event.pointerType === "mouse") setHovered(true); }}
-      onPointerLeave={() => setHovered(false)}
-      onFocus={(event) => { if (event.target.matches(":focus-visible")) setPaused(true); }}
-    >
-      <div className="tia-hero-media">
-        {slides.map(({ src, alt, width, height }, index) => (
-          <div key={src} className="tia-hero-slide" aria-hidden={index !== activeIndex}>
-            <img src={src} alt={alt} width={width} height={height} loading={index === 0 ? "eager" : "lazy"} decoding="async" />
-          </div>
-        ))}
-      </div>
-      <figcaption>
-        <span className="tia-hero-caption" aria-live={paused ? "polite" : "off"}>
-          <CaptionIcon size={17} aria-hidden="true" />
-          {slides[activeIndex].caption}
-        </span>
-        <span className="tia-hero-controls">
-          <button type="button" aria-label={paused ? labels.play : labels.pause} onClick={() => setPaused((value) => !value)}>
-            <span aria-hidden="true">{paused ? "▶" : "Ⅱ"}</span>
+    <>
+      <figure
+        className="tia-hero-figure"
+        aria-label={labels.label}
+        onPointerEnter={(event) => { if (event.pointerType === "mouse") setHovered(true); }}
+        onPointerLeave={() => setHovered(false)}
+        onFocus={(event) => { if (event.target.matches(":focus-visible")) setPaused(true); }}
+      >
+        <div className="tia-hero-media">
+          {slides.map(({ src, alt, width, height }, index) => (
+            <div key={src} className="tia-hero-slide" aria-hidden={index !== activeIndex}>
+              <img src={src} alt={alt} width={width} height={height} loading={index === 0 ? "eager" : "lazy"} decoding="async" />
+            </div>
+          ))}
+          <button type="button" className="tia-hero-zoom" aria-haspopup="dialog" aria-label={`${copy.openImage} · ${slide.caption}`} onClick={expand}>
+            <ZoomIn size={19} aria-hidden="true" />
           </button>
-          <button type="button" aria-label={labels.previous} onClick={() => move(-1)}>
-            <span aria-hidden="true">‹</span>
-          </button>
-          <button type="button" aria-label={labels.next} onClick={() => move(1)}>
-            <span aria-hidden="true">›</span>
-          </button>
-        </span>
-      </figcaption>
-    </figure>
+        </div>
+        <figcaption>
+          <span className="tia-hero-caption" aria-live={paused ? "polite" : "off"}>
+            <CaptionIcon size={17} aria-hidden="true" />
+            {slide.caption}
+          </span>
+          <span className="tia-hero-controls">
+            <button type="button" aria-label={paused ? labels.play : labels.pause} onClick={() => setPaused((value) => !value)}>
+              <span aria-hidden="true">{paused ? "▶" : "Ⅱ"}</span>
+            </button>
+            <button type="button" aria-label={labels.previous} onClick={() => move(-1)}>
+              <span aria-hidden="true">‹</span>
+            </button>
+            <button type="button" aria-label={labels.next} onClick={() => move(1)}>
+              <span aria-hidden="true">›</span>
+            </button>
+          </span>
+        </figcaption>
+      </figure>
+      {expanded ? (
+        <ProjectPhotoDialog
+          title={labels.label}
+          photo={slide}
+          index={activeIndex}
+          total={slideCount}
+          language={language}
+          onClose={() => setExpanded(false)}
+          onMove={move}
+          onDialogKeyDown={(event) => navigateImagesByKey(event, move)}
+        />
+      ) : null}
+    </>
   );
 }
 
