@@ -1,12 +1,13 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { ArrowRight, BookOpen, ChevronDown, MonitorPlay, ShoppingCart, ZoomIn } from "lucide-react";
 import { m2ImageSpecs, registerM2Images } from "../app/shared-eager.jsx";
 import tiaHeroBackdrop from "../assets/m2/tia-portal-v18-1366.webp";
 import DeferredManualFlipbook from "../components/DeferredManualFlipbook.jsx";
-import ProjectPhotoDialog from "../ProjectPhotoDialog.jsx";
 import "../ProjectPhotoGallery.css";
 import { tiaPreviewAnchors as anchors } from "./course-tia-content.js";
 import { PageShell } from "./shared.jsx";
+
+const ProjectPhotoDialog = lazy(() => import("../ProjectPhotoDialog.jsx"));
 
 const sampleTitles = {
   es: "Dos lecciones gratuitas",
@@ -149,16 +150,18 @@ function CourseCaptures({ copy, language, images }) {
         ))}
       </div>
       {activeIndex !== null ? (
-        <ProjectPhotoDialog
-          title={copy.galleryTitle}
-          photo={{ src: images[activeIndex].src, alt: captures[activeIndex].alt, caption: captures[activeIndex].title }}
-          index={activeIndex}
-          total={captures.length}
-          language={language}
-          onClose={() => setActiveIndex(null)}
-          onMove={moveCapture}
-          onDialogKeyDown={(event) => navigateImagesByKey(event, moveCapture)}
-        />
+        <Suspense fallback={null}>
+          <ProjectPhotoDialog
+            title={copy.galleryTitle}
+            photo={{ src: images[activeIndex].src, alt: captures[activeIndex].alt, caption: captures[activeIndex].title }}
+            index={activeIndex}
+            total={captures.length}
+            language={language}
+            onClose={() => setActiveIndex(null)}
+            onMove={moveCapture}
+            onDialogKeyDown={(event) => navigateImagesByKey(event, moveCapture)}
+          />
+        </Suspense>
       ) : null}
     </section>
   );
@@ -255,9 +258,9 @@ m2ImageSpecs.set(tiaHeroBackdrop, {
 });
 
 const heroPreviewCopy = {
-  es: { label: "Muestras del curso", cover: "Portada de la guía del curso", previous: "Imagen anterior", next: "Imagen siguiente", pause: "Pausar imágenes", play: "Reanudar imágenes" },
-  en: { label: "Course previews", cover: "Course guide cover", previous: "Previous image", next: "Next image", pause: "Pause slideshow", play: "Resume slideshow" },
-  pt: { label: "Amostras do curso", cover: "Capa do guia do curso", previous: "Imagem anterior", next: "Próxima imagem", pause: "Pausar imagens", play: "Retomar imagens" },
+  es: { label: "Muestras del curso", previous: "Imagen anterior", next: "Imagen siguiente", pause: "Pausar imágenes", play: "Reanudar imágenes" },
+  en: { label: "Course previews", previous: "Previous image", next: "Next image", pause: "Pause slideshow", play: "Resume slideshow" },
+  pt: { label: "Amostras do curso", previous: "Imagem anterior", next: "Próxima imagem", pause: "Pausar imagens", play: "Retomar imagens" },
 };
 
 function CourseHeroPreview({ course, copy, language }) {
@@ -266,14 +269,9 @@ function CourseHeroPreview({ course, copy, language }) {
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [expanded, setExpanded] = useState(false);
-  const slides = [
-    ...course.heroImages.map((image, index) => ({ ...image, ...copy.heroSlides[index] })),
-    { src: course.guidePreview[0], width: 849, height: 1200, alt: labels.cover, caption: copy.pdfTitle },
-  ];
+  const slides = course.heroImages.map((image, index) => ({ ...image, ...copy.heroSlides[index] }));
   const slideCount = slides.length;
   const slide = slides[activeIndex];
-  const coverIsActive = activeIndex === slideCount - 1;
-  const CaptionIcon = coverIsActive ? BookOpen : MonitorPlay;
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -326,7 +324,7 @@ function CourseHeroPreview({ course, copy, language }) {
         </div>
         <figcaption>
           <span className="tia-hero-caption" aria-live={paused ? "polite" : "off"}>
-            <CaptionIcon size={17} aria-hidden="true" />
+            <MonitorPlay size={17} aria-hidden="true" />
             {slide.caption}
           </span>
           <span className="tia-hero-controls">
@@ -343,17 +341,19 @@ function CourseHeroPreview({ course, copy, language }) {
         </figcaption>
       </figure>
       {expanded ? (
-        <ProjectPhotoDialog
-          title={labels.label}
-          fixedSize
-          photo={slide}
-          index={activeIndex}
-          total={slideCount}
-          language={language}
-          onClose={() => setExpanded(false)}
-          onMove={move}
-          onDialogKeyDown={(event) => navigateImagesByKey(event, move)}
-        />
+        <Suspense fallback={null}>
+          <ProjectPhotoDialog
+            title={labels.label}
+            fixedSize
+            photo={slide}
+            index={activeIndex}
+            total={slideCount}
+            language={language}
+            onClose={() => setExpanded(false)}
+            onMove={move}
+            onDialogKeyDown={(event) => navigateImagesByKey(event, move)}
+          />
+        </Suspense>
       ) : null}
     </>
   );

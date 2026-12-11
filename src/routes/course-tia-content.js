@@ -24,6 +24,9 @@ export const tiaLevelOne = {
     heroSlides: [
       { caption: "Temporizador TON", alt: "Simulador del arranque retardado de un motor con la red LAD del TON y el diagrama de tiempos." },
       { caption: "Semáforo con cruce peatonal", alt: "Simulador del semáforo peatonal con su programa LAD e indicadores." },
+      { caption: "Enclavamiento de marcha y paro", alt: "Redes LAD de marcha y paro con el motor enclavado." },
+      { caption: "Contador CTU de botellas", alt: "Caja llena con seis botellas y contador CTU en seis." },
+      { caption: "Arranque estrella-triángulo", alt: "Motor en triángulo con los contactores de línea y triángulo activos." },
     ],
     eyebrow: "CURSO BOJ · NIVEL 1",
     title: "Programación LAD en TIA Portal",
@@ -84,6 +87,9 @@ export const tiaLevelOne = {
     heroSlides: [
       { caption: "TON timer", alt: "Delayed motor start simulator showing a TON ladder rung and a timing diagram." },
       { caption: "Pedestrian traffic light", alt: "Simulator of the pedestrian crossing with its LAD program and indicators." },
+      { caption: "Start/stop latching", alt: "LAD start and stop rungs with the motor latched on." },
+      { caption: "CTU bottle counter", alt: "Full box of six bottles and a CTU count of six." },
+      { caption: "Star-delta motor starter", alt: "Motor in delta with the line and delta contactors energized." },
     ],
     eyebrow: "BOJ COURSE · LEVEL 1",
     title: "LAD programming in TIA Portal",
@@ -144,6 +150,9 @@ export const tiaLevelOne = {
     heroSlides: [
       { caption: "Temporizador TON", alt: "Simulador da partida temporizada de um motor com a rede LAD do TON e o diagrama de tempos." },
       { caption: "Semáforo com travessia de pedestres", alt: "Simulador do semáforo de pedestres com o programa LAD e os indicadores." },
+      { caption: "Selo de partida e parada", alt: "Redes LAD de partida e parada com o motor mantido ligado." },
+      { caption: "Contador CTU de garrafas", alt: "Caixa cheia com seis garrafas e contador CTU em seis." },
+      { caption: "Partida estrela-triângulo", alt: "Motor em triângulo com os contatores de linha e triângulo ativos." },
     ],
     eyebrow: "CURSO BOJ · NÍVEL 1",
     title: "Programação LAD no TIA Portal",

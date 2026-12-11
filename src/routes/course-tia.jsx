@@ -2,6 +2,9 @@ import { ArrowRight } from "lucide-react";
 import { tiaLevelOnePrice } from "../content.js";
 import simulation from "../assets/tia-portal-nivel-1-hero.webp";
 import timerSimulation from "../assets/tia-portal-nivel-1-ton.webp";
+import latchSimulation from "../assets/tia-portal-nivel-1-enclavamiento.webp";
+import counterSimulation from "../assets/tia-portal-nivel-1-ctu.webp";
+import motorStarterSimulation from "../assets/tia-portal-nivel-1-estrella-triangulo.webp";
 import guide from "../assets/tia-portal-nivel-1-guia.webp";
 import guideIndex from "../assets/tia-guide-preview/level-1/page-03.jpg";
 import guideUsage from "../assets/tia-guide-preview/level-1/page-04.jpg";
@@ -23,6 +26,9 @@ const course = {
   heroImages: [
     { src: timerSimulation, width: 1672, height: 931 },
     { src: simulation, width: 1440, height: 810 },
+    { src: latchSimulation, width: 1621, height: 1139 },
+    { src: counterSimulation, width: 1621, height: 1139 },
+    { src: motorStarterSimulation, width: 1621, height: 1139 },
   ],
   guidePreview: [guide, guideIndex, guideUsage, guideAddresses, guideTimers, guideExercise],
   captures: captureImages,

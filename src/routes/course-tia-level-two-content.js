@@ -3,6 +3,9 @@ export const tiaLevelTwo = {
     heroSlides: [
       { caption: "Estación de llenado", alt: "Simulador de la estación con una botella bajo la boquilla de llenado." },
       { caption: "Escalado de entradas analógicas", alt: "Simulador de un tanque a cinco metros de nivel con los bloques NORM_X y SCALE_X." },
+      { caption: "Bombas con FB y DB de instancia", alt: "Dos bombas en marcha con contadores de arranque independientes." },
+      { caption: "Secuencia de taladro automático", alt: "Programa LAD y diagrama de pasos durante el taladrado." },
+      { caption: "Mezcladora con dosificación", alt: "Tanque dosificado y agitador en el paso de mezcla." },
     ],
     eyebrow: "CURSO BOJ · NIVEL 2",
     title: "Programación LAD aplicada en TIA Portal",
@@ -99,6 +102,9 @@ export const tiaLevelTwo = {
     heroSlides: [
       { caption: "Filling station", alt: "Filling station simulator with a bottle under the filling nozzle." },
       { caption: "Analog input scaling", alt: "Simulator showing a five-meter tank level and the NORM_X and SCALE_X blocks." },
+      { caption: "Pumps with an FB and instance DBs", alt: "Two pumps running with independent start counters." },
+      { caption: "Automatic drill sequence", alt: "LAD program and step diagram during drilling." },
+      { caption: "Batch mixer with dosing", alt: "Filled tank and agitator in the mixing step." },
     ],
     eyebrow: "BOJ COURSE · LEVEL 2",
     title: "Applied LAD programming in TIA Portal",
@@ -195,6 +201,9 @@ export const tiaLevelTwo = {
     heroSlides: [
       { caption: "Estação de envase", alt: "Simulador da estação com uma garrafa sob o bico de envase." },
       { caption: "Escalonamento de entradas analógicas", alt: "Simulador de um tanque com nível de cinco metros e os blocos NORM_X e SCALE_X." },
+      { caption: "Bombas com FB e DB de instância", alt: "Duas bombas em operação com contadores de partidas independentes." },
+      { caption: "Sequência de furadeira automática", alt: "Programa LAD e diagrama de passos durante a furação." },
+      { caption: "Misturador com dosagem", alt: "Tanque dosado e agitador na etapa de mistura." },
     ],
     eyebrow: "CURSO BOJ · NÍVEL 2",
     title: "Programação LAD aplicada no TIA Portal",

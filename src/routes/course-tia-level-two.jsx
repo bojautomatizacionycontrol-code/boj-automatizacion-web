@@ -1,6 +1,9 @@
 import { tiaLevelTwoPrice } from "../content.js";
 import simulation from "../assets/tia-portal-nivel-2-hero.webp";
 import analogSimulation from "../assets/tia-portal-nivel-2-analogicas.webp";
+import pumpSimulation from "../assets/tia-portal-nivel-2-fb.webp";
+import drillSimulation from "../assets/tia-portal-nivel-2-secuencia.webp";
+import mixerSimulation from "../assets/tia-portal-nivel-2-mezcladora.webp";
 import guide from "../assets/tia-portal-nivel-2-guia.webp";
 import guideIndex from "../assets/tia-guide-preview/level-2/page-03.jpg";
 import guideUsage from "../assets/tia-guide-preview/level-2/page-04.jpg";
@@ -21,6 +24,9 @@ const course = {
   heroImages: [
     { src: simulation, width: 1440, height: 810 },
     { src: analogSimulation, width: 1194, height: 869 },
+    { src: pumpSimulation, width: 1621, height: 1141 },
+    { src: drillSimulation, width: 1621, height: 1141 },
+    { src: mixerSimulation, width: 1621, height: 1141 },
   ],
   guidePreview: [guide, guideIndex, guideUsage, guideAnalog, guideBlocks, guideExercise],
   captures: captureImages,
