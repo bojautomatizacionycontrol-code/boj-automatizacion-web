@@ -244,9 +244,10 @@
 .tia-capture p { margin-top: 5px; color: var(--tia-muted); font-size: .92rem; }
 
 .tia-blocks {
+  --tia-block-gap: clamp(12px, 2vw, 22px);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(12px, 2vw, 22px);
+  gap: var(--tia-block-gap);
 }
 
 .tia-block {
@@ -277,6 +278,8 @@
 
 .tia-block ul { display: grid; gap: 5px; margin: 0; padding-inline-start: 18px; }
 
+.tia-block:last-child:nth-child(7) { grid-column: 2; }
+
 .tia-scope {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -288,9 +291,34 @@
 .tia-scope h2 { font-size: clamp(1.25rem, 2.25vw, 1.65rem); line-height: 1.2; }
 .tia-scope p { margin-top: 7px; color: var(--tia-muted); }
 
+.tia-scope-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.tia-scope-actions .mock-btn {
+  border: 1px solid var(--tia-line);
+  padding: 8px 14px;
+  background: #f6fbfe;
+  color: var(--tia-accent);
+  font-size: .88rem;
+  text-align: center;
+}
+
+.tia-scope-actions .mock-btn:hover { background: #e5f4fb; }
+.tia-scope-actions .mock-btn svg { flex: none; }
+
 @media (max-width: 860px) {
   .tia-captures,
   .tia-blocks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .tia-block:last-child:nth-child(7) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - var(--tia-block-gap)) / 2);
+  }
 }
 
 @media (max-width: 620px) {
@@ -303,6 +331,7 @@
   .tia-blocks,
   .tia-scope { grid-template-columns: minmax(0, 1fr); }
 
+  .tia-block:last-child:nth-child(7) { grid-column: auto; width: 100%; }
 }
 
 .tia-pdf {
@@ -386,8 +415,15 @@
   font-weight: 700;
 }
 
+.tia-course-page .boj-hero-bg {
+  object-position: center 14%;
+  filter: grayscale(.55) brightness(.72);
+}
+
 .tia-course-page .boj-hero-shade {
-  background: linear-gradient(100deg, #040e19 2%, #061625ed 52%, #082437b8 100%);
+  background:
+    linear-gradient(90deg, #040e19fa 0%, #061625ef 35%, #072336c2 68%, #082437ad 100%),
+    linear-gradient(0deg, #040e1970, transparent 75%);
 }
 
 .tia-course-page .boj-hero-inner--with-aside {
@@ -412,59 +448,157 @@
 .tia-hero-figure {
   margin: 0;
   overflow: hidden;
-  border: 1px solid #477386;
-  border-radius: 15px;
-  background: #0b1c29;
-  box-shadow: 0 22px 50px #0006;
+  border: 1px solid #496e83;
+  border-radius: 17px;
+  background: #0b1e2d;
+  box-shadow: 0 24px 55px #0007;
 }
 
-.tia-hero-figure img {
+.tia-hero-media {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: clamp(9px, 1.1vw, 17px);
+  background: radial-gradient(ellipse at 50% 10%, #213d51, #0b1a29 75%);
+}
+
+.tia-hero-slide {
+  position: relative;
+  grid-area: 1 / 1;
+  aspect-ratio: 9 / 5;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #101719;
+  box-shadow: 0 0 0 1px #78a6bb55, 0 7px 18px #0005;
+}
+
+.tia-hero-slide[aria-hidden="true"] { visibility: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .tia-hero-slide[aria-hidden="false"] { animation: tia-hero-image-in 240ms ease-out; }
+  @keyframes tia-hero-image-in {
+    from { opacity: .65; }
+    to { opacity: 1; }
+  }
+}
+
+.tia-hero-slide img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  height: auto;
-  object-fit: contain;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
 }
+
+.tia-hero-zoom {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-items: end;
+  justify-items: end;
+  padding: 10px;
+  border: 0;
+  background: transparent;
+  color: #e5f6ff;
+  cursor: zoom-in;
+}
+
+.tia-hero-zoom svg {
+  box-sizing: content-box;
+  padding: 7px;
+  border: 1px solid #496e83;
+  border-radius: 8px;
+  background: #122a3cee;
+}
+
+.tia-hero-zoom:hover svg { border-color: #4fccec; }
+.tia-hero-zoom:focus-visible { outline: 2px solid #7ce5ff; outline-offset: -4px; }
 
 .tia-hero-figure figcaption {
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 11px 16px;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 64px;
+  padding: 7px clamp(9px, 1.1vw, 17px);
   border-top: 1px solid #37576b;
-  color: #d7edf8;
-  font-size: .8rem;
+  color: #e7f4fb;
+  font-size: .85rem;
   font-weight: 650;
+  line-height: 1.25;
 }
 
-.tia-hero-figure figcaption svg { flex: none; color: #4cd8ff; }
-
-.tia-block:last-child:nth-child(7) {
-  grid-column: 1 / -1;
-  background: #eaf6fc;
-}
-
-.tia-block:last-child:nth-child(7) ul {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px 24px;
-}
-
-.tia-pdf--with-cover {
-  display: grid;
-  grid-template-columns: minmax(125px, 220px) minmax(0, 1fr);
+.tia-hero-caption,
+.tia-hero-controls {
+  display: flex;
   align-items: center;
-  gap: clamp(22px, 4vw, 52px);
+}
+
+.tia-hero-caption { gap: 8px; }
+.tia-hero-caption svg { flex: none; color: #67ddff; }
+.tia-hero-controls { flex: none; gap: 5px; }
+
+.tia-hero-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #3c637a;
+  border-radius: 9px;
+  background: #122a3c;
+  color: #e5f6ff;
+  cursor: pointer;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.tia-hero-controls button:first-child { font-size: .92rem; }
+
+.tia-hero-controls button:hover {
+  border-color: #4fccec;
+  background: #1a3e55;
+}
+
+.tia-hero-controls button:focus-visible {
+  outline: 2px solid #7ce5ff;
+  outline-offset: 2px;
+}
+
+.tia-pdf--with-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 250px) minmax(0, 1fr);
+  grid-template-areas: "preview heading" "preview topics";
+  align-items: start;
+  column-gap: clamp(22px, 4vw, 52px);
   background: radial-gradient(ellipse at top left, #dceef8, #f6fbfe 55%);
 }
 
-.tia-guide-cover {
+.tia-pdf--with-preview > .tia-section-heading { grid-area: heading; }
+.tia-pdf--with-preview > .tia-pdf-topics { grid-area: topics; }
+
+.tia-guide-preview {
+  grid-area: preview;
+  align-self: center;
+  width: min(250px, 100%);
   justify-self: center;
-  display: block;
-  width: 100%;
-  max-width: 220px;
-  height: auto;
-  border: 1px solid #204458;
-  border-radius: 8px;
-  box-shadow: 0 14px 28px #071f3233;
+}
+
+.tia-guide-preview .s7-flip-card { margin: 0; }
+.tia-guide-preview .s7-flip-stage { box-shadow: 0 14px 28px #071f322b; }
+.tia-guide-preview .s7-flip-page img { object-fit: contain; }
+.tia-guide-preview .s7-flip-zoom { opacity: 1; }
+
+.tia-guide-preview .s7-flip-bar {
+  min-height: 44px;
+}
+
+.tia-guide-preview .s7-flip-counter {
+  color: #095677;
+  border-color: #aacbd9;
+  background: #f5fbfe;
 }
 
 .tia-course-support {
@@ -488,13 +622,22 @@
   .tia-hero-figure { max-width: 660px; }
   .tia-purchase-inner { grid-template-columns: auto minmax(0, 1fr); }
   .tia-purchase-controls { grid-column: 1 / -1; }
-  .tia-pdf--with-cover .tia-pdf-topics { grid-template-columns: minmax(0, 1fr); }
+  .tia-pdf--with-preview .tia-pdf-topics { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 720px) {
+  .tia-pdf--with-preview {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "heading" "preview" "topics";
+  }
+
+  .tia-guide-preview { margin-bottom: 20px; }
 }
 
 @media (max-width: 560px) {
-  .tia-purchase-inner,
-  .tia-pdf--with-cover,
-  .tia-block:last-child:nth-child(7) ul { grid-template-columns: minmax(0, 1fr); }
+  .tia-hero-figure figcaption { min-height: 68px; }
+
+  .tia-purchase-inner { grid-template-columns: minmax(0, 1fr); }
 
   .tia-purchase-description {
     padding: 13px 0 0;
@@ -503,6 +646,9 @@
   }
   .tia-purchase-action { justify-content: center; width: 100%; }
   .tia-sample-body a { justify-content: center; width: 100%; }
-  .tia-guide-cover { max-width: 155px; }
   .tia-course-support a { justify-content: center; width: 100%; }
+}
+
+@media (max-width: 360px) {
+  .tia-hero-caption svg { display: none; }
 }

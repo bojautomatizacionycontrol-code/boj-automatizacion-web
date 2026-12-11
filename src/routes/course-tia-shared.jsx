@@ -1,10 +1,13 @@
-import { useState } from "react";
-import { ArrowRight, BookOpen, ChevronDown, MonitorPlay, ShoppingCart, ZoomIn } from "lucide-react";
-import ProjectPhotoDialog from "../ProjectPhotoDialog.jsx";
+import { lazy, Suspense, useEffect, useState } from "react";
+import { ArrowRight, BookOpen, ChevronDown, ExternalLink, MonitorPlay, ShoppingCart, ZoomIn } from "lucide-react";
+import DeferredManualFlipbook from "../components/DeferredManualFlipbook.jsx";
 import "../ProjectPhotoGallery.css";
-import heroCursoTia from "../assets/hero-curso-tia.jpg";
 import { tiaPreviewAnchors as anchors } from "./course-tia-content.js";
 import { PageShell } from "./shared.jsx";
+import { tiaPortalResourcePath, tiaV18DownloadAnchor, tiaV18OfficialUrl } from "./tia-portal-links.js";
+import { tiaHeroBackdrop } from "./tia-portal-visuals.js";
+
+const ProjectPhotoDialog = lazy(() => import("../ProjectPhotoDialog.jsx"));
 
 const sampleTitles = {
   es: "Dos lecciones gratuitas",
@@ -106,6 +109,12 @@ function CourseSamples({ copy, language, samples }) {
   );
 }
 
+function navigateImagesByKey(event, move) {
+  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+  event.preventDefault();
+  move(event.key === "ArrowLeft" ? -1 : 1);
+}
+
 function CourseCaptures({ copy, language, images }) {
   const [activeIndex, setActiveIndex] = useState(null);
   const captures = copy.captures;
@@ -114,12 +123,6 @@ function CourseCaptures({ copy, language, images }) {
     setActiveIndex((index) => index === null
       ? null
       : (index + offset + captures.length) % captures.length);
-  }
-
-  function handleGalleryKeyDown(event) {
-    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-    event.preventDefault();
-    moveCapture(event.key === "ArrowLeft" ? -1 : 1);
   }
 
   return (
@@ -147,16 +150,18 @@ function CourseCaptures({ copy, language, images }) {
         ))}
       </div>
       {activeIndex !== null ? (
-        <ProjectPhotoDialog
-          title={copy.galleryTitle}
-          photo={{ src: images[activeIndex].src, alt: captures[activeIndex].alt, caption: captures[activeIndex].title }}
-          index={activeIndex}
-          total={captures.length}
-          language={language}
-          onClose={() => setActiveIndex(null)}
-          onMove={moveCapture}
-          onDialogKeyDown={handleGalleryKeyDown}
-        />
+        <Suspense fallback={null}>
+          <ProjectPhotoDialog
+            title={copy.galleryTitle}
+            photo={{ src: images[activeIndex].src, alt: captures[activeIndex].alt, caption: captures[activeIndex].title }}
+            index={activeIndex}
+            total={captures.length}
+            language={language}
+            onClose={() => setActiveIndex(null)}
+            onMove={moveCapture}
+            onDialogKeyDown={(event) => navigateImagesByKey(event, moveCapture)}
+          />
+        </Suspense>
       ) : null}
     </section>
   );
@@ -184,32 +189,61 @@ function CourseProgram({ copy }) {
   );
 }
 
-function CoursePdf({ copy, cover }) {
+function CoursePdf({ copy, images, language }) {
   return (
-    <section id={anchors.pdf} className="tia-section tia-pdf tia-pdf--with-cover" aria-labelledby="tia-pdf-title">
-      <img className="tia-guide-cover" src={cover.src} width={cover.width} height={cover.height} alt="" loading="lazy" decoding="async" />
-      <div>
-        <div className="tia-section-heading">
-          <h2 id="tia-pdf-title">{copy.pdfTitle}</h2>
-          <p>{copy.pdfIntro}</p>
-        </div>
-        <ul className="tia-pdf-topics">
-          {copy.pdfContents.map(([title, text]) => (
-            <li key={title}>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </li>
-          ))}
-        </ul>
+    <section id={anchors.pdf} className="tia-section tia-pdf tia-pdf--with-preview" aria-labelledby="tia-pdf-title">
+      <div className="tia-section-heading">
+        <h2 id="tia-pdf-title">{copy.pdfTitle}</h2>
+        <p>{copy.pdfIntro}</p>
       </div>
+      <div className="tia-guide-preview">
+        <DeferredManualFlipbook
+          images={images}
+          pages={copy.pdfSamplePages.map((label) => ({ label }))}
+          variant="card"
+          language={language}
+          altPrefix={copy.pdfTitle}
+          placeholderContent={<img src={images[0]} width="849" height="1200" alt="" loading="lazy" decoding="async" />}
+        />
+      </div>
+      <ul className="tia-pdf-topics">
+        {copy.pdfContents.map(([title, text]) => (
+          <li key={title}>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
 
-function CourseScope({ scope }) {
+const practiceLinks = {
+  es: { resources: "Recursos de TIA Portal", download: "Descargar TIA Portal V18 en Siemens" },
+  en: { resources: "TIA Portal resources (Spanish)", download: "Download TIA Portal V18 from Siemens" },
+  pt: { resources: "Recursos do TIA Portal (espanhol)", download: "Baixar TIA Portal V18 na Siemens" },
+};
+
+function CourseScope({ scope, language }) {
+  const links = practiceLinks[language];
   return (
     <div className="tia-scope">
-      {scope.map(([title, text]) => <section key={title}><h2>{title}</h2><p>{text}</p></section>)}
+      {scope.map(([title, text], index) => (
+        <section key={title}>
+          <h2>{title}</h2>
+          <p>{text}</p>
+          {index === 1 ? (
+            <div className="tia-scope-actions">
+              <a className="mock-btn" href={`${tiaPortalResourcePath}#${tiaV18DownloadAnchor}`} hrefLang="es">
+                {links.resources} <ArrowRight size={16} aria-hidden="true" />
+              </a>
+              <a className="mock-btn" href={tiaV18OfficialUrl} target="_blank" rel="noreferrer">
+                {links.download} <ExternalLink size={16} aria-hidden="true" />
+              </a>
+            </div>
+          ) : null}
+        </section>
+      ))}
     </div>
   );
 }
@@ -235,6 +269,108 @@ function CourseFaq({ copy }) {
   );
 }
 
+const heroPreviewCopy = {
+  es: { label: "Muestras del curso", previous: "Imagen anterior", next: "Imagen siguiente", pause: "Pausar imágenes", play: "Reanudar imágenes" },
+  en: { label: "Course previews", previous: "Previous image", next: "Next image", pause: "Pause slideshow", play: "Resume slideshow" },
+  pt: { label: "Amostras do curso", previous: "Imagem anterior", next: "Próxima imagem", pause: "Pausar imagens", play: "Retomar imagens" },
+};
+
+function CourseHeroPreview({ course, copy, language }) {
+  const labels = heroPreviewCopy[language];
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const slides = course.heroImages.map((image, index) => ({ ...image, ...copy.heroSlides[index] }));
+  const slideCount = slides.length;
+  const slide = slides[activeIndex];
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function respectMotionPreference() {
+      if (preference.matches) setPaused(true);
+    }
+    respectMotionPreference();
+    preference.addEventListener("change", respectMotionPreference);
+    return () => preference.removeEventListener("change", respectMotionPreference);
+  }, []);
+
+  useEffect(() => {
+    if (paused || hovered) return undefined;
+    const timer = window.setInterval(() => {
+      if (!document.hidden) setActiveIndex((index) => (index + 1) % slideCount);
+    }, 2000);
+    return () => window.clearInterval(timer);
+  }, [paused, hovered, slideCount]);
+
+  function move(direction) {
+    setPaused(true);
+    setActiveIndex((index) => (index + direction + slideCount) % slideCount);
+  }
+
+  function expand(event) {
+    event.currentTarget.focus({ preventScroll: true });
+    setPaused(true);
+    setActiveIndex(activeIndex);
+    setExpanded(true);
+  }
+
+  return (
+    <>
+      <figure
+        className="tia-hero-figure"
+        aria-label={labels.label}
+        onPointerEnter={(event) => { if (event.pointerType === "mouse") setHovered(true); }}
+        onPointerLeave={() => setHovered(false)}
+        onFocus={(event) => { if (event.target.matches(":focus-visible")) setPaused(true); }}
+      >
+        <div className="tia-hero-media">
+          {slides.map(({ src, alt, width, height }, index) => (
+            <div key={src} className="tia-hero-slide" aria-hidden={index !== activeIndex}>
+              <img src={src} alt={alt} width={width} height={height} loading={index === 0 ? "eager" : "lazy"} decoding="async" />
+            </div>
+          ))}
+          <button type="button" className="tia-hero-zoom" aria-haspopup="dialog" aria-label={`${copy.openImage} · ${slide.caption}`} onClick={expand}>
+            <ZoomIn size={19} aria-hidden="true" />
+          </button>
+        </div>
+        <figcaption>
+          <span className="tia-hero-caption" aria-live={paused ? "polite" : "off"}>
+            <MonitorPlay size={17} aria-hidden="true" />
+            {slide.caption}
+          </span>
+          <span className="tia-hero-controls">
+            <button type="button" aria-label={paused ? labels.play : labels.pause} onClick={() => setPaused((value) => !value)}>
+              <span aria-hidden="true">{paused ? "▶" : "Ⅱ"}</span>
+            </button>
+            <button type="button" aria-label={labels.previous} onClick={() => move(-1)}>
+              <span aria-hidden="true">‹</span>
+            </button>
+            <button type="button" aria-label={labels.next} onClick={() => move(1)}>
+              <span aria-hidden="true">›</span>
+            </button>
+          </span>
+        </figcaption>
+      </figure>
+      {expanded ? (
+        <Suspense fallback={null}>
+          <ProjectPhotoDialog
+            title={labels.label}
+            fixedSize
+            photo={slide}
+            index={activeIndex}
+            total={slideCount}
+            language={language}
+            onClose={() => setExpanded(false)}
+            onMove={move}
+            onDialogKeyDown={(event) => navigateImagesByKey(event, move)}
+          />
+        </Suspense>
+      ) : null}
+    </>
+  );
+}
+
 export function CourseTiaPage({ course, copy, language, continuation }) {
   return (
     <div className="tia-course-page">
@@ -242,14 +378,9 @@ export function CourseTiaPage({ course, copy, language, continuation }) {
         eyebrow={copy.eyebrow}
         title={copy.title}
         subtitle={copy.subtitle}
-        heroImage={heroCursoTia}
+        heroImage={tiaHeroBackdrop}
         heroPrimary={{ href: `#${anchors.sample}`, label: copy.heroSample }}
-        heroAside={(
-          <figure className="tia-hero-figure">
-            <img src={course.hero.src} alt={copy.heroImageAlt} width={course.hero.width} height={course.hero.height} decoding="async" />
-            <figcaption><MonitorPlay size={16} aria-hidden="true" />{copy.heroCaption}</figcaption>
-          </figure>
-        )}
+        heroAside={<CourseHeroPreview course={course} copy={copy} language={language} />}
         afterHero={<CoursePurchaseStrip copy={copy} price={course.price} checkoutUrl={course.checkoutUrl} language={language} />}
       >
         <div className="tia-course">
@@ -257,8 +388,8 @@ export function CourseTiaPage({ course, copy, language, continuation }) {
           <CourseSamples copy={copy} language={language} samples={course.samples} />
           <CourseCaptures copy={copy} language={language} images={course.captures} />
           <CourseProgram copy={copy} />
-          <CoursePdf copy={copy} cover={course.guide} />
-          <CourseScope scope={copy.scope} />
+          <CoursePdf copy={copy} images={course.guidePreview} language={language} />
+          <CourseScope scope={copy.scope} language={language} />
           <CourseFaq copy={copy} />
           {continuation}
           <section className="tia-course-support" aria-labelledby="tia-support-title">

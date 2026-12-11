@@ -76,10 +76,11 @@ test("preserva los originales y entrega el inventario responsive AVIF/WebP compl
   }
 
   const files = (await readdir(join(root, "src", "assets", "m2"))).sort();
-  assert.equal(files.length, 154);
+  assert.equal(files.length, 156);
   assert.equal(files.filter((name) => name.endsWith(".avif")).length, 77);
-  assert.equal(files.filter((name) => name.endsWith(".webp")).length, 77);
+  assert.equal(files.filter((name) => name.endsWith(".webp")).length, 79);
   for (const file of files) assert.ok((await stat(join(root, "src", "assets", "m2", file))).size > 0, file);
+  for (const width of [640, 1366]) assert.ok(files.includes(`tia-portal-v18-${width}.webp`));
 
   for (const stem of ["hero-app", "hero-contacto", "hero-curso-s7", "hero-curso-tia", "hero-cursos", "hero-inicio", "hero-obras", "hero-recursos", "hero-servicios"]) {
     for (const width of [640, 960, 1672]) {

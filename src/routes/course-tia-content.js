@@ -21,8 +21,13 @@ export function getTiaCheckoutUrl(value) {
 
 export const tiaLevelOne = {
   es: {
-    heroCaption: "Semáforo con cruce peatonal · Simulador del curso",
-    heroImageAlt: "Simulador del semáforo peatonal con su programa LAD e indicadores.",
+    heroSlides: [
+      { caption: "Temporizador TON", alt: "Simulador del arranque retardado de un motor con la red LAD del TON y el diagrama de tiempos." },
+      { caption: "Semáforo con cruce peatonal", alt: "Simulador del semáforo peatonal con su programa LAD e indicadores." },
+      { caption: "Enclavamiento de marcha y paro", alt: "Redes LAD de marcha y paro con el motor enclavado." },
+      { caption: "Contador CTU de botellas", alt: "Caja llena con seis botellas y contador CTU en seis." },
+      { caption: "Arranque estrella-triángulo", alt: "Motor en triángulo con los contactores de línea y triángulo activos." },
+    ],
     eyebrow: "CURSO BOJ · NIVEL 1",
     title: "Programación LAD en TIA Portal",
     subtitle: "Aprende a programar un PLC Siemens S7-1200 desde cero. Practica Ladder en el navegador y sigue los ejemplos en TIA Portal V18 con S7-PLCSIM.",
@@ -32,6 +37,7 @@ export const tiaLevelOne = {
     pdfLink: "Ver qué incluye la guía",
     pdfTitle: "Guía práctica y ejercicios",
     pdfIntro: "Un PDF de 34 páginas para consultar mientras programás, con una ruta de estudio para las 21 lecciones del curso.",
+    pdfSamplePages: ["Portada", "Índice", "Cómo usar el curso", "Direcciones y tipos de datos", "Temporizadores IEC", "Ejercicio de conteo de lotes"],
     pdfContents: [
       ["Referencia rápida de LAD", "Direcciones y tipos de datos, contactos, bobinas, temporizadores, contadores, comparadores, marcas de sistema y atajos de TIA Portal."],
       ["Seis ejercicios con soluciones comentadas", "Desde un motor con pilotos hasta una cisterna con bombas alternadas y un semáforo con pulsador peatonal. Cada ejercicio incluye una tabla de variables, pistas y una solución LAD explicada red por red."],
@@ -78,8 +84,13 @@ export const tiaLevelOne = {
     supportAction: "Consultar a BOJ",
   },
   en: {
-    heroCaption: "Pedestrian traffic light · Course simulator",
-    heroImageAlt: "Simulator of the pedestrian crossing with its LAD program and indicators.",
+    heroSlides: [
+      { caption: "TON timer", alt: "Delayed motor start simulator showing a TON ladder rung and a timing diagram." },
+      { caption: "Pedestrian traffic light", alt: "Simulator of the pedestrian crossing with its LAD program and indicators." },
+      { caption: "Start/stop latching", alt: "LAD start and stop rungs with the motor latched on." },
+      { caption: "CTU bottle counter", alt: "Full box of six bottles and a CTU count of six." },
+      { caption: "Star-delta motor starter", alt: "Motor in delta with the line and delta contactors energized." },
+    ],
     eyebrow: "BOJ COURSE · LEVEL 1",
     title: "LAD programming in TIA Portal",
     subtitle: "Learn to program a Siemens S7-1200 PLC from scratch. Try Ladder logic in your browser and follow the examples in TIA Portal V18 with S7-PLCSIM.",
@@ -89,6 +100,7 @@ export const tiaLevelOne = {
     pdfLink: "See what’s in the guide",
     pdfTitle: "Practical guide and exercises",
     pdfIntro: "A 34-page PDF in Spanish to keep handy while programming, with a study path for the course’s 21 lessons.",
+    pdfSamplePages: ["Cover", "Contents", "How to use the course", "Addresses and data types", "IEC timers", "Batch counting exercise"],
     pdfContents: [
       ["Quick LAD reference", "Addresses and data types, contacts, coils, timers, counters, comparators, system memory bits and TIA Portal shortcuts."],
       ["Six exercises with explained solutions", "From a motor with status lights to a tank with alternating pumps and a pedestrian traffic light. Each exercise includes a tag table, hints and a network-by-network LAD solution."],
@@ -135,8 +147,13 @@ export const tiaLevelOne = {
     supportAction: "Ask BOJ",
   },
   pt: {
-    heroCaption: "Semáforo com travessia de pedestres · Simulador do curso",
-    heroImageAlt: "Simulador do semáforo de pedestres com o programa LAD e os indicadores.",
+    heroSlides: [
+      { caption: "Temporizador TON", alt: "Simulador da partida temporizada de um motor com a rede LAD do TON e o diagrama de tempos." },
+      { caption: "Semáforo com travessia de pedestres", alt: "Simulador do semáforo de pedestres com o programa LAD e os indicadores." },
+      { caption: "Selo de partida e parada", alt: "Redes LAD de partida e parada com o motor mantido ligado." },
+      { caption: "Contador CTU de garrafas", alt: "Caixa cheia com seis garrafas e contador CTU em seis." },
+      { caption: "Partida estrela-triângulo", alt: "Motor em triângulo com os contatores de linha e triângulo ativos." },
+    ],
     eyebrow: "CURSO BOJ · NÍVEL 1",
     title: "Programação LAD no TIA Portal",
     subtitle: "Aprenda a programar um CLP Siemens S7-1200 do zero. Pratique Ladder no navegador e siga os exemplos no TIA Portal V18 com S7-PLCSIM.",
@@ -146,6 +163,7 @@ export const tiaLevelOne = {
     pdfLink: "Ver o conteúdo do guia",
     pdfTitle: "Guia prático e exercícios",
     pdfIntro: "Um PDF de 34 páginas em espanhol para consultar enquanto programa, com um roteiro de estudo para as 21 lições do curso.",
+    pdfSamplePages: ["Capa", "Índice", "Como usar o curso", "Endereços e tipos de dados", "Temporizadores IEC", "Exercício de contagem de lotes"],
     pdfContents: [
       ["Referência rápida de LAD", "Endereços e tipos de dados, contatos, bobinas, temporizadores, contadores, comparadores, bits de sistema e atalhos do TIA Portal."],
       ["Seis exercícios com soluções comentadas", "De um motor com sinalização até uma cisterna com bombas alternadas e um semáforo com botão para pedestres. Cada exercício inclui tabela de variáveis, dicas e uma solução LAD explicada rede por rede."],

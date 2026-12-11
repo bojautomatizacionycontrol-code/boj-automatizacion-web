@@ -129,6 +129,126 @@
   max-width: 1080px;
 }
 
+.resource-tia-page .boj-hero-bg {
+  object-position: center 12%;
+  filter: grayscale(.55) brightness(.64);
+}
+
+.resource-tia-page .boj-hero-shade {
+  background: linear-gradient(100deg, #040e19fa 3%, #061827e8 44%, #082437b4 100%);
+}
+
+.resource-tia-page .boj-hero-inner--with-aside {
+  display: grid;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 62px);
+  padding-block: clamp(36px, 5.8vw, 76px);
+}
+
+.resource-tia-page .boj-hero-title {
+  font-size: clamp(2.35rem, 4.3vw, 4rem);
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+
+.resource-tia-page .boj-hero-actions .mock-btn {
+  padding-inline: 18px;
+  text-align: center;
+}
+
+.resource-tia-hero-preview {
+  margin: 0;
+  padding: clamp(8px, 1vw, 13px) clamp(8px, 1vw, 13px) 0;
+  border: 1px solid #417088;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #1a3446, #0b1927);
+  box-shadow: 0 24px 56px #0007;
+}
+
+.resource-tia-hero-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 7px;
+}
+
+.resource-tia-hero-preview figcaption {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 3px;
+  color: #e0f2fb;
+  font-size: .85rem;
+  font-weight: 650;
+}
+
+.resource-tia-hero-preview figcaption svg { flex: none; color: #61dcff; }
+
+.resource-tia-download-strip {
+  padding-block: clamp(20px, 2.6vw, 32px);
+  border-bottom: 1px solid #cfe1eb;
+  background: linear-gradient(180deg, #e5f1f8, #f2f7fb);
+}
+
+.resource-tia-download {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px 24px;
+  padding: clamp(16px, 2.6vw, 32px);
+  border: 1px solid #28647c;
+  border-radius: 16px;
+  background: radial-gradient(ellipse at top left, #164961, transparent 65%), #0b2537;
+  color: #f1fbff;
+  box-shadow: 0 15px 32px #09283e22;
+}
+
+.resource-tia-download-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  aspect-ratio: 1;
+  border: 1px solid #4da1bd;
+  border-radius: 12px;
+  background: #11364a;
+  color: #6be1ff;
+}
+
+.resource-tia-download h2 {
+  color: #fff;
+  font-size: clamp(1.25rem, 2.4vw, 1.85rem);
+  line-height: 1.16;
+}
+
+.resource-tia-download p {
+  max-width: 64ch;
+  margin: 7px 0 0;
+  color: #deeff8;
+}
+
+.resource-tia-download .mock-btn { padding: 8px 16px; text-align: center; }
+.resource-tia-download .mock-btn svg { flex: none; }
+
+.resource-tia-download,
+.resource-tia-page .resource-article {
+  scroll-margin-top: 7rem;
+}
+
+@media (max-width: 850px) {
+  .resource-tia-page .boj-hero-inner--with-aside { grid-template-columns: minmax(0, 1fr); }
+  .resource-tia-download { grid-template-columns: auto minmax(0, 1fr); }
+  .resource-tia-download .mock-btn { grid-column: 1 / -1; justify-self: start; }
+}
+
+@media (max-width: 560px) {
+  .resource-tia-page .boj-hero-actions { display: grid; gap: 10px; }
+  .resource-tia-download { gap: 13px; }
+  .resource-tia-download-icon { width: 38px; align-self: start; }
+  .resource-tia-download-icon svg { width: 20px; }
+  .resource-tia-download .mock-btn { justify-self: stretch; }
+}
+
 .resource-visual-panel {
   overflow: hidden;
   margin: 24px 0 4px;

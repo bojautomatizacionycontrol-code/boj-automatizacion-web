@@ -33,6 +33,7 @@ function ManualFlipbookPlaceholder({
   onActivate,
   loadState,
   statusId,
+  placeholderContent,
 }) {
   if (!images.length) return null;
   const pageLabel = language === "en" ? "Page" : "Página";
@@ -66,6 +67,7 @@ function ManualFlipbookPlaceholder({
           aria-describedby={status ? statusId : undefined}
           aria-busy={loadState === "loading" ? "true" : undefined}
         >
+          {placeholderContent}
           <span className="visually-hidden">{copy.activate}</span>
         </button>
       </div>
@@ -85,6 +87,7 @@ function DeferredManualFlipbook({
   orientation = "portrait",
   altPrefix = "Vista previa del manual",
   language = "es",
+  placeholderContent,
 }) {
   const hostRef = useRef(null);
   const placeholderRef = useRef(null);
@@ -168,6 +171,7 @@ function DeferredManualFlipbook({
           onActivate={() => enhance({ open: true })}
           loadState={loadState}
           statusId={statusId}
+          placeholderContent={placeholderContent}
         />
       )}
     </div>

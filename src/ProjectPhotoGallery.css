@@ -131,6 +131,27 @@
   border-top: 1px solid #d8e5ea;
 }
 
+.project-photo-lightbox-panel--fixed {
+  height: min(858px, 100%, calc(58vw + 300px));
+  overflow: auto;
+}
+
+.project-photo-lightbox-panel--fixed .project-photo-lightbox-stage {
+  flex: 1 1 0;
+}
+
+.project-photo-lightbox-panel--fixed .project-photo-lightbox-image {
+  height: 100%;
+  max-height: none;
+}
+
+.project-photo-lightbox-panel--fixed .project-photo-lightbox-caption {
+  display: grid;
+  align-content: safe center;
+  height: 4rem;
+  padding-block: 6px;
+}
+
 .work-photo-opener {
   position: absolute;
   inset: 0;

@@ -1,7 +1,12 @@
 export const tiaLevelTwo = {
   es: {
-    heroCaption: "Estación de llenado · Simulador del curso",
-    heroImageAlt: "Simulador de la estación con una botella bajo la boquilla de llenado.",
+    heroSlides: [
+      { caption: "Estación de llenado", alt: "Simulador de la estación con una botella bajo la boquilla de llenado." },
+      { caption: "Escalado de entradas analógicas", alt: "Simulador de un tanque a cinco metros de nivel con los bloques NORM_X y SCALE_X." },
+      { caption: "Bombas con FB y DB de instancia", alt: "Dos bombas en marcha con contadores de arranque independientes." },
+      { caption: "Secuencia de taladro automático", alt: "Programa LAD y diagrama de pasos durante el taladrado." },
+      { caption: "Mezcladora con dosificación", alt: "Tanque dosificado y agitador en el paso de mezcla." },
+    ],
     eyebrow: "CURSO BOJ · NIVEL 2",
     title: "Programación LAD aplicada en TIA Portal",
     subtitle: "Programá señales analógicas, organizá tu código en bloques reutilizables y armá secuencias de máquina. Practicá con simuladores en el navegador y seguí los ejemplos para Siemens S7-1200 en TIA Portal V18.",
@@ -12,6 +17,7 @@ export const tiaLevelTwo = {
     pdfLink: "Ver qué incluye la guía",
     pdfTitle: "Guía práctica y ejercicios",
     pdfIntro: "Un PDF de 44 páginas para consultar durante las lecciones y seguir practicando en TIA Portal.",
+    pdfSamplePages: ["Portada", "Índice", "Cómo usar el Nivel 2", "Señales analógicas", "Bloques OB, FC y FB", "Ejercicio de contador por turnos"],
     pdfContents: [
       ["Referencia rápida", "Tipos de datos, DB, operaciones con palabras, señales analógicas, bloques de programa y herramientas de diagnóstico."],
       ["Seis ejercicios con soluciones LAD", "Desde un contador por turnos hasta un tanque con transmisor de 4–20 mA y una prensa por pasos. Incluye tablas de variables, pistas y soluciones explicadas segmento por segmento."],
@@ -93,8 +99,13 @@ export const tiaLevelTwo = {
     supportAction: "Consultar a BOJ",
   },
   en: {
-    heroCaption: "Filling station · Course simulator",
-    heroImageAlt: "Filling station simulator with a bottle under the filling nozzle.",
+    heroSlides: [
+      { caption: "Filling station", alt: "Filling station simulator with a bottle under the filling nozzle." },
+      { caption: "Analog input scaling", alt: "Simulator showing a five-meter tank level and the NORM_X and SCALE_X blocks." },
+      { caption: "Pumps with an FB and instance DBs", alt: "Two pumps running with independent start counters." },
+      { caption: "Automatic drill sequence", alt: "LAD program and step diagram during drilling." },
+      { caption: "Batch mixer with dosing", alt: "Filled tank and agitator in the mixing step." },
+    ],
     eyebrow: "BOJ COURSE · LEVEL 2",
     title: "Applied LAD programming in TIA Portal",
     subtitle: "Work with analog signals, organize code into reusable blocks and build machine sequences. Practice in browser-based simulators and follow Siemens S7-1200 examples in TIA Portal V18.",
@@ -105,6 +116,7 @@ export const tiaLevelTwo = {
     pdfLink: "See what’s in the guide",
     pdfTitle: "Practical guide and exercises",
     pdfIntro: "A 44-page PDF in Spanish to keep handy during the lessons and use for further practice in TIA Portal.",
+    pdfSamplePages: ["Cover", "Contents", "How to use Level 2", "Analog signals", "OB, FC and FB blocks", "Shift counter exercise"],
     pdfContents: [
       ["Quick reference", "Data types, DBs, word operations, analog signals, program blocks and diagnostic tools."],
       ["Six exercises with LAD solutions", "From a shift production counter to a tank with a 4–20 mA transmitter and a step-controlled press. Includes tag tables, hints and network-by-network explanations."],
@@ -186,8 +198,13 @@ export const tiaLevelTwo = {
     supportAction: "Contact BOJ",
   },
   pt: {
-    heroCaption: "Estação de envase · Simulador do curso",
-    heroImageAlt: "Simulador da estação com uma garrafa sob o bico de envase.",
+    heroSlides: [
+      { caption: "Estação de envase", alt: "Simulador da estação com uma garrafa sob o bico de envase." },
+      { caption: "Escalonamento de entradas analógicas", alt: "Simulador de um tanque com nível de cinco metros e os blocos NORM_X e SCALE_X." },
+      { caption: "Bombas com FB e DB de instância", alt: "Duas bombas em operação com contadores de partidas independentes." },
+      { caption: "Sequência de furadeira automática", alt: "Programa LAD e diagrama de passos durante a furação." },
+      { caption: "Misturador com dosagem", alt: "Tanque dosado e agitador na etapa de mistura." },
+    ],
     eyebrow: "CURSO BOJ · NÍVEL 2",
     title: "Programação LAD aplicada no TIA Portal",
     subtitle: "Trabalhe com sinais analógicos, organize o código em blocos reutilizáveis e crie sequências de máquinas. Pratique em simuladores no navegador e acompanhe os exemplos para Siemens S7-1200 no TIA Portal V18.",
@@ -198,6 +215,7 @@ export const tiaLevelTwo = {
     pdfLink: "Ver o conteúdo do guia",
     pdfTitle: "Guia prático e exercícios",
     pdfIntro: "Um PDF de 44 páginas em espanhol para consultar durante as lições e seguir praticando no TIA Portal.",
+    pdfSamplePages: ["Capa", "Índice", "Como usar o Nível 2", "Sinais analógicos", "Blocos OB, FC e FB", "Exercício de contador por turnos"],
     pdfContents: [
       ["Referência rápida", "Tipos de dados, DB, operações com palavras, sinais analógicos, blocos de programa e ferramentas de diagnóstico."],
       ["Seis exercícios com soluções em LAD", "De um contador de produção por turnos a um tanque com transmissor de 4–20 mA e uma prensa por etapas. Inclui tabelas de variáveis, dicas e soluções explicadas rede por rede."],

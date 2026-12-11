@@ -322,6 +322,13 @@
   align-items: center;
   gap: 14px;
 }
+.s7-flip-lightbox-inner .s7-flip-nav {
+  background: #0b283d;
+  color: #fff;
+}
+.s7-flip-lightbox-inner .s7-flip-nav:hover {
+  background: #124563;
+}
 .s7-flip-lightbox-inner img {
   max-height: 88vh;
   max-width: min(640px, 84vw);
