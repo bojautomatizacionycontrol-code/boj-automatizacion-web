@@ -29,7 +29,7 @@ const copyByLanguage = {
   },
 };
 
-export default function ProjectPhotoDialog({ photo, index, total, language, title, onClose, onMove, onDialogKeyDown }) {
+export default function ProjectPhotoDialog({ photo, index, total, language, title, fixedSize, onClose, onMove, onDialogKeyDown }) {
   const headingId = useId();
   const copy = copyByLanguage[language] || copyByLanguage.es;
 
@@ -39,7 +39,7 @@ export default function ProjectPhotoDialog({ photo, index, total, language, titl
       onClose={onClose}
       labelledBy={headingId}
       className="project-photo-lightbox"
-      panelClassName="project-photo-lightbox-panel"
+      panelClassName={`project-photo-lightbox-panel${fixedSize ? " project-photo-lightbox-panel--fixed" : ""}`}
       onDialogKeyDown={onDialogKeyDown}
     >
       <header className="project-photo-lightbox-header">

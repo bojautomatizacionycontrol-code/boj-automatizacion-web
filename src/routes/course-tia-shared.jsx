@@ -345,6 +345,7 @@ function CourseHeroPreview({ course, copy, language }) {
       {expanded ? (
         <ProjectPhotoDialog
           title={labels.label}
+          fixedSize
           photo={slide}
           index={activeIndex}
           total={slideCount}
