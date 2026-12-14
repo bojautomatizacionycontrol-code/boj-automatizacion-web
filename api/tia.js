@@ -1,3 +1,4 @@
+import { mercadoPagoRedirect } from "../shared/tia-mp-redirect.js";
 import { isIP } from "node:net";
 import { httpAdapter } from "../server/tia/service.js";
 import { validId } from "../server/tia/mercadopago.js";
@@ -30,13 +31,8 @@ function publicData(action, data, mode) {
         !["pending", "approved", "rejected", "cancelled", "refunded", "charged_back"].includes(status)) return null;
     return { level, status, delivery };
   }
-  if (typeof data.url !== "string") return null;
-  const target = new URL(data.url);
-  const orders = target.searchParams.getAll("order_id");
-  if (target.origin !== "https://www.mercadopago.com.ar" || target.pathname !== "/checkout/v1/redirect" ||
-      target.username || target.password || target.hash || orders.length !== 1 ||
-      !/^ORD[A-Z0-9]{12,61}$/.test(orders[0]) || orders[0].startsWith("ORDTST") !== (mode === "test")) return null;
-  return { url: target.href };
+  const url = mercadoPagoRedirect(data.url, mode);
+  return url ? { url } : null;
 }
 
 export function configure(env, fetchImpl = fetch) {
