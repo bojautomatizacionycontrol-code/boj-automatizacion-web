@@ -222,7 +222,13 @@ test("distingue al vendedor personal de BOJ S7-PLC del proveedor SAS de Copiloto
   const privacyStart = appSource.indexOf("  privacy: {");
   const privacyEnd = appSource.indexOf("  terms: {", privacyStart);
   const privacySource = appSource.slice(privacyStart, privacyEnd);
-  assert.match(privacySource, /updated: "27 de septiembre de 2026"/);
+  assert.match(privacySource, /updated: "14 de diciembre de 2026"/);
+  assert.match(privacySource, /Cursos de TIA Portal en Argentina/);
+  assert.match(privacySource, /Mercado Pago recibe el correo, los datos del curso, el importe y la referencia del pedido/);
+  assert.match(privacySource, /Vercel transmite la solicitud a Cloudflare/);
+  assert.match(privacySource, /Resend para enviar los enlaces personales de descarga/);
+  assert.match(privacySource, /Hotmart procesa las compras que se realizan en su plataforma/);
+  assert.doesNotMatch(privacySource, /Las compras se procesan en Hotmart/);
   assert.match(privacySource, /No vendemos datos personales/);
   // Los datos de usuarios, licencias y soporte los administra la persona, no la SAS.
   assert.match(privacySource, /\["Responsable del tratamiento", `\$\{commercialIdentity\.owner\}, CUIT \$\{commercialIdentity\.taxId\}/);
@@ -268,7 +274,8 @@ test("actualiza los tres documentos comerciales y conserva el contrato técnico"
   assert.match(appSource, /fecha y hora UTC equivalente del mes siguiente/);
   assert.match(appSource, /La activación posterior en un dispositivo no reinicia ni extiende el plazo/);
   assert.equal(appSource.match(/updated: "30 de agosto de 2026"/g), null);
-  assert.equal(appSource.match(/updated: "27 de septiembre de 2026"/g)?.length, 4);
+  assert.equal(appSource.match(/updated: "27 de septiembre de 2026"/g)?.length, 3);
+  assert.equal(appSource.match(/updated: "14 de diciembre de 2026"/g)?.length, 1);
   assert.match(legalStylesSource, /\.legal-offer-grid\s*\{[\s\S]*?grid-template-columns:\s*repeat\(2,/);
   assert.match(legalStylesSource, /@media \(max-width: 760px\)[\s\S]*?\.legal-offer-grid\s*\{[\s\S]*?grid-template-columns:\s*minmax\(0, 1fr\);/);
 });

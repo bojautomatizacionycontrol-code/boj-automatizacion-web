@@ -1,0 +1,91 @@
+import { isIP } from "node:net";
+import { httpAdapter } from "../server/tia/service.js";
+import { validId } from "../server/tia/mercadopago.js";
+
+const productionOrigin = "https://www.bojautomatizacion.com";
+const downloadOrigin = "https://descargas.bojautomatizacion.com";
+
+function isOrigin(value) {
+  if (typeof value !== "string" || !/^https:\/\/[a-z0-9.-]+$/.test(value)) return false;
+  try {
+    const { origin, hostname } = new URL(value);
+    return value === origin && hostname.length <= 253 && !isIP(hostname) &&
+      hostname.split(".").every(label => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label));
+  } catch {
+    return false;
+  }
+}
+
+const error = code => ({ code, data: { error: "No fue posible completar la solicitud." } });
+
+// Only return the fields used by the page. A worker response cannot supply cookies,
+// redirect the proxy or expose the private download or test inbox through this route.
+function publicData(action, data, mode) {
+  if (!data || typeof data !== "object" || Array.isArray(data)) return null;
+  if (action === "config") return data.mode === mode ? { mode } : null;
+  if (action === "recover") return data.ok === true ? { ok: true } : null;
+  if (action === "status") {
+    const { level, status, delivery } = data;
+    if (![1, 2, 3].includes(level) || !["pending", "sent"].includes(delivery) ||
+        !["pending", "approved", "rejected", "cancelled", "refunded", "charged_back"].includes(status)) return null;
+    return { level, status, delivery };
+  }
+  if (typeof data.url !== "string") return null;
+  const target = new URL(data.url);
+  const orders = target.searchParams.getAll("order_id");
+  if (target.origin !== "https://www.mercadopago.com.ar" || target.pathname !== "/checkout/v1/redirect" ||
+      target.username || target.password || target.hash || orders.length !== 1 ||
+      !/^ORD[A-Z0-9]{12,61}$/.test(orders[0]) || orders[0].startsWith("ORDTST") !== (mode === "test")) return null;
+  return { url: target.href };
+}
+
+export function configure(env, fetchImpl = fetch) {
+  const { TIA_MODE: mode, TIA_ORIGIN: origin, TIA_WORKER_ORIGIN: worker, TIA_PROXY_SECRET: secret } = env;
+  if (!["live", "test"].includes(mode) || (mode === "live") !== (env.VERCEL_ENV === "production")) return null;
+  if (!isOrigin(origin) || (mode === "live") !== (origin === productionOrigin)) return null;
+  if (!isOrigin(worker) || (worker !== downloadOrigin && !worker.endsWith(".workers.dev"))) return null;
+  if (typeof secret !== "string" || !/^[\x21-\x7e]{32,}$/.test(secret)) return null;
+
+  return async function proxy({ method, query, headers, body, ip }) {
+    const action = query.get("action");
+    if (query.getAll("action").length !== 1) return error(400);
+    if (!["config", "status", "checkout", "recover"].includes(action)) return error(404);
+    const lookup = action === "status" && method === "POST";
+    const post = action === "checkout" || action === "recover" || lookup;
+    if (method !== (post ? "POST" : "GET")) return error(405);
+    if (query.size !== (action === "status" && !lookup ? 2 : 1)) return error(400);
+
+    const target = new URL("/api/tia", worker);
+    target.searchParams.set("action", action);
+    if (action === "status") {
+      const order = lookup ? body?.order : query.get("order");
+      if (!validId(order)) return error(400);
+      if (!lookup) target.searchParams.set("order", order);
+    }
+    let payload;
+    if (post) {
+      if (headers.origin !== origin || !/^application\/json(?:\s*;|$)/i.test(headers["content-type"] || "")) return error(403);
+      if (!body || typeof body !== "object" || Array.isArray(body) || JSON.stringify(body).length > 2048) return error(400);
+      const { level, language, name, email } = body;
+      payload = JSON.stringify(lookup ? { order: body.order } : action === "checkout" ? { level, language, name, email } : { email });
+    }
+
+    try {
+      const response = await fetchImpl(target.href, {
+        method, redirect: "error", cache: "no-store", signal: AbortSignal.timeout(20000),
+        headers: {
+          authorization: "Bearer " + secret, origin, "content-type": "application/json",
+          "x-boj-mode": mode, "x-boj-ip": isIP(ip) ? ip : "0.0.0.0",
+        },
+        body: payload,
+      });
+      if (!response.ok) return error([400, 403, 404, 405, 429].includes(response.status) ? response.status : 503);
+      const data = publicData(action, await response.json(), mode);
+      return data ? { code: 200, data } : error(503);
+    } catch {
+      return error(503);
+    }
+  };
+}
+
+export default httpAdapter(configure(process.env));

@@ -10,7 +10,7 @@ import guideUsage from "../assets/tia-guide-preview/level-2/page-04.jpg";
 import guideAnalog from "../assets/tia-guide-preview/level-2/page-11.jpg";
 import guideBlocks from "../assets/tia-guide-preview/level-2/page-12.jpg";
 import guideExercise from "../assets/tia-guide-preview/level-2/page-16.jpg";
-import { getTiaCheckoutUrl } from "./course-tia-content.js";
+import { getTiaCheckoutUrl } from "./course-tia-links.js";
 import { tiaLevelTwo } from "./course-tia-level-two-content.js";
 import { tiaLevelTwoSamples } from "./course-tia-samples.js";
 import { tiaLevelThreePaths } from "./route-families.js";
@@ -21,6 +21,7 @@ const captureImages = ["escalado-analogico", "bloque-fb-motor", "estacion-de-lle
   src: `/imagenes/cursos/tia-portal-nivel-2/${name}.webp`, width: 1366, height: 704,
 }));
 const course = {
+  level: 2,
   price: tiaLevelTwoPrice,
   checkoutUrl: getTiaCheckoutUrl(import.meta.env.VITE_TIA_LEVEL_TWO_CHECKOUT_URL),
   heroImages: [

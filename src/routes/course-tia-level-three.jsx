@@ -1,5 +1,5 @@
 import { tiaLevelThreePrice } from "../content.js";
-import { getTiaCheckoutUrl } from "./course-tia-content.js";
+import { getTiaCheckoutUrl } from "./course-tia-links.js";
 import { tiaLevelThree } from "./course-tia-level-three-content.js";
 import { tiaLevelThreeSamples } from "./course-tia-samples.js";
 import { CourseTiaPage } from "./course-tia-shared.jsx";
@@ -8,6 +8,7 @@ const root = "/images/tia-nivel-3";
 const editor = (number) => ({ src: `${root}/tia-${number}.jpg`, width: 1366, height: 739 });
 
 const course = {
+  level: 3,
   price: tiaLevelThreePrice,
   checkoutUrl: getTiaCheckoutUrl(import.meta.env.VITE_TIA_LEVEL_THREE_CHECKOUT_URL),
   heroBackdrop: editor(2),

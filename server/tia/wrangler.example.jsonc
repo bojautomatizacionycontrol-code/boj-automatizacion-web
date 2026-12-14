@@ -1,0 +1,21 @@
+{
+  "name": "boj-tia-test",
+  "main": "worker.js",
+  "compatibility_date": "2026-07-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "vars": {
+    "TIA_MODE": "test",
+    "TIA_ORIGIN": "https://preview.example.invalid",
+    "TIA_WORKER_ORIGIN": "https://boj-tia-test.example.workers.dev"
+  },
+  "d1_databases": [
+    { "binding": "ORDERS", "database_name": "boj-tia-orders-test", "database_id": "REEMPLAZAR" }
+  ],
+  "kv_namespaces": [
+    { "binding": "FILES", "id": "REEMPLAZAR" }
+  ]
+}
