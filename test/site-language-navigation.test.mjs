@@ -28,6 +28,7 @@ const expectedPairs = [
   ["/cursos/s7-300-400", "/en/courses/s7-300-400", "/pt/cursos/s7-300-400"],
   ["/cursos/tia-portal", "/en/courses/tia-portal", "/pt/cursos/tia-portal"],
   ["/cursos/tia-portal-nivel-2", "/en/courses/tia-portal-level-2", "/pt/cursos/tia-portal-nivel-2"],
+  ["/cursos/tia-portal-nivel-3", "/en/courses/tia-portal-level-3", "/pt/cursos/tia-portal-nivel-3"],
   ["/cursos/solidworks", "/en/courses/solidworks", "/pt/cursos/solidworks"],
   ["/app", "/en/app", "/pt/app"],
   ["/obras", "/en/projects", "/pt/projetos"],

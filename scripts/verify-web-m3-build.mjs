@@ -22,6 +22,7 @@ const ROUTE_ENTRIES = Object.freeze([
   "src/routes/course-s7.jsx",
   "src/routes/course-tia.jsx",
   "src/routes/course-tia-level-two.jsx",
+  "src/routes/course-tia-level-three.jsx",
   "src/routes/course-solidworks.jsx",
   "src/routes/app.jsx",
   "src/routes/resources.jsx",
@@ -39,7 +40,8 @@ const ROUTE_BUDGET_OVERRIDES = Object.freeze({
   "src/routes/services.jsx": Object.freeze({ raw: 405_000, gzip: 122_000 }),
 });
 const CSS_BUDGET = Object.freeze({ raw: 400_000, gzip: 70_000 });
-const TIA_SAMPLE_DOCUMENTS = tiaSamplePages.map(({ path, stylesheet, images }) => ({
+const TIA_SAMPLE_DOCUMENTS = tiaSamplePages.map(({ path, stylesheet, images, licenses = [] }) => ({
+  licenseFiles: licenses.map((license) => license.slice(1)),
   name: `MUESTRA-TIA ${path}`,
   documentPath: `${path.slice(1)}.html`,
   scriptPath: `${path.slice(1)}.js`,
@@ -251,6 +253,7 @@ export async function verifyWebM3Build(outDir) {
     "src/routes/course-solidworks.jsx",
     "src/routes/course-tia.jsx",
     "src/routes/course-tia-level-two.jsx",
+    "src/routes/course-tia-level-three.jsx",
   ];
   for (const routeEntryKey of manualConsumers) {
     const staticFiles = collectStaticFiles(manifest, routeEntryKey);

@@ -1,6 +1,6 @@
 import { commercialIdentity, contact, offer } from "./content.js";
 import { languageRoutePairs } from "./i18n.js";
-import { tiaLevelTwoPaths } from "./routes/route-families.js";
+import { tiaLevelTwoPaths, tiaLevelThreePaths } from "./routes/route-families.js";
 
 export const SITE_ORIGIN = "https://www.bojautomatizacion.com";
 
@@ -96,7 +96,11 @@ export const routeMetadata = Object.freeze({
   "/cursos/tia-portal": {
     title: "Programación LAD en TIA Portal · Nivel 1 | BOJ",
     description:
-      "21 lecciones interactivas de LAD en español para TIA Portal V18, S7-1200 y PLCSIM. Incluye PDF. Lección gratis del módulo 2 sobre enclavamiento marcha-paro.",
+      "23 lecciones de LAD en 6 módulos con TIA Portal V18 o superior y S7-1200. Guía PDF de 46 páginas. Prueba el enclavamiento marcha-paro y el temporizador TON.",
+  },
+  [tiaLevelThreePaths.es]: {
+    title: "TIA Portal · Nivel 3 · SCL, GRAPH y puesta en marcha | BOJ",
+    description: "Programa y prueba una estación de bombeo con un S7-1500 simulado. Prueba dos lecciones de SCL y GRAPH. Incluye 22 lecciones y una guía PDF de 35 páginas.",
   },
   [tiaLevelTwoPaths.es]: {
     title: "Programación LAD en TIA Portal · Nivel 2 | BOJ",
@@ -216,7 +220,11 @@ export const routeMetadata = Object.freeze({
   "/en/courses/tia-portal": {
     title: "LAD programming in TIA Portal · Level 1 | BOJ",
     description:
-      "21 interactive LAD lessons in Spanish with TIA Portal V18, S7-1200 and PLCSIM. Includes a PDF. Free module 2 lesson on start/stop seal-in circuits.",
+      "23 interactive LAD lessons in Spanish with TIA Portal V18 or later and S7-1200. Includes a 46-page PDF. Try start/stop seal-in circuits and TON timers.",
+  },
+  [tiaLevelThreePaths.en]: {
+    title: "TIA Portal · Level 3 · SCL, GRAPH and commissioning | BOJ",
+    description: "Learn SCL, GRAPH and PID control with a simulated S7-1500 pumping station. Try two free lessons. Includes 22 lessons and a 35-page PDF in Spanish.",
   },
   [tiaLevelTwoPaths.en]: {
     title: "LAD programming in TIA Portal · Level 2 | BOJ",
@@ -271,7 +279,11 @@ export const routeMetadata = Object.freeze({
   "/pt/cursos/tia-portal": {
     title: "Programação LAD no TIA Portal · Nível 1 | BOJ",
     description:
-      "21 lições interativas de LAD em espanhol com TIA Portal V18, S7-1200 e PLCSIM. Inclui PDF. Lição grátis do módulo 2 sobre selo de partida e parada.",
+      "23 lições de LAD em espanhol com TIA Portal V18 ou superior e S7-1200. Guia PDF de 46 páginas. Experimente o selo de partida e parada e o temporizador TON.",
+  },
+  [tiaLevelThreePaths.pt]: {
+    title: "TIA Portal · Nível 3 · SCL, GRAPH e comissionamento | BOJ",
+    description: "Programe e teste uma estação de bombeamento com um S7-1500 simulado. Experimente duas aulas de SCL e GRAPH. Inclui 22 lições e um guia em espanhol.",
   },
   [tiaLevelTwoPaths.pt]: {
     title: "Programação LAD no TIA Portal · Nível 2 | BOJ",

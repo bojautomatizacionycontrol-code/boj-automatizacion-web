@@ -157,7 +157,7 @@ function Hero({ image, eyebrow, title, subtitle, primary, secondary, note, aside
       {image ? (
         <M2Picture
           className="boj-hero-bg"
-          src={image}
+          {...(typeof image === "string" ? { src: image } : image)}
           alt=""
           aria-hidden="true"
           loading="eager"

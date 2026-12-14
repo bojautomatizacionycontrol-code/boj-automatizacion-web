@@ -1,4 +1,4 @@
-import { tiaLevelTwoPaths } from "./routes/route-families.js";
+import { tiaLevelTwoPaths, tiaLevelThreePaths } from "./routes/route-families.js";
 
 export const lm2500Path = "/recursos/turbina-ge-lm2500";
 
@@ -57,6 +57,7 @@ export const navItems = [
       { label: "SolidWorks — Nivel 1", path: "/cursos/solidworks" },
       { label: "TIA Portal — Nivel 1", path: "/cursos/tia-portal" },
       { label: "TIA Portal — Nivel 2", path: tiaLevelTwoPaths.es },
+      { label: "TIA Portal — Nivel 3", path: tiaLevelThreePaths.es },
     ],
   },
   { label: "App S7-PLC", path: "/app" },
@@ -389,6 +390,7 @@ export const services = [
 
 export const tiaLevelOnePrice = "USD 29";
 export const tiaLevelTwoPrice = "USD 29";
+export const tiaLevelThreePrice = "USD 49";
 export const tiaLevelTwoAnchor = "tia-nivel-2";
 
 export const courses = [
@@ -417,11 +419,11 @@ export const courses = [
     title: "Programación LAD en TIA Portal · Nivel 1",
     shortTitle: "TIA Portal — Nivel 1",
     level: "Nivel inicial",
-    mode: `Material interactivo en español con 21 lecciones. Muestra disponible con la primera lección del módulo 2, enclavamiento marcha-paro. Curso digital por ${tiaLevelOnePrice} en un solo pago, con PDF de apoyo incluido.`,
+    mode: `Material interactivo en español con 23 lecciones en 6 módulos. Muestra disponible con la primera lección del módulo 2, enclavamiento marcha-paro. Curso digital por ${tiaLevelOnePrice} al contado, con una guía PDF de 46 páginas.`,
     audience:
       "Estudiantes, técnicos, electricistas industriales y personal de mantenimiento que quieran iniciarse en programación de PLC.",
     learn:
-      "Programar en LAD con TIA Portal V18 y practicar con Siemens S7-1200 y PLCSIM.",
+      "Programar en LAD con TIA Portal V18 o superior y practicar con Siemens S7-1200 y PLCSIM.",
     outcomes: [
       "Crear un proyecto S7-1200 y observar el ciclo de scan.",
       "Programar contactos, bobinas, flancos, temporizadores y contadores.",
