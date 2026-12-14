@@ -21,6 +21,7 @@ import { tiaLevelTwoPaths } from "./route-families.js";
 
 const captureImages = [contactCapture, timerCapture, trafficCapture].map((src) => ({ src, width: 1366, height: 704 }));
 const course = {
+  level: 1,
   price: tiaLevelOnePrice,
   checkoutUrl: getTiaCheckoutUrl(import.meta.env.VITE_TIA_LEVEL_ONE_CHECKOUT_URL),
   heroImages: [

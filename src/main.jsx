@@ -2,6 +2,7 @@ import React from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App.jsx";
 import { loadRouteComponent } from "./routes/manifest.jsx";
+import { prepareTiaReturn } from "./tia-return.js";
 import "./styles.css";
 import "./audit.css";
 import "./m1-accessibility.css";
@@ -36,6 +37,7 @@ function migrateLegacyHash() {
 }
 
 migrateLegacyHash();
+prepareTiaReturn(window);
 
 function normalizedBrowserRoute() {
   let route = window.location.pathname || "/";

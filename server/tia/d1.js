@@ -1,0 +1,136 @@
+import { createHash } from "node:crypto";
+
+const editable = new Set(["status", "mp_order_id", "payment_id", "paid_at", "sent_at", "notified_at"]);
+const columns = `id, level, amount, name, email, status, mp_order_id, payment_id,
+  paid_at, sent_at, notified_at, created_at, version`;
+
+// One atomic claim, independent of the version used by webhooks. retry_at is Unix time.
+// Prefer newly approved orders, then the oldest due work. A handful of
+// permanently failing mailboxes must not starve every pending payment.
+const claim = `
+  UPDATE tia_orders SET retry_at = unixepoch() + CASE
+    WHEN status = 'approved' OR unixepoch(created_at) > unixepoch() - 600 THEN 60
+    WHEN unixepoch(created_at) > unixepoch() - 3600 THEN 600
+    WHEN unixepoch(created_at) > unixepoch() - 21600 THEN 1800
+    ELSE 7200 END
+  WHERE id IN (
+    SELECT id FROM (
+      SELECT id, retry_at, created_at, 0 AS priority FROM tia_orders
+      WHERE status = 'approved' AND (sent_at IS NULL OR notified_at IS NULL)
+        AND retry_at <= unixepoch()
+      UNION ALL
+      SELECT id, retry_at, created_at, 1 AS priority FROM tia_orders
+      WHERE status IN ('pending', 'cancelled', 'rejected') AND mp_order_id IS NOT NULL
+        AND created_at >= strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-2 days')
+        AND retry_at <= unixepoch()
+    ) ORDER BY CASE WHEN priority = 0 AND retry_at = 0 THEN 0 ELSE 1 END,
+      retry_at, priority, created_at, id LIMIT ?
+  ) RETURNING ${columns}`;
+
+const takeLimit = `
+  INSERT INTO tia_limits (key_hash, attempts, expires_at) VALUES (?, 1, unixepoch() + ?)
+  ON CONFLICT (key_hash) DO UPDATE SET
+    attempts = CASE WHEN expires_at <= unixepoch() THEN 1 ELSE attempts + 1 END,
+    expires_at = CASE WHEN expires_at <= unixepoch() THEN excluded.expires_at ELSE expires_at END
+  WHERE attempts < ? OR expires_at <= unixepoch()
+  RETURNING attempts, expires_at`;
+
+function validOrder(id) {
+  if (typeof id !== "string" || !/^[a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12}$/i.test(id)) {
+    throw new TypeError("Identificador de pedido inválido");
+  }
+}
+
+// Never propagate provider diagnostics or IDs into HTTP responses and logs.
+async function safe(run) {
+  try {
+    return await run();
+  } catch (cause) {
+    const error = new Error("Almacenamiento D1 no disponible");
+    if (/UNIQUE constraint failed: tia_orders\.(mp_order_id|payment_id)/i.test(cause?.message)) {
+      error.code = "payment_conflict";
+    }
+    throw error;
+  }
+}
+
+export function createD1Store(db) {
+  return {
+    async create(order) {
+      validOrder(order.id);
+      const created = new Date(order.created_at ?? Date.now()).toISOString();
+      return safe(() => db.prepare(`
+        INSERT INTO tia_orders (${columns}) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        RETURNING ${columns}`).bind(
+          order.id, order.level, order.amount, order.name, order.email.trim().toLowerCase(),
+          order.status ?? "pending", order.mp_order_id ?? null, order.payment_id ?? null,
+          order.paid_at ?? null, order.sent_at ?? null, order.notified_at ?? null, created, order.version ?? 0,
+        ).first());
+    },
+
+    async get(id) {
+      validOrder(id);
+      return safe(() => db.prepare(`SELECT ${columns} FROM tia_orders WHERE id = ?`).bind(id).first());
+    },
+
+    async update(id, version, changes) {
+      validOrder(id);
+      const keys = Object.keys(changes);
+      if (!Number.isSafeInteger(version) || version < 0 || !keys.length || keys.some(k => !editable.has(k))) {
+        throw new TypeError("Actualización de pedido inválida");
+      }
+      // Only allowlisted column names enter the SQL. Values always use bound parameters.
+      const assignments = keys.map(key => key + " = ?");
+      if (changes.status === "approved") assignments.push("retry_at = 0");
+      return safe(() => db.prepare(`
+        UPDATE tia_orders SET ${assignments.join(", ")}, version = version + 1
+        WHERE id = ? AND version = ? RETURNING ${columns}`
+      ).bind(...keys.map(k => changes[k]), id, version).first());
+    },
+
+    async byEmail(email) {
+      // Three index lookups keep older levels recoverable even after many repeat purchases.
+      return safe(async () => (await db.prepare(`
+        WITH levels(n) AS (VALUES (1), (2), (3))
+        SELECT ${columns} FROM tia_orders WHERE id IN (
+          SELECT (SELECT id FROM tia_orders WHERE lower(email) = ? AND level = levels.n
+            AND status = 'approved' ORDER BY created_at DESC, id LIMIT 1)
+          FROM levels
+        ) ORDER BY created_at DESC, id`
+      ).bind(email.trim().toLowerCase()).all()).results);
+    },
+
+    async limit(key, max, seconds) {
+      if (!Number.isSafeInteger(max) || !Number.isSafeInteger(seconds) || max < 1 || seconds < 1) return false;
+      const hash = createHash("sha256").update(key).digest("hex");
+      return safe(async () => !!(await db.prepare(takeLimit).bind(hash, seconds, max).first()));
+    },
+
+    // One sender across Worker invocations, including concurrent cron and
+    // Webhook requests. Expiry also recovers a crashed sender. Reuse the
+    // existing TTL table so this works on the already provisioned database.
+    async claimMail(key) {
+      const hash = createHash("sha256").update("mail:" + key).digest("hex");
+      const lease = await safe(() => db.prepare(takeLimit).bind(hash, 60, 1).first());
+      if (!lease) return null;
+      // Only release a failed attempt. A late failure must not release a
+      // newer sender's lease. Successful claims expire without another write.
+      return () => safe(() => db.prepare(
+        "DELETE FROM tia_limits WHERE key_hash = ? AND expires_at = ? RETURNING attempts"
+      ).bind(hash, lease.expires_at).first());
+    },
+
+    async due(batchSize = 20) {
+      if (!Number.isInteger(batchSize) || batchSize < 1 || batchSize > 20) throw new RangeError("Lote inválido");
+      return safe(async () => {
+        const [, claimed] = await db.batch([
+          db.prepare(`DELETE FROM tia_limits WHERE key_hash IN (
+            SELECT key_hash FROM tia_limits WHERE expires_at <= unixepoch() LIMIT 256
+          )`),
+          db.prepare(claim).bind(batchSize),
+        ]);
+        return claimed.results;
+      });
+    },
+  };
+}

@@ -2,7 +2,8 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { ArrowRight, BookOpen, ChevronDown, ExternalLink, MonitorPlay, ShoppingCart, ZoomIn } from "lucide-react";
 import DeferredManualFlipbook from "../components/DeferredManualFlipbook.jsx";
 import "../ProjectPhotoGallery.css";
-import { tiaPreviewAnchors as anchors } from "./course-tia-content.js";
+import { tiaPreviewAnchors as anchors } from "./course-tia-links.js";
+import { takeTiaReturn } from "../tia-return.js";
 import { PageShell } from "./shared.jsx";
 import { tiaPortalResourcePath, tiaV18DownloadAnchor, tiaV18OfficialUrl } from "./tia-portal-links.js";
 import { tiaHeroBackdrop } from "./tia-portal-visuals.js";
@@ -22,6 +23,11 @@ const paymentOptions = {
 };
 
 const contactPaths = { es: "/contacto", en: "/en/contact", pt: "/pt/contato" };
+const returnUnavailable = {
+  es: "No pudimos consultar tu pago. Revisa tu correo y el estado de la operación en Mercado Pago antes de volver a comprar.",
+  en: "We couldn’t check your payment. Check your email and the payment status in Mercado Pago before buying again.",
+  pt: "Não foi possível consultar o pagamento. Confira seu e-mail e o status da operação no Mercado Pago antes de comprar novamente.",
+};
 
 function CoursePurchaseControls({ checkoutUrl, copy }) {
   return (
@@ -42,16 +48,51 @@ function CoursePurchaseControls({ checkoutUrl, copy }) {
   );
 }
 
-function CoursePurchaseStrip({ copy, price, checkoutUrl, language }) {
+function CoursePurchaseStrip({ copy, price, checkoutUrl, language, level }) {
+  const [checkout, setCheckout] = useState(null);
+  const [unavailable, setUnavailable] = useState(false);
+
+  useEffect(() => {
+    // Keep the server-rendered Hotmart offer available even if the local channel is offline.
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    let active = true;
+    async function loadCheckout() {
+      const response = await fetch("/api/tia?action=config", { cache: "no-store", redirect: "error", referrerPolicy: "origin", signal: controller.signal });
+      if (!response.ok) throw new Error();
+      const { mode } = await response.json();
+      if (!["demo", "test", "live"].includes(mode)) throw new Error();
+      const { default: Component } = await import("./course-tia-checkout.jsx");
+      if (active) setCheckout({ Component, mode, payment: takeTiaReturn(window.location.pathname) });
+    }
+    loadCheckout().catch(() => {
+      if (active && takeTiaReturn(window.location.pathname)) setUnavailable(true);
+    }).finally(() => clearTimeout(timeout));
+    return () => {
+      active = false;
+      clearTimeout(timeout);
+      controller.abort();
+    };
+  }, []);
+
+  if (checkout) {
+    return (
+      <checkout.Component mode={checkout.mode} payment={checkout.payment} copy={copy} price={price} language={language} level={level}>
+        <CoursePurchaseControls checkoutUrl={checkoutUrl} copy={copy} />
+      </checkout.Component>
+    );
+  }
+
   return (
     <section id={anchors.purchase} className="tia-purchase" aria-label={copy.buyAction}>
-      <div className="section-container">
+      <div id="tia-compra" className="section-container">
         <div className="tia-purchase-inner">
           <div className="tia-purchase-price">
             <h2>{price}</h2>
             <p>{copy.payment}</p>
           </div>
           <div className="tia-purchase-description">
+            {unavailable && <p role="alert">{returnUnavailable[language]}</p>}
             <p>{copy.companionPdf}</p>
             {checkoutUrl && <p>{copy.paymentOptions || paymentOptions[language]}</p>}
             <a className="tia-purchase-guide" href={`#${anchors.pdf}`}>
@@ -387,7 +428,7 @@ export function CourseTiaPage({ course, copy, language, continuation }) {
         heroImage={course.heroBackdrop || tiaHeroBackdrop}
         heroPrimary={{ href: `#${anchors.sample}`, label: copy.heroSample }}
         heroAside={<CourseHeroPreview course={course} copy={copy} language={language} />}
-        afterHero={<CoursePurchaseStrip copy={copy} price={course.price} checkoutUrl={course.checkoutUrl} language={language} />}
+        afterHero={<CoursePurchaseStrip copy={copy} price={course.price} checkoutUrl={course.checkoutUrl} language={language} level={course.level} />}
       >
         <div className="tia-course">
           <CourseFacts facts={copy.facts} />

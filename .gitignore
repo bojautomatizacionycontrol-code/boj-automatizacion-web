@@ -7,3 +7,8 @@ old-site-contact-sheet.jpg
 
 .vercel
 .env*
+
+.local-tia/
+.wrangler/
+.dev.vars*
+server/tia/wrangler.jsonc
