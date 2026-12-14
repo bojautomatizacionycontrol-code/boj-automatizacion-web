@@ -16,9 +16,9 @@ const sampleTitles = {
 };
 
 const paymentOptions = {
-  es: "Elegí en Hotmart entre 1, 2 o 3 pagos con tarjeta, según disponibilidad en tu país.",
-  en: "Choose 1, 2 or 3 card payments on Hotmart, subject to availability in your country.",
-  pt: "Escolha entre 1, 2 ou 3 pagamentos no cartão na Hotmart, conforme a disponibilidade no seu país.",
+  es: "Compra este nivel con un solo pago en Hotmart. Los medios de pago dependen de tu país.",
+  en: "Buy this level with a one-time payment on Hotmart. Payment methods vary by country.",
+  pt: "Compre este nível com um único pagamento na Hotmart. As formas de pagamento variam conforme o país.",
 };
 
 const contactPaths = { es: "/contacto", en: "/en/contact", pt: "/pt/contato" };
