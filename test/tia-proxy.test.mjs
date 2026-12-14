@@ -1,3 +1,4 @@
+import { checkoutDestination } from "../src/routes/course-tia-checkout.js";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { configure } from "../api/tia.js";
@@ -155,4 +156,24 @@ test("TIA · el navegador consulta por POST sin filtrar parámetros de retorno",
   assert.equal((await proxy({...lookup,headers:{...lookup.headers,origin:"https://other.invalid"}})).code,403);
   assert.equal((await proxy({...lookup,query:new URLSearchParams({action:"status",order:id})})).code,400);
   assert.equal(requests,1);
+});
+
+test("TIA · la API y el navegador conservan la preferencia de Mercado Pago junto con la orden real", async () => {
+  const live = destination.replace("ORDTST", "ORD");
+  const pref = "12345678-33e32c31-a51f-46ba-9e8c-8d557bf8919d";
+  const expected = live + "&pref_id=" + pref;
+  for (const url of [expected, live.replace("?", "?pref_id=" + pref + "&")]) {
+    const proxy = configure(production, async () => Response.json({url}));
+    const result = await proxy(post("checkout", production.TIA_ORIGIN));
+    assert.equal(result.code, 200);
+    assert.equal(result.data.url, expected);
+    assert.equal(checkoutDestination(result.data.url, "live", production.TIA_ORIGIN), expected);
+  }
+  for (const url of [expected + "&pref_id=" + pref, expected + "&order_id=ORD123456789123",
+    live + "&pref_id=", live + "&pref_id=https%3A%2F%2Fejemplo.com", expected + "&email=usuario",
+    expected + "#extra", expected.replace("ORD", "ORDTST"), live + "&pref_id=" + "a".repeat(129)]) {
+    const proxy = configure(production, async () => Response.json({url}));
+    assert.equal((await proxy(post("checkout", production.TIA_ORIGIN))).code, 503);
+    assert.equal(checkoutDestination(url, "live", production.TIA_ORIGIN), null);
+  }
 });

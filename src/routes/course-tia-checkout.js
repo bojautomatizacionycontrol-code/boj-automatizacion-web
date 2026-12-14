@@ -1,3 +1,5 @@
+import { mercadoPagoRedirect } from "../../shared/tia-mp-redirect.js";
+
 export function checkoutDestination(value, mode, origin) {
   if (typeof value !== "string" || !value.trim()) return null;
   try {
@@ -7,12 +9,7 @@ export function checkoutDestination(value, mode, origin) {
       if (url.origin !== origin || !/^https?:$/.test(url.protocol) || url.search || url.hash) return null;
       return /^\/simulador\/ORDTST[A-Z0-9]{12,61}$/.test(url.pathname) ? url.href : null;
     }
-    if (mode !== "live" && mode !== "test") return null;
-    const redirect = "https://www.mercadopago.com.ar/checkout/v1/redirect";
-    if (!value.startsWith(redirect + "?") || url.origin + url.pathname !== redirect || value.includes("#")) return null;
-    const id = url.searchParams.get("order_id");
-    if (url.searchParams.size !== 1 || !/^ORD[A-Z0-9]{12,61}$/.test(id) || id.startsWith("ORDTST") !== (mode === "test")) return null;
-    return redirect + "?order_id=" + id;
+    return mercadoPagoRedirect(value, mode);
   } catch {
     return null;
   }
