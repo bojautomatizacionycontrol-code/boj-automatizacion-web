@@ -96,12 +96,31 @@ test("cada nivel de TIA Portal tiene precio y checkout independientes", () => {
   assert.match(tiaSharedSource, /<h2>\{price\}<\/h2>\s*<p>\{copy\.payment\}<\/p>/);
 });
 
-test("el Nivel 3 ofrece un solo pago en Hotmart en los tres idiomas", () => {
+test("los tres niveles ofrecen un solo pago en Hotmart en los tres idiomas", async (t) => {
+  const levels = [
+    ["course-tia", "ONE"],
+    ["course-tia-level-two", "TWO"],
+    ["course-tia-level-three", "THREE"],
+  ];
+  const checkout = (level) => "https://pay.hotmart.com/P000000000A?off=qa-" + level;
+  const server = await createServer({
+    logLevel: "silent",
+    server: { middlewareMode: true, hmr: false },
+    define: Object.fromEntries(levels.map(([, level]) => [
+      "import.meta.env.VITE_TIA_LEVEL_" + level + "_CHECKOUT_URL", JSON.stringify(checkout(level)),
+    ])),
+  });
+  t.after(() => server.close());
   const singlePayment = { es: /un solo pago/, en: /one-time payment/, pt: /um único pagamento/ };
-  for (const [language, expected] of Object.entries(singlePayment)) {
-    const copy = tiaLevelThree[language];
-    assert.match(copy.paymentOptions, expected);
-    assert.doesNotMatch(JSON.stringify(copy), /cuotas|installments|parcelas|1, 2 (?:o|or|ou) 3/i);
+  for (const [page, level] of levels) {
+    const { default: Course } = await server.ssrLoadModule("/src/routes/" + page + ".jsx");
+    for (const [language, expected] of Object.entries(singlePayment)) {
+      const route = language === "es" ? "/cursos/tia-portal" : "/" + language + "/tia-portal";
+      const html = renderToStaticMarkup(createElement(Course, { route }));
+      assert.ok(html.includes('href="' + checkout(level) + '"'), page + " " + language);
+      assert.match(html, expected);
+      assert.doesNotMatch(html, /cuotas|installments|parcelas|1, 2 (?:o|or|ou) 3/i);
+    }
   }
 });
 
