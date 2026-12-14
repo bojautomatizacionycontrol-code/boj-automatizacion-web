@@ -280,6 +280,21 @@
 
 .tia-block:last-child:nth-child(7) { grid-column: 2; }
 
+@media (min-width: 721px) {
+  .tia-blocks.tia-blocks--eight { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1180px) {
+  .tia-blocks.tia-blocks--eight { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.tia-blocks--eight .tia-block:last-child {
+  border-color: #8cc5de;
+  background: linear-gradient(135deg, #e5f6fc, #fafdff);
+}
+.tia-blocks--eight .tia-block:last-child .tia-block-head > span {
+  color: white;
+  background: #076b8d;
+}
+
 .tia-scope {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

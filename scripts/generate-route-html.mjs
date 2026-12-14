@@ -23,7 +23,9 @@ export const SSR_HTML_DOCUMENT_BUDGET = Object.freeze({ raw: 96_000, gzip: 18_00
 // Se amplía sólo el agregado por el contenido adicional; el límite por documento
 // y la matriz de 47 rutas + 404 conservan sus controles independientes.
 // Las fichas del Nivel 2 añaden tres documentos localizados. El límite por documento se conserva.
-export const SSR_HTML_MATRIX_BUDGET = Object.freeze({ raw: 1_800_000, gzip: 380_000 });
+// Nivel 3 amplía la matriz de 48 a 51 documentos. Se mantienen los promedios
+// de 37.500 bytes y 7.916,67 bytes gzip y el límite individual de cada ruta.
+export const SSR_HTML_MATRIX_BUDGET = Object.freeze({ raw: 1_912_500, gzip: 403_750 });
 
 const NOT_FOUND_ROUTE = "/__boj_not_found__";
 const VOID_ELEMENTS = new Set([

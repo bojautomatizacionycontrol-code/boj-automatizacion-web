@@ -53,7 +53,7 @@ function CoursePurchaseStrip({ copy, price, checkoutUrl, language }) {
           </div>
           <div className="tia-purchase-description">
             <p>{copy.companionPdf}</p>
-            {checkoutUrl && <p>{paymentOptions[language]}</p>}
+            {checkoutUrl && <p>{copy.paymentOptions || paymentOptions[language]}</p>}
             <a className="tia-purchase-guide" href={`#${anchors.pdf}`}>
               <BookOpen size={16} aria-hidden="true" /> {copy.pdfLink}
             </a>
@@ -174,7 +174,7 @@ function CourseProgram({ copy }) {
         <h2 id="tia-program-title">{copy.programTitle}</h2>
         <p>{copy.programIntro}</p>
       </div>
-      <ol className="tia-blocks">
+      <ol className={copy.blocks.length === 8 ? "tia-blocks tia-blocks--eight" : "tia-blocks"}>
         {copy.blocks.map(([title, lessons], index) => (
           <li key={title} className="tia-block">
             <div className="tia-block-head">
@@ -224,7 +224,7 @@ const practiceLinks = {
   pt: { resources: "Recursos do TIA Portal (espanhol)", download: "Baixar TIA Portal V18 na Siemens" },
 };
 
-function CourseScope({ scope, language }) {
+function CourseScope({ scope, language, resources }) {
   const links = practiceLinks[language];
   return (
     <div className="tia-scope">
@@ -232,7 +232,13 @@ function CourseScope({ scope, language }) {
         <section key={title}>
           <h2>{title}</h2>
           <p>{text}</p>
-          {index === 1 ? (
+          {resources?.[index] ? (
+            <div className="tia-scope-actions">
+              <a className="mock-btn" href={resources[index].path} hrefLang={resources[index].lang || language}>
+                {resources[index].label} <ArrowRight size={16} aria-hidden="true" />
+              </a>
+            </div>
+          ) : !resources && index === 1 ? (
             <div className="tia-scope-actions">
               <a className="mock-btn" href={`${tiaPortalResourcePath}#${tiaV18DownloadAnchor}`} hrefLang="es">
                 {links.resources} <ArrowRight size={16} aria-hidden="true" />
@@ -378,7 +384,7 @@ export function CourseTiaPage({ course, copy, language, continuation }) {
         eyebrow={copy.eyebrow}
         title={copy.title}
         subtitle={copy.subtitle}
-        heroImage={tiaHeroBackdrop}
+        heroImage={course.heroBackdrop || tiaHeroBackdrop}
         heroPrimary={{ href: `#${anchors.sample}`, label: copy.heroSample }}
         heroAside={<CourseHeroPreview course={course} copy={copy} language={language} />}
         afterHero={<CoursePurchaseStrip copy={copy} price={course.price} checkoutUrl={course.checkoutUrl} language={language} />}
@@ -389,7 +395,7 @@ export function CourseTiaPage({ course, copy, language, continuation }) {
           <CourseCaptures copy={copy} language={language} images={course.captures} />
           <CourseProgram copy={copy} />
           <CoursePdf copy={copy} images={course.guidePreview} language={language} />
-          <CourseScope scope={copy.scope} language={language} />
+          <CourseScope scope={copy.scope} language={language} resources={copy.resources} />
           <CourseFaq copy={copy} />
           {continuation}
           <section className="tia-course-support" aria-labelledby="tia-support-title">

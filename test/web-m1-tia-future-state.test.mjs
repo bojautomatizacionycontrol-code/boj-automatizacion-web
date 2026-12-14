@@ -7,24 +7,25 @@ import { getRouteMetadata, SITE_ORIGIN } from "../src/route-metadata.js";
 
 const levelOneRoutes = ["/cursos/tia-portal", "/en/courses/tia-portal", "/pt/cursos/tia-portal"];
 const levelTwoRoutes = ["/cursos/tia-portal-nivel-2", "/en/courses/tia-portal-level-2", "/pt/cursos/tia-portal-nivel-2"];
+const levelThreeRoutes = ["/cursos/tia-portal-nivel-3", "/en/courses/tia-portal-level-3", "/pt/cursos/tia-portal-nivel-3"];
 
-test("los menús de cursos enlazan por separado al Nivel 1 y al Nivel 2 en ES, EN y PT", () => {
+test("los menús de cursos enlazan por separado a los tres niveles en ES, EN y PT", () => {
   const spanishCourses = navItems.find(({ path }) => path === "/cursos").children;
   const englishCourses = englishNavItems.find(({ path }) => path === "/en/courses").children;
   const portugueseCourses = portugueseNavItems.find(({ path }) => path === "/pt/cursos").children;
 
   assert.deepEqual(spanishCourses.map(({ path }) => path), [
-    "/cursos/s7-300-400", "/cursos/solidworks", levelOneRoutes[0], levelTwoRoutes[0],
+    "/cursos/s7-300-400", "/cursos/solidworks", levelOneRoutes[0], levelTwoRoutes[0], levelThreeRoutes[0],
   ]);
   assert.deepEqual(englishCourses.map(({ path }) => path), [
-    "/en/courses/s7-300-400", "/en/courses/solidworks", levelOneRoutes[1], levelTwoRoutes[1],
+    "/en/courses/s7-300-400", "/en/courses/solidworks", levelOneRoutes[1], levelTwoRoutes[1], levelThreeRoutes[1],
   ]);
   assert.deepEqual(portugueseCourses.map(({ path }) => path), [
-    "/pt/cursos/s7-300-400", "/pt/cursos/solidworks", levelOneRoutes[2], levelTwoRoutes[2],
+    "/pt/cursos/s7-300-400", "/pt/cursos/solidworks", levelOneRoutes[2], levelTwoRoutes[2], levelThreeRoutes[2],
   ]);
-  assert.deepEqual(spanishCourses.slice(2).map(({ label }) => label), ["TIA Portal — Nivel 1", "TIA Portal — Nivel 2"]);
-  assert.deepEqual(englishCourses.slice(2).map(({ label }) => label), ["TIA Portal — Level 1", "TIA Portal — Level 2"]);
-  assert.deepEqual(portugueseCourses.slice(2).map(({ label }) => label), ["TIA Portal — Nível 1", "TIA Portal — Nível 2"]);
+  assert.deepEqual(spanishCourses.slice(2).map(({ label }) => label), ["TIA Portal — Nivel 1", "TIA Portal — Nivel 2", "TIA Portal — Nivel 3"]);
+  assert.deepEqual(englishCourses.slice(2).map(({ label }) => label), ["TIA Portal — Level 1", "TIA Portal — Level 2", "TIA Portal — Level 3"]);
+  assert.deepEqual(portugueseCourses.slice(2).map(({ label }) => label), ["TIA Portal — Nível 1", "TIA Portal — Nível 2", "TIA Portal — Nível 3"]);
 });
 
 test("cada nivel de TIA conserva metadata propia y enlaza a su mismo nivel al cambiar de idioma", () => {
@@ -33,9 +34,9 @@ test("cada nivel de TIA conserva metadata propia y enlaza a su mismo nivel al ca
       routes: levelOneRoutes,
       titles: [/Nivel 1/, /Level 1/, /Nível 1/],
       descriptions: [
-        /21 lecciones.*enclavamiento marcha-paro/,
-        /21 interactive LAD lessons.*start\/stop seal-in circuits/,
-        /21 lições.*selo de partida e parada/,
+        /23 lecciones.*enclavamiento marcha-paro/,
+        /23 interactive LAD lessons.*start\/stop seal-in circuits/,
+        /23 lições.*selo de partida e parada/,
       ],
     },
     {
@@ -74,8 +75,8 @@ test("cada nivel de TIA conserva metadata propia y enlaza a su mismo nivel al ca
 test("el catálogo identifica la muestra del Nivel 1 y su alcance", () => {
   const tia = courses.find((course) => course.id === "tia");
   assert.match(tia.title, /Programación LAD.*Nivel 1/);
-  assert.match(tia.mode, /21 lecciones.*primera lección del módulo 2.*enclavamiento marcha-paro/i);
-  assert.match(tia.mode, /Curso digital.*USD 29.*un solo pago.*PDF de apoyo incluido/i);
+  assert.match(tia.mode, /23 lecciones.*primera lección del módulo 2.*enclavamiento marcha-paro/i);
+  assert.match(tia.mode, /Curso digital.*USD 29.*al contado.*PDF de 46 páginas/i);
   assert.match(tia.learn, /TIA Portal V18.*S7-1200.*PLCSIM/);
 });
 
@@ -90,7 +91,7 @@ test("el recurso TIA sigue disponible y separado del curso", () => {
 test("TIA no aparece en ofertas App precios ni checkout", () => {
   const commercial = JSON.stringify(offer);
   assert.doesNotMatch(commercial, /TIA Portal|S7-1200|S7-1500/i);
-  for (const route of [...levelOneRoutes, ...levelTwoRoutes]) {
+  for (const route of [...levelOneRoutes, ...levelTwoRoutes, ...levelThreeRoutes]) {
     const serialized = JSON.stringify(getRouteMetadata(route));
     assert.doesNotMatch(serialized, /pay\.hotmart\.com|checkout|price/i);
   }

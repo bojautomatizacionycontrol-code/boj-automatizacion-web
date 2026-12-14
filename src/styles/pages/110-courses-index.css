@@ -143,6 +143,63 @@
   line-height: 1.12;
 }
 
+.tia-card-topic {
+  display: block;
+  margin-top: 5px;
+  color: #78e0ff;
+  font-size: clamp(1.05rem, 1.38vw, 1.3rem);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.tia-card-data {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 20px;
+  margin: 22px 0 0;
+  padding: 19px 0;
+  border-block: 1px solid rgb(184 221 243 / 19%);
+}
+
+.tia-card-data dt {
+  color: #b2c9d9;
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+
+.tia-card-data dd {
+  margin: 4px 0 0;
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  font-weight: 700;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  text-wrap: balance;
+}
+
+.tia-card-data > div:last-child dd {
+  color: #78e0ff;
+}
+
+.course-available-content:has(.tia-card-data) + .course-available-visual img {
+  max-width: none;
+}
+
+.tia-card-language {
+  margin: 12px 0 0;
+  color: #b2c9d9;
+}
+
+@media (max-width: 680px) {
+  .tia-card-data {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px 12px;
+    margin-top: 18px;
+    padding-block: 16px;
+  }
+}
+
 .course-quick-facts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

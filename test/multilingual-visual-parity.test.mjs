@@ -111,7 +111,7 @@ test("cada nivel de TIA Portal conserva su programa y dos muestras en los tres i
     assert.match(first.subtitle, /S7-1200.*TIA Portal V18.*S7-PLCSIM/);
     assert.match(second.subtitle, /S7-1200.*TIA Portal V18/);
     for (const [copy, totals, count] of [
-      [first, [6, 6, 3, 2, 2, 2], 21],
+      [first, [7, 6, 3, 2, 2, 3], 23],
       [second, [4, 3, 3, 4, 4, 2, 2], 22],
     ]) {
       assert.match(copy.title, /LAD.*TIA Portal/);

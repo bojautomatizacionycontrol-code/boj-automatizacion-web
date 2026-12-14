@@ -1,5 +1,5 @@
 import { focusHashTarget } from "../accessibility.js";
-import { tiaLevelOnePrice, tiaLevelTwoPrice } from "../content.js";
+import { tiaLevelOnePrice, tiaLevelTwoPrice, tiaLevelThreePrice } from "../content.js";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { englishCourses, portugueseCourses } from "../i18n.js";
 import heroCursos from "../assets/hero-cursos.jpg";
@@ -7,11 +7,13 @@ import courseS7400Visual from "../assets/course-s7-400.jpg";
 import courseTiaPortalVisual from "../assets/course-tia-portal.jpg";
 import solidworksCourseCover from "../assets/solidworks-manual-preview/cover.webp";
 import { M2Picture, whatsappUrl } from "../app/shared-eager.jsx";
-import { tiaLevelTwoPaths } from "./route-families.js";
+import { tiaLevelTwoPaths, tiaLevelThreePaths } from "./route-families.js";
 import { Hero, Icon } from "./shared.jsx";
 
 const courseTiaLevelTwoVisual = "/muestras/tia-portal-nivel-2/img/tia-analog-entrada.jpg";
+const courseTiaLevelThreeVisual = "/images/tia-nivel-3/sim-5.webp";
 const courseCardImageDimensions = {
+  [courseTiaLevelThreeVisual]: { width: 1600, height: 900 },
   [solidworksCourseCover]: { width: 1101, height: 1556 },
   [courseTiaLevelTwoVisual]: { width: 1366, height: 768 },
 };
@@ -34,6 +36,62 @@ const coursesTrainingBenefits = [
   },
 ];
 
+const tiaLevels = [
+  { image: courseTiaPortalVisual, paths: { es: "/cursos/tia-portal", en: "/en/courses/tia-portal", pt: "/pt/cursos/tia-portal" },
+    lessons: 23, modules: 6, version: "V18", cpu: "S7-1200\u00a0· 1214C", pages: 46, price: tiaLevelOnePrice },
+  { image: courseTiaLevelTwoVisual, paths: tiaLevelTwoPaths,
+    lessons: 22, modules: 7, version: "V18", cpu: "S7-1200\u00a0· 1214C", pages: 44, price: tiaLevelTwoPrice },
+  { image: courseTiaLevelThreeVisual, paths: tiaLevelThreePaths,
+    lessons: 22, modules: 8, version: "V20", cpu: "S7-1500\u00a0· 1511-1 PN", pages: 35, price: tiaLevelThreePrice },
+];
+
+const tiaCardCopy = {
+  es: {
+    level: "Nivel", action: "Ver Nivel", pages: "páginas", later: "o superior",
+    labels: ["Lecciones", "Módulos", "TIA Portal", "CPU Siemens", "Guía PDF", "Precio al contado"],
+    topics: ["Fundamentos de LAD", "Analógicas, bloques FC/FB y secuencias", "SCL, GRAPH y puesta en marcha"],
+    bullets: [
+      ["Crea tu primer proyecto y practica con contactos, bobinas y temporizadores.", "Programa un semáforo peatonal y un arranque estrella-triángulo."],
+      ["Convierte la señal de un sensor en el nivel de un tanque y reutiliza bloques de motor.", "Coordina una mezcladora y una estación de llenado y tapado de botellas."],
+      ["Regula la presión de una estación de bombeo con PID y supervisa el proceso en WinCC Unified.", "Simula fallas, verifica la bomba de reserva y genera un acta de pruebas."],
+    ],
+  },
+  en: {
+    level: "Level", action: "View Level", pages: "pages", later: "or later",
+    labels: ["Lessons", "Modules", "TIA Portal", "Siemens CPU", "PDF guide", "Price in full"],
+    topics: ["LAD fundamentals", "Analog signals, FC/FB blocks and sequences", "SCL, GRAPH and commissioning"],
+    bullets: [
+      ["Create your first project and practice using contacts, coils and timers.", "Program a pedestrian crossing and a star-delta starter."],
+      ["Scale a sensor signal to show tank level and reuse motor blocks.", "Sequence a mixer and a bottle filling and capping station."],
+      ["Control pumping station pressure with PID and monitor it in WinCC Unified.", "Simulate faults, check the standby pump and generate a test report."],
+    ],
+  },
+  pt: {
+    level: "Nível", action: "Ver Nível", pages: "páginas", later: "ou superior",
+    labels: ["Lições", "Módulos", "TIA Portal", "CPU Siemens", "Guia PDF", "Preço à vista"],
+    topics: ["Fundamentos de LAD", "Sinais analógicos, blocos FC/FB e sequências", "SCL, GRAPH e comissionamento"],
+    bullets: [
+      ["Crie seu primeiro projeto e pratique com contatos, bobinas e temporizadores.", "Programe um semáforo de pedestres e uma partida estrela-triângulo."],
+      ["Converta o sinal de um sensor em nível do tanque e reutilize blocos de motor.", "Controle um misturador e uma estação de envase e fechamento de garrafas."],
+      ["Regule a pressão de uma estação de bombeamento com PID e monitore o processo no WinCC Unified.", "Simule falhas, verifique a bomba reserva e gere um relatório de testes."],
+    ],
+  },
+};
+
+function tiaCard(index, language) {
+  const { image, paths, lessons, modules, version, cpu, pages, price } = tiaLevels[index];
+  const copy = tiaCardCopy[language];
+  const values = [lessons, modules, index === 0 ? version + " " + copy.later : version, cpu, pages + " " + copy.pages, price];
+  return {
+    icon: "MonitorCog", image, path: paths[language], title: "TIA Portal",
+    subtitle: `${copy.level} ${index + 1} · ${copy.topics[index]}`,
+    actionLabel: `${copy.action} ${index + 1}`,
+    data: copy.labels.map((label, i) => [label, values[i]]),
+    bullets: copy.bullets[index],
+    languageNote: language === "en" ? "Course and guide in Spanish" : language === "pt" ? "Curso e guia em espanhol" : null,
+  };
+}
+
 const coursesAvailableCards = [
   {
     icon: "ClipboardCheck",
@@ -52,42 +110,7 @@ const coursesAvailableCards = [
       "Respaldar decisiones técnicas con evidencia online y de campo.",
     ],
   },
-  {
-    icon: "MonitorCog",
-    image: courseTiaPortalVisual,
-    title: "Programación LAD en TIA Portal · Nivel 1",
-    path: "/cursos/tia-portal",
-
-    actionLabel: "Ver Nivel 1",
-    quickFacts: [
-      { icon: "Gauge", title: "Programa", text: "21 lecciones" },
-      { icon: "MonitorCog", title: "Formato", text: "Material interactivo en español" },
-      { icon: "FileSearch", title: "Precio", text: `${tiaLevelOnePrice} · Al contado` },
-    ],
-    bullets: [
-      "Practica los fundamentos de LAD con TIA Portal V18, Siemens S7-1200 y S7-PLCSIM.",
-      "Probá la lección gratuita de enclavamiento marcha-paro.",
-      "Incluye una guía práctica en PDF de 34 páginas con seis ejercicios y soluciones comentadas.",
-    ],
-  },
-  {
-    icon: "MonitorCog",
-    image: courseTiaLevelTwoVisual,
-    title: "Programación LAD en TIA Portal · Nivel 2",
-
-    path: tiaLevelTwoPaths.es,
-    actionLabel: "Ver Nivel 2",
-    quickFacts: [
-      { icon: "Gauge", title: "Programa", text: "22 lecciones en 7 módulos" },
-      { icon: "MonitorCog", title: "Formato", text: "Material interactivo en español" },
-      { icon: "FileSearch", title: "Precio", text: `${tiaLevelTwoPrice} · Al contado` },
-    ],
-    bullets: [
-      "Trabajá con señales analógicas, bloques FC y FB, y secuencias de máquina.",
-      "Integrá la lógica en los proyectos de mezcladora y llenadora de botellas.",
-      "Incluye una guía práctica en PDF de 44 páginas con seis ejercicios adicionales.",
-    ],
-  },
+  ...tiaLevels.map((_, i) => tiaCard(i, "es")),
   {
     icon: "Settings",
     image: solidworksCourseCover,
@@ -220,18 +243,27 @@ function CourseAvailableCard({ course }) {
           <span>
             <Icon name={course.icon} size={30} />
           </span>
-          <h3>{course.title}</h3>
+          <h3>{course.title}{course.subtitle && <span className="tia-card-topic">{course.subtitle}</span>}</h3>
         </div>
-        <div className="course-quick-facts">
-          {course.quickFacts.map((fact) => (
-            <div key={fact.title}>
-              <Icon name={fact.icon} size={18} />
-              <p>
-                <strong>{fact.title}:</strong> {fact.text}
-              </p>
-            </div>
-          ))}
-        </div>
+        {course.data ? (
+          <dl className="tia-card-data">
+            {course.data.map(([label, value]) => (
+              <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+            ))}
+          </dl>
+        ) : (
+          <div className="course-quick-facts">
+            {course.quickFacts.map((fact) => (
+              <div key={fact.title}>
+                <Icon name={fact.icon} size={18} />
+                <p>
+                  <strong>{fact.title}:</strong> {fact.text}
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
+        {course.languageNote && <p className="tia-card-language">{course.languageNote}</p>}
         <ul className="course-available-bullets">
           {course.bullets.map((item) => (
             <li key={item}>
@@ -269,32 +301,6 @@ function EnglishCourseAvailableCard({ type }) {
         icon: "Cpu",
         facts: [["Format", "Online"], ["PDF languages", "Spanish and Brazilian Portuguese"], ["Access", "Permanent"], ["Includes", "1 month PRO App"]],
         bullets: ["STEP 7 Classic and SIMATIC Manager", "CPU states, SF/BF and Diagnostic Buffer", "PROFIBUS, modules and field signals"],
-      }
-    : type === "tia" ? {
-        title: "LAD programming in TIA Portal · Level 1",
-        image: courseTiaPortalVisual,
-        path: "/en/courses/tia-portal",
-        icon: "MonitorCog",
-        facts: [["Syllabus", "21 lessons"], ["Format", "Interactive material in Spanish"], ["Price", `${tiaLevelOnePrice} · Pay in full`]],
-        actionLabel: "View Level 1",
-        bullets: [
-          "Practice LAD fundamentals with TIA Portal V18, Siemens S7-1200 and S7-PLCSIM.",
-          "Try the free lesson on start/stop seal-in circuits.",
-          "Includes a 34-page practical PDF guide with six exercises and detailed solutions.",
-        ],
-      }
-    : type === "tia2" ? {
-        title: "LAD programming in TIA Portal · Level 2",
-        image: courseTiaLevelTwoVisual,
-        path: tiaLevelTwoPaths.en,
-        icon: "MonitorCog",
-        facts: [["Syllabus", "22 lessons in 7 modules"], ["Format", "Interactive material in Spanish"], ["Price", `${tiaLevelTwoPrice} · Pay in full`]],
-        actionLabel: "View Level 2",
-        bullets: [
-          "Work with analog signals, FCs, FBs and machine sequences.",
-          "Put the logic together in mixer and bottle-filler projects.",
-          "Includes a 44-page practical PDF guide with six additional exercises.",
-        ],
       }
     : {
         title: "SolidWorks Design · Level 1",
@@ -347,7 +353,7 @@ function EnglishCoursesPage() {
       <section className="courses-available-section" id="en-courses-available">
         <div className="mock-home-container">
           <div className="courses-section-heading"><h2>Technical courses</h2><p>Choose the PLC or design program that matches your learning goals.</p></div>
-          <div className="courses-available-list"><EnglishCourseAvailableCard type="s7" /><EnglishCourseAvailableCard type="tia" /><EnglishCourseAvailableCard type="tia2" /><EnglishCourseAvailableCard type="solidworks" /></div>
+          <div className="courses-available-list"><EnglishCourseAvailableCard type="s7" />{tiaLevels.map((_, i) => <CourseAvailableCard key={i} course={tiaCard(i, "en")} />)}<EnglishCourseAvailableCard type="solidworks" /></div>
         </div>
       </section>
       <section className="courses-light-section courses-learning-section">
@@ -374,35 +380,7 @@ function PortugueseCourseAvailableCard({ type }) {
   const isSolidworks = type === "solidworks";
   const course = isS7
     ? { title: "Diagnóstico industrial para Siemens S7-300/400", image: courseS7400Visual, path: "/pt/cursos/s7-300-400", icon: "Cpu", facts: [["Formato", "Online"], ["Idioma dos PDFs", "Espanhol e português do Brasil"], ["Acesso", "Permanente"], ["Inclui", "1 mês de App PRO"]], bullets: ["STEP 7 Classic e SIMATIC Manager", "Estados da CPU, SF/BF e Diagnostic Buffer", "PROFIBUS, módulos e sinais de campo"] }
-    : type === "tia"
-      ? {
-          title: "Programação LAD no TIA Portal · Nível 1",
-          image: courseTiaPortalVisual,
-          path: "/pt/cursos/tia-portal",
-          icon: "MonitorCog",
-          facts: [["Programa", "21 lições"], ["Formato", "Material interativo em espanhol"], ["Preço", `${tiaLevelOnePrice} · À vista`]],
-          actionLabel: "Ver Nível 1",
-          bullets: [
-            "Pratique os fundamentos de LAD com TIA Portal V18, Siemens S7-1200 e S7-PLCSIM.",
-            "Experimente a lição grátis sobre selo de partida e parada.",
-            "Inclui um guia prático em PDF de 34 páginas com seis exercícios e soluções comentadas.",
-          ],
-        }
-    : type === "tia2"
-      ? {
-          title: "Programação LAD no TIA Portal · Nível 2",
-          image: courseTiaLevelTwoVisual,
-          path: tiaLevelTwoPaths.pt,
-          icon: "MonitorCog",
-          facts: [["Programa", "22 lições em 7 módulos"], ["Formato", "Material interativo em espanhol"], ["Preço", `${tiaLevelTwoPrice} · À vista`]],
-          actionLabel: "Ver Nível 2",
-          bullets: [
-            "Trabalhe com sinais analógicos, blocos FC e FB e sequências de máquina.",
-            "Integre a lógica nos projetos de um misturador e de uma enchedora de garrafas.",
-            "Inclui um guia prático em PDF de 44 páginas com seis exercícios adicionais.",
-          ],
-        }
-      : { title: "Design em SolidWorks · Nível 1", image: solidworksCourseCover, path: "/pt/cursos/solidworks", icon: "Settings", facts: [["Formato", "Manual + prática"], ["Preço", "USD 29"]], bullets: ["Manual de 222 páginas em espanhol", "Pasta separada com exercícios e questionários", "Seis módulos dos esboços aos desenhos", "30 dias de suporte por e-mail"] };
+    : { title: "Design em SolidWorks · Nível 1", image: solidworksCourseCover, path: "/pt/cursos/solidworks", icon: "Settings", facts: [["Formato", "Manual + prática"], ["Preço", "USD 29"]], bullets: ["Manual de 222 páginas em espanhol", "Pasta separada com exercícios e questionários", "Seis módulos dos esboços aos desenhos", "30 dias de suporte por e-mail"] };
   return (
     <article className={`course-available-card${isSolidworks ? " course-available-card--solidworks" : ""}`}>
       <div className="course-available-content">
@@ -423,7 +401,7 @@ function PortugueseCoursesPage() {
     <div className="courses-redesign-page portuguese-page" data-language="pt">
       <Hero image={heroCursos} title="Cursos técnicos de PLC Siemens e design em SolidWorks" subtitle="Formação em diagnóstico, programação LAD no TIA Portal em dois níveis e design em SolidWorks Nível 1." primary={{ label: "Ver cursos", href: "#pt-cursos-disponiveis" }} secondary={{ label: "Consultar sobre formação", href: "/pt/contato" }} />
       <section className="courses-light-section"><div className="mock-home-container"><div className="courses-section-heading courses-section-heading-dark"><h2>Formação orientada a decisões em campo</h2></div><div className="courses-benefit-grid">{portugueseCourses.benefits.map((item) => <article className="courses-benefit-card" key={item.title}><Icon name={item.icon} size={30} /><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></div></section>
-      <section className="courses-available-section" id="pt-cursos-disponiveis"><div className="mock-home-container"><div className="courses-section-heading"><h2>Formação técnica</h2><p>Escolha o programa de PLC ou design adequado aos seus objetivos de aprendizagem.</p></div><div className="courses-available-list"><PortugueseCourseAvailableCard type="s7" /><PortugueseCourseAvailableCard type="tia" /><PortugueseCourseAvailableCard type="tia2" /><PortugueseCourseAvailableCard type="solidworks" /></div></div></section>
+      <section className="courses-available-section" id="pt-cursos-disponiveis"><div className="mock-home-container"><div className="courses-section-heading"><h2>Formação técnica</h2><p>Escolha o programa de PLC ou design adequado aos seus objetivos de aprendizagem.</p></div><div className="courses-available-list"><PortugueseCourseAvailableCard type="s7" />{tiaLevels.map((_, i) => <CourseAvailableCard key={i} course={tiaCard(i, "pt")} />)}<PortugueseCourseAvailableCard type="solidworks" /></div></div></section>
       <section className="courses-light-section courses-learning-section"><div className="mock-home-container"><div className="courses-section-heading courses-section-heading-dark"><h2>O que a formação em PLC ajuda a melhorar</h2></div><div className="courses-learning-grid">{portugueseCourses.learning.map((item) => <article className="courses-learning-card" key={item.text}><Icon name={item.icon} size={28} /><p>{item.text}</p></article>)}</div></div></section>
       <section className="courses-final-cta"><div className="mock-home-container courses-final-cta-content"><h2>Precisa capacitar uma equipe de manutenção ou automação?</h2><p>Entre em contato para conversar sobre a plataforma, o público e os objetivos técnicos.</p><div className="courses-actions"><a className="mock-btn mock-btn-primary" href="/pt/contato">Consultar formação para equipes <ArrowRight size={18} /></a></div></div></section>
     </div>

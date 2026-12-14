@@ -22,6 +22,8 @@ import {
 import { verifyPrerenderedHtmlBuild } from "../scripts/verify-web-m3-build.mjs";
 
 const sampleFixtures = [
+  ["muestras/tia-portal-nivel-3/scl-intro", "tia-scl-intro.jpg", "muestra.css"],
+  ["muestras/tia-portal-nivel-3/graph-intro", "tia-graph-intro-2.jpg", "muestra.css"],
   ["muestras/tia-portal/enclavamiento", "tia-enclavamiento-2.jpg", "enclavamiento.css"],
   ["muestras/tia-portal/temporizador-ton", "tia-ton.jpg", "enclavamiento.css"],
   ["muestras/tia-portal-nivel-2/entradas-analogicas", "tia-analog-entrada-2.jpg", "entradas-analogicas.css"],
@@ -230,22 +232,22 @@ test("aplica presupuestos HTML por documento y para la matriz completa", () => {
   assert.throws(() => validateHtmlBudgets(matrix), /matriz \d+\+404 excede presupuesto HTML/);
 });
 
-test("verifica 47 rutas, 404, las cuatro muestras TIA y el visor LM2500 con assets, CSP y presupuestos", async () => {
+test("verifica 50 rutas, 404, las seis muestras TIA y el visor LM2500 con assets, CSP y presupuestos", async () => {
   const { directory, generated } = await createGeneratedFixture();
   try {
-    assert.equal(generated.length, 48);
+    assert.equal(generated.length, 51);
     const verified = await verifyPrerenderedHtmlBuild(directory);
-    assert.equal(verified.files, 53);
-    assert.equal(verified.fragments, 96);
-    assert.equal(verified.budgets.count, 48);
-    assert.equal(verified.csp.generatedFiles, 48);
-    assert.equal(verified.csp.inlineScripts, 46);
-    assert.equal(verified.csp.hashes, 46);
+    assert.equal(verified.files, 58);
+    assert.equal(verified.fragments, 102);
+    assert.equal(verified.budgets.count, 51);
+    assert.equal(verified.csp.generatedFiles, 51);
+    assert.equal(verified.csp.inlineScripts, 49);
+    assert.equal(verified.csp.hashes, 49);
 
     const contactoPath = outputFileForRoute(directory, "/contacto");
     const contacto = await readFile(contactoPath, "utf8");
     await rm(contactoPath);
-    await assert.rejects(verifyPrerenderedHtmlBuild(directory), /matriz HTML distinta de 47\+404/);
+    await assert.rejects(verifyPrerenderedHtmlBuild(directory), /matriz HTML distinta de 50\+404/);
     await writeFile(contactoPath, contacto, "utf8");
 
     const unexpectedPath = join(directory, "inesperado.html");

@@ -34,4 +34,23 @@ export const tiaLevelTwoSamples = [
   },
 ];
 
-export const tiaSamplePages = [...tiaLevelOneSamples, ...tiaLevelTwoSamples];
+const levelThreeRoot = "/muestras/tia-portal-nivel-3";
+const levelThreeLicenses = ["barlow", "barlowsemicondensed", "jetbrainsmono"].map(
+  (font) => levelThreeRoot + "/fonts/" + font + "-OFL.txt"
+);
+export const tiaLevelThreeSamples = [
+  {
+    path: levelThreeRoot + "/scl-intro",
+    stylesheet: levelThreeRoot + "/muestra.css",
+    licenses: levelThreeLicenses,
+    images: [levelThreeRoot + "/img/tia-scl-intro.jpg"],
+  },
+  {
+    path: levelThreeRoot + "/graph-intro",
+    stylesheet: levelThreeRoot + "/muestra.css",
+    licenses: levelThreeLicenses,
+    images: [levelThreeRoot + "/img/tia-graph-intro.jpg", levelThreeRoot + "/img/tia-graph-intro-2.jpg"],
+  },
+];
+
+export const tiaSamplePages = [...tiaLevelOneSamples, ...tiaLevelTwoSamples, ...tiaLevelThreeSamples];

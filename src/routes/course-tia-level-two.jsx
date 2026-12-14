@@ -13,6 +13,8 @@ import guideExercise from "../assets/tia-guide-preview/level-2/page-16.jpg";
 import { getTiaCheckoutUrl } from "./course-tia-content.js";
 import { tiaLevelTwo } from "./course-tia-level-two-content.js";
 import { tiaLevelTwoSamples } from "./course-tia-samples.js";
+import { tiaLevelThreePaths } from "./route-families.js";
+import { ArrowRight } from "lucide-react";
 import { CourseTiaPage } from "./course-tia-shared.jsx";
 
 const captureImages = ["escalado-analogico", "bloque-fb-motor", "estacion-de-llenado"].map((name) => ({
@@ -35,5 +37,16 @@ const course = {
 
 export default function CourseTiaLevelTwo({ route }) {
   const language = route.startsWith("/en/") ? "en" : route.startsWith("/pt/") ? "pt" : "es";
-  return <CourseTiaPage course={course} copy={tiaLevelTwo[language]} language={language} />;
+  const next = {
+    es: "Continuar al Nivel 3 · SCL, GRAPH y puesta en marcha",
+    en: "Continue to Level 3 · SCL, GRAPH and commissioning",
+    pt: "Continuar para o Nível 3 · SCL, GRAPH e comissionamento",
+  };
+  return (
+    <CourseTiaPage course={course} copy={tiaLevelTwo[language]} language={language} continuation={(
+      <p className="tia-course-continuation">
+        <a href={tiaLevelThreePaths[language]}>{next[language]} <ArrowRight size={17} aria-hidden="true" /></a>
+      </p>
+    )} />
+  );
 }

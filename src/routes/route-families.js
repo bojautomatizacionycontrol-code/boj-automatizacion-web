@@ -4,6 +4,12 @@ export const tiaLevelTwoPaths = Object.freeze({
   pt: "/pt/cursos/tia-portal-nivel-2",
 });
 
+export const tiaLevelThreePaths = Object.freeze({
+  es: "/cursos/tia-portal-nivel-3",
+  en: "/en/courses/tia-portal-level-3",
+  pt: "/pt/cursos/tia-portal-nivel-3",
+});
+
 export const routeFamilies = Object.freeze({
   home: Object.freeze(["/", "/inicio", "/en", "/pt"]),
   services: Object.freeze([
@@ -31,6 +37,7 @@ export const routeFamilies = Object.freeze({
     "/pt/cursos/tia-portal",
   ]),
   courseTiaLevelTwo: Object.freeze(Object.values(tiaLevelTwoPaths)),
+  courseTiaLevelThree: Object.freeze(Object.values(tiaLevelThreePaths)),
   courseSolidworks: Object.freeze([
     "/cursos/solidworks",
     "/en/courses/solidworks",
