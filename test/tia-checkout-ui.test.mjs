@@ -171,21 +171,22 @@ test("el modal aclara el costo de las cuotas antes de continuar y avisa solo en 
   const server = await createServer({ logLevel: "silent", server: { middlewareMode: true, hmr: false } });
   t.after(() => server.close());
   const { CheckoutDialog, PurchaseForm } = await server.ssrLoadModule("/src/routes/course-tia-checkout.jsx");
-  const terms = {
-    es: [/pueden incluir intereses/i, /datos.*de prueba/i, /no se realizará ningún cobro/i],
-    en: [/may include interest/i, /test data/i, /won’t be charged/i],
-    pt: [/podem incluir juros/i, /dados.*de teste/i, /não haverá cobrança/i],
+  const interestByLanguage = {
+    es: /pueden incluir intereses/i,
+    en: /may include interest/i,
+    pt: /podem incluir juros/i,
   };
   for (const [language, labels] of Object.entries(checkoutCopy)) {
-    const [interest, testData, noCharge] = terms[language];
+    const interest = interestByLanguage[language];
     for (const mode of ["live", "demo", "test"]) {
       for (const recovery of [true, false]) {
         const html = renderToStaticMarkup(createElement(CheckoutDialog, { mode, labels, course: "TIA Portal" },
           createElement(PurchaseForm, { mode, labels, recovery, language, level: 2, amount: "ARS 47.995" })));
-        assert.doesNotMatch(html, /simula/i);
+        assert.doesNotMatch(html, /prueba sin cargo|no se realizará ningún cobro|test checkout · no charge|teste sem cobrança/i);
         assert.equal(html.includes(labels.preview), mode !== "live");
-        assert.equal(testData.test(html), mode !== "live");
-        assert.equal(noCharge.test(html), mode !== "live");
+        assert.equal(html.includes(labels.sandbox), mode === "demo" || (mode === "test" && recovery));
+        assert.equal(html.includes(labels.test), mode === "test" && !recovery);
+        assert.equal(html.includes(labels.previewNext), mode === "demo" && !recovery);
         assert.equal(interest.test(html), !recovery);
         assert.equal(html.includes(labels.finance), !recovery);
         if (recovery) {

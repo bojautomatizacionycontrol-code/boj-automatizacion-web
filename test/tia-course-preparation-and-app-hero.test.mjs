@@ -135,7 +135,7 @@ test("las fichas enlazan ocho lecciones completas con sus recursos y conservan p
   assert.match(tiaSource, /path: tiaLevelOneSamples\[0\]\.path[\s\S]*?path: tiaLevelOneSamples\[1\]\.path/);
   assert.match(tiaLevelTwoSource, /samples: tiaLevelTwoSamples\.map\(/);
   assert.match(tiaSharedSource, /samples\.map\(\(\{ path, image \}, index\)[\s\S]*?const lesson = copy\.samples\[index\]/);
-  assert.match(tiaSharedSource, /href=\{path\}\s+target="_blank"\s+rel="noopener"/);
+  assert.match(tiaSharedSource, /href=\{keepCampaignOnSite\(path, campaignSearch\)\}\s+target="_blank"\s+rel="noopener"/);
   assert.doesNotMatch(tiaSource + tiaLevelTwoSource + tiaSharedSource, /LadderDemo/);
   assert.match(tiaLevelOne.es.companionPdf, /guía práctica en PDF/);
 
@@ -143,6 +143,7 @@ test("las fichas enlazan ocho lecciones completas con sus recursos y conservan p
     {
       folder: "/muestras/tia-portal/",
       registry: tiaLevelOneSamples,
+      extra: ["recorrido.js"],
       lessonId: /\{id:'([^']+)',shot:/g,
       style: "enclavamiento.css",
       lessons: [

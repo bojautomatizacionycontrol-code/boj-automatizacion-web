@@ -3,6 +3,7 @@ import { ArrowRight, BookOpen, ChevronDown, ExternalLink, MonitorPlay, ShoppingC
 import DeferredManualFlipbook from "../components/DeferredManualFlipbook.jsx";
 import "../ProjectPhotoGallery.css";
 import { diagnosisLevel } from "../../shared/tia-prices.js";
+import { keepCampaignOnSite } from "../marketing-attribution.js";
 import { coursePriceAction, tiaPreviewAnchors as anchors } from "./course-tia-links.js";
 import { returnUnavailable, useCourseCheckout } from "./use-course-checkout.js";
 import { PageShell } from "./shared.jsx";
@@ -86,7 +87,16 @@ function CourseFacts({ facts }) {
   );
 }
 
-function CourseSamples({ copy, language, samples }) {
+function CourseSamples({ copy, language, samples, level }) {
+  const [campaignSearch, setCampaignSearch] = useState("");
+  useEffect(() => {
+    if (level !== 1) return;
+    const syncCampaign = () => setCampaignSearch(window.location.search);
+    syncCampaign();
+    window.addEventListener("popstate", syncCampaign);
+    return () => window.removeEventListener("popstate", syncCampaign);
+  }, [level, language]);
+
   return (
     <section id={anchors.sample} className="tia-section" aria-labelledby="tia-preview-title">
       <div className="tia-section-heading">
@@ -106,7 +116,7 @@ function CourseSamples({ copy, language, samples }) {
                 <p className="tia-sample-summary">{lesson.summary}</p>
                 <a
                   className="mock-btn mock-btn-primary"
-                  href={path}
+                  href={keepCampaignOnSite(path, campaignSearch)}
                   target="_blank"
                   rel="noopener"
                   aria-label={`${copy.openLesson} · ${lesson.title} (${copy.openNewTab})`}
@@ -408,7 +418,7 @@ export function CourseTiaPage({ course, copy, language, continuation }) {
       >
         <div className="tia-course">
           <CourseFacts facts={copy.facts} />
-          <CourseSamples copy={copy} language={language} samples={course.samples} />
+          <CourseSamples copy={copy} language={language} samples={course.samples} level={course.level} />
           <CourseCaptures copy={copy} language={language} images={course.captures} />
           <CourseProgram copy={copy} />
           <CoursePdf copy={copy} images={course.guidePreview} language={language} />

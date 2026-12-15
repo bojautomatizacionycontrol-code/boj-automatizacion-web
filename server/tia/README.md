@@ -58,3 +58,11 @@ El programa local `scripts/tia-orders-sandbox.mjs` requiere `TIA_MODE=test`, `MP
 - Para probar todo el recorrido del Worker, instalar Miniflare 4 en un directorio de prueba independiente y ejecutar `node scripts/check-tia-worker.mjs <directorio>` desde este proyecto. El script utiliza D1 y KV locales, bloquea la salida de red y comprueba los archivos del manifiesto.
 
 Los resultados de la prueba de integración local verifican el contenido descargado por SHA-256. Los adaptadores de Mercado Pago y Resend usan respuestas simuladas durante estas pruebas.
+
+## Medición del piloto de Nivel 1
+
+El navegador registra la apertura de Enclavamiento o TON mediante `POST /api/tia?action=sample-open`. El proxy sólo permite solicitudes del sitio y el Worker limita los envíos mediante un identificador con hash. El identificador del recorrido también se guarda con hash. Las tablas de medición sólo contienen etiquetas de campaña, marcas de tiempo y la referencia interna al pedido. El informe no expone datos de contacto ni identificadores.
+
+La primera apertura registrada fija la campaña. Cada recorrido admite una apertura por lección y puede asociarse a checkouts de Nivel 1 iniciados en los siete días siguientes. Un checkout se cuenta cuando el servidor guarda la orden emitida por Mercado Pago. Una compra se cuenta cuando el servidor guarda la acreditación verificada con el proveedor. El informe distingue pagos aprobados alguna vez, pagos aprobados vigentes y devoluciones o contracargos. Los importes son el precio de los pedidos vigentes en ARS, previo a cargos del procesador.
+
+En un entorno aislado, aplicar `server/tia/funnel.sql` después del esquema de órdenes. Ejecutar `server/tia/funnel-report.sql` en la consola privada de D1 para consultar el agregado por campaña de los últimos 30 días de apertura. No hay una ruta pública de lectura del informe. La atribución de compras por Hotmart requiere su propio reporte.

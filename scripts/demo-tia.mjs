@@ -30,13 +30,13 @@ function renderDemo(res,title,inner,sw) {
   res.end(frame(title,inner,sw));
 }
 
-export function createDemo(origin, manifest, product = "tia") {
+export function createDemo(origin, manifest, product = "tia", { storage, funnel } = {}) {
   const sw = product === "solidworks";
   const demoPage=(res,title,inner)=>renderDemo(res,title,inner,sw);
   if (new URL(origin).hostname!=="127.0.0.1") throw new Error("La simulación solo permite acceso local");
   const config = {mode:"demo", product, origin, diagnosis:!sw && !!manifest[diagnosisLevel], secret:nonce(), webhook:nonce(), collector:sw ? "9000002" : "9000001", owner:sw ? "ventas-sw@boj.invalid" : "ventas@boj.invalid", cron:nonce()};
   const rows = new Map(), prefs = new Map(), payments = new Map(), outbox = new Map(), links = new Map(), limits = new Map();
-  const store = {
+  const memoryStore = {
     async get(id){return rows.get(id) || null;},
     async create(o){rows.set(o.id,{...o});return o;},
     async update(id,version,changes) {
@@ -51,6 +51,9 @@ export function createDemo(origin, manifest, product = "tia") {
       if (!limits.has(key) || limits.get(key).expires<=Date.now()) limits.set(key,{n:0,expires:Date.now()+seconds*1000});
       return ++limits.get(key).n<=max;
     },
+  };
+  const store = {
+    ...(storage ?? memoryStore),
     async sign(level,kind){
       const id=nonce();
       links.set(id,{expires:Date.now()+120000,level,kind});
@@ -69,7 +72,7 @@ export function createDemo(origin, manifest, product = "tia") {
   };
   const inbox = email=>origin+"/buzon/"+mac(config.secret,"inbox:"+email);
   const mail = async (key,message)=>{if(!outbox.has(key)) outbox.set(key,message);};
-  const service = createService({store,config,mail,inbox,gateway});
+  const service = createService({store,config,mail,inbox,gateway,funnel});
   const api = httpAdapter(service);
 
   function webhook(payment){

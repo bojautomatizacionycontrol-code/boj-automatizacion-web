@@ -554,6 +554,7 @@ function nav(){
   $('#bar-s').style.width=$('#pbar').style.width=percent+'%';
   $('#sample-count').textContent=$('#pcs').textContent=status;
   $('#pct').textContent=percent+' %';thmLabel();
+  globalThis.bojN1CampaignLinks?.();
 }
 const mDone=l=>prog.m[l.id]||(prog.m[l.id]=[]);
 const qDone=l=>prog.q[l.id]||(prog.q[l.id]={});
@@ -587,6 +588,13 @@ function render(){
   <div class="cols"><div class="th">${th}<div class="note"><b>En TIA Portal</b>${L.tia}</div><div class="note bad"><b>Error típico</b>${L.err}${L.alt?`<small class="alth">Pruébalo en el simulador: marca la casilla «${esc(L.alt.label)}», arriba del programa.</small>`:''}</div></div>
   <div><div class="box"><h3>Comprueba lo aprendido</h3>${L.q.map((q,i)=>`<div class="q" data-q="${i}"><p>${q[0]}</p>${qOrd(L.id,i,q[1].length).map(j=>`<button data-o="${j}" class="${qDone(L)[i]&&j===q[2]?'yes':''}">${q[1][j]}</button>`).join('')}<p class="ex"${qDone(L)[i]?'':' hidden'}>${q[3]}</p></div>`).join('')}</div></div></div>
   ${L.shot?`<section class="real"><h3>Así se ve en TIA Portal <small>${esc(L.shot.sub)}</small></h3><div class="rg"><figure>${[].concat(L.shot.src).map((u,i)=>`<button data-zoom="${u}" class="shv"${i?' hidden':''} aria-label="Ampliar captura"><img src="${u}" alt="${esc(L.shot.alt)}" loading="lazy"></button>`).join('')}${[].concat(L.shot.src).length>1?`<div class="shs" role="tablist">${[].concat(L.shot.src).map((u,i)=>`<button data-shv="${i}" class="${i?'':'cur'}">${esc((L.shot.views||[])[i]||'Vista '+(i+1))}</button>`).join('')}</div>`:''}<figcaption>Captura real de TIA Portal ${L.shot.v||CURSO.ver} · clic para ampliar</figcaption></figure><ol>${L.shot.pts.map(p=>`<li>${p}</li>`).join('')}</ol></div></section>`:''}
+  <section class="sample-offer" aria-labelledby="sample-offer-title">
+    <div>
+      <h3 id="sample-offer-title">Sigue practicando LAD en el Nivel 1</h3>
+      <p>De los primeros contactos a tus propios programas, con 23 lecciones interactivas y una guía práctica.</p>
+    </div>
+    <a href="/cursos/tia-portal#tia-compra" class="sample-offer-link">Ver el curso completo y precio <span aria-hidden="true">→</span></a>
+  </section>
   <div class="nx"><a href="/cursos/tia-portal#tia-muestra">← Volver al Nivel 1</a><a href="/muestras/tia-portal/temporizador-ton">Otra muestra · Temporizador TON →</a></div>
   <p class="foot">Simulador didáctico: reproduce la lógica y la visualización de ${CURSO.sim}, no sustituye a PLCSIM ni a una CPU real. Para completar la lección, cumple las misiones y acierta las cuatro preguntas. Tu avance se guarda en este navegador.</p><p class="foot">Material de uso personal del alumno: prohibida su copia, reventa o distribución. © 2026 BOJ Automatización &amp; Control. Curso independiente, sin relación con Siemens AG. ${CURSO.marcas} son marcas registradas de Siemens AG; las capturas de pantalla se muestran con fines educativos.</p>`;
   bind();scan(0);paint();checkDone();

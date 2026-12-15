@@ -1,6 +1,8 @@
+const levelOneJourney = "/muestras/tia-portal/recorrido.js";
 export const tiaLevelOneSamples = [
   {
     path: "/muestras/tia-portal/enclavamiento",
+    headScripts: [levelOneJourney],
     stylesheet: "/muestras/tia-portal/enclavamiento.css",
     images: [
       "/muestras/tia-portal/img/tia-enclavamiento.jpg",
@@ -9,6 +11,7 @@ export const tiaLevelOneSamples = [
   },
   {
     path: "/muestras/tia-portal/temporizador-ton",
+    headScripts: [levelOneJourney],
     stylesheet: "/muestras/tia-portal/enclavamiento.css",
     images: ["/muestras/tia-portal/img/tia-ton.jpg"],
   },

@@ -3,6 +3,7 @@ import { solidworksPrice } from "../../shared/solidworks.js";
 import { diagnosisLevel, prices } from "../../shared/tia-prices.js";
 import { mac, same, signedId, checkoutOrder, matchesOrder, paymentState, validId } from "./mercadopago.js";
 import { studentMessage, ownerMessage, download } from "./mail.js";
+import { readSampleOpen } from "./funnel.js";
 
 const normalizedEmail = email => typeof email === "string" ? email.trim().toLowerCase() : "";
 const emailOK = email => email.length <= 254 && /^[^\s,;<>@"\\]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(email);
@@ -11,12 +12,13 @@ const iso = () => new Date().toISOString();
 const ok = data => ({code:200, data});
 const error = code => ({code, data:{error:"No fue posible completar la solicitud."}});
 
-export function createService({store, gateway, mail, config, inbox, defer}) {
+export function createService({store, gateway, mail, config, inbox, defer, funnel}) {
   const demo = config.mode === "demo";
   const sw = config.product === "solidworks";
   const namespace = sw ? "solidworks" : "tia";
   const localInbox = email => demo && inbox ? {inbox: inbox(email)} : {};
   const quota = (name, max, secs) => store.limit(mac(config.secret,name), max, secs);
+  const visitHash = visit => mac(config.secret, "tia:n1:visit:" + visit);
 
   const sending = new Set();
   async function singleSender(key, send) {
@@ -241,9 +243,21 @@ export function createService({store, gateway, mail, config, inbox, defer}) {
       await processOrder(id,true);
       return ok({ok:true});
     }
-    if (!["checkout","recover"].includes(action)) return error(404);
+    if (!["checkout","recover","sample-open"].includes(action)) return error(404);
     if (headers.origin !== config.origin || !/^application\/json(?:\s*;|$)/i.test(headers["content-type"] || "")) return error(403);
     if (!body || typeof body !== "object" || Array.isArray(body) || JSON.stringify(body).length>2048) return error(400);
+    if (action === "sample-open") {
+      if (sw || !funnel) return error(404);
+      const sampleOpen = readSampleOpen(body);
+      if (!sampleOpen) return error(400);
+      if (!await quota("sample-open:ip:" + ip, 30, 600)) return error(429);
+      await funnel.open(visitHash(sampleOpen.visit), sampleOpen.sample, {
+        source: sampleOpen.utm_source ?? null,
+        medium: sampleOpen.utm_medium ?? null,
+        campaign: sampleOpen.utm_campaign ?? null,
+      });
+      return ok({ok:true});
+    }
     const email = normalizedEmail(body.email);
     if (!emailOK(email) || (action==="checkout" && email.length>128)) return error(400);
     if (!await quota(action+":ip:"+ip, demo ? 120 : 15,600)) return error(429);
@@ -274,6 +288,14 @@ export function createService({store, gateway, mail, config, inbox, defer}) {
     const order = {id:randomUUID(), name, email, level, amount:sw ? solidworksPrice : prices[level], created_at:iso(), version:0,
       status:"pending",mp_order_id:null,payment_id:null,paid_at:null,sent_at:null,notified_at:null};
     await store.create(order);
+    if (!sw && level === 1 && funnel && validId(body.visit)) {
+      try {
+        await funnel.link(order.id, visitHash(body.visit));
+      } catch {
+        // Course checkout remains available if optional attribution fails.
+        console.warn("tia: atribución pendiente");
+      }
+    }
     const payment = await gateway.start(checkoutOrder(order,language,config.origin,config.mode,config.product));
     if (!await store.update(order.id,0,{mp_order_id:payment.id})) throw new Error("No se pudo registrar la orden");
     return ok({url:payment.url});
