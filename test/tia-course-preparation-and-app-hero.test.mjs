@@ -153,6 +153,7 @@ test("las fichas enlazan ocho lecciones completas con sus recursos y conservan p
     {
       folder: "/muestras/tia-portal-nivel-2/",
       registry: tiaLevelTwoSamples,
+      extra: ["tema.js"],
       lessonId: /LS\.push\(\{id:'([^']+)'/g,
       style: "entradas-analogicas.css",
       lessons: [
@@ -202,6 +203,9 @@ test("las fichas enlazan ocho lecciones completas con sus recursos y conservan p
       assert.deepEqual(registry[index].images, images.map((image) => folder + "img/" + image));
       assert.ok(document.includes('href="' + folder + style + '"'));
       assert.ok(document.includes('src="' + folder + slug + '.js"'));
+      for (const headScript of registry[index].headScripts ?? []) {
+        assert.ok(document.includes('src="' + headScript + '"'));
+      }
       for (const image of images) assert.ok(script.includes(image));
     }
   }

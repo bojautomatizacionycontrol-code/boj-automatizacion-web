@@ -268,7 +268,7 @@ test("verifica 53 rutas, 404, las ocho muestras TIA y el visor LM2500 con assets
       await assert.rejects(verifyPrerenderedHtmlBuild(directory), (error) => error.message.includes(`faltantes=${doc}`));
       await writeFile(samplePath, sampleHtml.replace("</body>", "<script>bad()</script></body>"), "utf8");
       await assert.rejects(verifyPrerenderedHtmlBuild(directory), (error) =>
-        error.message.startsWith(`${message} se esperaba únicamente el script externo`)
+        error.message.startsWith(`${message} scripts externos esperados`)
       );
       await writeFile(samplePath, sampleHtml.replace(`/${folder}/${stylesheet}`, `/${folder}/otra.css`), "utf8");
       await assert.rejects(verifyPrerenderedHtmlBuild(directory), (error) =>
