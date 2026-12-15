@@ -208,6 +208,26 @@ test("TIA · relay · los fallos no se confirman, el reintento usa la misma clav
   }
 });
 
+test("TIA · relay · confirma un envío anterior con el mismo cuerpo y clave de Resend", async () => {
+  const f = fixture({ provider: attempt => attempt === 1
+    ? Response.json({ name: "invalid_idempotent_request" }, { status: 409 })
+    : Response.json({ id: randomUUID() }) });
+  const delivery = f.delivery([4]);
+  await delivery.run();
+  assert.equal(f.sent.length, 2);
+  const [current, previous] = f.sent;
+  assert.equal(current.headers.get("idempotency-key"), delivery.key);
+  assert.equal(previous.headers.get("idempotency-key"), delivery.key);
+  assert.match(current.payload.html, /MATERIAL DEL CURSO/);
+  assert.match(previous.payload.html, /Tu material está listo/);
+  assert.deepEqual({ ...current.payload, html: previous.payload.html }, previous.payload);
+  for (const sent of f.sent) checkLinks(sent.payload, delivery, f.config);
+
+  const busy = fixture({ provider: () => Response.json({ name: "concurrent_idempotent_requests" }, { status: 409 }) });
+  await assert.rejects(busy.delivery([4]).run(), /Correo pendiente/);
+  assert.equal(busy.sent.length, 1);
+});
+
 test("TIA · relay · una firma válida con más de cinco minutos se rechaza", async () => {
   const f = fixture({ tamper(req, key) {
     const ts = String(Date.now() - 301000);
