@@ -1,4 +1,4 @@
-import { tiaLevelTwoPaths, tiaLevelThreePaths } from "./routes/route-families.js";
+import { tiaLevelTwoPaths, tiaLevelThreePaths, tiaDiagnosisPaths } from "./routes/route-families.js";
 
 export const languageRoutePairs = [
   { es: "/", en: "/en", pt: "/pt" },
@@ -10,6 +10,7 @@ export const languageRoutePairs = [
   { es: "/cursos/tia-portal", en: "/en/courses/tia-portal", pt: "/pt/cursos/tia-portal" },
   tiaLevelTwoPaths,
   tiaLevelThreePaths,
+  tiaDiagnosisPaths,
   { es: "/cursos/solidworks", en: "/en/courses/solidworks", pt: "/pt/cursos/solidworks" },
   { es: "/app", en: "/en/app", pt: "/pt/app" },
   { es: "/obras", en: "/en/projects", pt: "/pt/projetos" },
@@ -35,6 +36,7 @@ export const englishNavItems = [
       { label: "TIA Portal — Level 1", path: "/en/courses/tia-portal" },
       { label: "TIA Portal — Level 2", path: tiaLevelTwoPaths.en },
       { label: "TIA Portal — Level 3", path: tiaLevelThreePaths.en },
+      { label: "S7-1200/1500 diagnostics", path: tiaDiagnosisPaths.en },
     ],
   },
   { label: "S7-PLC App", path: "/en/app" },
@@ -61,6 +63,7 @@ export const portugueseNavItems = [
       { label: "TIA Portal — Nível 1", path: "/pt/cursos/tia-portal" },
       { label: "TIA Portal — Nível 2", path: tiaLevelTwoPaths.pt },
       { label: "TIA Portal — Nível 3", path: tiaLevelThreePaths.pt },
+      { label: "Diagnóstico S7-1200/1500", path: tiaDiagnosisPaths.pt },
     ],
   },
   { label: "App S7-PLC", path: "/pt/app" },

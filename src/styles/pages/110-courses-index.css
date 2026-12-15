@@ -143,6 +143,9 @@
   line-height: 1.12;
 }
 
+#diagnostico-tia { scroll-margin-top: 100px; }
+#diagnostico-tia h3 { text-wrap: balance; }
+
 .tia-card-topic {
   display: block;
   margin-top: 5px;

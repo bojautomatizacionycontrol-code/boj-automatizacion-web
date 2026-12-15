@@ -3,13 +3,14 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { assetSpec, createFiles, maxAssetBytes } from "../server/tia/kv.js";
+import { diagnosisLevel } from "../shared/tia-prices.js";
 
 const manifest = JSON.parse(readFileSync(new URL("../server/tia/assets.json", import.meta.url)));
-const levels = [1, 2, 3];
+const levels = [1, 2, 3, diagnosisLevel];
 const kinds = ["zip", "pdf"];
 
-test("TIA KV · el manifiesto versionado solo contiene seis huellas distintas y tamaños válidos", () => {
-  assert.deepEqual(Object.keys(manifest), ["1", "2", "3"]);
+test("TIA KV · el manifiesto contiene ocho huellas distintas y tamaños válidos", () => {
+  assert.deepEqual(Object.keys(manifest), levels.map(String));
   const hashes = new Set();
   for (const level of levels) {
     assert.deepEqual(Object.keys(manifest[level]).sort(), ["pdf", "zip"]);
@@ -20,21 +21,22 @@ test("TIA KV · el manifiesto versionado solo contiene seis huellas distintas y 
       assert.ok(Number.isSafeInteger(bytes) && bytes > 0 && bytes <= 25 * 1024 * 1024);
       hashes.add(sha256);
       assert.deepEqual(assetSpec(level, kind, manifest), {
-        key: `tia/${level}/${sha256}.${kind}`, metadata: { sha256, bytes },
+        key: `tia/${level === diagnosisLevel ? "diagnostico" : level}/${sha256}.${kind}`, metadata: { sha256, bytes },
       });
     }
   }
-  assert.equal(hashes.size, 6);
+  assert.equal(hashes.size, 8);
 });
 
-test("TIA KV · antes de cobrar se cancelan los seis flujos sin consumir el material", async () => {
+test("TIA KV · antes de cobrar se cancelan los flujos sin consumir el material", async () => {
   let reads = 0, cancellations = 0;
   for (const level of levels) {
     for (const kind of kinds) {
       const metadata = manifest[level][kind];
       const files = createFiles({
         async getWithMetadata(key, type) {
-          assert.equal(key, `tia/${level}/${metadata.sha256}.${kind}`);
+          const folder = level === diagnosisLevel ? "diagnostico" : level;
+          assert.equal(key, `tia/${folder}/${metadata.sha256}.${kind}`);
           assert.equal(type, "stream");
           return { metadata, value: new ReadableStream({
             pull() { reads++; },
@@ -46,7 +48,7 @@ test("TIA KV · antes de cobrar se cancelan los seis flujos sin consumir el mate
     }
   }
   assert.equal(reads, 0);
-  assert.equal(cancellations, 6);
+  assert.equal(cancellations, 8);
 });
 
 test("TIA KV · entrega el flujo binario original como adjunto privado, sin rutas ni claves", async () => {
@@ -64,7 +66,8 @@ test("TIA KV · entrega el flujo binario original como adjunto privado, sin ruta
       });
       const files = createFiles({
         async getWithMetadata(key, type) {
-          assert.equal(key, `tia/${level}/${sha256}.${kind}`);
+          const folder = level === diagnosisLevel ? "diagnostico" : level;
+          assert.equal(key, `tia/${folder}/${sha256}.${kind}`);
           assert.equal(type, "stream");
           return { value, metadata };
         },
@@ -74,7 +77,8 @@ test("TIA KV · entrega el flujo binario original como adjunto privado, sin ruta
       assert.equal(response.body, value);
       assert.equal(response.headers.get("content-type"), "application/" + kind);
       const filename = kind === "zip" ? "curso.zip" : "guia.pdf";
-      assert.equal(response.headers.get("content-disposition"), `attachment; filename="BOJ-TIA-Nivel-${level}-${filename}"`);
+      const label = level === diagnosisLevel ? "Diagnostico" : `Nivel-${level}`;
+      assert.equal(response.headers.get("content-disposition"), `attachment; filename="BOJ-TIA-${label}-${filename}"`);
       assert.equal(response.headers.get("cache-control"), "private, no-store");
       assert.equal(response.headers.get("x-content-type-options"), "nosniff");
       assert.equal(response.headers.get("referrer-policy"), "no-referrer");
@@ -111,7 +115,7 @@ test("TIA KV · descarta niveles, extensiones y metadatos inválidos antes de co
   const namespace = { async getWithMetadata() { calls++; } };
   const files = createFiles(namespace, manifest);
   for (const method of ["check", "response"]) {
-    for (const args of [[4, "zip"], ["1", "zip"], [1, "__proto__"], [1, "zip/../pdf"], [1, ["pdf"]]]) {
+    for (const args of [[5, "zip"], ["1", "zip"], [1, "__proto__"], [1, "zip/../pdf"], [1, ["pdf"]]]) {
       await assert.rejects(files[method](...args), TypeError);
     }
     const item = manifest[1].pdf;

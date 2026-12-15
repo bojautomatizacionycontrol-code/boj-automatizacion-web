@@ -12,6 +12,7 @@ const routeFamilyLoaders = Object.freeze({
   courseTia: () => import("./course-tia.jsx"),
   courseTiaLevelTwo: () => import("./course-tia-level-two.jsx"),
   courseTiaLevelThree: () => import("./course-tia-level-three.jsx"),
+  courseTiaDiagnosis: () => import("./course-tia-diagnosis.jsx"),
   courseSolidworks: () => import("./course-solidworks.jsx"),
   app: () => import("./app.jsx"),
   resources: () => import("./resources.jsx"),

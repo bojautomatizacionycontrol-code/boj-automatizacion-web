@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, BookOpen, CheckCircle2, Clock, CreditCard, Globe, Mail, RefreshCcw, ShieldCheck, TriangleAlert, X } from "lucide-react";
-import { prices } from "../../shared/tia-prices.js";
+import { diagnosisLevel, prices } from "../../shared/tia-prices.js";
 import { solidworksPrice } from "../../shared/solidworks.js";
 import { hotmartLinks } from "../hotmart-links.js";
 import { tiaPreviewAnchors as anchors } from "./course-tia-links.js";
@@ -220,7 +220,7 @@ export default function CourseCheckout({ mode, copy, price, language, level, chi
   const solidworks = product === "solidworks";
   const labels = solidworks ? { ...checkoutCopy[language], ...copy.checkout } : checkoutCopy[language];
   const amount = "ARS " + (solidworks ? solidworksPrice : prices[level]).toLocaleString(language === "en" ? "en-US" : "es-AR");
-  const course = (solidworks ? "SolidWorks" : "TIA Portal") + " · " + labels.level + " " + level;
+  const course = level === diagnosisLevel ? copy.title : (solidworks ? "SolidWorks" : "TIA Portal") + " · " + labels.level + " " + level;
   const [flow, navigate] = useState(payment ? "status" : null);
 
   return (

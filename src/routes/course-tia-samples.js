@@ -53,4 +53,14 @@ export const tiaLevelThreeSamples = [
   },
 ];
 
-export const tiaSamplePages = [...tiaLevelOneSamples, ...tiaLevelTwoSamples, ...tiaLevelThreeSamples];
+const diagnosisRoot = "/muestras/diagnostico-tia-portal";
+export const tiaDiagnosisSamples = ["led-cpu", "bufer"].map((lesson) => ({
+  path: `${diagnosisRoot}/${lesson}`,
+  stylesheet: diagnosisRoot + "/muestra.css",
+  licenses: levelThreeLicenses,
+  images: [],
+}));
+
+export const tiaSamplePages = [
+  ...tiaLevelOneSamples, ...tiaLevelTwoSamples, ...tiaLevelThreeSamples, ...tiaDiagnosisSamples,
+];

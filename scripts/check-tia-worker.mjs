@@ -9,11 +9,14 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { build } from "esbuild";
 import { configure } from "../api/tia.js";
 import { assetSpec } from "../server/tia/kv.js";
+import { diagnosisLevel, diagnosisName, prices } from "../shared/tia-prices.js";
 
 const { Miniflare } = createRequire(resolve(process.argv[2] || ".", "package.json"))("miniflare");
 const readJson = path => JSON.parse(readFileSync(path, "utf8").replace(/^\uFEFF/, ""));
 const originals = readJson(".local-tia/manifest.json");
 const assets = readJson("server/tia/assets.json");
+const diagnosis = !!originals[diagnosisLevel];
+const courses = diagnosis ? [1, 2, 3, diagnosisLevel] : [1, 2, 3];
 const sha256 = b => createHash("sha256").update(b).digest("hex");
 const secret = () => randomBytes(24).toString("hex");
 const env = {
@@ -24,6 +27,7 @@ const env = {
   MP_COLLECTOR_ID: "12345678", MP_APPLICATION_ID: "87654321",
   CONTACT_FROM_EMAIL: "course@example.invalid", CONTACT_TO_EMAIL: "owner@example.invalid",
   RESEND_API_KEY: "re_" + secret(),
+  ...(diagnosis ? { TIA_DIAGNOSIS_ENABLED: "1" } : {}),
 };
 const url = env.TIA_WORKER_ORIGIN + "/api/tia?action=";
 const student = { name: "Alumno QA", email: "qa@example.invalid" };
@@ -85,9 +89,12 @@ const bundle = await build({
   format: "esm", platform: "neutral", target: "es2022", external: ["node:*"],
 });
 const mf = new Miniflare({
-  host: "127.0.0.1", compatibilityDate: "2026-07-01", compatibilityFlags: ["nodejs_compat"],
-  modules: [{ type: "ESModule", path: "worker.js", contents: bundle.outputFiles[0].text }],
-  bindings: env, kvNamespaces: ["FILES"], d1Databases: ["ORDERS"], outboundService,
+  host: "127.0.0.1",
+  workers: [{
+    name: "boj-tia-qa", compatibilityDate: "2026-07-01", compatibilityFlags: ["nodejs_compat"],
+    modules: [{ type: "ESModule", path: "worker.js", contents: bundle.outputFiles[0].text }],
+    bindings: env, kvNamespaces: ["FILES"], d1Databases: ["ORDERS"], outboundService,
+  }],
 });
 
 function send(target, data, headers = {}) {
@@ -136,10 +143,11 @@ function links(message) {
   }
   return textLinks;
 }
-async function waitForMail(db, id) {
+async function waitForMail(db, id, level) {
   const end = Date.now() + 5000;
+  const table = level === diagnosisLevel ? "tia_diagnosis_orders" : "tia_orders";
   while (Date.now() < end) {
-    const order = await db.prepare("SELECT * FROM tia_orders WHERE id = ?").bind(id).first();
+    const order = await db.prepare("SELECT * FROM " + table + " WHERE id = ?").bind(id).first();
     if (order?.sent_at && order.notified_at) return order;
     await sleep(25);
   }
@@ -147,16 +155,20 @@ async function waitForMail(db, id) {
 }
 
 try {
-  const db = await mf.getD1Database("ORDERS");
-  const files = await mf.getKVNamespace("FILES");
+  const db = await mf.getD1Database("ORDERS", "boj-tia-qa");
+  const files = await mf.getKVNamespace("FILES", "boj-tia-qa");
   const sql = readFileSync("server/tia/d1.sql", "utf8");
   await db.batch(sql.split(";").map(s => s.trim()).filter(Boolean).map(s => db.prepare(s)));
+  if (diagnosis) {
+    const sql = readFileSync("server/tia/diagnosis.sql", "utf8");
+    await db.batch(sql.split(";").map(s => s.trim()).filter(Boolean).map(s => db.prepare(s)));
+  }
 
   const checkout = level => ({ ...student, level, language: "es", amount: 1 });
   assert.ok([401, 403, 404].includes((await send(url + "checkout", checkout(1))).status));
   assert.ok([401, 403, 404].includes((await direct("checkout", checkout(1), {"x-boj-mode": "live"})).status));
   assert.equal((await direct("checkout", checkout(1), {origin: "https://other.invalid"})).status, 403);
-  assert.deepEqual(await json(await proxy("config"), "Configuración"), { mode: "test" });
+  assert.deepEqual(await json(await proxy("config"), "Configuración"), { mode: "test", ...(diagnosis ? {diagnosis:true} : {}) });
   assert.equal((await proxy("download&token=unauthorized")).status, 404);
   assert.equal((await send(url + "retry")).status, 404);
   assert.ok((await proxy("checkout", checkout(1))).status >= 400, "No se debe vender sin ambos archivos");
@@ -164,7 +176,8 @@ try {
 
   let total = 0;
   const results = [];
-  for (const level of [1, 2, 3]) {
+  for (const level of courses) {
+    const title = level === diagnosisLevel ? diagnosisName : "Nivel " + level;
     for (const kind of ["zip", "pdf"]) {
       const { key, metadata } = assetSpec(level, kind, assets);
       const data = readFileSync(originals[level][kind]);
@@ -182,7 +195,13 @@ try {
     const payment = await json(await proxy("checkout", checkout(level)), "Crear orden");
     const remote = orders.get(new URL(payment.url).searchParams.get("order_id"));
     assert.equal(payment.url, remote.checkout_url);
-    assert.equal(remote.total_amount, level === 3 ? "81095.00" : "47995.00");
+    assert.equal(remote.total_amount, prices[level].toFixed(2));
+    assert.ok(remote.items[0].title.endsWith(title));
+    if (level === diagnosisLevel) {
+      const back = new URL(remote.config.online.success_url);
+      assert.equal(back.pathname, "/cursos/diagnostico-tia-portal");
+      assert.equal(back.searchParams.get("pedido"),remote.external_reference);
+    }
     assert.equal(remote.config.payment_method.max_installments, 3);
     assert.equal(remote.config.payment_method.installments.interest_free.type, "none");
     const id = remote.external_reference;
@@ -197,13 +216,13 @@ try {
     assert.equal((await webhook(remote.id, false)).status, 401);
     if (level === 3) {
       // No approved webhook or return to the shop. Only the scheduled handler can deliver.
-      const worker = await mf.getWorker();
+      const worker = await mf.getWorker("boj-tia-qa");
       const event = await worker.scheduled({ cron: "*/5 * * * *" });
       assert.equal(event.outcome, "ok");
     } else {
       assert.equal((await webhook(remote.id)).status, 200);
     }
-    const row = await waitForMail(db, id);
+    const row = await waitForMail(db, id, level);
     assert.equal(row.payment_id, transaction.id);
     assert.equal(row.mp_order_id, remote.id);
     assert.equal(row.email, student.email);
@@ -211,7 +230,7 @@ try {
     assert.equal((await webhook(remote.id)).status, 200);
     assert.equal(outbox.size, level * 2);
     assert.equal(mailAttempts, level * 2);
-    const message = [...outbox.values()].find(m => m.html && m.subject.endsWith("Nivel " + level));
+    const message = [...outbox.values()].find(m => m.html && m.subject.endsWith(title));
     const downloads = links(message);
     assert.equal(downloads.length, 2);
     const kinds = new Set();
@@ -222,7 +241,8 @@ try {
       const kind = response.headers.get("content-type").split("/")[1];
       assert.ok(["zip", "pdf"].includes(kind));
       assert.match(response.headers.get("cache-control"), /no-store/);
-      assert.ok(response.headers.get("content-disposition").includes("BOJ-TIA-Nivel-" + level + "-"));
+      const filePrefix = level === diagnosisLevel ? "BOJ-TIA-Diagnostico-" : "BOJ-TIA-Nivel-" + level + "-";
+      assert.ok(response.headers.get("content-disposition").includes(filePrefix));
       const data = Buffer.from(await response.arrayBuffer());
       assert.equal(data.length, assets[level][kind].bytes);
       assert.equal(sha256(data), assets[level][kind].sha256);
@@ -231,20 +251,20 @@ try {
     }
     assert.equal(kinds.size, 2);
     results.push({ remote, downloads, state });
-    console.log("Nivel " + level + " verificado · ARS " + row.amount + " · ZIP y PDF con SHA-256 correcto");
+    console.log(title + " · ARS " + row.amount + " · ZIP y PDF con SHA-256 correcto");
   }
 
   assert.ok(userChecks > 0, "Debe validar la cuenta de prueba");
   assert.deepEqual(await json(await proxy("recover", { email: student.email }), "Recuperación"), { ok: true });
-  assert.equal(outbox.size, 7);
-  assert.equal(links([...outbox.values()].at(-1)).length, 6);
+  assert.equal(outbox.size, courses.length * 2 + 1);
+  assert.equal(links([...outbox.values()].at(-1)).length, courses.length * 2);
   for (const {remote, downloads, state} of results) {
     remote.status = "refunded";
     for (const link of downloads) assert.equal((await send(link)).status, 410);
     assert.equal((await state()).status, "refunded");
   }
   assert.deepEqual(unexpected, []);
-  console.log("Proxy, Worker, D1 y KV locales · 6 archivos · " + total + " bytes · webhook, cron, recuperación y revocación correctas");
+  console.log("Proxy, Worker, D1 y KV locales · " + courses.length * 2 + " archivos · " + total + " bytes · webhook, cron, recuperación y revocación correctas");
 } finally {
   await mf.dispose();
 }

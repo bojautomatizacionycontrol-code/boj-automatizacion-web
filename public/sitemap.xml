@@ -8,6 +8,7 @@
   <url><loc>https://www.bojautomatizacion.com/cursos/tia-portal</loc><priority>0.7</priority></url>
   <url><loc>https://www.bojautomatizacion.com/cursos/tia-portal-nivel-2</loc><priority>0.7</priority></url>
   <url><loc>https://www.bojautomatizacion.com/cursos/tia-portal-nivel-3</loc><priority>0.7</priority></url>
+  <url><loc>https://www.bojautomatizacion.com/cursos/diagnostico-tia-portal</loc><priority>0.7</priority></url>
   <url><loc>https://www.bojautomatizacion.com/cursos/solidworks</loc><priority>0.7</priority></url>
   <url><loc>https://www.bojautomatizacion.com/app</loc><priority>0.8</priority></url>
   <url><loc>https://www.bojautomatizacion.com/recursos-tecnicos</loc><priority>0.6</priority></url>
@@ -34,6 +35,7 @@
   <url><loc>https://www.bojautomatizacion.com/en/courses/tia-portal</loc><priority>0.7</priority></url>
   <url><loc>https://www.bojautomatizacion.com/en/courses/tia-portal-level-2</loc><priority>0.7</priority></url>
   <url><loc>https://www.bojautomatizacion.com/en/courses/tia-portal-level-3</loc><priority>0.7</priority></url>
+  <url><loc>https://www.bojautomatizacion.com/en/courses/tia-portal-diagnostics</loc><priority>0.7</priority></url>
   <url><loc>https://www.bojautomatizacion.com/en/courses/solidworks</loc><priority>0.7</priority></url>
   <url><loc>https://www.bojautomatizacion.com/en/app</loc><priority>0.8</priority></url>
   <url><loc>https://www.bojautomatizacion.com/en/projects</loc><priority>0.7</priority></url>
@@ -46,6 +48,7 @@
   <url><loc>https://www.bojautomatizacion.com/pt/cursos/tia-portal</loc><priority>0.7</priority></url>
   <url><loc>https://www.bojautomatizacion.com/pt/cursos/tia-portal-nivel-2</loc><priority>0.7</priority></url>
   <url><loc>https://www.bojautomatizacion.com/pt/cursos/tia-portal-nivel-3</loc><priority>0.7</priority></url>
+  <url><loc>https://www.bojautomatizacion.com/pt/cursos/diagnostico-tia-portal</loc><priority>0.7</priority></url>
   <url><loc>https://www.bojautomatizacion.com/pt/cursos/solidworks</loc><priority>0.7</priority></url>
   <url><loc>https://www.bojautomatizacion.com/pt/app</loc><priority>0.8</priority></url>
   <url><loc>https://www.bojautomatizacion.com/pt/projetos</loc><priority>0.7</priority></url>

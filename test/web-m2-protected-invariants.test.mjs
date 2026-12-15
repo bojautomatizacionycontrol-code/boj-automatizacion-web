@@ -64,23 +64,23 @@ const protectedFileHashes = {
   "../COMMERCIAL_ALIGNMENT_V8_17_24.md": "788988DAECE96A1791BEE3663908DF0715C5A20E683646624DEAF75F3D217BEA",
   "../src/AccessibleDialog.jsx": "4F33B593BA85D5F45E38E994F361B911C776E8F97039654E45A3362FF042505A",
   "../src/accessibility.js": "59DEFB57B8006063543B5282EE57FC7A0FF215050ADCA714389E4FE62F78B892",
-  // Rutas localizadas, menú de cursos por nivel y prueba de 14 días.
-  "../src/i18n.js": "71980D660294BDAC66E7D1BD027B2A941C386568FF869D9C36EFE60E40D3B979",
+  // Rutas localizadas, menú de cursos y diagnóstico de PLC y prueba de 14 días.
+  "../src/i18n.js": "AEAF43E581F7A91F00A4F0DF8025F53ACF75CDD20DFA6FB48BD4B7B893A666F5",
   "../src/m1-accessibility.css": "90D00A42DD1EBFE3E734BA572F11890A33685FFB45B9140E4A39C36A5AB4C4FB",
   "../src/app/preserved-analytics-inventory.js": "1EC89D5816FB33278F5A9724CF9AB909687845763DBE05581753086ACE781149",
   "../scripts/csp-policy.mjs": "CCA764C9B1F9F7813EC67CEE235D943B9E1991DA0E7E1B2A6C026BC2FEFD1D86",
-  // Incluye el visor LM2500 y las fichas localizadas de los niveles 2 y 3, sin lastmod por ruta.
-  "../public/sitemap.xml": "F84733F3F96EFD5D20542A42C4489A9E89A43FAE93D5C2F478B83A239F677328",
+  // Incluye el visor LM2500 y las fichas localizadas de TIA Portal y diagnóstico, sin lastmod por ruta.
+  "../public/sitemap.xml": "DBC5EC15D386B835CED3C4AF5E1010E159E2FCF277D2AE79DD243586EAB91AD9",
   "../public/robots.txt": "928DAC7480C646B5F7E1285CF8DC5E8A529EF5AD728F724FFB110AA6E3AB8FAB",
   "../package-lock.json": "9B6B206FDF31963376A261C207D9F11D7319DC2A00DC82582583A7F91897FCC5",
   "./contact-decision-paths.test.mjs": "A3455113BA19591BC447E39F1E29F41D8A2979B5FB2A775091DFBA4BEFA0061D",
-  "./site-language-navigation.test.mjs": "2A27F06125B76C3B24B695F01694BC802C05CC91E9912E1092F850D640B8DF90",
+  "./site-language-navigation.test.mjs": "14B1FDFBB8855F443FF851E27DA48484B8238E379A5A44F7E1E6655DC7DBD668",
   "./web-m1-accessibility-behavior.test.mjs": "DA4F6F57CF72D2973F89525947DC415822B8DE7A51341291927FA922082D36CB",
   "./web-m1-accessible-dialog.test.mjs": "13FC99A086AF10C6CA389B2230BC8E987826D9AF18B7AD2DBF6A0D52ADAE6D30",
   "./web-m1-accessible-navigation.test.mjs": "22B28DD4A72E694E9F7450F336B0510FD7628486B8791DC15CB7B5002A6166C0",
   "./web-m1-contact-accessibility.test.mjs": "B275449C88F3E67E5F1B21EA612F56A3B130D877A6478B958690B2000BB954BF",
   "./web-m1-protected-invariants.test.mjs": "97D08D377792923AC16023A77321B72C441D68D28D89C082A001B571F99B25D6",
-  "./web-m1-tia-future-state.test.mjs": "C8BD31EA878A3B6C8668992F693FACA295F4BD6EAA0249B8638085570E8D3B39",
+  "./web-m1-tia-future-state.test.mjs": "3563EADBA84C01ADBAC23BFDCF304495AC73F80898CA7A279116C7C6E54647A6",
   "./web-m1-visual-accessibility.test.mjs": "1772545D1BC68F4E9D0015B40D47D8657AFBF22079FCFFB1E18F8896FAD68CA3",
 };
 
@@ -194,10 +194,10 @@ test("rutas schema CSP y redirects permanecen dentro del contrato vigente", () =
   );
   assert.equal(
     sha256(sourceBlock(routeSource, "const appRouteSet = new Set(", "function getNotFoundMetadata(")),
-    "495A931220FB1CB70A9CE3FFF9C53F8FFFCBE45360F7C5FD7BEF443AAD624389"
+    "95E6A7CB05B1BEAB88A1F3DA405B8BD87965C3655180FDD5443CCD83E9E28B2A"
   );
-  assert.equal(publicRoutePaths.length, 50);
-  assert.equal(indexableRoutePaths.length, 49);
+  assert.equal(publicRoutePaths.length, 53);
+  assert.equal(indexableRoutePaths.length, 52);
 
   const cspHeaders = (vercelConfig.headers || []).flatMap((rule) =>
     (rule.headers || [])
@@ -221,9 +221,9 @@ test("rutas schema CSP y redirects permanecen dentro del contrato vigente", () =
 
 test("cada nivel de TIA presenta sus muestras y su compra sin mezclar las ofertas", () => {
   const localizedCourses = [
-    [navItems, "/cursos", "/cursos/tia-portal", "/cursos/tia-portal-nivel-2", "/cursos/tia-portal-nivel-3", "Nivel"],
-    [englishNavItems, "/en/courses", "/en/courses/tia-portal", "/en/courses/tia-portal-level-2", "/en/courses/tia-portal-level-3", "Level"],
-    [portugueseNavItems, "/pt/cursos", "/pt/cursos/tia-portal", "/pt/cursos/tia-portal-nivel-2", "/pt/cursos/tia-portal-nivel-3", "Nível"],
+    [navItems, "/cursos", "/cursos/tia-portal", "/cursos/tia-portal-nivel-2", "/cursos/tia-portal-nivel-3", "Nivel", "/cursos/diagnostico-tia-portal", "Diagnóstico S7-1200/1500"],
+    [englishNavItems, "/en/courses", "/en/courses/tia-portal", "/en/courses/tia-portal-level-2", "/en/courses/tia-portal-level-3", "Level", "/en/courses/tia-portal-diagnostics", "S7-1200/1500 diagnostics"],
+    [portugueseNavItems, "/pt/cursos", "/pt/cursos/tia-portal", "/pt/cursos/tia-portal-nivel-2", "/pt/cursos/tia-portal-nivel-3", "Nível", "/pt/cursos/diagnostico-tia-portal", "Diagnóstico S7-1200/1500"],
   ];
   assert.match(tiaSource, /copy=\{tiaLevelOne\[language\]\}/);
   assert.match(tiaLevelTwoSource, /copy=\{tiaLevelTwo\[language\]\}/);
@@ -235,12 +235,13 @@ test("cada nivel de TIA presenta sus muestras y su compra sin mezclar las oferta
   assert.match(tiaSharedSource, /afterHero=\{<CoursePurchaseStrip copy=\{copy\}/);
   assert.match(tiaSharedSource, /<CourseSamples copy=\{copy\} language=\{language\} samples=\{course\.samples\}/);
   assert.doesNotMatch(tiaSource + tiaLevelTwoSource + tiaSharedSource, /CourseWaitlist|sendContactRequest|course-waitlist/);
-  for (const [menu, catalog, levelOne, levelTwo, levelThree, label] of localizedCourses) {
+  for (const [menu, catalog, levelOne, levelTwo, levelThree, label, diagnosis, diagnosisLabel] of localizedCourses) {
     const items = menu.find(({ path }) => path === catalog).children;
     assert.deepEqual(items.slice(2), [
       { label: "TIA Portal — " + label + " 1", path: levelOne },
       { label: "TIA Portal — " + label + " 2", path: levelTwo },
       { label: "TIA Portal — " + label + " 3", path: levelThree },
+      { label: diagnosisLabel, path: diagnosis },
     ]);
     for (const route of [levelOne, levelTwo, levelThree]) {
       assert.ok(publicRoutePaths.includes(route));

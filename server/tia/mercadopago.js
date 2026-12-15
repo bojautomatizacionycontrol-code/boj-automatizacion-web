@@ -1,4 +1,6 @@
 import { solidworksPath } from "../../shared/solidworks.js";
+import { diagnosisLevel, diagnosisName } from "../../shared/tia-prices.js";
+import { tiaDiagnosisPaths } from "../../src/routes/route-families.js";
 import { Buffer } from "node:buffer";
 import { createHmac, timingSafeEqual } from "node:crypto";
 
@@ -29,6 +31,7 @@ export function signedId(query, headers, key, now = Date.now()) {
 
 export function coursePath(level, language = "es") {
   const lang = ["en", "pt"].includes(language) ? language : "es";
+  if (level === diagnosisLevel) return tiaDiagnosisPaths[lang];
   const path = {es:"/cursos/", en:"/en/courses/", pt:"/pt/cursos/"}[lang] + "tia-portal";
   return level === 1 ? path : path + (lang === "en" ? "-level-" : "-nivel-") + level;
 }
@@ -38,11 +41,16 @@ export function checkoutOrder(order, language, origin, mode, product = "tia") {
   if (sw && order.level !== 1) throw new Error("Nivel de SolidWorks inválido");
   const back = origin + (sw ? solidworksPath(language) : coursePath(order.level,language)) + "?pedido=" + order.id;
   const price=order.amount.toFixed(2);
+  const diagnosis = order.level === diagnosisLevel;
+  const title = sw ? "SolidWorks · Nivel 1" : diagnosis ? diagnosisName : "TIA Portal · Nivel " + order.level;
+  const description = sw ? "SolidWorks · Nivel 1, taller de 30 lecciones, manual PDF y prácticas"
+    : diagnosis ? diagnosisName + " · 20 lecciones interactivas y guía PDF"
+    : "Curso interactivo de TIA Portal Nivel " + order.level + " y guía de ejercicios en PDF";
   return {
     type:"online", processing_mode:"manual", external_reference:order.id, total_amount:price,
     payer:{email: mode==="test" ? "test_boj_pago@testuser.com" : order.email},
-    items:[{title:sw ? "BOJ · SolidWorks · Nivel 1" : "BOJ · TIA Portal · Nivel " + order.level, quantity:1, unit_price:price}],
-    description:sw ? "SolidWorks · Nivel 1, taller de 30 lecciones, manual PDF y prácticas" : "Curso interactivo de TIA Portal Nivel " + order.level + " y guía de ejercicios en PDF",
+    items:[{title:"BOJ · " + title, quantity:1, unit_price:price}],
+    description,
     config:{
       online:{success_url:back, failure_url:back, pending_url:back, auto_return:"approved"},
       payment_method:{max_installments:3,installments:{interest_free:{type:"none"}}},

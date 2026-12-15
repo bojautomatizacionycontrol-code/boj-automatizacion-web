@@ -47,6 +47,7 @@ function setup(env,ctx,{product,filesFor,validateSeller}) {
       new Set([config.secret,env.TIA_PROXY_SECRET,config.webhook]).size!==3 ||
       (!live && !/^[^@\s,;<>]+@[^@\s,;<>]+\.[a-z]{2,}$/i.test(env.TIA_TEST_EMAIL||""))) return null;
 
+  config.diagnosis = product === "tia" && env.TIA_DIAGNOSIS_ENABLED === "1";
   const files = filesFor(env.FILES);
   const gateway = createGateway({mode:config.mode,token,collector:config.collector,appId:config.appId});
   const start = gateway.start;
@@ -64,7 +65,7 @@ function setup(env,ctx,{product,filesFor,validateSeller}) {
   };
   const service = createService({
     config, gateway, defer:task=>ctx.waitUntil(task),
-    store:{...createD1Store(env.ORDERS,product), check:files.check, sign:files.response},
+    store:{...createD1Store(env.ORDERS,product,config.diagnosis), check:files.check, sign:files.response},
     mail:relay ? createRelayMailer({config,secret:relay}) : createMailer({resend:env.RESEND_API_KEY, from:env.CONTACT_FROM_EMAIL, mode:config.mode, testEmail:env.TIA_TEST_EMAIL}),
   });
   return {service,config};

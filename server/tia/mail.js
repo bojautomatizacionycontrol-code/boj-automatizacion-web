@@ -1,10 +1,11 @@
 import { mac, same, validId } from "./mercadopago.js";
+import { diagnosisLevel, diagnosisName } from "../../shared/tia-prices.js";
 
 export const escape = string => String(string).replace(/[<>&"']/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;","'":"&#39;"}[c]));
 const day = 86400000;
 
 const tia = {
-  id:"tia", name:"TIA Portal", levels:[1,2,3],
+  id:"tia", name:"TIA Portal", levels:[1,2,3,diagnosisLevel],
   zip:"curso", pdf:"guía", textZip:"Curso ZIP", textPdf:"Guía PDF",
   instructions:"Descomprime el ZIP y abre el archivo HTML en tu navegador.",
 };
@@ -13,6 +14,8 @@ const solidworks = {
   zip:"taller y prácticas", pdf:"manual", textZip:"Taller y prácticas (ZIP)", textPdf:"Manual (PDF)",
   instructions:"Descarga el manual de 222 páginas y extrae todo el ZIP en tu computadora. Abre «Taller SolidWorks - Nivel 1.html» en un navegador actualizado con WebGL 2. Mantén la hoja de referencia junto al taller. En Ejercicios_NivelPrincipiante encontrarás las guías y los solucionarios de los seis módulos.",
 };
+
+const titleFor = (course, level) => course === tia && level === diagnosisLevel ? diagnosisName : course.name + " · Nivel " + level;
 
 // The original TIA worker has no product field. Reject unknown products.
 export function mailCourse(product = "tia") {
@@ -48,7 +51,7 @@ export function studentMessage(orders,config,sentTime) {
   const base = (config.downloadOrigin || config.origin) + "/api/" + course.id +
     "?action=download&" + (config.downloadOrigin ? "token=" : "t=");
   const link = (order,file) => base + (config.issuedToken ? config.issuedToken(order,file) : ticket(order,file,until,config));
-  const items = orders.map(o=>({title:course.name+" · Nivel " + o.level,zip:link(o,"zip"),pdf:link(o,"pdf")}));
+  const items = orders.map(o=>({title:titleFor(course,o.level),zip:link(o,"zip"),pdf:link(o,"pdf")}));
   const subject = orders.length === 1 ? "Tu curso de " + items[0].title : "Tus cursos de " + course.name;
   const intro = "Hola, " + orders[0].name + ". Ya puedes descargar el material de tu compra.";
   const help = course.instructions + " Los enlaces son personales y vencen en 7 días. Puedes solicitar otros desde «Recuperar mi acceso» en la página del curso.";
@@ -65,8 +68,10 @@ export function studentMessage(orders,config,sentTime) {
 export function ownerMessage(order,config) {
   const course = mailCourse(config.product);
   if (!course.levels.includes(order.level)) throw Error("Nivel inválido");
-  return {to:config.owner,subject:"Venta confirmada · " + course.name + " · Nivel " + order.level,
-    text:["Cobro aprobado en Mercado Pago.","Nivel " + order.level + " · ARS " + order.amount.toLocaleString("es-AR"),
+  const title = titleFor(course,order.level);
+  const detail = course === tia && order.level === diagnosisLevel ? title : "Nivel " + order.level;
+  return {to:config.owner,subject:"Venta confirmada · " + title,
+    text:["Cobro aprobado en Mercado Pago.",detail + " · ARS " + order.amount.toLocaleString("es-AR"),
       "Pedido " + order.id, "Pago " + order.payment_id, "Acceso enviado a " + order.email].join("\n")};
 }
 

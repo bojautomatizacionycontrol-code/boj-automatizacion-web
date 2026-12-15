@@ -2,6 +2,7 @@ import { mercadoPagoRedirect } from "../shared/tia-mp-redirect.js";
 import { isIP } from "node:net";
 import { httpAdapter } from "../server/tia/service.js";
 import { validId } from "../server/tia/mercadopago.js";
+import { prices } from "../shared/tia-prices.js";
 
 const productionOrigin = "https://www.bojautomatizacion.com";
 const downloadOrigin = "https://descargas.bojautomatizacion.com";
@@ -23,11 +24,11 @@ const error = code => ({ code, data: { error: "No fue posible completar la solic
 // redirect the proxy or expose the private download or test inbox through this route.
 function publicData(action, data, mode) {
   if (!data || typeof data !== "object" || Array.isArray(data)) return null;
-  if (action === "config") return data.mode === mode ? { mode } : null;
+  if (action === "config") return data.mode === mode ? { mode, ...(data.diagnosis === true ? { diagnosis: true } : {}) } : null;
   if (action === "recover") return data.ok === true ? { ok: true } : null;
   if (action === "status") {
     const { level, status, delivery } = data;
-    if (![1, 2, 3].includes(level) || !["pending", "sent"].includes(delivery) ||
+    if (!Number.isInteger(level) || !Object.hasOwn(prices, level) || !["pending", "sent"].includes(delivery) ||
         !["pending", "approved", "rejected", "cancelled", "refunded", "charged_back"].includes(status)) return null;
     return { level, status, delivery };
   }

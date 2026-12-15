@@ -23,6 +23,7 @@ const ROUTE_ENTRIES = Object.freeze([
   "src/routes/course-tia.jsx",
   "src/routes/course-tia-level-two.jsx",
   "src/routes/course-tia-level-three.jsx",
+  "src/routes/course-tia-diagnosis.jsx",
   "src/routes/course-solidworks.jsx",
   "src/routes/app.jsx",
   "src/routes/resources.jsx",

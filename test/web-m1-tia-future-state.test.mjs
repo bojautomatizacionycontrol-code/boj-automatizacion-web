@@ -8,24 +8,25 @@ import { getRouteMetadata, SITE_ORIGIN } from "../src/route-metadata.js";
 const levelOneRoutes = ["/cursos/tia-portal", "/en/courses/tia-portal", "/pt/cursos/tia-portal"];
 const levelTwoRoutes = ["/cursos/tia-portal-nivel-2", "/en/courses/tia-portal-level-2", "/pt/cursos/tia-portal-nivel-2"];
 const levelThreeRoutes = ["/cursos/tia-portal-nivel-3", "/en/courses/tia-portal-level-3", "/pt/cursos/tia-portal-nivel-3"];
+const diagnosisRoutes = ["/cursos/diagnostico-tia-portal", "/en/courses/tia-portal-diagnostics", "/pt/cursos/diagnostico-tia-portal"];
 
-test("los menús de cursos enlazan por separado a los tres niveles en ES, EN y PT", () => {
+test("los menús enlazan por separado a los tres niveles y a Diagnóstico en ES, EN y PT", () => {
   const spanishCourses = navItems.find(({ path }) => path === "/cursos").children;
   const englishCourses = englishNavItems.find(({ path }) => path === "/en/courses").children;
   const portugueseCourses = portugueseNavItems.find(({ path }) => path === "/pt/cursos").children;
 
   assert.deepEqual(spanishCourses.map(({ path }) => path), [
-    "/cursos/s7-300-400", "/cursos/solidworks", levelOneRoutes[0], levelTwoRoutes[0], levelThreeRoutes[0],
+    "/cursos/s7-300-400", "/cursos/solidworks", levelOneRoutes[0], levelTwoRoutes[0], levelThreeRoutes[0], diagnosisRoutes[0],
   ]);
   assert.deepEqual(englishCourses.map(({ path }) => path), [
-    "/en/courses/s7-300-400", "/en/courses/solidworks", levelOneRoutes[1], levelTwoRoutes[1], levelThreeRoutes[1],
+    "/en/courses/s7-300-400", "/en/courses/solidworks", levelOneRoutes[1], levelTwoRoutes[1], levelThreeRoutes[1], diagnosisRoutes[1],
   ]);
   assert.deepEqual(portugueseCourses.map(({ path }) => path), [
-    "/pt/cursos/s7-300-400", "/pt/cursos/solidworks", levelOneRoutes[2], levelTwoRoutes[2], levelThreeRoutes[2],
+    "/pt/cursos/s7-300-400", "/pt/cursos/solidworks", levelOneRoutes[2], levelTwoRoutes[2], levelThreeRoutes[2], diagnosisRoutes[2],
   ]);
-  assert.deepEqual(spanishCourses.slice(2).map(({ label }) => label), ["TIA Portal — Nivel 1", "TIA Portal — Nivel 2", "TIA Portal — Nivel 3"]);
-  assert.deepEqual(englishCourses.slice(2).map(({ label }) => label), ["TIA Portal — Level 1", "TIA Portal — Level 2", "TIA Portal — Level 3"]);
-  assert.deepEqual(portugueseCourses.slice(2).map(({ label }) => label), ["TIA Portal — Nível 1", "TIA Portal — Nível 2", "TIA Portal — Nível 3"]);
+  assert.deepEqual(spanishCourses.slice(2).map(({ label }) => label), ["TIA Portal — Nivel 1", "TIA Portal — Nivel 2", "TIA Portal — Nivel 3", "Diagnóstico S7-1200/1500"]);
+  assert.deepEqual(englishCourses.slice(2).map(({ label }) => label), ["TIA Portal — Level 1", "TIA Portal — Level 2", "TIA Portal — Level 3", "S7-1200/1500 diagnostics"]);
+  assert.deepEqual(portugueseCourses.slice(2).map(({ label }) => label), ["TIA Portal — Nível 1", "TIA Portal — Nível 2", "TIA Portal — Nível 3", "Diagnóstico S7-1200/1500"]);
 });
 
 test("cada nivel de TIA conserva metadata propia y enlaza a su mismo nivel al cambiar de idioma", () => {

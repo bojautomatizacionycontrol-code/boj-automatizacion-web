@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { ArrowRight, BookOpen, ChevronDown, ExternalLink, MonitorPlay, ShoppingCart, ZoomIn } from "lucide-react";
 import DeferredManualFlipbook from "../components/DeferredManualFlipbook.jsx";
 import "../ProjectPhotoGallery.css";
+import { diagnosisLevel } from "../../shared/tia-prices.js";
 import { tiaPreviewAnchors as anchors } from "./course-tia-links.js";
 import { returnUnavailable, useCourseCheckout } from "./use-course-checkout.js";
 import { PageShell } from "./shared.jsx";
@@ -44,7 +45,7 @@ function CoursePurchaseControls({ checkoutUrl, copy }) {
 }
 
 function CoursePurchaseStrip({ copy, price, checkoutUrl, language, level }) {
-  const { checkout, unavailable } = useCourseCheckout("tia");
+  const { checkout, unavailable } = useCourseCheckout("tia", level === diagnosisLevel);
 
   if (checkout) {
     return (
@@ -391,13 +392,14 @@ function CourseHeroPreview({ course, copy, language }) {
 
 export function CourseTiaPage({ course, copy, language, continuation }) {
   return (
-    <div className="tia-course-page">
+    <div className="tia-course-page" data-course={course.id}>
       <PageShell
         eyebrow={copy.eyebrow}
         title={copy.title}
         subtitle={copy.subtitle}
         heroImage={course.heroBackdrop || tiaHeroBackdrop}
         heroPrimary={{ href: `#${anchors.sample}`, label: copy.heroSample }}
+        heroSecondary={copy.heroProgram && { href: `#${anchors.program}`, label: copy.heroProgram }}
         heroAside={<CourseHeroPreview course={course} copy={copy} language={language} />}
         afterHero={<CoursePurchaseStrip copy={copy} price={course.price} checkoutUrl={course.checkoutUrl} language={language} level={course.level} />}
       >

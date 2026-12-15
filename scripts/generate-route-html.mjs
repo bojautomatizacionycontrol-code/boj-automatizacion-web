@@ -19,13 +19,9 @@ export const ROOT_SHELL = '<div id="root"></div>';
 // auditado (74.416 B por documento; 1.115.044 B la matriz) y detectan deriva sin
 // convertirlo en el shell mínimo de #41.
 export const SSR_HTML_DOCUMENT_BUDGET = Object.freeze({ raw: 96_000, gzip: 18_000 });
-// Incluye SolidWorks y doce obras con galerías reales en los tres idiomas.
-// Se amplía sólo el agregado por el contenido adicional; el límite por documento
-// y la matriz de 47 rutas + 404 conservan sus controles independientes.
-// Las fichas del Nivel 2 añaden tres documentos localizados. El límite por documento se conserva.
-// Nivel 3 amplía la matriz de 48 a 51 documentos. Se mantienen los promedios
-// de 37.500 bytes y 7.916,67 bytes gzip y el límite individual de cada ruta.
-export const SSR_HTML_MATRIX_BUDGET = Object.freeze({ raw: 1_912_500, gzip: 403_750 });
+// Diagnóstico añade tres fichas localizadas (53 rutas + 404). Se conservan los
+// promedios por documento de 37.500 B y 7.916,67 B gzip y el límite individual.
+export const SSR_HTML_MATRIX_BUDGET = Object.freeze({ raw: 2_025_000, gzip: 427_500 });
 
 const NOT_FOUND_ROUTE = "/__boj_not_found__";
 const VOID_ELEMENTS = new Set([
