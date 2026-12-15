@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { solidworksPrice } from "../../shared/solidworks.js";
 import { prices } from "../../shared/tia-prices.js";
 import { mac, same, signedId, checkoutOrder, matchesOrder, paymentState, validId } from "./mercadopago.js";
 import { studentMessage, ownerMessage, download } from "./mail.js";
@@ -12,6 +13,8 @@ const error = code => ({code, data:{error:"No fue posible completar la solicitud
 
 export function createService({store, gateway, mail, config, inbox, defer}) {
   const demo = config.mode === "demo";
+  const sw = config.product === "solidworks";
+  const namespace = sw ? "solidworks" : "tia";
   const localInbox = email => demo && inbox ? {inbox: inbox(email)} : {};
   const quota = (name, max, secs) => store.limit(mac(config.secret,name), max, secs);
 
@@ -57,7 +60,7 @@ export function createService({store, gateway, mail, config, inbox, defer}) {
       const epoch = Math.max(0,Math.floor((Date.now() - paidAt) / (6 * 86400000)));
       const time = notice ? 0 : paidAt + epoch*6*86400000;
       const message = notice ? ownerMessage(order,config) : studentMessage([order],config,time);
-      await mail("tia-" + config.mode + "-" + order.id + "-" + field + "-" + (notice ? 0 : epoch),
+      await mail(namespace + "-" + config.mode + "-" + order.id + "-" + field + "-" + (notice ? 0 : epoch),
         message, {orders:[order],time});
       order = await store.update(order.id,order.version,{[field]:iso()}) || await store.get(order.id);
       if (!order?.[field]) return;
@@ -69,7 +72,7 @@ export function createService({store, gateway, mail, config, inbox, defer}) {
   async function processOrder(id, background = false, observed = null) {
     function dispatch(row) {
       if (background && defer) {
-        defer(deliver(row).catch(()=>console.warn("TIA: entrega pendiente de reintento")));
+        defer(deliver(row).catch(()=>console.warn(namespace + ": entrega pendiente de reintento")));
         return;
       }
       return deliver(row);
@@ -140,6 +143,42 @@ export function createService({store, gateway, mail, config, inbox, defer}) {
     return [...active.values()].sort((a,b) => a.level - b.level);
   }
 
+  const recoveries = sw && !demo && store.recoveries;
+  async function sendRecovery(active, time) {
+    const key = namespace + "-recover-" + mac(config.secret,active.map(o=>o.id).join(",")+":"+time);
+    const send = () => mail(key,studentMessage(active,config,time),{orders:active,time});
+    // The persistent queue has its own atomic claim. A second, later lease
+    // could hide an interrupted send and mark its retry as completed.
+    return recoveries ? send() : singleSender(key,send);
+  }
+
+  async function reserveRecovery(email) {
+    const [order] = await store.byEmail(email);
+    if (order?.email === email && order.payment_id && order.status === "approved") {
+      return recoveries.reserve(order.id);
+    }
+  }
+
+  async function processRecovery(job) {
+    // A refund can expose an earlier valid purchase of this same level.
+    // Never reuse the refunded order's key, links or delivery quota.
+    for (let pass = 0; job && pass < 3; pass++) {
+      const order = await store.get(job.order_id);
+      if (order?.status === "approved" && order.payment_id) {
+        if (await stillPaid(order)) {
+          await sendRecovery([order],job.requested_at);
+          return recoveries.finish(job);
+        }
+        // An incomplete provider response does not prove a reversal. Leave
+        // this job pending and check the payment again on the next retry.
+        if ((await store.get(order.id))?.status === "approved") throw Error("Pago sin verificar");
+      }
+      const next = order && pass < 2 ? await reserveRecovery(order.email) : null;
+      await recoveries.finish(job);
+      job = next;
+    }
+  }
+
   async function retry() {
     const due = await store.due(4);
     const failures = [];
@@ -152,6 +191,10 @@ export function createService({store, gateway, mail, config, inbox, defer}) {
       }
     };
     await Promise.all(Array.from({length:4},work));
+    if (recoveries) {
+      const jobs = await recoveries.due();
+      await Promise.all(jobs.map(job => processRecovery(job).catch(()=>failures.push(job.order_id))));
+    }
     return failures.length ? error(503) : ok({ok:true});
   }
 
@@ -171,7 +214,7 @@ export function createService({store, gateway, mail, config, inbox, defer}) {
       if (!demo && defer && order.mp_order_id && order.status==="pending" &&
           Date.now()-Date.parse(order.created_at) < 48*3600000 &&
           await quota("status:"+id,1,12)) {
-        defer(processOrder(order.mp_order_id).catch(()=>console.warn("TIA: verificación pendiente")));
+        defer(processOrder(order.mp_order_id).catch(()=>console.warn(namespace + ": verificación pendiente")));
       }
       return ok({level:order.level, status:order.status, delivery:order.sent_at ? "sent" : "pending",
         ...(order.status==="approved" && order.sent_at ? localInbox(order.email):{})});
@@ -206,24 +249,31 @@ export function createService({store, gateway, mail, config, inbox, defer}) {
     if (!await quota(action+":ip:"+ip, demo ? 120 : 15,600)) return error(429);
     if (action === "recover") {
       const result = ok({ok:true, ...localInbox(email)});
+      if (recoveries) {
+        // Only SolidWorks has a single level and this dedicated persistent queue.
+        // Reserve before contacting either provider so an outage never loses a request.
+        const job = await reserveRecovery(email);
+        if (job) {
+          const work = processRecovery(job).catch(()=>console.warn("solidworks: recuperación pendiente"));
+          if (defer) defer(work);
+          else await work;
+        }
+        return result;
+      }
       if (!await quota("recover:email:"+email,demo ? 30 : 3, 3600)) return result;
       const active = await recoverable(email);
-      if (active.length) {
-        const time = Math.floor(Date.now()/60000)*60000;
-        const key = "tia-recover-" + mac(config.secret,active.map(o=>o.id).join(",")+":"+time);
-        await singleSender(key, () => mail(key,studentMessage(active,config,time),{orders:active,time}));
-      }
+      if (active.length) await sendRecovery(active,Math.floor(Date.now()/60000)*60000);
       return result;
     }
     const {level, language} = body;
     const name = typeof body.name === "string" ? body.name.trim() : "";
-    if (![1,2,3].includes(level) || name.length<2 || name.length>80 || /[<>\x00-\x1f\x7f]/.test(name)) return error(400);
+    if ((sw ? level !== 1 : ![1,2,3].includes(level)) || name.length<2 || name.length>80 || /[<>\x00-\x1f\x7f]/.test(name)) return error(400);
     // Fail before opening Checkout if either private object is missing.
     if (!demo) await Promise.all(["zip","pdf"].map(kind=>store.check ? store.check(level,kind) : store.sign(level,kind)));
-    const order = {id:randomUUID(), name, email, level, amount:prices[level], created_at:iso(), version:0,
+    const order = {id:randomUUID(), name, email, level, amount:sw ? solidworksPrice : prices[level], created_at:iso(), version:0,
       status:"pending",mp_order_id:null,payment_id:null,paid_at:null,sent_at:null,notified_at:null};
     await store.create(order);
-    const payment = await gateway.start(checkoutOrder(order,language,config.origin,config.mode));
+    const payment = await gateway.start(checkoutOrder(order,language,config.origin,config.mode,config.product));
     if (!await store.update(order.id,0,{mp_order_id:payment.id})) throw new Error("No se pudo registrar la orden");
     return ok({url:payment.url});
   };

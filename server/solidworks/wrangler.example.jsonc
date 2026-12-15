@@ -1,0 +1,22 @@
+{
+  "name": "boj-sw-test",
+  "main": "worker.js",
+  "compatibility_date": "2026-07-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "vars": {
+    "SW_ENABLED": "false",
+    "SW_MODE": "test",
+    "SW_ORIGIN": "https://preview.example.invalid",
+    "SW_WORKER_ORIGIN": "https://boj-sw-test.example.workers.dev"
+  },
+  "d1_databases": [
+    { "binding": "SW_ORDERS", "database_name": "boj-sw-orders-test", "database_id": "REEMPLAZAR" }
+  ],
+  "kv_namespaces": [
+    { "binding": "SW_FILES", "id": "REEMPLAZAR" }
+  ]
+}

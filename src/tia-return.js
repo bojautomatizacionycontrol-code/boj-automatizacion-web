@@ -12,11 +12,13 @@ export function orderFromSearch(search) {
 // reference only in memory. The payment status always comes from BOJ's API.
 export function prepareTiaReturn({ location, history }) {
   const path = location.pathname.replace(/\/$/, "");
-  if (!["courseTia", "courseTiaLevelTwo", "courseTiaLevelThree"].includes(getRouteFamily(path))) return;
+  const family = getRouteFamily(path);
+  const solidworks = family === "courseSolidworks";
+  if (!solidworks && !["courseTia", "courseTiaLevelTwo", "courseTiaLevelThree"].includes(family)) return;
   const params = new URLSearchParams(location.search);
   if (!["pedido", "payment_id", "order_id", "external_reference", "collection_id"].some(key => params.has(key))) return;
   const campaign = readCampaign(location.search);
-  history.replaceState(history.state, "", path + (campaign ? "?" + campaign : "") + "#tia-compra");
+  history.replaceState(history.state, "", path + (campaign ? "?" + campaign : "") + (solidworks ? "#sw-compra" : "#tia-compra"));
   pending = { path, order: orderFromSearch(params) };
 }
 

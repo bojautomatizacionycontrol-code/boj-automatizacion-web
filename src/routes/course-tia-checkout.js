@@ -32,7 +32,8 @@ export function paymentResult({ status, delivery } = {}) {
   }
 }
 
-export async function requestTia(action, signal, data) {
+export async function requestCourse(action, signal, data, product) {
+  if (!["solidworks", "tia"].includes(product)) throw new Error("error");
   const request = data
     ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) }
     : {};
@@ -41,7 +42,7 @@ export async function requestTia(action, signal, data) {
   const timeout = setTimeout(abort, data ? 25000 : 15000);
   signal.addEventListener("abort", abort);
   try {
-    const response = await fetch("/api/tia?action=" + action, {
+    const response = await fetch("/api/" + product + "?action=" + action, {
       ...request, signal: controller.signal, cache: "no-store", redirect: "error", referrerPolicy: "origin",
     });
     if (!response.ok) throw new Error(response.status === 429 ? "rate" : "error");
@@ -51,3 +52,5 @@ export async function requestTia(action, signal, data) {
     clearTimeout(timeout);
   }
 }
+
+export const requestTia = (action, signal, data) => requestCourse(action, signal, data, "tia");

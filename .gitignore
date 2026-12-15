@@ -12,3 +12,4 @@ old-site-contact-sheet.jpg
 .wrangler/
 .dev.vars*
 server/tia/wrangler.jsonc
+server/solidworks/wrangler.jsonc

@@ -1,0 +1,82 @@
+{
+  "zip": {
+    "sha256": "517d4ad3ecd821fce9a5cea83cd30e5d8509576d4a6072e69686c6f8757f71c7",
+    "bytes": 310049362,
+    "chunks": [
+      {
+        "sha256": "b231b553048c32a3362a51e81e10218bfe0cfc7c704a7bf8f3ca2531bac0551e",
+        "bytes": 20971520
+      },
+      {
+        "sha256": "c6f3ebc384e26cac2fb72c1ea24062286333ec42752bff10ec94b4bb2b0d756b",
+        "bytes": 20971520
+      },
+      {
+        "sha256": "e77caf97ac693ce8cc9d1af45a8c8a9ad9a13a80e0cd0b093c47d75b65569a9d",
+        "bytes": 20971520
+      },
+      {
+        "sha256": "95f7d25a77322f1d0cf24e8349e7a7bbe71d3dc8be19ee95864be45c201342f1",
+        "bytes": 20971520
+      },
+      {
+        "sha256": "e25b43c1a9aae21e36c6ef26a46ac4988cae29ae9c864e9219b1c08bd6f78aaa",
+        "bytes": 20971520
+      },
+      {
+        "sha256": "2689a34fc12a1d8af05f1998f50fb87cb3c4b9c9de0189ee09000433f9859b42",
+        "bytes": 20971520
+      },
+      {
+        "sha256": "633a5e8444d5b982abac7c8da370b2e59b1ceccea3298770862df17c07e62a64",
+        "bytes": 20971520
+      },
+      {
+        "sha256": "09f4d860c9591f37166f39a519aec6ed2f88fa43747a081473f6a06e2ceea282",
+        "bytes": 20971520
+      },
+      {
+        "sha256": "c7e18b0b7d67d636c743589df3e11c21410bcbe48387908ced79ab3e67cc0fff",
+        "bytes": 20971520
+      },
+      {
+        "sha256": "963d7b4f93d5071621d157e8ec49593528accca0bf5df087abc2a04386925172",
+        "bytes": 20971520
+      },
+      {
+        "sha256": "11fa9964f1ee5b5e75e59b866cab7eb0f3b4b60bbaaba2c834d42c46cd877517",
+        "bytes": 20971520
+      },
+      {
+        "sha256": "82bee77860327a07d5d4a1baa24b4c528918fa49feccb1bea21c641f6adfbc60",
+        "bytes": 20971520
+      },
+      {
+        "sha256": "59c049e5e2d6c9488b98719d0928b2f23a61e6803e1d1ccd7ae82b5a4b028648",
+        "bytes": 20971520
+      },
+      {
+        "sha256": "e8e5a6c94b58f5dc17eb0e249a5d086553d104a0a145fae3e7c5c9d4ab395f96",
+        "bytes": 20971520
+      },
+      {
+        "sha256": "9f8e418ce7d5ab23fd45ba34b5052ff084b24f561b3b01e690358db325ecf3c2",
+        "bytes": 16448082
+      }
+    ]
+  },
+  "pdf": {
+    "sha256": "fec3ea209e8e49159cf2be9ecfc525f4bc5a2d27cef93d48543240a987189c6e",
+    "bytes": 37386193,
+    "chunks": [
+      {
+        "sha256": "77b033612413267805b1737863aa3d91e73fabafdfe251983cccaffce54b36d5",
+        "bytes": 20971520
+      },
+      {
+        "sha256": "f81829fbc66f321dd58e9b127bfd8268391bae5cd122a3b2038eb0570dc70167",
+        "bytes": 16414673
+      }
+    ]
+  }
+}

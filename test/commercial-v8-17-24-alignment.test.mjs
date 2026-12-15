@@ -223,7 +223,9 @@ test("distingue al vendedor personal de BOJ S7-PLC del proveedor SAS de Copiloto
   const privacyEnd = appSource.indexOf("  terms: {", privacyStart);
   const privacySource = appSource.slice(privacyStart, privacyEnd);
   assert.match(privacySource, /updated: "14 de diciembre de 2026"/);
-  assert.match(privacySource, /Cursos de TIA Portal en Argentina/);
+  assert.match(privacySource, /Cursos de TIA Portal y SolidWorks en Argentina/);
+  assert.match(privacySource, /En SolidWorks, la cuenta de cobro corresponde a Sabrina Daniela Chaile/);
+  assert.match(privacySource, /aviso de venta con el correo de entrega, el importe y los identificadores de la operación/);
   assert.match(privacySource, /Mercado Pago recibe el correo, los datos del curso, el importe y la referencia del pedido/);
   assert.match(privacySource, /Vercel transmite la solicitud a Cloudflare/);
   assert.match(privacySource, /Resend para enviar los enlaces personales de descarga/);

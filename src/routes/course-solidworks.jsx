@@ -18,6 +18,7 @@ import {
   XCircle,
 } from "lucide-react";
 
+import { returnUnavailable, useCourseCheckout } from "./use-course-checkout.js";
 import DeferredManualFlipbook from "../components/DeferredManualFlipbook.jsx";
 import { contact } from "../content.js";
 import courseCover from "../assets/solidworks-manual-preview/cover.webp";
@@ -95,7 +96,7 @@ const copyByLanguage = {
     statusTitle: "Material finalizado y disponible en Hotmart.",
     statusText: "El manual, los ejercicios y los cuestionarios están listos. La compra y la entrega digital se gestionan mediante Hotmart.",
     previewTitle: "Muestra del manual",
-    previewText: "No es una maqueta ni una imagen ilustrativa: estas páginas pertenecen al material terminado y muestran la progresión desde los fundamentos hasta la práctica, los ensamblajes y los planos.",
+    previewText: "Explora cuatro páginas del manual. Revisa los objetivos, sigue una práctica guiada y mira cómo se presentan los ensamblajes y los planos.",
     previewAlt: "Vista previa real del manual de SolidWorks",
     previewPages: [{ label: "Objetivos del nivel" }, { label: "Práctica guiada paso a paso" }, { label: "Ensamblajes y relaciones de posición" }, { label: "Planos y documentación técnica" }],
     previewFacts: [
@@ -154,7 +155,7 @@ const copyByLanguage = {
     statusTitle: "Completed material, available on Hotmart.",
     statusText: "The manual, exercises and questionnaires are ready. Purchase and digital delivery are handled through Hotmart.",
     previewTitle: "Manual preview",
-    previewText: "These are not mockups or illustrative images. They are real pages from the finished Spanish-language material, showing the progression from fundamentals to practice, assemblies and drawings.",
+    previewText: "Explore four pages of the Spanish manual, from the learning goals and a guided exercise to assemblies and drawings.",
     previewAlt: "Real preview of the Spanish SolidWorks manual",
     previewPages: [{ label: "Level goals" }, { label: "Step-by-step guided practice" }, { label: "Assemblies and mates" }, { label: "Drawings and technical documentation" }],
     previewFacts: [
@@ -260,13 +261,106 @@ const copyByLanguage = {
   },
 };
 
+const directOffers = {
+  es: {
+    productFormat: "Taller interactivo y manual de SolidWorks",
+    lead: "Diseña una pieza, ajusta sus medidas y comprueba cómo encaja en un ensamblaje. Termina el recorrido con un plano técnico. La compra en Argentina incluye prácticas en el navegador.",
+    heroFacts: ["30 lecciones interactivas", "6 módulos", "Material en español"],
+    companionPdf: "Con Mercado Pago recibes el taller, las prácticas y el manual de 222 páginas en español.",
+    offerTitle: "Del primer croquis al plano de conjunto",
+    offerIntro: "Con Mercado Pago recibes dos descargas. Consulta el manual en PDF y abre el ZIP para practicar con el taller y los archivos de cada módulo.",
+    workshop: { title: "Taller interactivo", text: "30 lecciones con 179 misiones y 126 preguntas de autoevaluación. Incluye una hoja de referencia rápida." },
+    practice: { title: "Guías y solucionarios", text: "Seis guías de práctica y seis solucionarios para comparar tus resultados paso a paso." },
+    files: { title: "Archivos de SolidWorks", text: "Piezas, ensamblajes y láminas para trabajar en el programa y preparar tus propios planos." },
+    materialNote: "Para usar el taller, extrae todo el ZIP y abre el archivo HTML en una computadora con un navegador actualizado y WebGL 2. El avance se guarda en ese navegador. Para editar los modelos CAD necesitas SolidWorks.",
+    pdfLink: "Hojear el manual",
+    delivery: { title: "Acceso al material", text: "Si pagas con Mercado Pago, recibirás los enlaces por correo. Si compras en Hotmart, encontrarás el material en tu cuenta." },
+    options: "Ver opciones de compra",
+    methods: "Elige cómo pagar",
+    purchaseNote: "Paga en pesos con Mercado Pago en Argentina o compra en dólares con Hotmart desde otros países.",
+    refundNote: "Para consultas sobre Mercado Pago, escríbenos con el número de operación. En Hotmart, gestiona la solicitud desde tu cuenta.",
+    closeText: "Elige tu forma de pago o escríbenos si tienes dudas sobre el material.",
+    checkout: {
+      intro: "Cuando Mercado Pago confirme el pago, recibirás por correo enlaces al manual en PDF y al ZIP con el taller de 30 lecciones, las guías, los solucionarios y los modelos. Todo el material está en español.",
+      recoverIntro: "Para recuperar tu material de SolidWorks, escribe el correo que ingresaste en BOJ antes de pagar con Mercado Pago.",
+      seller: "Sabrina Daniela Chaile recibirá el pago.",
+      sent: "Te enviamos los dos enlaces por correo. Vencen en 7 días. Puedes solicitar otros desde «Recuperar mi acceso».",
+      sending: "Estamos preparando el correo con tus enlaces de descarga. No necesitas volver a pagar.",
+    },
+  },
+  en: {
+    productFormat: "Interactive workshop and SolidWorks manual",
+    lead: "Design a part, change its dimensions and check how it fits into an assembly. Finish with a technical drawing. Purchases in Argentina include browser-based practice.",
+    heroFacts: ["30 interactive lessons", "6 modules", "Materials in Spanish"],
+    companionPdf: "Mercado Pago purchases include the workshop, practice files and 222-page manual in Spanish.",
+    offerTitle: "From your first sketch to an assembly drawing",
+    offerIntro: "Mercado Pago purchases include two downloads. Read the PDF manual and open the ZIP to work through the interactive lessons and practice files.",
+    workshop: { title: "Interactive workshop", text: "30 lessons with 179 missions, 126 self-assessment questions and a quick reference sheet." },
+    practice: { title: "Practice guides and solutions", text: "Six practice guides and six sets of worked solutions to check your results step by step." },
+    files: { title: "SolidWorks files", text: "Use the parts, assemblies and reference sheets to create your own drawings in SolidWorks." },
+    materialNote: "Extract the entire ZIP and open the HTML file on a computer with an up-to-date browser and WebGL 2. Progress is saved in that browser. You need SolidWorks to edit the CAD models.",
+    pdfLink: "Preview the manual",
+    delivery: { title: "Access to your materials", text: "If you pay with Mercado Pago, you’ll receive download links by email. For Hotmart purchases, sign in to your Hotmart account." },
+    options: "View payment options",
+    methods: "Choose how to pay",
+    purchaseNote: "Pay in pesos with Mercado Pago in Argentina or in US dollars with Hotmart from other countries.",
+    refundNote: "For help with a Mercado Pago purchase, email us the transaction number. For Hotmart purchases, submit your request through your account.",
+    closeText: "Choose a payment method or contact us with any questions about the material.",
+    checkout: {
+      intro: "After Mercado Pago confirms payment, we’ll email you links to the PDF manual and a ZIP with the 30-lesson workshop, practice guides, solutions and models. All materials are in Spanish.",
+      recoverIntro: "To recover your SolidWorks materials, enter the email address you gave BOJ before paying with Mercado Pago.",
+      seller: "Sabrina Daniela Chaile will receive the payment.",
+      sent: "We emailed both download links. They expire in 7 days. Choose “Recover my access” to request new links.",
+      sending: "We’re preparing your email with both download links. You don’t need to pay again.",
+    },
+  },
+  pt: {
+    productFormat: "Oficina interativa e manual de SolidWorks",
+    lead: "Aprenda a projetar uma peça, ajustar as dimensões e conferir o encaixe na montagem. Finalize com um desenho técnico. As compras na Argentina incluem atividades no navegador.",
+    heroFacts: ["30 aulas interativas", "6 módulos", "Material em espanhol"],
+    companionPdf: "Com o Mercado Pago você recebe a oficina, os exercícios e o manual de 222 páginas em espanhol.",
+    offerTitle: "Do primeiro esboço ao desenho de conjunto",
+    offerIntro: "Ao comprar pelo Mercado Pago, você recebe dois arquivos. Consulte o manual em PDF e abra o ZIP para praticar com a oficina e os materiais de cada módulo.",
+    workshop: { title: "Oficina interativa", text: "30 aulas com 179 missões e 126 questões de autoavaliação. Inclui uma folha de referência rápida." },
+    practice: { title: "Guias e soluções", text: "Seis guias de exercícios e seis cadernos de soluções para conferir os resultados passo a passo." },
+    files: { title: "Arquivos do SolidWorks", text: "Peças, montagens e pranchas de referência para criar seus próprios desenhos no programa." },
+    materialNote: "Extraia todo o ZIP e abra o arquivo HTML em um computador com navegador atualizado e WebGL 2. O progresso fica salvo nesse navegador. Para editar os modelos CAD, você precisa do SolidWorks.",
+    pdfLink: "Folhear o manual",
+    delivery: { title: "Acesso ao material", text: "Se pagar pelo Mercado Pago, você receberá os links por e-mail. Se comprar pela Hotmart, acesse o material na sua conta." },
+    options: "Ver opções de compra",
+    methods: "Escolha como pagar",
+    purchaseNote: "Na Argentina, pague em pesos pelo Mercado Pago. Nos demais países, compre em dólares pela Hotmart.",
+    refundNote: "Em caso de dúvidas sobre o Mercado Pago, envie o número da operação por e-mail. Na Hotmart, faça a solicitação pela sua conta.",
+    closeText: "Escolha a forma de pagamento ou fale conosco se tiver dúvidas sobre o material.",
+    checkout: {
+      intro: "Após a confirmação do Mercado Pago, você receberá por e-mail os links para o manual em PDF e o ZIP com a oficina de 30 aulas, os guias, as soluções e os modelos. Todo o material está em espanhol.",
+      recoverIntro: "Para recuperar o material de SolidWorks, informe o e-mail que você usou na BOJ antes de pagar pelo Mercado Pago.",
+      seller: "Sabrina Daniela Chaile receberá o pagamento.",
+      sent: "Enviamos os dois links por e-mail. Eles expiram em 7 dias. Você pode solicitar novos links em “Recuperar meu acesso”.",
+      sending: "Estamos preparando o e-mail com seus links para download. Você não precisa pagar novamente.",
+    },
+  },
+};
+
 const moduleIcons = [BookOpenText, PencilRuler, Cuboid, Layers3, DraftingCompass, FileText];
 const offerIcons = [BookOpenText, FolderOpen, Download, Clock];
+const directIcons = [Cuboid, BookOpenText, PencilRuler, FolderOpen, Download, Clock];
 const previewIcons = { pages: BookOpenText, modules: Layers3, language: Languages, version: ShieldCheck };
 
-function SolidWorksCoursePage({ route = "/cursos/solidworks" }) {
+export function SolidWorksCourseContent({ route = "/cursos/solidworks", checkout, unavailable }) {
   const language = route.startsWith("/en/") ? "en" : route.startsWith("/pt/") ? "pt" : "es";
-  const copy = copyByLanguage[language];
+  const offer = checkout && directOffers[language];
+  const copy = offer ? { ...copyByLanguage[language], ...offer } : copyByLanguage[language];
+  const hotmartLink = (
+    <a className="mock-btn mock-btn-primary solidworks-purchase-link" href={solidworksCheckoutUrl} target="_blank" rel="noopener noreferrer">{copy.purchaseAction}<ShoppingCart size={18} aria-hidden="true" /></a>
+  );
+  const paymentLink = offer && (
+    <a className="mock-btn mock-btn-primary solidworks-purchase-link" href="#sw-compra">{offer.options}<ArrowRight size={18} aria-hidden="true" /></a>
+  );
+  const materials = offer
+    ? [offer.workshop, copy.includes[0], offer.practice, offer.files, offer.delivery, copy.includes[3]]
+    : copy.includes;
+  const icons = offer ? directIcons : offerIcons;
   const modules = modulesByLanguage[language];
   const inquiryHref = `mailto:${contact.email}?subject=${encodeURIComponent(copy.inquirySubject)}`;
 
@@ -296,13 +390,20 @@ function SolidWorksCoursePage({ route = "/cursos/solidworks" }) {
         </div>
       </section>
 
-      <section className="solidworks-status" aria-labelledby="solidworks-status-title">
-        <div className="section-container solidworks-status-inner">
-          <span className="solidworks-status-mark" aria-hidden="true" />
-          <div className="solidworks-status-copy"><h2 id="solidworks-status-title">{copy.statusTitle}</h2><p>{copy.statusText}</p></div>
-          <div className="solidworks-status-price"><span>{copy.priceLabel}</span><strong>{copy.price}</strong></div>
-        </div>
-      </section>
+      {offer ? (
+        <checkout.Component product="solidworks" mode={checkout.mode} payment={checkout.payment}
+          copy={copy} price={copy.price} language={language} level={1}>
+          {hotmartLink}
+        </checkout.Component>
+      ) : (
+        <section className="solidworks-status" id="sw-compra" aria-labelledby="solidworks-status-title">
+          <div className="section-container solidworks-status-inner">
+            <span className="solidworks-status-mark" aria-hidden="true" />
+            <div className="solidworks-status-copy"><h2 id="solidworks-status-title">{copy.statusTitle}</h2><p>{copy.statusText}</p>{unavailable && <p role="alert">{returnUnavailable[language]}</p>}</div>
+            <div className="solidworks-status-price"><span>{copy.priceLabel}</span><strong>{copy.price}</strong></div>
+          </div>
+        </section>
+      )}
 
       <section className="solidworks-preview" id="material">
         <div className="section-container solidworks-preview-grid">
@@ -327,17 +428,27 @@ function SolidWorksCoursePage({ route = "/cursos/solidworks" }) {
           <div className="solidworks-section-heading"><h2>{copy.offerTitle}</h2><p>{copy.offerIntro}</p></div>
           <div className="solidworks-offer-grid">
             <div className="solidworks-includes-list">
-              {copy.includes.map((item, index) => {
-                const OfferIcon = offerIcons[index];
+              {materials.map((item, index) => {
+                const OfferIcon = icons[index];
                 return <article className="solidworks-include-card" key={item.title}><span><OfferIcon size={22} aria-hidden="true" /></span><div><h3>{item.title}</h3><p>{item.text}</p></div></article>;
               })}
             </div>
-            <aside className="solidworks-price-card" aria-label={`${copy.priceLabel}: ${copy.price}`}>
-              <span className="solidworks-price-label">{copy.priceLabel}</span>
-              <strong className="solidworks-price">{copy.price}</strong>
-              <span className="solidworks-price-meta">{copy.priceMeta}</span>
-              <a className="mock-btn mock-btn-primary solidworks-purchase-link" href={solidworksCheckoutUrl} target="_blank" rel="noopener noreferrer">{copy.purchaseAction}<ShoppingCart size={18} aria-hidden="true" /></a>
-              <p className="solidworks-purchase-note">{copy.purchaseNote}</p>
+            <aside className="solidworks-price-card" aria-label={offer ? offer.methods : `${copy.priceLabel}: ${copy.price}`}>
+              {offer ? (
+                <>
+                  <h3>{offer.methods}</h3>
+                  <p className="solidworks-methods-note">{offer.purchaseNote}</p>
+                  {paymentLink}
+                </>
+              ) : (
+                <>
+                  <span className="solidworks-price-label">{copy.priceLabel}</span>
+                  <strong className="solidworks-price">{copy.price}</strong>
+                  <span className="solidworks-price-meta">{copy.priceMeta}</span>
+                  {hotmartLink}
+                  <p className="solidworks-purchase-note">{copy.purchaseNote}</p>
+                </>
+              )}
               <a className="solidworks-support-link" href={`mailto:${contact.email}`}><Mail size={17} aria-hidden="true" /><span><strong>{copy.supportLabel}</strong>{contact.email}</span></a>
               <p className="solidworks-refund-note"><ShieldCheck size={17} aria-hidden="true" />{copy.refundNote}</p>
             </aside>
@@ -386,7 +497,9 @@ function SolidWorksCoursePage({ route = "/cursos/solidworks" }) {
           <h2>{copy.closeTitle}</h2>
           <p>{copy.closeText}</p>
           <div className="solidworks-hero-actions">
-            <a className="mock-btn mock-btn-primary solidworks-purchase-link" href={solidworksCheckoutUrl} target="_blank" rel="noopener noreferrer">{copy.purchaseAction}<ShoppingCart size={18} aria-hidden="true" /></a>
+            {paymentLink || (
+              <a className="mock-btn mock-btn-primary solidworks-purchase-link" href={solidworksCheckoutUrl} target="_blank" rel="noopener noreferrer">{copy.purchaseAction}<ShoppingCart size={18} aria-hidden="true" /></a>
+            )}
             <a className="mock-btn mock-btn-outline" href={inquiryHref}>{copy.inquiryAction}<Mail size={18} aria-hidden="true" /></a>
             <a className="mock-btn mock-btn-outline" href={copy.allCoursesPath}>{copy.allCourses}<ArrowRight size={18} aria-hidden="true" /></a>
           </div>
@@ -397,4 +510,7 @@ function SolidWorksCoursePage({ route = "/cursos/solidworks" }) {
   );
 }
 
-export default SolidWorksCoursePage;
+export default function SolidWorksCoursePage({ route }) {
+  const { checkout, unavailable } = useCourseCheckout("solidworks");
+  return <SolidWorksCourseContent route={route} checkout={checkout} unavailable={unavailable} />;
+}

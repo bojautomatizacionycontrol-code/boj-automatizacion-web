@@ -6,14 +6,16 @@ import { createDemo } from "./demo-tia.mjs";
 
 const base=fileURLToPath(new URL("../", import.meta.url));
 const root=resolve(base,"dist");
-const manifest=JSON.parse(readFileSync(resolve(base,".local-tia/manifest.json"),"utf8").replace(/^\uFEFF/,""));
-for(const level of [1,2,3]) for(const kind of ["zip","pdf"]){
+const sw = process.argv[3] === "solidworks";
+const source=JSON.parse(readFileSync(resolve(base,sw?".local-tia/sw/manifest.json":".local-tia/manifest.json"),"utf8").replace(/^\uFEFF/,""));
+const manifest=sw?{1:{zip:source.zip.path,pdf:source.pdf.path}}:source;
+for(const level of sw?[1]:[1,2,3]) for(const kind of ["zip","pdf"]){
   const file=manifest[level][kind];
   if(!file.toLowerCase().endsWith("."+kind) || !statSync(file).isFile()) throw new Error("Falta material para el nivel "+level);
 }
 const port=Number(process.argv[2] || 4187);
 const origin="http://127.0.0.1:"+port;
-const demo=createDemo(origin,manifest);
+const demo=createDemo(origin,manifest,sw?"solidworks":"tia");
 const csp=JSON.parse(readFileSync(resolve(base,"vercel.json"),"utf8")).headers[0].headers.find(h=>h.key==="Content-Security-Policy").value;
 const types={".html":"text/html; charset=utf-8",".js":"application/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".jpg":"image/jpeg",".webp":"image/webp",".svg":"image/svg+xml",".jpeg":"image/jpeg",".png":"image/png",".ico":"image/x-icon",".avif":"image/avif",".woff2":"font/woff2",".json":"application/json",".pdf":"application/pdf",".webmanifest":"application/manifest+json",".mp4":"video/mp4",".webm":"video/webm"};
 createServer(async(req,res)=>{
@@ -28,7 +30,7 @@ createServer(async(req,res)=>{
       let size=0;const chunks=[];
       for await(const chunk of req){size+=chunk.length;if(size>8192)return res.writeHead(413).end();chunks.push(chunk);}
       const raw=Buffer.concat(chunks).toString();
-      req.body=path==="/api/tia"?JSON.parse(raw):raw;
+      req.body=path===(sw?"/api/solidworks":"/api/tia")?JSON.parse(raw):raw;
     }
     if (await demo.route(req,res,path)) return;
     if(!["GET","HEAD"].includes(req.method) || /[\\:\0]/.test(path) || path.split("/").some(p=>p.startsWith("."))) return res.writeHead(404).end();
@@ -41,4 +43,4 @@ createServer(async(req,res)=>{
     if(req.method==="HEAD") return res.end();
     createReadStream(file).on("error",()=>res.destroy()).pipe(res);
   }catch {if(!res.headersSent) res.writeHead(400);res.end();}
-}).listen(port,"127.0.0.1",()=>console.log(origin+"/cursos/tia-portal#tia-compra"));
+}).listen(port,"127.0.0.1",()=>console.log(origin+(sw?"/cursos/solidworks#sw-compra":"/cursos/tia-portal#tia-compra")));
