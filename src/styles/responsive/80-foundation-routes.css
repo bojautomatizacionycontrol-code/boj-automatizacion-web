@@ -1,5 +1,6 @@
 
-@media (max-width: 1180px) {
+/* Match Header's desktop breakpoint and the mobile navigation rules. */
+@media (max-width: 1100px) {
   .site-header {
     min-height: 68px;
   }

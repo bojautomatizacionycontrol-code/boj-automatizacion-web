@@ -175,7 +175,7 @@ test("Contacto agrega los mismos caminos de decisión y cierre útil en EN y PT"
   const portuguesePage = sourceBetween("function PortugueseContactPage()", "function GraciasPage()");
 
   for (const [page, language] of [[englishPage, "en"], [portuguesePage, "pt"]]) {
-    assert.match(page, new RegExp(`<LocalizedContactDecisionGrid language="${language}" \\/>`));
+    assert.ok(page.includes(`<LocalizedContactDecisionGrid language="${language}" setForm={setForm} />`));
     assert.match(page, new RegExp(`<LocalizedContactQuickServices language="${language}" \\/>`));
     assert.ok(page.indexOf("LocalizedContactDecisionGrid") < page.indexOf('className="contact-grid"'));
     assert.ok(page.indexOf('className="contact-grid"') < page.indexOf("LocalizedContactQuickServices"));

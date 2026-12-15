@@ -19,9 +19,10 @@ import {
 } from "lucide-react";
 
 import { returnUnavailable, useCourseCheckout } from "./use-course-checkout.js";
+import { coursePriceAction } from "./course-tia-links.js";
 import DeferredManualFlipbook from "../components/DeferredManualFlipbook.jsx";
 import { contact } from "../content.js";
-import courseCover from "../assets/solidworks-manual-preview/cover.webp";
+import courseCover from "../assets/solidworks-cad-bracket.webp";
 import manualAssemblies from "../assets/solidworks-manual-preview/assemblies.webp";
 import manualGuidedPractice from "../assets/solidworks-manual-preview/guided-practice.webp";
 import manualObjectives from "../assets/solidworks-manual-preview/objectives.webp";
@@ -92,9 +93,9 @@ const copyByLanguage = {
     materialAction: "Ver el material real",
     inquiryAction: "Consultar antes de comprar",
     inquirySubject: "Consulta sobre el manual de SolidWorks · Nivel 1",
-    coverAlt: "Portada del manual de diseño en SolidWorks, de Sabrina Daniela Chaile",
-    statusTitle: "Material finalizado y disponible en Hotmart.",
-    statusText: "El manual, los ejercicios y los cuestionarios están listos. La compra y la entrega digital se gestionan mediante Hotmart.",
+    coverAlt: "Modelo CAD de un soporte con tres orificios y dos nervios de refuerzo.",
+    statusTitle: "SolidWorks · Nivel 1 en Hotmart",
+    statusText: "En Hotmart figura como «Nivel Principiante». Incluye el manual de 222 páginas en PDF, ejercicios y cuestionarios en español.",
     previewTitle: "Muestra del manual",
     previewText: "Explora cuatro páginas del manual. Revisa los objetivos, sigue una práctica guiada y mira cómo se presentan los ensamblajes y los planos.",
     previewAlt: "Vista previa real del manual de SolidWorks",
@@ -151,9 +152,9 @@ const copyByLanguage = {
     materialAction: "See the real material",
     inquiryAction: "Ask before buying",
     inquirySubject: "Inquiry about the SolidWorks Level 1 manual",
-    coverAlt: "Cover of the Spanish SolidWorks design manual by Sabrina Daniela Chaile",
-    statusTitle: "Completed material, available on Hotmart.",
-    statusText: "The manual, exercises and questionnaires are ready. Purchase and digital delivery are handled through Hotmart.",
+    coverAlt: "CAD model of a bracket with three holes and two reinforcing ribs.",
+    statusTitle: "SolidWorks · Level 1 on Hotmart",
+    statusText: "Listed as “Nivel Principiante” on Hotmart. Includes the 222-page PDF manual, exercises and quizzes in Spanish.",
     previewTitle: "Manual preview",
     previewText: "Explore four pages of the Spanish manual, from the learning goals and a guided exercise to assemblies and drawings.",
     previewAlt: "Real preview of the Spanish SolidWorks manual",
@@ -210,9 +211,9 @@ const copyByLanguage = {
     materialAction: "Ver o material real",
     inquiryAction: "Consultar antes de comprar",
     inquirySubject: "Consulta sobre o manual de SolidWorks · Nível 1",
-    coverAlt: "Capa do manual de design em SolidWorks em espanhol, de Sabrina Daniela Chaile",
-    statusTitle: "Material finalizado e disponível na Hotmart.",
-    statusText: "O manual, os exercícios e os questionários estão prontos. A compra e a entrega digital são gerenciadas pela Hotmart.",
+    coverAlt: "Modelo CAD de um suporte com três furos e duas nervuras de reforço.",
+    statusTitle: "SolidWorks · Nível 1 na Hotmart",
+    statusText: "Na Hotmart, aparece como “Nivel Principiante”. Inclui o manual de 222 páginas em PDF, exercícios e questionários em espanhol.",
     previewTitle: "Prévia do manual",
     previewText: "Não são mockups nem imagens ilustrativas. São páginas reais do material finalizado em espanhol, mostrando a progressão dos fundamentos à prática, às montagens e aos desenhos.",
     previewAlt: "Prévia real do manual de SolidWorks em espanhol",
@@ -263,10 +264,10 @@ const copyByLanguage = {
 
 const directOffers = {
   es: {
-    productFormat: "Taller interactivo y manual de SolidWorks",
-    lead: "Diseña una pieza, ajusta sus medidas y comprueba cómo encaja en un ensamblaje. Termina el recorrido con un plano técnico. La compra en Argentina incluye prácticas en el navegador.",
-    heroFacts: ["30 lecciones interactivas", "6 módulos", "Material en español"],
-    companionPdf: "Con Mercado Pago recibes el taller, las prácticas y el manual de 222 páginas en español.",
+    productFormat: "Manual y ejercicios de SolidWorks",
+    lead: "Diseña una pieza, ajusta sus medidas y comprueba cómo encaja en un ensamblaje. Termina el recorrido con un plano técnico.",
+    heroFacts: ["6 módulos", "Material en español", "30 lecciones interactivas con Mercado Pago"],
+    companionPdf: "Ambas opciones incluyen el manual PDF de 222 páginas en español.",
     offerTitle: "Del primer croquis al plano de conjunto",
     offerIntro: "Con Mercado Pago recibes dos descargas. Consulta el manual en PDF y abre el ZIP para practicar con el taller y los archivos de cada módulo.",
     workshop: { title: "Taller interactivo", text: "30 lecciones con 179 misiones y 126 preguntas de autoevaluación. Incluye una hoja de referencia rápida." },
@@ -281,6 +282,8 @@ const directOffers = {
     refundNote: "Para consultas sobre Mercado Pago, escríbenos con el número de operación. En Hotmart, gestiona la solicitud desde tu cuenta.",
     closeText: "Elige tu forma de pago o escríbenos si tienes dudas sobre el material.",
     checkout: {
+      directMaterial: "Por correo recibes el PDF y el ZIP con 30 lecciones, prácticas y modelos CAD.",
+      hotmartMaterial: "En Hotmart figura como «Nivel Principiante». Incluye PDF, ejercicios y cuestionarios.",
       intro: "Cuando Mercado Pago confirme el pago, recibirás por correo enlaces al manual en PDF y al ZIP con el taller de 30 lecciones, las guías, los solucionarios y los modelos. Todo el material está en español.",
       recoverIntro: "Para recuperar tu material de SolidWorks, escribe el correo que ingresaste en BOJ antes de pagar con Mercado Pago.",
       seller: "Sabrina Daniela Chaile recibirá el pago.",
@@ -289,10 +292,10 @@ const directOffers = {
     },
   },
   en: {
-    productFormat: "Interactive workshop and SolidWorks manual",
-    lead: "Design a part, change its dimensions and check how it fits into an assembly. Finish with a technical drawing. Purchases in Argentina include browser-based practice.",
-    heroFacts: ["30 interactive lessons", "6 modules", "Materials in Spanish"],
-    companionPdf: "Mercado Pago purchases include the workshop, practice files and 222-page manual in Spanish.",
+    productFormat: "SolidWorks manual and exercises",
+    lead: "Design a part, change its dimensions and check how it fits into an assembly. Finish with a technical drawing.",
+    heroFacts: ["6 modules", "Materials in Spanish", "30 interactive lessons with Mercado Pago"],
+    companionPdf: "Both options include the 222-page PDF manual in Spanish.",
     offerTitle: "From your first sketch to an assembly drawing",
     offerIntro: "Mercado Pago purchases include two downloads. Read the PDF manual and open the ZIP to work through the interactive lessons and practice files.",
     workshop: { title: "Interactive workshop", text: "30 lessons with 179 missions, 126 self-assessment questions and a quick reference sheet." },
@@ -307,6 +310,8 @@ const directOffers = {
     refundNote: "For help with a Mercado Pago purchase, email us the transaction number. For Hotmart purchases, submit your request through your account.",
     closeText: "Choose a payment method or contact us with any questions about the material.",
     checkout: {
+      directMaterial: "Get the PDF and a ZIP with 30 lessons, practice guides and CAD models by email.",
+      hotmartMaterial: "Listed as “Nivel Principiante” on Hotmart. Includes the PDF, exercises and quizzes.",
       intro: "After Mercado Pago confirms payment, we’ll email you links to the PDF manual and a ZIP with the 30-lesson workshop, practice guides, solutions and models. All materials are in Spanish.",
       recoverIntro: "To recover your SolidWorks materials, enter the email address you gave BOJ before paying with Mercado Pago.",
       seller: "Sabrina Daniela Chaile will receive the payment.",
@@ -315,10 +320,10 @@ const directOffers = {
     },
   },
   pt: {
-    productFormat: "Oficina interativa e manual de SolidWorks",
-    lead: "Aprenda a projetar uma peça, ajustar as dimensões e conferir o encaixe na montagem. Finalize com um desenho técnico. As compras na Argentina incluem atividades no navegador.",
-    heroFacts: ["30 aulas interativas", "6 módulos", "Material em espanhol"],
-    companionPdf: "Com o Mercado Pago você recebe a oficina, os exercícios e o manual de 222 páginas em espanhol.",
+    productFormat: "Manual e exercícios de SolidWorks",
+    lead: "Aprenda a projetar uma peça, ajustar as dimensões e conferir o encaixe na montagem. Finalize com um desenho técnico.",
+    heroFacts: ["6 módulos", "Material em espanhol", "30 aulas interativas com o Mercado Pago"],
+    companionPdf: "Ambas as opções incluem o manual em PDF de 222 páginas em espanhol.",
     offerTitle: "Do primeiro esboço ao desenho de conjunto",
     offerIntro: "Ao comprar pelo Mercado Pago, você recebe dois arquivos. Consulte o manual em PDF e abra o ZIP para praticar com a oficina e os materiais de cada módulo.",
     workshop: { title: "Oficina interativa", text: "30 aulas com 179 missões e 126 questões de autoavaliação. Inclui uma folha de referência rápida." },
@@ -333,6 +338,8 @@ const directOffers = {
     refundNote: "Em caso de dúvidas sobre o Mercado Pago, envie o número da operação por e-mail. Na Hotmart, faça a solicitação pela sua conta.",
     closeText: "Escolha a forma de pagamento ou fale conosco se tiver dúvidas sobre o material.",
     checkout: {
+      directMaterial: "Receba por e-mail o PDF e o ZIP com 30 aulas, exercícios e modelos CAD.",
+      hotmartMaterial: "Na Hotmart, aparece como “Nivel Principiante”. Inclui PDF, exercícios e questionários.",
       intro: "Após a confirmação do Mercado Pago, você receberá por e-mail os links para o manual em PDF e o ZIP com a oficina de 30 aulas, os guias, as soluções e os modelos. Todo o material está em espanhol.",
       recoverIntro: "Para recuperar o material de SolidWorks, informe o e-mail que você usou na BOJ antes de pagar pelo Mercado Pago.",
       seller: "Sabrina Daniela Chaile receberá o pagamento.",
@@ -354,8 +361,8 @@ export function SolidWorksCourseContent({ route = "/cursos/solidworks", checkout
   const hotmartLink = (
     <a className="mock-btn mock-btn-primary solidworks-purchase-link" href={solidworksCheckoutUrl} target="_blank" rel="noopener noreferrer">{copy.purchaseAction}<ShoppingCart size={18} aria-hidden="true" /></a>
   );
-  const paymentLink = offer && (
-    <a className="mock-btn mock-btn-primary solidworks-purchase-link" href="#sw-compra">{offer.options}<ArrowRight size={18} aria-hidden="true" /></a>
+  const paymentLink = (
+    <a className="mock-btn mock-btn-primary solidworks-purchase-link" href="#sw-compra">{offer?.options || coursePriceAction[language]}<ArrowRight size={18} aria-hidden="true" /></a>
   );
   const materials = offer
     ? [offer.workshop, copy.includes[0], offer.practice, offer.files, offer.delivery, copy.includes[3]]
@@ -381,11 +388,11 @@ export function SolidWorksCourseContent({ route = "/cursos/solidworks", checkout
             </div>
             <div className="solidworks-hero-actions">
               <a className="mock-btn mock-btn-primary" href="#material">{copy.materialAction}<ArrowRight size={18} aria-hidden="true" /></a>
-              <a className="mock-btn mock-btn-outline" href={inquiryHref}>{copy.inquiryAction}<Mail size={18} aria-hidden="true" /></a>
+              <a className="mock-btn mock-btn-outline" href="#sw-compra">{coursePriceAction[language]}<ArrowRight size={18} aria-hidden="true" /></a>
             </div>
           </div>
           <figure className="solidworks-cover">
-            <div className="solidworks-cover-frame"><img src={courseCover} alt={copy.coverAlt} width="1101" height="1556" loading="eager" decoding="async" /></div>
+            <div className="solidworks-cover-frame"><img src={courseCover} alt={copy.coverAlt} width="1080" height="720" loading="eager" decoding="async" /></div>
           </figure>
         </div>
       </section>
@@ -400,7 +407,7 @@ export function SolidWorksCourseContent({ route = "/cursos/solidworks", checkout
           <div className="section-container solidworks-status-inner">
             <span className="solidworks-status-mark" aria-hidden="true" />
             <div className="solidworks-status-copy"><h2 id="solidworks-status-title">{copy.statusTitle}</h2><p>{copy.statusText}</p>{unavailable && <p role="alert">{returnUnavailable[language]}</p>}</div>
-            <div className="solidworks-status-price"><span>{copy.priceLabel}</span><strong>{copy.price}</strong></div>
+            <div className="solidworks-status-price"><span>{copy.priceMeta}</span><strong>{copy.price}</strong>{hotmartLink}</div>
           </div>
         </section>
       )}
@@ -445,7 +452,7 @@ export function SolidWorksCourseContent({ route = "/cursos/solidworks", checkout
                   <span className="solidworks-price-label">{copy.priceLabel}</span>
                   <strong className="solidworks-price">{copy.price}</strong>
                   <span className="solidworks-price-meta">{copy.priceMeta}</span>
-                  {hotmartLink}
+                  {paymentLink}
                   <p className="solidworks-purchase-note">{copy.purchaseNote}</p>
                 </>
               )}
@@ -497,7 +504,7 @@ export function SolidWorksCourseContent({ route = "/cursos/solidworks", checkout
           <h2>{copy.closeTitle}</h2>
           <p>{copy.closeText}</p>
           <div className="solidworks-hero-actions">
-            {paymentLink || (
+            {offer ? paymentLink : (
               <a className="mock-btn mock-btn-primary solidworks-purchase-link" href={solidworksCheckoutUrl} target="_blank" rel="noopener noreferrer">{copy.purchaseAction}<ShoppingCart size={18} aria-hidden="true" /></a>
             )}
             <a className="mock-btn mock-btn-outline" href={inquiryHref}>{copy.inquiryAction}<Mail size={18} aria-hidden="true" /></a>

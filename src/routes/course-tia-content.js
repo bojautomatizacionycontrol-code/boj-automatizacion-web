@@ -3,7 +3,7 @@ export { getTiaCheckoutUrl, tiaPreviewAnchors } from "./course-tia-links.js";
 export const tiaLevelOne = {
   es: {
     heroSlides: [
-      { caption: "Temporizador TON", alt: "Simulador del arranque retardado de un motor con la red LAD del TON y el diagrama de tiempos." },
+      { caption: "Temporizador TON", alt: "El ventilador de extracción arranca tras tres segundos. La red LAD y el diagrama de tiempos muestran el retardo del TON." },
       { caption: "Semáforo con cruce peatonal", alt: "Simulador del semáforo peatonal con su programa LAD e indicadores." },
       { caption: "Enclavamiento de marcha y paro", alt: "Redes LAD de marcha y paro con el motor enclavado." },
       { caption: "Contador CTU de botellas", alt: "Caja llena con seis botellas y contador CTU en seis." },
@@ -26,18 +26,18 @@ export const tiaLevelOne = {
     ],
     buyAction: "Comprar Nivel 1 en Hotmart",
     buyPending: "Enlace de compra pendiente.",
-    galleryTitle: "Capturas de TIA Portal V18",
+    galleryTitle: "Capturas de TIA Portal V18 y V20",
     facts: [["23", "lecciones interactivas"], ["6", "módulos"], ["PDF", "guía de 46 páginas"], ["Español", "idioma del curso"]],
     openLesson: "Abrir la lección completa",
     openNewTab: "abre en otra pestaña",
     samples: [
-      { module: "Módulo 2 · Memoria y retención", title: "Enclavamiento de marcha y paro", summary: "La lección 8 abre el Módulo 2. Fija Paro y pulsa Marcha. Compara los motores para descubrir qué orden tiene prioridad en cada red.", alt: "Enclavamiento con paro prioritario en TIA Portal V18." },
-      { module: "Módulo 3 · Temporizadores", title: "TON: retardo a la conexión", summary: "En la lección 14, activa la entrada durante tres segundos. Repite la prueba y corta la señal antes de tiempo. Observa qué sucede en el diagrama de tiempos.", alt: "Red del temporizador TON en TIA Portal V18." },
+      { module: "Módulo 2 · Memoria y retención", title: "Enclavamiento de marcha y paro", summary: "La lección 8 abre el Módulo 2. Compara la prioridad de Marcha y Paro, encuentra la falla de retención y completa el circuito de M1 en siete misiones.", alt: "Enclavamiento con paro prioritario en TIA Portal V18." },
+      { module: "Módulo 3 · Temporizadores", title: "TON: retardo a la conexión", summary: "En la lección 14, programa el arranque de un ventilador con tres segundos de retardo. Sigue la señal en el diagrama de tiempos y descubre por qué el ventilador no arranca. Son seis misiones.", alt: "Red del temporizador TON en TIA Portal V20." },
     ],
     openImage: "Ampliar captura",
     captures: [
       { title: "Contacto normalmente abierto", text: "Una entrada de pulsador (%I0.0) gobierna la salida de una lámpara (%Q0.0).", alt: "Red LAD de TIA Portal V18 con el contacto S1 conectado a la bobina H1." },
-      { title: "Temporizador TON", text: "Un retardo de 3 segundos muestra cuándo se activa la salida del temporizador.", alt: "Bloque TON en TIA Portal V18 con tiempo preseleccionado de tres segundos." },
+      { title: "Temporizador TON", text: "Un retardo de 3 segundos muestra cuándo se activa la salida del temporizador.", alt: "Bloque TON en TIA Portal V20 con tiempo preseleccionado de tres segundos." },
       { title: "Semáforo con cruce peatonal", text: "Este proyecto reúne etapas y temporizadores en una secuencia.", alt: "Proyecto LAD de semáforo en TIA Portal V18 con las redes de la secuencia." },
     ],
     programTitle: "Temario del Nivel 1",
@@ -66,7 +66,7 @@ export const tiaLevelOne = {
   },
   en: {
     heroSlides: [
-      { caption: "TON timer", alt: "Delayed motor start simulator showing a TON ladder rung and a timing diagram." },
+      { caption: "TON timer", alt: "The exhaust fan starts after three seconds. The LAD rung and timing diagram show the TON delay." },
       { caption: "Pedestrian traffic light", alt: "Simulator of the pedestrian crossing with its LAD program and indicators." },
       { caption: "Start/stop latching", alt: "LAD start and stop rungs with the motor latched on." },
       { caption: "CTU bottle counter", alt: "Full box of six bottles and a CTU count of six." },
@@ -89,18 +89,18 @@ export const tiaLevelOne = {
     ],
     buyAction: "Buy Level 1 on Hotmart",
     buyPending: "Purchase link pending.",
-    galleryTitle: "TIA Portal V18 screenshots",
+    galleryTitle: "TIA Portal V18 and V20 screenshots",
     facts: [["23", "interactive lessons"], ["6", "modules"], ["PDF", "46-page guide"], ["Spanish", "course language"]],
     openLesson: "Open the full lesson in Spanish",
     openNewTab: "opens in a new tab",
     samples: [
-      { module: "Module 2 · Memory and retention", title: "Start/stop seal-in circuit", summary: "Lesson 8 opens Module 2. Hold Stop and press Start. Compare both motors to see which command takes priority in each network. The lesson is in Spanish.", alt: "Stop-priority seal-in circuit in TIA Portal V18." },
-      { module: "Module 3 · Timers", title: "TON: on-delay timer", summary: "In Lesson 14, hold the input on for three seconds. Try again and switch it off early. Compare the results on the timing diagram. The lesson is in Spanish.", alt: "TON timer network in TIA Portal V18." },
+      { module: "Module 2 · Memory and retention", title: "Start/stop seal-in circuit", summary: "Lesson 8 opens Module 2. Compare start and stop priorities, diagnose a latching fault and complete the M1 circuit in seven missions. The lesson is in Spanish.", alt: "Stop-priority seal-in circuit in TIA Portal V18." },
+      { module: "Module 3 · Timers", title: "TON: on-delay timer", summary: "In Lesson 14, set a three-second delay for an exhaust fan. Follow the signal on the timing diagram and find out why the fan fails to start. Includes six missions in Spanish.", alt: "TON timer network in TIA Portal V20." },
     ],
     openImage: "Enlarge screenshot",
     captures: [
       { title: "Normally open contact", text: "A pushbutton input (%I0.0) controls a lamp output (%Q0.0).", alt: "TIA Portal V18 LAD network with the S1 contact connected to the H1 coil." },
-      { title: "TON timer", text: "A three-second delay shows when the timer output turns on.", alt: "TIA Portal V18 TON block with a three-second preset time." },
+      { title: "TON timer", text: "A three-second delay shows when the timer output turns on.", alt: "TIA Portal V20 TON block with a three-second preset time." },
       { title: "Pedestrian traffic light", text: "This project brings steps and timers together in a sequence.", alt: "TIA Portal V18 LAD traffic light project with sequence networks." },
     ],
     programTitle: "Level 1 syllabus",
@@ -129,7 +129,7 @@ export const tiaLevelOne = {
   },
   pt: {
     heroSlides: [
-      { caption: "Temporizador TON", alt: "Simulador da partida temporizada de um motor com a rede LAD do TON e o diagrama de tempos." },
+      { caption: "Temporizador TON", alt: "O exaustor parte após três segundos. A rede LAD e o diagrama de tempos mostram o atraso do TON." },
       { caption: "Semáforo com travessia de pedestres", alt: "Simulador do semáforo de pedestres com o programa LAD e os indicadores." },
       { caption: "Selo de partida e parada", alt: "Redes LAD de partida e parada com o motor mantido ligado." },
       { caption: "Contador CTU de garrafas", alt: "Caixa cheia com seis garrafas e contador CTU em seis." },
@@ -152,18 +152,18 @@ export const tiaLevelOne = {
     ],
     buyAction: "Comprar Nível 1 na Hotmart",
     buyPending: "Link de compra pendente.",
-    galleryTitle: "Capturas do TIA Portal V18",
+    galleryTitle: "Capturas do TIA Portal V18 e V20",
     facts: [["23", "lições interativas"], ["6", "módulos"], ["PDF", "guia de 46 páginas"], ["Espanhol", "idioma do curso"]],
     openLesson: "Abrir a lição completa em espanhol",
     openNewTab: "abre em uma nova guia",
     samples: [
-      { module: "Módulo 2 · Memória e retenção", title: "Selo de partida e parada", summary: "A lição 8 abre o Módulo 2. Mantenha Parada acionada e pressione Partida. Compare os motores e veja qual comando tem prioridade em cada rede. A lição está em espanhol.", alt: "Circuito de selo com prioridade de parada no TIA Portal V18." },
-      { module: "Módulo 3 · Temporizadores", title: "TON: retardo na energização", summary: "Na lição 14, ative a entrada por três segundos. Repita o teste e interrompa o sinal antes do tempo. Compare os resultados no diagrama de tempos. A lição está em espanhol.", alt: "Rede com temporizador TON no TIA Portal V18." },
+      { module: "Módulo 2 · Memória e retenção", title: "Selo de partida e parada", summary: "A lição 8 abre o Módulo 2. Compare as prioridades de partida e parada, identifique a falha de retenção e complete o circuito de M1 em sete missões. A lição está em espanhol.", alt: "Circuito de selo com prioridade de parada no TIA Portal V18." },
+      { module: "Módulo 3 · Temporizadores", title: "TON: retardo na energização", summary: "Na lição 14, programe a partida de um exaustor com atraso de três segundos. Acompanhe o sinal no diagrama de tempos e descubra por que o exaustor não parte. São seis missões em espanhol.", alt: "Rede com temporizador TON no TIA Portal V20." },
     ],
     openImage: "Ampliar captura",
     captures: [
       { title: "Contato normalmente aberto", text: "Uma entrada de botão (%I0.0) comanda a saída de uma lâmpada (%Q0.0).", alt: "Rede LAD do TIA Portal V18 com o contato S1 ligado à bobina H1." },
-      { title: "Temporizador TON", text: "Um atraso de três segundos mostra quando a saída do temporizador é ativada.", alt: "Bloco TON no TIA Portal V18 com tempo predefinido de três segundos." },
+      { title: "Temporizador TON", text: "Um atraso de três segundos mostra quando a saída do temporizador é ativada.", alt: "Bloco TON no TIA Portal V20 com tempo predefinido de três segundos." },
       { title: "Semáforo com travessia de pedestres", text: "Este projeto reúne etapas e temporizadores em uma sequência.", alt: "Projeto LAD de semáforo no TIA Portal V18 com as redes da sequência." },
     ],
     programTitle: "Conteúdo do Nível 1",

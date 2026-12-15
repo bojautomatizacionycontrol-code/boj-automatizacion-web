@@ -1,6 +1,9 @@
 import { readRuntimeAppSource, readRuntimeStylesSource } from "./helpers/runtime-app-source.mjs";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { createServer } from "vite";
+import { tiaLevelTwoPaths, tiaLevelThreePaths, tiaDiagnosisPaths } from "../src/routes/route-families.js";
 import test from "node:test";
 import { closeWorksSsrRuntime, getActualWorkProjects, renderActualWorksPage } from "./helpers/works-ssr.mjs";
 
@@ -8,8 +11,58 @@ const appSource = await readRuntimeAppSource();
 const styleSource = await readRuntimeStylesSource();
 test.after(closeWorksSsrRuntime);
 
-test("Cursos conserva el botón de las tarjetas sin sellos ni texto superpuesto", () => {
-  assert.equal((appSource.match(/<div className="course-available-visual">/g) ?? []).length, 3);
+test("el submenú estático solo se activa en el ancho que usa el menú móvil", () => {
+  assert.match(appSource, /matchMedia\("\(min-width: 1101px\)"\)/);
+  const staticMenu = styleSource.search(/\.submenu\s*\{\s*position:\s*static/);
+  assert.notEqual(staticMenu, -1);
+  const media = styleSource.slice(0, staticMenu).split("@media").at(-1);
+  assert.match(media, /^\s*\(max-width: 1100px\)/);
+});
+
+test("las dos descargas oficiales y la obra de portada conservan sus destinos", async (t) => {
+  const server = await createServer({ logLevel: "silent", server: { middlewareMode: true, hmr: false } });
+  t.after(() => server.close());
+  const { default: Resources } = await server.ssrLoadModule("/src/routes/resources.jsx");
+  const { default: Home } = await server.ssrLoadModule("/src/routes/home.jsx");
+  const article = renderToStaticMarkup(createElement(Resources, { route: "/recursos-tecnicos/tia-portal" }));
+  for (const [version, doc] of [["18", "109807109"], ["20", "109963850"]]) {
+    const card = article.split('id="descargas-tia-v' + version + '"')[1]?.split("</section>")[0];
+    assert.ok(card?.includes('href="https://support.industry.siemens.com/cs/ww/en/view/' + doc + '"'), version);
+  }
+  for (const [route, path] of [["/", "/obras"], ["/en", "/en/projects"], ["/pt", "/pt/projetos"]]) {
+    const home = renderToStaticMarkup(createElement(Home, { route }));
+    assert.ok(home.includes('href="' + path + '#ypf-s7-1500"'), path);
+    assert.ok(!home.includes("un curso aplicado"));
+  }
+});
+
+test("Cursos enlaza los seis destinos en la portada y en las tarjetas sin sellos ni texto superpuesto", async (t) => {
+  const server = await createServer({ logLevel: "silent", server: { middlewareMode: true, hmr: false } });
+  t.after(() => server.close());
+  const { default: Courses } = await server.ssrLoadModule("/src/routes/courses-index.jsx");
+
+  for (const [language, route] of Object.entries({ es: "/cursos", en: "/en/courses", pt: "/pt/cursos" })) {
+    const html = renderToStaticMarkup(createElement(Courses, { route }));
+    const chooser = html.match(/<nav class="course-chooser"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    assert.ok(chooser, language);
+    assert.equal((chooser.match(/<h2>/g) ?? []).length, 3);
+    assert.match(chooser, /S7-300\/400 · STEP 7 Classic/);
+    assert.match(chooser, /S7-1200\/1500 · TIA Portal V20/);
+    const destinations = [
+      route + "/tia-portal", tiaLevelTwoPaths[language], tiaLevelThreePaths[language],
+      route + "/s7-300-400", tiaDiagnosisPaths[language], route + "/solidworks",
+    ];
+    assert.deepEqual([...chooser.matchAll(/href="([^"]+)"/g)].map(([, href]) => href), destinations);
+    const cards = [...html.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)].map(([, card]) => card);
+    assert.equal(cards.length, destinations.length);
+    const prices = [...chooser.matchAll(/<strong>(USD \d+)<\/strong>/g)].map(([, price]) => price);
+    assert.equal(prices.length, cards.length);
+    for (const [index, card] of cards.entries()) {
+      assert.match(card, /<div class="course-available-visual">[\s\S]*?<img /);
+      assert.ok(card.includes('<a class="mock-btn mock-btn-primary" href="' + destinations[index] + '"'));
+      assert.ok(card.includes("<dd>" + prices[index] + "</dd>"));
+    }
+  }
   assert.doesNotMatch(appSource, /course-status-badge|className="visual-disclaimer"|<strong>\{course\.label\}<\/strong>/);
   assert.doesNotMatch(styleSource, /\.course-status-badge|\.course-available-visual (?:strong|\.visual-disclaimer)/);
   assert.match(appSource, /actionLabel: "Ver material y precio"/);

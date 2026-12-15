@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, BookOpen, CheckCircle2, Clock, CreditCard, Globe, Mail, RefreshCcw, ShieldCheck, TriangleAlert, X } from "lucide-react";
 import { diagnosisLevel, prices } from "../../shared/tia-prices.js";
 import { solidworksPrice } from "../../shared/solidworks.js";
+import { focusHashTarget } from "../accessibility.js";
 import { hotmartLinks } from "../hotmart-links.js";
 import { tiaPreviewAnchors as anchors } from "./course-tia-links.js";
 import { checkoutCopy } from "./course-tia-checkout-copy.js";
@@ -222,9 +223,33 @@ export default function CourseCheckout({ mode, copy, price, language, level, chi
   const amount = "ARS " + (solidworks ? solidworksPrice : prices[level]).toLocaleString(language === "en" ? "en-US" : "es-AR");
   const course = level === diagnosisLevel ? copy.title : (solidworks ? "SolidWorks" : "TIA Portal") + " · " + labels.level + " " + level;
   const [flow, navigate] = useState(payment ? "status" : null);
+  const opener = useRef(null);
+  const purchaseId = solidworks ? "sw-compra" : anchors.purchase;
+
+  useEffect(() => {
+    // The checkout replaces the static offer after its configuration loads.
+    // Preserve an incoming fragment without stealing focus from another control.
+    const { hash } = window.location;
+    if (!payment && document.activeElement === document.body &&
+        (hash === "#" + purchaseId || (!solidworks && hash === "#tia-compra"))) {
+      focusHashTarget(hash);
+    }
+  }, [payment, purchaseId, solidworks]);
+
+  function openDialog(event, next) {
+    opener.current = event.currentTarget;
+    navigate(next);
+  }
+
+  useEffect(() => {
+    if (!flow && opener.current) {
+      opener.current.focus({ preventScroll: true });
+      opener.current = null;
+    }
+  }, [flow]);
 
   return (
-    <section id={solidworks ? "sw-compra" : anchors.purchase} className="tia-purchase" aria-label={labels.methods}>
+    <section id={purchaseId} className="tia-purchase" aria-label={labels.methods}>
       <div id={solidworks ? undefined : "tia-compra"} className="section-container">
         <div className="tia-purchase-inner tia-dual">
           <div className="tia-dual-intro">
@@ -235,18 +260,18 @@ export default function CourseCheckout({ mode, copy, price, language, level, chi
           <section className="tia-channel">
             <h3><CreditCard size={17} aria-hidden="true" /> Argentina</h3>
             <strong>{amount}</strong>
-            <p>{labels.installments}</p>
-            <button type="button" className="mock-btn mock-btn-primary tia-mp-buy" aria-haspopup="dialog" onClick={() => navigate("checkout")}>
+            <p>{labels.installments} <span className="tia-channel-material">{labels.directMaterial}</span></p>
+            <button type="button" className="mock-btn mock-btn-primary tia-mp-buy" aria-haspopup="dialog" onClick={(event) => openDialog(event, "checkout")}>
               {labels.pay} <ArrowRight size={17} aria-hidden="true" />
             </button>
-            <button className="tia-purchase-guide tia-recover" type="button" aria-haspopup="dialog" onClick={() => navigate("recover")}>
+            <button className="tia-purchase-guide tia-recover" type="button" aria-haspopup="dialog" onClick={(event) => openDialog(event, "recover")}>
               <Mail size={16} aria-hidden="true" /> {labels.recover}
             </button>
           </section>
           <section className="tia-channel tia-hotmart">
             <h3><Globe size={17} aria-hidden="true" /> {labels.international}</h3>
             <strong>{price}</strong>
-            <p>{labels.hotmart}</p>
+            <p>{labels.hotmart} <span className="tia-channel-material">{labels.hotmartMaterial}</span></p>
             {children}
             <a className="tia-purchase-guide" href={hotmartLinks.subscriptionManagementUrl} title={labels.hotmartHint} target="_blank" rel="noopener noreferrer">
               <BookOpen size={16} aria-hidden="true" /> {labels.hotmartAccess}

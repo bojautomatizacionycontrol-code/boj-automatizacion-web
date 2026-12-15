@@ -23,7 +23,9 @@ test("Diagnóstico publica una única oferta de Hotmart y dos prácticas en los 
     assert.ok(html.includes(copy.payment));
     assert.doesNotMatch(html, /Mercado Pago|ARS |Pago Inteligente|tia-purchase-pending/);
     assert.deepEqual(links.filter((href) => href.startsWith("/muestras/")), tiaDiagnosisSamples.map(({ path }) => path));
-    for (const anchor of ["tia-muestra", "tia-temario", "tia-pdf"]) {
+    assert.ok(links.includes("/recursos-tecnicos/tia-portal#descargas-tia-v20"));
+    assert.ok(html.split("</section>")[0].includes('href="#tia-comprar"'));
+    for (const anchor of ["tia-muestra", "tia-temario", "tia-pdf", "tia-comprar"]) {
       assert.ok(links.includes("#" + anchor));
       assert.ok(html.includes('id="' + anchor + '"'));
     }

@@ -24,13 +24,8 @@ const course = {
   level: 2,
   price: tiaLevelTwoPrice,
   checkoutUrl: getTiaCheckoutUrl(import.meta.env.VITE_TIA_LEVEL_TWO_CHECKOUT_URL),
-  heroImages: [
-    { src: simulation, width: 1440, height: 810 },
-    { src: analogSimulation, width: 1194, height: 869 },
-    { src: pumpSimulation, width: 1621, height: 1141 },
-    { src: drillSimulation, width: 1621, height: 1141 },
-    { src: mixerSimulation, width: 1621, height: 1141 },
-  ],
+  heroImages: [simulation, analogSimulation, pumpSimulation, drillSimulation, mixerSimulation]
+    .map((src) => ({ src, width: 1600, height: 900 })),
   guidePreview: [guide, guideIndex, guideUsage, guideAnalog, guideBlocks, guideExercise],
   captures: captureImages,
   samples: tiaLevelTwoSamples.map(({ path }, index) => ({ path, image: captureImages[index] })),

@@ -1,4 +1,4 @@
-import { tiaLevelTwoPaths, tiaLevelThreePaths, tiaDiagnosisPaths } from "./routes/route-families.js";
+import { tiaLevelTwoPaths, tiaLevelThreePaths, tiaDiagnosisPaths, turbineAssistantPaths } from "./routes/route-families.js";
 import { diagnosisUsd } from "../shared/tia-prices.js";
 
 export const lm2500Path = "/recursos/turbina-ge-lm2500";
@@ -47,7 +47,7 @@ export const navItems = [
     path: "/servicios",
     children: [
       { label: "Servicios industriales", path: "/servicios" },
-      { label: "Copiloto de Turbinas", path: "/servicios/copiloto-de-turbinas" },
+      { label: "Turbine Assistant", path: turbineAssistantPaths.es },
     ],
   },
   {

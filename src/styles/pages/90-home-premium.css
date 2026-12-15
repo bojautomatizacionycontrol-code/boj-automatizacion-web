@@ -1,5 +1,236 @@
 
 /* Premium industrial landing redesign */
+/* Keep the project and course links clear of the sticky navigation. */
+.project-card[id], .ledesma-case[id], .home-projects { scroll-margin-top: 7rem; }
+.mock-home .home-projects {
+  display: grid;
+  grid-template-columns: 32% minmax(0, 1fr);
+  gap: clamp(20px,4vw,64px);
+  margin-block: clamp(24px,4vw,52px);
+  background: linear-gradient(105deg,#102e44,#051825);
+  color: #dcecf7;
+  border: 1px solid #28536b;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.home-project-media {
+  position: relative;
+  min-height: 278px;
+}
+.home-project-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 43%;
+  transition: opacity 280ms ease;
+}
+.home-project-media img[aria-hidden="true"] { opacity: 0; }
+.home-project-controls {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  background: #041524eb;
+  border: 1px solid #b3eaff69;
+  border-radius: 24px;
+  color: white;
+  font-size: .83rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.home-project-controls button {
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: inherit;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.home-project-controls button:last-child { color: #77e3ff; }
+.home-project-controls button:hover,
+.home-project-controls button:focus-visible { background: #19516c; color: white; }
+
+/* Layer the descriptions in one cell so the longest slide sets the height. */
+.home-project-copy {
+  display: grid;
+  align-items: center;
+  padding: 22px 5% 18px 0;
+}
+.home-project-copy > div { grid-area: 1 / 1; }
+.home-project-copy > [aria-hidden="true"] { visibility: hidden; }
+.mock-home .home-projects h2 {
+  color: white;
+  font-size: clamp(1.45rem,2.4vw,2.1rem);
+  text-align: left;
+  line-height: 1.15;
+  margin: 0;
+}
+.home-project-copy p { margin: 12px 0 6px; max-width: 64ch; }
+.home-project-copy a, .home-courses-heading a {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  color: #77e3ff;
+  font-weight: 700;
+}
+.home-project-copy a:hover { text-decoration: underline; }
+
+.home-courses {
+  scroll-margin-top: 4rem;
+  padding-block: clamp(36px, 3.7vw, 54px);
+  color: #f7fbff;
+  background:
+    radial-gradient(ellipse at 20% 0%, #0b577553, transparent 61%),
+    linear-gradient(115deg, #061827, #05111e 62%, #082338);
+}
+@media (min-width: 1111px) {
+  .mock-home .home-courses > .mock-home-container { width: min(calc(100% - 5vw), 1320px); }
+}
+.home-courses-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-bottom: 24px;
+}
+.mock-home .home-courses-heading h2 {
+  color: #fff;
+  font-size: clamp(1.7rem, 3.1vw, 2.5rem);
+  line-height: 1.14;
+  letter-spacing: -.035em;
+  margin: 0;
+  text-align: left;
+  text-wrap: balance;
+}
+.home-courses-heading a {
+  padding: 9px 17px;
+  border: 1px solid #42aaca;
+  border-radius: 8px;
+  background: #07354a;
+  color: #e8faff;
+  font-size: .95rem;
+}
+.home-courses-heading a:hover, .home-courses-heading a:focus-visible {
+  background: #0a5069;
+  color: white;
+  text-decoration: none;
+}
+.home-course-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.home-course-grid > a {
+  display: grid;
+  grid-template-columns: 35% minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(12px, 1.25vw, 18px);
+  padding: clamp(14px, 1.15vw, 17px);
+  border: 1px solid #285069;
+  border-radius: 15px;
+  background: linear-gradient(115deg, #11344a, #0b2336);
+  box-shadow: 0 6px 18px #0002;
+  color: #fff;
+  text-decoration: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.home-course-grid > a:hover, .home-course-grid > a:focus-visible {
+  border-color: #55d8ff;
+  box-shadow: 0 6px 24px #008cbc2b;
+  text-decoration: none;
+}
+.home-courses a:focus-visible { outline: 3px solid #ffda6b; outline-offset: 3px; }
+.home-course-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.2;
+  border: 1px solid #386175;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #071926;
+}
+.home-course-grid .m2-picture { display: block; }
+.home-course-grid picture img { object-position: 82% center; }
+.home-course-grid > a > div {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+}
+.home-course-grid h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.16rem;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  text-align: left;
+}
+.mock-home .home-course-grid p {
+  font-size: .93rem;
+  color: #dfedf7;
+  line-height: 1.32;
+  margin: 6px 0 9px;
+  text-align: left;
+  text-wrap: pretty;
+}
+.home-course-grid small {
+  margin-top: auto;
+  font-size: .83rem;
+  line-height: 1.32;
+  color: #b2cfdf;
+}
+.home-course-grid strong {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 1.08rem;
+  line-height: 1.2;
+  color: #6fe2ff;
+}
+.home-course-grid strong::after { content: "→" / ""; font-size: 1.35rem; line-height: 1; }
+
+@media (max-width: 1110px) {
+  .home-course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-course-grid > a { grid-template-columns: min(34%, 156px) minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .home-course-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .home-course-grid > a { grid-template-columns: min(32%, 146px) minmax(0, 1fr); padding: 13px; }
+  .home-courses-heading { margin-bottom: 18px; }
+  .home-course-grid h3 { font-size: 1.08rem; }
+  .mock-home .home-course-grid p { font-size: .9rem; }
+  .home-course-grid small { font-size: .8rem; }
+  .home-course-grid strong { margin-top: 7px; }
+}
+@media (max-width: 540px) {
+  .home-courses-heading { justify-content: center; text-align: center; gap: 16px; }
+  .mock-home .home-courses-heading h2 { text-align: center; }
+  .home-course-grid img { aspect-ratio: 1; }
+}
+@media (max-width: 370px) {
+  .home-course-grid > a { grid-template-columns: 28% minmax(0, 1fr); gap: 10px; padding: 11px; }
+  .home-course-grid h3 { font-size: 1rem; }
+}
+@media (max-width: 740px) {
+  .mock-home .home-projects { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .home-project-media { min-height: clamp(170px, 48vw, 248px); }
+  .home-project-copy { padding: 20px 20px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-project-media img, .home-course-grid > a { transition: none; }
+}
+
 .home-container {
   width: min(calc(100vw - 64px), 1360px);
   margin: 0 auto;

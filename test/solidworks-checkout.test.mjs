@@ -58,6 +58,8 @@ test("SolidWorks conserva la oferta de Hotmart y activa Mercado Pago por separad
     const route = solidworksPath(language);
     const inactive = render(Page, { route });
     assert.equal(inactive.split(hotmart).length - 1, 2);
+    assert.ok(inactive.split("</section>")[0].includes('href="#sw-compra"'));
+    assert.ok(inactive.split('id="sw-compra"')[1].split("</section>")[0].includes(hotmart));
     assert.doesNotMatch(inactive, /Mercado Pago|tia-mp-buy|ARS 47/);
     const failed = render(SolidWorksCourseContent, { route, unavailable: true });
     assert.ok(failed.includes('role="alert"'));
@@ -69,7 +71,13 @@ test("SolidWorks conserva la oferta de Hotmart y activa Mercado Pago por separad
       const html = render(SolidWorksCourseContent, { route, checkout });
       assert.equal(html.split(hotmart).length - 1, 1);
       assert.equal(html.split("tia-mp-buy").length - 1, 1);
-      assert.equal(html.split('href="#sw-compra"').length - 1, 2);
+      assert.equal(html.split('href="#sw-compra"').length - 1, 3);
+      assert.ok(html.split("</section>")[0].includes('href="#sw-compra"'));
+      const [local, international] = html.split('class="tia-channel"')[1].split('class="tia-channel tia-hotmart"');
+      assert.ok(local.includes("30") && local.includes("CAD") && local.includes(labels.recover));
+      const hotmartOffer = international.split("</section>")[0];
+      assert.match(hotmartOffer, /cuestionarios|quizzes|questionários/);
+      assert.ok(hotmartOffer.includes(hotmart) && hotmartOffer.includes(labels.hotmartAccess));
       for (const text of ['id="sw-compra"', 'href="#material"', '222', '179', '126', 'WebGL 2', {es:"30 lecciones interactivas",en:"30 interactive lessons",pt:"30 aulas interativas"}[language], "USD 29", amount, labels.installments,
         labels.pay, labels.recover, labels.hotmartAccess, labels.hotmart]) assert.ok(html.includes(text), text);
       assert.doesNotMatch(html, /TIA Portal|Entrega mediante Hotmart|Delivery through Hotmart|Entrega pela Hotmart/);

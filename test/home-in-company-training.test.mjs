@@ -47,7 +47,7 @@ test("las dos fotos se sirven responsivamente y la grilla pasa de dos columnas a
 
 test("la transición hacia testimonios evita el doble espaciado y conserva una separación sutil", () => {
   assert.match(stylesSource, /\.mock-home > \.home-in-company\s*\{[\s\S]*?padding-bottom:\s*32px/);
-  assert.match(stylesSource, /\.mock-home > \.home-in-company \+ \.s7-testimonials\s*\{[\s\S]*?padding-top:\s*40px/);
-  assert.match(stylesSource, /\.mock-home > \.home-in-company \+ \.s7-testimonials::before\s*\{[\s\S]*?linear-gradient\(90deg, transparent, rgba\(8, 126, 170, 0\.28\), transparent\)/);
-  assert.match(stylesSource, /@media \(max-width: 540px\)[\s\S]*?\.mock-home > \.home-in-company\s*\{[\s\S]*?padding-bottom:\s*24px[\s\S]*?\.mock-home > \.home-in-company \+ \.s7-testimonials\s*\{[\s\S]*?padding-top:\s*30px/);
+  assert.match(stylesSource, /\.mock-home > \.home-courses \+ \.s7-testimonials\s*\{[\s\S]*?padding-top:\s*40px/);
+  assert.match(stylesSource, /\.mock-home > \.home-courses \+ \.s7-testimonials::before\s*\{[\s\S]*?linear-gradient\(90deg, transparent, rgba\(8, 126, 170, 0\.28\), transparent\)/);
+  assert.match(stylesSource, /@media \(max-width: 540px\)[\s\S]*?\.mock-home > \.home-in-company\s*\{[\s\S]*?padding-bottom:\s*24px[\s\S]*?\.mock-home > \.home-courses \+ \.s7-testimonials\s*\{[\s\S]*?padding-top:\s*30px/);
 });

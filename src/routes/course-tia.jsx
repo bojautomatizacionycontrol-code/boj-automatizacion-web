@@ -19,18 +19,13 @@ import { tiaLevelOneSamples } from "./course-tia-samples.js";
 import { CourseTiaPage } from "./course-tia-shared.jsx";
 import { tiaLevelTwoPaths } from "./route-families.js";
 
-const captureImages = [contactCapture, timerCapture, trafficCapture].map((src) => ({ src, width: 1366, height: 704 }));
+const captureImages = [contactCapture, timerCapture, trafficCapture].map((src) => ({ src, width: 1366, height: src === timerCapture ? 720 : 704 }));
 const course = {
   level: 1,
   price: tiaLevelOnePrice,
   checkoutUrl: getTiaCheckoutUrl(import.meta.env.VITE_TIA_LEVEL_ONE_CHECKOUT_URL),
-  heroImages: [
-    { src: timerSimulation, width: 1672, height: 931 },
-    { src: simulation, width: 1440, height: 810 },
-    { src: latchSimulation, width: 1621, height: 1139 },
-    { src: counterSimulation, width: 1621, height: 1139 },
-    { src: motorStarterSimulation, width: 1621, height: 1139 },
-  ],
+  heroImages: [timerSimulation, simulation, latchSimulation, counterSimulation, motorStarterSimulation]
+    .map((src) => ({ src, width: 1600, height: 900 })),
   guidePreview: [guide, guideIndex, guideUsage, guideAddresses, guideTimers, guideExercise],
   captures: captureImages,
   samples: [

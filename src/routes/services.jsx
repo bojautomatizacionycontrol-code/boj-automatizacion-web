@@ -1,3 +1,4 @@
+import turbineTrain from "../assets/turbine-tren.jpg";
 import { focusHashTarget } from "../accessibility.js";
 import {
   ArrowRight,
@@ -19,6 +20,7 @@ import { M2Picture, whatsappUrl } from "../app/shared-eager.jsx";
 import { FounderBlock } from "./founder-block.jsx";
 import { Hero, Icon, PageShell, RouteCTA, S7Testimonials, projectVisuals } from "./shared.jsx";
 import { getServiceWorkImage, projectWorkImageFiles } from "./works-images.jsx";
+import { turbineAssistantPaths } from "./route-families.js";
 import { LedesmaCase } from "./ledesma-case.jsx";
 
 const serviceEngagementCopy = {
@@ -112,22 +114,22 @@ function ServicesEngagement({ language = "es" }) {
 
 const copilotServiceCopy = {
   es: {
-    title: "Copiloto de Turbinas",
-    text: "Software B2B para generación. Historial de instrumentación, rondas y documentación técnica reunidos por máquina y por tag. Conoce el flujo en un entorno de demostración con datos de ejemplo.",
-    action: "Conocer Copiloto",
-    href: "/servicios/copiloto-de-turbinas",
+    title: "Turbine Assistant",
+    text: "Explora la turbina en 3D, consulta el P&ID y busca por TAG las lecturas, calibraciones e intervenciones de cada instrumento.",
+    action: "Conocer Turbine Assistant",
+    href: turbineAssistantPaths.es,
   },
   en: {
-    title: "Turbine Copilot",
-    text: "B2B software for generation. Instrument history, inspection rounds and technical documents organized by unit and tag. Explore the workflow in a demonstration environment with sample data.",
-    action: "Explore Turbine Copilot",
-    href: "/en/services/turbine-copilot",
+    title: "Turbine Assistant",
+    text: "Explore the turbine in 3D, view the P&ID and look up readings, calibrations and maintenance records by instrument tag.",
+    action: "Explore Turbine Assistant",
+    href: turbineAssistantPaths.en,
   },
   pt: {
-    title: "Copiloto de Turbinas",
-    text: "Software B2B para geração. Histórico de instrumentação, rondas e documentos técnicos organizados por máquina e tag. Conheça o fluxo em um ambiente de demonstração com dados de exemplo.",
-    action: "Conhecer o Copiloto",
-    href: "/pt/servicos/copiloto-de-turbinas",
+    title: "Turbine Assistant",
+    text: "Explore a turbina em 3D, consulte o P&ID e busque pela TAG as leituras, calibrações e intervenções de cada instrumento.",
+    action: "Conhecer o Turbine Assistant",
+    href: turbineAssistantPaths.pt,
   },
 };
 
@@ -136,6 +138,7 @@ function CopilotServiceTeaser({ language }) {
   return (
     <section className="services-copilot-feature" aria-labelledby={`services-copilot-${language}`}>
       <div className="mock-home-container services-copilot-feature-inner">
+        <img src={turbineTrain} width="1308" height="412" alt="" loading="lazy" decoding="async" />
         <div>
           <h2 id={`services-copilot-${language}`}>{copy.title}</h2>
           <p>{copy.text}</p>
@@ -779,7 +782,7 @@ function ProjectCard({ project, index, language = "es" }) {
   return (
     <ProjectPhotoGallery photos={photos} language={language}>
       {(openPhoto) => (
-        <article className="project-card">
+        <article className="project-card" id={project.caseId}>
           <div className="project-media work-photo-media">
             <button type="button" className="work-photo-opener" onClick={() => openPhoto(0)} aria-label={`${project.realPhoto ? copy.openPhoto : copy.openImage}: ${project.title}`}>
               <M2Picture className="project-photo" src={visual} alt={visualAlt} width="1280" height="960" loading="lazy" decoding="async" />

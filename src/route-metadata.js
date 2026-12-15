@@ -1,6 +1,6 @@
 import { commercialIdentity, contact, offer, tiaDiagnosisOffer } from "./content.js";
 import { languageRoutePairs } from "./i18n.js";
-import { tiaLevelTwoPaths, tiaLevelThreePaths, tiaDiagnosisPaths } from "./routes/route-families.js";
+import { getRouteFamily, tiaLevelTwoPaths, tiaLevelThreePaths, tiaDiagnosisPaths, turbineAssistantPaths } from "./routes/route-families.js";
 
 export const SITE_ORIGIN = "https://www.bojautomatizacion.com";
 
@@ -52,15 +52,25 @@ export function getSocialImageFamily(route) {
   return "institutional";
 }
 
+const courseImageNames = Object.freeze({
+  courseS7: "s7-300-400",
+  courseTia: "tia-nivel-1",
+  courseTiaLevelTwo: "tia-nivel-2",
+  courseTiaLevelThree: "tia-nivel-3",
+  courseTiaDiagnosis: "diagnostico-tia",
+  courseSolidworks: "solidworks",
+});
+
 function getSocialImageMetadata(route, lang) {
   const imageFamily = getSocialImageFamily(route);
+  const course = courseImageNames[getRouteFamily(route)];
   return {
     imageFamily,
-    image: `${SITE_ORIGIN}/og-${imageFamily}-1200x630.jpg`,
+    image: `${SITE_ORIGIN}/og-${course || imageFamily}-1200x630.jpg`,
     imageType: SOCIAL_IMAGE_TYPE,
     imageWidth: SOCIAL_IMAGE_WIDTH,
     imageHeight: SOCIAL_IMAGE_HEIGHT,
-    imageAlt: socialImageAltByLanguage[lang][imageFamily],
+    imageAlt: course ? routeMetadata[route].title : socialImageAltByLanguage[lang][imageFamily],
   };
 }
 
@@ -78,10 +88,10 @@ export const routeMetadata = Object.freeze({
     description:
       "Servicios técnicos para planta: PLC Siemens, diagnóstico de fallas, redes PROFIBUS/PROFINET, migraciones, instrumentación, tableros y puesta en marcha.",
   },
-  "/servicios/copiloto-de-turbinas": {
-    title: "Copiloto de Turbinas | Software para instrumentación de planta | BOJ",
+  [turbineAssistantPaths.es]: {
+    title: "Turbine Assistant | Instrumentación de turbinas de gas | BOJ",
     description:
-      "Registro técnico de instrumentación de turbinas de gas: lecturas, calibraciones, rondas, alarmas, intervenciones y documentación PDF. Demostración B2B con datos de ejemplo.",
+      "Explora la turbina en 3D y consulta el P&ID. Busca por TAG el historial de lecturas, calibraciones e intervenciones de cada instrumento.",
   },
   "/cursos": {
     title: "Cursos de PLC Siemens y SolidWorks Nivel 1 | BOJ",
@@ -190,7 +200,7 @@ export const routeMetadata = Object.freeze({
   },
   "/reembolsos": {
     title: "Gestiones de compra y reembolsos | BOJ Automatización y Control",
-    description: "Condiciones de garantía y reembolso aplicables a cursos y productos digitales comercializados por Hotmart.",
+    description: "Recupera el acceso a tu curso, consulta un pago y gestiona reembolsos de Mercado Pago o Hotmart. Ayuda para cursos y licencias BOJ S7-PLC PRO.",
   },
   "/gracias": {
     title: "Procesando tu operación | BOJ Automatización y Control",
@@ -206,10 +216,10 @@ export const routeMetadata = Object.freeze({
     description:
       "Technical services for Siemens PLCs, HMI, SCADA, PROFIBUS, PROFINET, migrations, instrumentation and industrial commissioning.",
   },
-  "/en/services/turbine-copilot": {
-    title: "Turbine Copilot | Plant instrumentation software | BOJ",
+  [turbineAssistantPaths.en]: {
+    title: "Turbine Assistant | Gas turbine instrumentation | BOJ",
     description:
-      "Technical records for gas turbine instrumentation: readings, calibrations, rounds, alarms, interventions and PDF documents. Request a B2B demonstration with sample data.",
+      "Explore the turbine in 3D and view the P&ID. Search by instrument tag for readings, calibration history and maintenance records.",
   },
   "/en/courses": {
     title: "Siemens PLC and SolidWorks Level 1 courses | BOJ",
@@ -269,10 +279,10 @@ export const routeMetadata = Object.freeze({
     description:
       "Serviços técnicos para PLC Siemens, IHM, SCADA, PROFIBUS, PROFINET, migrações, instrumentação e comissionamento industrial.",
   },
-  "/pt/servicos/copiloto-de-turbinas": {
-    title: "Copiloto de Turbinas | Software de instrumentação industrial | BOJ",
+  [turbineAssistantPaths.pt]: {
+    title: "Turbine Assistant | Instrumentação de turbinas a gás | BOJ",
     description:
-      "Registro técnico da instrumentação de turbinas a gás: leituras, calibrações, rondas, alarmes, intervenções e documentos PDF. Demonstração B2B com dados de exemplo.",
+      "Explore a turbina em 3D e consulte o P&ID. Busque pela TAG o histórico de leituras, calibrações e intervenções de cada instrumento.",
   },
   "/pt/cursos": {
     title: "Cursos de PLC Siemens e SolidWorks Nível 1 | BOJ",

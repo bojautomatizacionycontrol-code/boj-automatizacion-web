@@ -145,9 +145,11 @@ test("las fichas de los tres niveles muestran la misma oferta en los tres entorn
         assert.ok(html.includes(price));
         const [installments, pay, full] = cards[lang];
         const [argentina, international] = html.split('class="tia-channel tia-hotmart"');
-        assert.ok(argentina.includes("<p>" + installments + "</p>"));
+        assert.ok(argentina.includes("<p>" + installments + " "));
+        assert.ok(argentina.includes(labels.directMaterial) && !argentina.includes(labels.hotmartMaterial));
         assert.ok(argentina.includes(pay));
-        assert.ok(international.includes("<p>" + full + "</p>"));
+        assert.ok(international.includes("<p>" + full + " "));
+        assert.ok(international.includes(labels.hotmartMaterial) && !international.includes(labels.directMaterial));
         assert.ok(!international.includes(installments));
         assert.ok(argentina.includes(labels.recover));
         assert.ok(!international.includes(labels.recover));

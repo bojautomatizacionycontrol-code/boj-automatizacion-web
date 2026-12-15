@@ -1,4 +1,4 @@
-import { tiaPortalResourcePath } from "./tia-portal-links.js";
+import { tiaV20Resources } from "./course-tia-links.js";
 
 const es = {
   eyebrow: "TIA PORTAL V20 · S7-1200 Y S7-1500",
@@ -65,7 +65,7 @@ const es = {
     ["¿Para quién es?", "Para técnicos de mantenimiento, electricistas y estudiantes de automatización que necesitan localizar fallas en equipos con PLC Siemens."],
     ["¿Qué necesitas para practicar?", "Una computadora y un navegador actualizado. El simulador funciona sin instalar TIA Portal. Para repetir las prácticas de banco de la guía necesitas el software y el equipo indicados."],
   ],
-  resources: [{ path: "#tia-muestra", label: "Probar el simulador" }, { path: tiaPortalResourcePath, label: "Recursos de TIA Portal" }],
+  resources: [{ path: "#tia-muestra", label: "Probar el simulador" }, tiaV20Resources.es],
   faqTitle: "Preguntas frecuentes",
   faq: [
     ["¿Tengo que completar los tres niveles de programación?", "Puedes empezar directamente con Diagnóstico. Aprenderás a leer la lógica LAD para localizar una falla sin tener que programar la máquina desde cero."],
@@ -145,7 +145,7 @@ const en = {
     ["Who is it for?", "Maintenance technicians, electricians and automation students who need to diagnose faults on equipment controlled by Siemens PLCs."],
     ["What do I need?", "A computer with an up-to-date browser. The simulator runs without TIA Portal. The optional bench exercises require the hardware and software listed in the guide."],
   ],
-  resources: [{ path: "#tia-muestra", label: "Try the simulator" }, { path: tiaPortalResourcePath, lang: "es", label: "TIA Portal resources in Spanish" }],
+  resources: [{ path: "#tia-muestra", label: "Try the simulator" }, tiaV20Resources.en],
   faqTitle: "Frequently asked questions",
   faq: [
     ["Do I need the three programming levels?", "You can start here. You will learn to read LAD to find faults without having to program the machine from scratch."],
@@ -225,7 +225,7 @@ const pt = {
     ["Para quem é?", "Técnicos de manutenção, eletricistas e estudantes de automação que precisam localizar falhas em equipamentos com CLPs Siemens."],
     ["O que é necessário para praticar?", "Um computador com navegador atualizado. O simulador funciona sem instalar o TIA Portal. Para as práticas opcionais de bancada, use o software e o equipamento indicados no guia."],
   ],
-  resources: [{ path: "#tia-muestra", label: "Testar o simulador" }, { path: tiaPortalResourcePath, lang: "es", label: "Recursos do TIA Portal em espanhol" }],
+  resources: [{ path: "#tia-muestra", label: "Testar o simulador" }, tiaV20Resources.pt],
   faqTitle: "Perguntas frequentes",
   faq: [
     ["Preciso fazer os três níveis de programação?", "Você pode começar pelo diagnóstico. Aprenda a ler a lógica LAD para localizar falhas sem precisar programar a máquina do zero."],

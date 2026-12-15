@@ -1,4 +1,5 @@
 import { tiaLevelTwoPaths } from "./route-families.js";
+import { tiaV20Resources } from "./course-tia-links.js";
 
 const es = {
   eyebrow: "TIA PORTAL V20 · NIVEL 3",
@@ -73,7 +74,7 @@ const es = {
   ],
   resources: [
     { path: tiaLevelTwoPaths.es, label: "Ver el Nivel 2" },
-    { path: "#tia-muestra", label: "Probar el simulador" },
+    tiaV20Resources.es,
   ],
   faqTitle: "Preguntas frecuentes",
   faq: [
@@ -145,7 +146,7 @@ const en = {
     ["Who is this for?", "For learners familiar with LAD, data blocks and analog signals. Level 2 covers those fundamentals."],
     ["What do I need?", "Use Chrome or Edge on a computer. TIA Portal and Siemens tools are sold separately."],
   ],
-  resources: [{ path: tiaLevelTwoPaths.en, label: "View Level 2" }, { path: "#tia-muestra", label: "Try the simulator" }],
+  resources: [{ path: tiaLevelTwoPaths.en, label: "View Level 2" }, tiaV20Resources.en],
   faqTitle: "Frequently asked questions",
   faq: [
     ["Do I need to purchase the previous levels?", "You can buy Level 3 separately."],
@@ -216,7 +217,7 @@ const pt = {
     ["Para quem é?", "Para quem já programa em LAD e utiliza blocos de dados e sinais analógicos. O Nível 2 apresenta esses fundamentos."],
     ["O que preciso para praticar?", "Um computador com Chrome ou Edge. O TIA Portal e as ferramentas Siemens são adquiridos à parte."],
   ],
-  resources: [{ path: tiaLevelTwoPaths.pt, label: "Ver Nível 2" }, { path: "#tia-muestra", label: "Testar o simulador" }],
+  resources: [{ path: tiaLevelTwoPaths.pt, label: "Ver Nível 2" }, tiaV20Resources.pt],
   faqTitle: "Perguntas frequentes",
   faq: [
     ["Preciso comprar os níveis anteriores?", "Você pode comprar o Nível 3 separadamente."],

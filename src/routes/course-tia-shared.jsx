@@ -3,7 +3,7 @@ import { ArrowRight, BookOpen, ChevronDown, ExternalLink, MonitorPlay, ShoppingC
 import DeferredManualFlipbook from "../components/DeferredManualFlipbook.jsx";
 import "../ProjectPhotoGallery.css";
 import { diagnosisLevel } from "../../shared/tia-prices.js";
-import { tiaPreviewAnchors as anchors } from "./course-tia-links.js";
+import { coursePriceAction, tiaPreviewAnchors as anchors } from "./course-tia-links.js";
 import { returnUnavailable, useCourseCheckout } from "./use-course-checkout.js";
 import { PageShell } from "./shared.jsx";
 import { tiaPortalResourcePath, tiaV18DownloadAnchor, tiaV18OfficialUrl } from "./tia-portal-links.js";
@@ -376,6 +376,7 @@ function CourseHeroPreview({ course, copy, language }) {
           <ProjectPhotoDialog
             title={labels.label}
             fixedSize
+            lightBackground={course.id !== "diagnosis"}
             photo={slide}
             index={activeIndex}
             total={slideCount}
@@ -396,10 +397,12 @@ export function CourseTiaPage({ course, copy, language, continuation }) {
       <PageShell
         eyebrow={copy.eyebrow}
         title={copy.title}
-        subtitle={copy.subtitle}
+        subtitle={copy.heroProgram ? (
+          <>{copy.subtitle} <a className="tia-hero-program" href={`#${anchors.program}`}>{copy.heroProgram}</a></>
+        ) : copy.subtitle}
         heroImage={course.heroBackdrop || tiaHeroBackdrop}
         heroPrimary={{ href: `#${anchors.sample}`, label: copy.heroSample }}
-        heroSecondary={copy.heroProgram && { href: `#${anchors.program}`, label: copy.heroProgram }}
+        heroSecondary={{ href: `#${anchors.purchase}`, label: coursePriceAction[language] }}
         heroAside={<CourseHeroPreview course={course} copy={copy} language={language} />}
         afterHero={<CoursePurchaseStrip copy={copy} price={course.price} checkoutUrl={course.checkoutUrl} language={language} level={course.level} />}
       >
