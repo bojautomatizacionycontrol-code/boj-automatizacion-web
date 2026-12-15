@@ -200,5 +200,8 @@ export function focusHashTarget(hash, options) {
   } catch {
     return false;
   }
-  return focusPageTarget(document.getElementById(id), options);
+  const target = document.getElementById(id);
+  const archive = target?.closest?.("details.works-archive");
+  if (archive) archive.open = true;
+  return focusPageTarget(target, options);
 }

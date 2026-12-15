@@ -27,6 +27,7 @@ const updates = {
     result: "Arranque secuencial de tres bombas según la presión, con una motobomba diésel como tercera etapa.",
   },
   2: {
+    caseId: "calsa-evaporador",
     photo: calsa,
     photoAlt: "HMI de la planta evaporadora de CALSA, con etapas, bombas y variables de proceso.",
     year: "",
@@ -37,6 +38,7 @@ const updates = {
     ],
   },
   3: {
+    caseId: "gi-sgt-800",
     title: "PLC, HMI y SCADA de servicios auxiliares de dos SGT-800",
     client: "Generación Independencia / Generación Mediterránea",
     photo: generacion,
@@ -46,6 +48,7 @@ const updates = {
     result: "Servicios auxiliares integrados al control y a la supervisión de sala de control.",
   },
   4: {
+    caseId: "tgn-motocompresores",
     photo: tgn,
     photoAlt: "Motocompresor de TGN con el gabinete de instrumentación del sistema de gas de precámara abierto.",
     description: "Actualización de tableros de control y montaje de instrumentación de campo en motocompresores de gas. Las fotografías muestran el gabinete del sistema de gas de precámara.",
@@ -53,6 +56,7 @@ const updates = {
     result: "Tableros e instrumentación intervenidos para el control y la supervisión de los equipos de compresión.",
   },
   5: {
+    caseId: "ypf-s7-1500",
     title: "Migración de PLC S5 a S7-1500 en planta de agua",
     photo: ypf,
     photoAlt: "Tablero con HMI y sistema de bombeo de la planta de agua de YPF.",
@@ -67,6 +71,7 @@ const updates = {
     photoAlt: "Intervención en el gabinete de control de la envolvedora de rollos de papel de Ledesma.",
   },
   7: {
+    caseId: "rivoli-envasadora",
     photo: rivoli,
     photoAlt: "Envasadora vertical de Rivoli con tablero y HMI de operación.",
     description: "Ingeniería inversa y reemplazo de levas mecánicas por control electrónico con PLC S7-1200, encoder, accionamiento SEW y HMI Siemens. Integración de la secuencia de máquina y el control de temperatura.",

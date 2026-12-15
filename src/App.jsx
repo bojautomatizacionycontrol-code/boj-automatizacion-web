@@ -31,6 +31,8 @@ import { hotmartLinks } from "./hotmart-links.js";
 import { addCampaignToHotmart, keepCampaignOnSite } from "./marketing-attribution.js";
 import { M2Picture, track, whatsappUrl } from "./app/shared-eager.jsx";
 import { serializeJsonLd } from "./json-ld.js";
+import { readBrowserRoute } from "./routes/browser-route.js";
+import { routeFamilies, turbineAssistantPaths } from "./routes/route-families.js";
 import { preloadRouteFamily, RouteOutlet } from "./routes/manifest.jsx";
 
 const ANALYTICS = {
@@ -82,9 +84,7 @@ function initAnalytics() {
 }
 
 function getRoute() {
-  let path = window.location.pathname || "/";
-  if (path.length > 1 && path.endsWith("/")) path = path.replace(/\/+$/, ""); // sin slash final salvo raíz
-  return path;
+  return readBrowserRoute(window);
 }
 
 function setLanguagePreference(language) {
@@ -123,7 +123,7 @@ function App({ initialRoute = "/", initialRouteComponent = null, buildYear = new
     }
     if (savedLanguage === "en" || savedLanguage === "pt") {
       const savedHome = `/${savedLanguage}`;
-      window.history.replaceState(null, "", keepCampaignOnSite(savedHome, window.location.search));
+      window.history.replaceState(null, "", keepCampaignOnSite(savedHome + window.location.hash, window.location.search));
       setRoute(savedHome);
     }
   }, []);
@@ -333,7 +333,7 @@ function Header({ route, language }) {
       diagnosticLabel: "Solicitar diagnóstico",
       diagnosticMessage: "Hola, escribo desde la web de BOJ Automatización y Control para solicitar un diagnóstico industrial.",
       copilotLabel: "Solicitar demostración",
-      copilotMessage: "Hola, quiero solicitar una demostración de Copiloto de Turbinas con datos de ejemplo para evaluar su aplicación en nuestra planta. Empresa: ",
+      copilotMessage: "Hola, quiero solicitar una demostración de Turbine Assistant con datos de ejemplo para evaluar su aplicación en nuestra planta. Empresa: ",
       plansLabel: "Ver planes PRO",
       plansAnchor: "#planes-pro",
       courseLabel: "Ver curso y precio",
@@ -350,7 +350,7 @@ function Header({ route, language }) {
       diagnosticLabel: "Request diagnostics",
       diagnosticMessage: "Hello, I am contacting BOJ to request support with an industrial diagnostics case.",
       copilotLabel: "Request a demonstration",
-      copilotMessage: "Hello, I would like a Turbine Copilot demonstration with sample data to assess it for our plant. Company: ",
+      copilotMessage: "Hello, I would like a Turbine Assistant demonstration with sample data to assess it for our plant. Company: ",
       plansLabel: "View PRO plans",
       plansAnchor: "#en-pro-plans",
       courseLabel: "View course and price",
@@ -367,7 +367,7 @@ function Header({ route, language }) {
       diagnosticLabel: "Solicitar diagnóstico",
       diagnosticMessage: "Olá, estou entrando em contato com a BOJ para solicitar suporte em um caso de diagnóstico industrial.",
       copilotLabel: "Solicitar demonstração",
-      copilotMessage: "Olá, gostaria de solicitar uma demonstração do Copiloto de Turbinas com dados de exemplo para avaliar seu uso em nossa planta. Empresa: ",
+      copilotMessage: "Olá, gostaria de solicitar uma demonstração do Turbine Assistant com dados de exemplo para avaliar seu uso em nossa planta. Empresa: ",
       plansLabel: "Ver planos PRO",
       plansAnchor: "#pt-planos-pro",
       courseLabel: "Ver curso e preço",
@@ -382,7 +382,7 @@ function Header({ route, language }) {
     href: whatsappUrl(headerCopy.diagnosticMessage),
   };
   const routeAction =
-    ["/servicios/copiloto-de-turbinas", "/en/services/turbine-copilot", "/pt/servicos/copiloto-de-turbinas"].includes(route)
+    routeFamilies.copilot.includes(route)
       ? { label: headerCopy.copilotLabel, href: whatsappUrl(headerCopy.copilotMessage) }
       : ["/app", "/en/app", "/pt/app"].includes(route)
       ? { label: headerCopy.plansLabel, href: headerCopy.plansAnchor }
@@ -689,7 +689,7 @@ function MainFooter({ language, buildYear }) {
         { label: "Services", path: "/en/services" },
         { label: "Training", path: "/en/courses" },
         { label: "S7-PLC App", path: "/en/app" },
-        { label: "Turbine Copilot", path: "/en/services/turbine-copilot" },
+        { label: "Turbine Assistant", path: turbineAssistantPaths.en },
         { label: "Projects", path: "/en/projects" },
         { label: "Contact", path: "/en/contact" },
       ]
@@ -699,7 +699,7 @@ function MainFooter({ language, buildYear }) {
           { label: "Serviços", path: "/pt/servicos" },
           { label: "Cursos", path: "/pt/cursos" },
           { label: "App S7-PLC", path: "/pt/app" },
-          { label: "Copiloto de Turbinas", path: "/pt/servicos/copiloto-de-turbinas" },
+          { label: "Turbine Assistant", path: turbineAssistantPaths.pt },
           { label: "Projetos", path: "/pt/projetos" },
           { label: "Contato", path: "/pt/contato" },
         ]
@@ -709,7 +709,7 @@ function MainFooter({ language, buildYear }) {
         { label: "Cursos", path: "/cursos" },
         { label: "Recursos", path: "/recursos-tecnicos" },
         { label: "App S7-PLC", path: "/app" },
-        { label: "Copiloto de Turbinas", path: "/servicios/copiloto-de-turbinas" },
+        { label: "Turbine Assistant", path: turbineAssistantPaths.es },
         { label: "Obras", path: "/obras" },
         { label: "Contacto", path: "/contacto" },
         ];
@@ -720,11 +720,12 @@ function MainFooter({ language, buildYear }) {
         contactAria: "Contact details",
         coverage: "Service across Argentina, on site and remote",
         personalAddressLabel: "BOJ S7-PLC, courses and personal contact:",
-        copilotAddressLabel: "Turbine Copilot (Hexa Group Holding SAS):",
+        copilotAddressLabel: "Turbine Assistant (Hexa Group Holding SAS):",
         navigation: "Navigation",
         navigationAria: "Footer navigation",
         legalAria: "Legal information in Spanish",
         legal: ["Privacy policy (ES)", "Terms (ES)", "Licenses (ES)", "Purchase support (ES)"],
+        paymentHelp: "Mercado Pago support (ES)",
         follow: "Follow BOJ",
         copyright: `© ${buildYear} BOJ Automation and Control. All rights reserved. BOJ is independent and is not affiliated with Siemens.`,
       }
@@ -735,11 +736,12 @@ function MainFooter({ language, buildYear }) {
           contactAria: "Dados de contato",
           coverage: "Atendimento em toda a Argentina, em planta e à distância",
           personalAddressLabel: "BOJ S7-PLC, cursos e contato pessoal:",
-          copilotAddressLabel: "Copiloto de Turbinas (Hexa Group Holding SAS):",
+          copilotAddressLabel: "Turbine Assistant (Hexa Group Holding SAS):",
           navigation: "Navegação",
           navigationAria: "Navegação do rodapé",
           legalAria: "Informações legais em espanhol",
           legal: ["Privacidade (ES)", "Termos (ES)", "Licenças (ES)", "Gestões de compra (ES)"],
+          paymentHelp: "Ajuda com o Mercado Pago (ES)",
           follow: "Siga a BOJ",
           copyright: `© ${buildYear} BOJ Automação e Controle. Todos os direitos reservados. A BOJ é independente e não é afiliada à Siemens.`,
         }
@@ -749,11 +751,12 @@ function MainFooter({ language, buildYear }) {
           contactAria: "Datos de contacto",
           coverage: "Atención en toda Argentina, en planta y a distancia",
           personalAddressLabel: "BOJ S7-PLC, cursos y contacto personal:",
-          copilotAddressLabel: "Copiloto de Turbinas (Hexa Group Holding SAS):",
+          copilotAddressLabel: "Turbine Assistant (Hexa Group Holding SAS):",
           navigation: "Navegación",
           navigationAria: "Navegación del footer",
           legalAria: "Información legal",
           legal: ["Privacidad", "Términos", "Licencias", "Gestiones de compra"],
+          paymentHelp: "Ayuda con Mercado Pago",
           follow: "Síguenos",
           copyright: `© ${buildYear} BOJ Automatización y Control. Todos los derechos reservados. BOJ es independiente y no está afiliada a Siemens.`,
         };
@@ -792,6 +795,7 @@ function MainFooter({ language, buildYear }) {
           <a href="/terminos">{footerCopy.legal[1]}</a>
           <a href="/licencias">{footerCopy.legal[2]}</a>
           <a href="/reembolsos">{footerCopy.legal[3]}</a>
+          <a href="/reembolsos#mercado-pago" hrefLang="es">{footerCopy.paymentHelp}</a>
         </nav>
         <div className="mock-footer-social">
           <h2>{footerCopy.follow}</h2>

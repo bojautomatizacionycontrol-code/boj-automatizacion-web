@@ -121,6 +121,10 @@ test("los tres niveles ofrecen un solo pago en Hotmart en los tres idiomas", asy
       const route = language === "es" ? "/cursos/tia-portal" : "/" + language + "/tia-portal";
       const html = renderToStaticMarkup(createElement(Course, { route }));
       assert.ok(html.includes('href="' + checkout(level) + '"'), page + " " + language);
+      const hero = html.split("</section>")[0];
+      assert.ok(hero.includes('href="#tia-muestra"') && hero.includes('href="#tia-comprar"'));
+      assert.ok(html.split('id="tia-comprar"')[1].split("</section>")[0].includes(checkout(level)));
+      assert.ok(html.includes("/recursos-tecnicos/tia-portal#descargas-tia-" + (level === "THREE" ? "v20" : "v18")));
       assert.match(html, expected);
       assert.doesNotMatch(html, /cuotas|installments|parcelas|1, 2 (?:o|or|ou) 3/i);
     }

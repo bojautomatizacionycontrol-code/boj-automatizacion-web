@@ -1,6 +1,7 @@
 import React from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App.jsx";
+import { readBrowserRoute } from "./routes/browser-route.js";
 import { loadRouteComponent } from "./routes/manifest.jsx";
 import { prepareTiaReturn } from "./tia-return.js";
 import "./styles.css";
@@ -39,16 +40,10 @@ function migrateLegacyHash() {
 migrateLegacyHash();
 prepareTiaReturn(window);
 
-function normalizedBrowserRoute() {
-  let route = window.location.pathname || "/";
-  if (route.length > 1 && route.endsWith("/")) route = route.replace(/\/+$/, "");
-  return route;
-}
-
 async function bootstrap() {
   const rootElement = document.getElementById("root");
   const prerenderedRoute = rootElement.dataset.bojRoute;
-  const browserRoute = normalizedBrowserRoute();
+  const browserRoute = readBrowserRoute(window);
   const legacyRouteMismatch = Boolean(
     rootElement.hasChildNodes() &&
     prerenderedRoute &&

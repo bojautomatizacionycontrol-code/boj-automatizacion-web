@@ -12,7 +12,7 @@ const decisionPathsSource = complianceSource.slice(
 );
 const contactPageSource = complianceSource.slice(
   complianceSource.indexOf("function ContactPage()"),
-  complianceSource.indexOf("function ContactForm()"),
+  complianceSource.indexOf("function ContactForm("),
 );
 
 test("Contacto presenta tres caminos de decisión claros", () => {
@@ -29,6 +29,22 @@ test("la urgencia deriva a WhatsApp y las demás consultas al formulario", () =>
   assert.equal((decisionPathsSource.match(/href: "#consulta-tecnica"/g) || []).length, 2);
   assert.match(appSource, /<h2 id="consulta-tecnica" tabIndex=\{-1\}>Cuéntanos el caso<\/h2>/);
   assert.doesNotMatch(appSource, /className="contact-grid" id="consulta-tecnica"/);
+});
+
+test("los accesos de proyectos y cursos seleccionan su área en cada idioma sin borrar el borrador", () => {
+  const expected = [
+    ["consulta-tecnica", "Automatización industrial", "Cursos técnicos"],
+    ["en-contact-form", "Industrial automation", "Technical training"],
+    ["pt-formulario-contato", "Automação industrial", "Formação técnica"],
+  ];
+  for (const [anchor, project, training] of expected) {
+    for (const [tone, interest] of [["project", project], ["training", training]]) {
+      assert.match(complianceSource, new RegExp(`tone: "${tone}",\\s+interest: "${interest}",\\s+href: "#${anchor}"`));
+    }
+  }
+  assert.match(complianceSource, /onClick=\{selectInterest\}/);
+  assert.match(complianceSource, /setForm\(\(current\) => \(\{ \.\.\.current, interest: path\.interest \}\)\)/);
+  assert.equal((complianceSource.match(/ContactForm form=\{form\} setForm=\{setForm\}/g) || []).length, 3);
 });
 
 test("el hero de Contacto mantiene WhatsApp y deriva la alternativa al formulario real", () => {

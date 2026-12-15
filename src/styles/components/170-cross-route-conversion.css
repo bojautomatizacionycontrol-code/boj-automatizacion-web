@@ -194,17 +194,17 @@
   margin-top: 30px;
 }
 
-/* Une la evidencia de capacitación y los testimonios sin acumular el aire de dos secciones. */
+/* Mantiene una separación sutil entre formación, cursos y testimonios. */
 .mock-home > .home-in-company {
   padding-bottom: 32px;
 }
 
-.mock-home > .home-in-company + .s7-testimonials {
+.mock-home > .home-courses + .s7-testimonials {
   position: relative;
   padding-top: 40px;
 }
 
-.mock-home > .home-in-company + .s7-testimonials::before {
+.mock-home > .home-courses + .s7-testimonials::before {
   position: absolute;
   top: 0;
   left: 50%;
@@ -231,11 +231,11 @@
     padding-bottom: 24px;
   }
 
-  .mock-home > .home-in-company + .s7-testimonials {
+  .mock-home > .home-courses + .s7-testimonials {
     padding-top: 30px;
   }
 
-  .mock-home > .home-in-company + .s7-testimonials::before {
+  .mock-home > .home-courses + .s7-testimonials::before {
     width: calc(100% - 28px);
   }
 

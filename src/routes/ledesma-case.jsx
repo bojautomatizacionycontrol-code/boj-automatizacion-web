@@ -138,7 +138,7 @@ export function LedesmaCase({ project, language = "es" }) {
   return (
     <ProjectPhotoGallery photos={popupPhotos} language={locale}>
       {(openPhoto) => (
-    <article className="ledesma-case" aria-labelledby={headingId}>
+    <article className="ledesma-case" id={project.caseId} aria-labelledby={headingId}>
       <div className="ledesma-case-header">
         <div className="ledesma-case-meta">
           <span className="ledesma-case-location">Ledesma</span>

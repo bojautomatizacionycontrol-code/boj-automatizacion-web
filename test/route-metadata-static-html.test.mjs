@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
 
+import { readBrowserRoute } from "../src/routes/browser-route.js";
 import { lm2500Path } from "../src/content.js";
 import {
   getRouteMetadata,
@@ -414,6 +415,9 @@ test("la SPA consume el manifiesto y Vercel prioriza archivos limpios sin catch-
   assert.deepEqual(vercelConfig.redirects, [
     { source: "/inicio", destination: "/", permanent: true },
     { source: "/contact", destination: "/contacto", permanent: true },
+    { source: "/servicios/copiloto-de-turbinas", destination: "/servicios/turbine-assistant", permanent: true },
+    { source: "/en/services/turbine-copilot", destination: "/en/services/turbine-assistant", permanent: true },
+    { source: "/pt/servicos/copiloto-de-turbinas", destination: "/pt/servicos/turbine-assistant", permanent: true },
     {
       source: "/(.*)",
       has: [{ type: "host", value: "bojautomatizacion.com" }],
@@ -423,4 +427,25 @@ test("la SPA consume el manifiesto y Vercel prioriza archivos limpios sin catch-
   ]);
   assert.equal((templateFor().match(new RegExp(ROUTE_METADATA_START, "g")) || []).length, 1);
   assert.equal((templateFor().match(new RegExp(ROUTE_METADATA_END, "g")) || []).length, 1);
+});
+
+test("Turbine Assistant mantiene los antiguos enlaces en la SPA sin duplicar páginas indexables", () => {
+  const redirects = vercelConfig.redirects.filter(({ destination }) => destination.endsWith("/turbine-assistant"));
+  assert.equal(redirects.length, 3);
+  for (const { source, destination } of redirects) {
+    assert.equal(publicRoutePaths.includes(source), false);
+    assert.ok(indexableRoutePaths.includes(destination));
+    assert.doesNotMatch(sitemapSource, new RegExp(source));
+    const metadata = getRouteMetadata(destination);
+    assert.match(metadata.title, /^Turbine Assistant /);
+    assert.match(metadata.description, /3D.*P&ID.*tag/i);
+    const updates = [];
+    const state = { id: 5 };
+    const history = { state, replaceState: (...args) => updates.push(args) };
+    const location = { pathname: source + "/", search: "?utm_source=boletin", hash: "#demo" };
+    assert.equal(readBrowserRoute({ location, history }), destination);
+    location.pathname = destination;
+    assert.equal(readBrowserRoute({ location, history }), destination);
+    assert.deepEqual(updates, [[state, "", destination + "?utm_source=boletin#demo"]]);
+  }
 });

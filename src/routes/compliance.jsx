@@ -3,9 +3,10 @@ import { ArrowRight } from "lucide-react";
 import { commercialIdentity, contact, contactChecklist, copilotCommercialIdentity } from "../content.js";
 import heroContacto from "../assets/hero-contacto.jpg";
 import { track, whatsappUrl } from "../app/shared-eager.jsx";
-import { CheckItem, Icon, NotFound, PageShell, PrimaryLink, SecondaryLink, appLicensePlans, appProductUrl, icons } from "./shared.jsx";
+import { CheckItem, Icon, NotFound, PageShell, PrimaryLink, SecondaryLink, appLicensePlans, appProductUrl } from "./shared.jsx";
 import { contactAddresses } from "../contact-addresses.js";
 import { hotmartLinks } from "../hotmart-links.js";
+import { tiaDiagnosisPaths, tiaLevelThreePaths, tiaLevelTwoPaths } from "./route-families.js";
 
 const contactAddressValue = contactAddresses.personal;
 
@@ -39,6 +40,7 @@ const contactDecisionPaths = [
     action: "Completar formulario",
     icon: "Wrench",
     tone: "project",
+    interest: "Automatización industrial",
     href: "#consulta-tecnica",
   },
   {
@@ -48,6 +50,7 @@ const contactDecisionPaths = [
     action: "Completar formulario",
     icon: "GraduationCap",
     tone: "training",
+    interest: "Cursos técnicos",
     href: "#consulta-tecnica",
   },
 ];
@@ -151,6 +154,7 @@ const localizedContactCopy = {
         action: "Complete the form",
         icon: "Wrench",
         tone: "project",
+        interest: "Industrial automation",
         href: "#en-contact-form",
       },
       {
@@ -159,6 +163,7 @@ const localizedContactCopy = {
         action: "Complete the form",
         icon: "GraduationCap",
         tone: "training",
+        interest: "Technical training",
         href: "#en-contact-form",
       },
     ],
@@ -182,6 +187,7 @@ const localizedContactCopy = {
         action: "Preencher o formulário",
         icon: "Wrench",
         tone: "project",
+        interest: "Automação industrial",
         href: "#pt-formulario-contato",
       },
       {
@@ -190,29 +196,41 @@ const localizedContactCopy = {
         action: "Preencher o formulário",
         icon: "GraduationCap",
         tone: "training",
+        interest: "Formação técnica",
         href: "#pt-formulario-contato",
       },
     ],
   },
 };
 
-function LocalizedContactDecisionGrid({ language }) {
+function ContactDecisionCard({ path, setForm }) {
+  function selectInterest(event) {
+    if (!path.interest || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    setForm((current) => ({ ...current, interest: path.interest }));
+  }
+
+  return (
+    <a
+      className={`contact-route-card contact-route-card--${path.tone}`}
+      href={path.href}
+      onClick={selectInterest}
+      target={path.external ? "_blank" : undefined}
+      rel={path.external ? "noreferrer" : undefined}
+    >
+      <span className="contact-route-icon" aria-hidden="true"><Icon name={path.icon} size={22} /></span>
+      <h3>{path.title}</h3>
+      <p>{path.description}</p>
+      <span className="contact-route-action">{path.action} <ArrowRight size={17} aria-hidden="true" /></span>
+    </a>
+  );
+}
+
+function LocalizedContactDecisionGrid({ language, setForm }) {
   const copy = localizedContactCopy[language];
   return (
     <div className="contact-route-grid" aria-label={copy.quickTitle}>
       {copy.paths.map((path) => (
-        <a
-          className={`contact-route-card contact-route-card--${path.tone}`}
-          href={path.href}
-          key={path.title}
-          target={path.external ? "_blank" : undefined}
-          rel={path.external ? "noreferrer" : undefined}
-        >
-          <span className="contact-route-icon" aria-hidden="true"><Icon name={path.icon} size={22} /></span>
-          <h3>{path.title}</h3>
-          <p>{path.description}</p>
-          <span className="contact-route-action">{path.action} <ArrowRight size={17} aria-hidden="true" /></span>
-        </a>
+        <ContactDecisionCard key={path.title} path={path} setForm={setForm} />
       ))}
     </div>
   );
@@ -232,8 +250,7 @@ function LocalizedContactQuickServices({ language }) {
 
 const englishContactServices = ["Industrial fault diagnostics", "Industrial automation", "PLC migration", "Technical training", "BOJ S7-PLC licensing", "Other inquiry"];
 
-function EnglishContactForm() {
-  const [form, setForm] = useState({ name: "", company: "", email: "", phone: "", interest: englishContactServices[0], message: "", website: "" });
+function EnglishContactForm({ form, setForm }) {
   const [status, setStatus] = useState("idle");
   const [feedback, setFeedback] = useState("");
   const [errors, setErrors] = useState({});
@@ -293,6 +310,7 @@ function EnglishContactForm() {
 }
 
 function EnglishContactPage() {
+  const [form, setForm] = useState({ name: "", company: "", email: "", phone: "", interest: englishContactServices[0], message: "", website: "" });
   const checklist = ["PLC or HMI brand and model", "CPU state and visible LEDs", "Main symptom", "Whether the fault is permanent or intermittent", "Photos or online screenshots, if available"];
   return (
     <PageShell
@@ -303,7 +321,7 @@ function EnglishContactPage() {
       heroSecondary={{ label: "Complete the form", href: "#en-contact-form" }}
     >
       <section className="contact-direct contact-decision-intro"><div><h2>Share the context that best describes your situation</h2><p>A short description helps us separate an urgent plant fault from an engineering, training or licensing inquiry.</p></div></section>
-      <LocalizedContactDecisionGrid language="en" />
+      <LocalizedContactDecisionGrid language="en" setForm={setForm} />
       <div className="contact-grid">
         <div className="contact-panel">
           <h2>Contact details</h2><p className="contact-panel-intro">Use the form, email or WhatsApp. The information reaches the same technical team.</p>
@@ -316,7 +334,7 @@ function EnglishContactPage() {
           <div className="diagnostic-checklist"><h3>Information that helps us give a useful first response</h3>{checklist.map((item) => <CheckItem key={item}>{item}</CheckItem>)}</div>
           <div className="button-row"><PrimaryLink href={whatsappUrl("Hello, I am contacting BOJ from the English website.")}>Contact us on WhatsApp</PrimaryLink><SecondaryLink href={`mailto:${contact.email}`}>Send email</SecondaryLink></div>
         </div>
-        <EnglishContactForm />
+        <EnglishContactForm form={form} setForm={setForm} />
       </div>
       <LocalizedContactQuickServices language="en" />
     </PageShell>
@@ -325,8 +343,7 @@ function EnglishContactPage() {
 
 const portugueseContactServices = ["Diagnóstico de falhas industriais", "Automação industrial", "Migração de PLC", "Formação técnica", "Licenças BOJ S7-PLC", "Outra consulta"];
 
-function PortugueseContactForm() {
-  const [form, setForm] = useState({ name: "", company: "", email: "", phone: "", interest: portugueseContactServices[0], message: "", website: "" });
+function PortugueseContactForm({ form, setForm }) {
   const [status, setStatus] = useState("idle");
   const [feedback, setFeedback] = useState("");
   const [errors, setErrors] = useState({});
@@ -376,6 +393,7 @@ function PortugueseContactForm() {
 }
 
 function PortugueseContactPage() {
+  const [form, setForm] = useState({ name: "", company: "", email: "", phone: "", interest: portugueseContactServices[0], message: "", website: "" });
   const checklist = ["Marca e modelo do PLC ou da IHM", "Estado da CPU e LEDs visíveis", "Sintoma principal", "Se a falha é permanente ou intermitente", "Fotos ou capturas online, se disponíveis"];
   return (
     <PageShell
@@ -391,7 +409,7 @@ function PortugueseContactPage() {
           <p>Uma breve descrição nos ajuda a diferenciar uma falha urgente de planta de uma consulta de engenharia, formação ou licenciamento.</p>
         </div>
       </section>
-      <LocalizedContactDecisionGrid language="pt" />
+      <LocalizedContactDecisionGrid language="pt" setForm={setForm} />
       <div className="contact-grid">
         <div className="contact-panel">
           <h2>Dados de contato</h2>
@@ -414,7 +432,7 @@ function PortugueseContactPage() {
             <SecondaryLink href={`mailto:${contact.email}`}>Enviar e-mail</SecondaryLink>
           </div>
         </div>
-        <PortugueseContactForm />
+        <PortugueseContactForm form={form} setForm={setForm} />
       </div>
       <LocalizedContactQuickServices language="pt" />
     </PageShell>
@@ -471,6 +489,7 @@ function GraciasPage() {
 }
 
 function ContactPage() {
+  const [form, setForm] = useState({ name: "", company: "", email: "", phone: "", interest: quickServices[0], message: "" });
   return (
     <PageShell
       title="Hablemos del problema técnico o la solución que necesitas"
@@ -490,27 +509,9 @@ function ContactPage() {
       </section>
 
       <div className="contact-route-grid" aria-label="Tipos de consulta">
-        {contactDecisionPaths.map((path) => {
-          const Icon = icons[path.icon];
-          return (
-            <a
-              className={`contact-route-card contact-route-card--${path.tone}`}
-              href={path.href}
-              key={path.title}
-              target={path.external ? "_blank" : undefined}
-              rel={path.external ? "noreferrer" : undefined}
-            >
-              <span className="contact-route-icon" aria-hidden="true">
-                <Icon size={22} />
-              </span>
-              <h3>{path.title}</h3>
-              <p>{path.description}</p>
-              <span className="contact-route-action">
-                {path.action} <ArrowRight size={17} aria-hidden="true" />
-              </span>
-            </a>
-          );
-        })}
+        {contactDecisionPaths.map((path) => (
+          <ContactDecisionCard key={path.title} path={path} setForm={setForm} />
+        ))}
       </div>
 
       <div className="contact-grid">
@@ -548,7 +549,7 @@ function ContactPage() {
           </div>
         </div>
 
-        <ContactForm />
+        <ContactForm form={form} setForm={setForm} />
       </div>
 
       <section className="inner-section">
@@ -563,16 +564,7 @@ function ContactPage() {
   );
 }
 
-function ContactForm() {
-  const [form, setForm] = useState({
-    name: "",
-    company: "",
-    email: "",
-    phone: "",
-    interest: "Diagnóstico de fallas",
-    message: "",
-  });
-
+function ContactForm({ form, setForm }) {
   const [status, setStatus] = useState("idle");
   const [feedback, setFeedback] = useState("");
   const [errors, setErrors] = useState({});
@@ -693,15 +685,22 @@ const legalContent = {
   terms: {
     title: "Términos y condiciones",
     intro: "Condiciones generales para utilizar el sitio y contratar servicios o productos digitales de BOJ.",
-    updated: "27 de septiembre de 2026",
+    updated: "15 de diciembre de 2026",
     showCommercialIdentity: true,
     showAppOffers: true,
     offerIntro: "Estas son las cuatro ofertas de BOJ S7-PLC PRO publicadas para compra. Los precios se expresan en dólares estadounidenses y el checkout muestra la modalidad antes de confirmar el pago.",
     sections: [
       ["Uso del sitio", "La información técnica es orientativa y no reemplaza procedimientos de planta, evaluación de riesgos, normativa aplicable ni intervención de personal autorizado."],
-      ["Servicios técnicos", `Alcance, agenda, entregables, costos y condiciones se confirman por propuesta. La propuesta identifica al prestador y a quien emitirá el comprobante. Los servicios que correspondan a la actividad personal podrán contratarse con ${commercialIdentity.owner}; Copiloto de Turbinas se ofrece por ${copilotCommercialIdentity.seller}. La atención urgente es coordinada y está sujeta a disponibilidad.`],
+      ["Servicios técnicos", `Alcance, agenda, entregables, costos y condiciones se confirman por propuesta. La propuesta identifica al prestador y a quien emitirá el comprobante. Los servicios que correspondan a la actividad personal podrán contratarse con ${commercialIdentity.owner}; Turbine Assistant se ofrece por ${copilotCommercialIdentity.seller}. La atención urgente es coordinada y está sujeta a disponibilidad.`],
       ["Prueba y alcance de BOJ S7-PLC PRO", "Las nuevas pruebas gratuitas duran 14 días desde su activación, funcionan en línea y tienen funciones limitadas. Las pruebas activadas anteriormente conservan el vencimiento indicado en Mi licencia. El alcance técnico de BOJ S7-PLC PRO se limita a sistemas Siemens S7-300/400 compatibles. La app organiza síntomas, evidencias, hipótesis priorizadas y verificaciones; no se conecta al PLC, no controla equipos y no reemplaza STEP 7, los procedimientos de seguridad ni el criterio de personal autorizado."],
-      ["Compra, activación y Hotmart", `${commercialIdentity.seller} vende y factura los productos digitales BOJ S7-PLC PRO y el curso de diagnóstico S7-300/400. Hotmart procesa los pagos de las ofertas publicadas; BOJ proporciona la licencia, el contenido incluido y el soporte de acceso. La activación se vincula al correo informado durante la compra; si necesita ayuda, escriba a ${contact.email} desde ese mismo correo.`],
+      [
+        "Cursos de TIA Portal y SolidWorks",
+        <>
+          En Argentina, cuando Mercado Pago aprueba la operación, BOJ envía los enlaces de descarga al correo indicado en este sitio antes de pagar. En SolidWorks, la cuenta de cobro corresponde a Sabrina Daniela Chaile, autora del curso. Si compró en Hotmart, acceda con el correo que utilizó en esa plataforma. Para recuperar el acceso o consultar sobre un reembolso, siga las instrucciones de su medio de compra en{" "}
+          <a href="/reembolsos#mercado-pago">Mercado Pago</a> o <a href="/reembolsos#hotmart">Hotmart</a>.
+        </>,
+      ],
+      ["Compra, activación y Hotmart", `${commercialIdentity.seller} vende y factura los productos digitales BOJ S7-PLC PRO y el curso de diagnóstico S7-300/400. Hotmart procesa los pagos de estos productos. BOJ proporciona la licencia, el contenido incluido y el soporte de acceso. La activación se vincula al correo informado durante la compra. Si necesita ayuda, escriba a ${contact.email} desde ese mismo correo.`],
       [
         "Suscripción, cancelación y vigencia",
         <>
@@ -751,11 +750,13 @@ const legalContent = {
   },
   refunds: {
     title: "Gestiones de compra y reembolsos",
-    intro: "Aquí se explican la cancelación de la suscripción, los reembolsos y los canales de ayuda. Las ofertas publicadas muestran una garantía comercial de 7 días, sin limitar los derechos que correspondan por ley.",
-    updated: "27 de septiembre de 2026",
+    intro: "Elige dónde pagaste para recuperar tu curso, solicitar un reembolso o gestionar tu suscripción.",
+    heroPrimary: { label: "Pagué con Mercado Pago", href: "#mercado-pago" },
+    heroSecondary: { label: "Compré en Hotmart", href: "#hotmart" },
+    updated: "15 de diciembre de 2026",
     showCommercialIdentity: true,
     showAppOffers: true,
-    offerIntro: "La garantía publicada para las cuatro ofertas de BOJ S7-PLC PRO es de 7 días y se tramita mediante el proceso de Hotmart.",
+    offerIntro: "Las cuatro ofertas de BOJ S7-PLC PRO en Hotmart tienen una garantía comercial de 7 días, sin limitar los derechos que correspondan por ley.",
     sections: [
       ["Ofertas de BOJ S7-PLC PRO", "Puede solicitar un reembolso dentro del período de garantía de 7 días configurado para la oferta adquirida, mediante el flujo de Hotmart. En la suscripción mensual, esa posibilidad corresponde a la transacción inicial de adhesión y no a cada renovación posterior."],
       [
@@ -778,7 +779,7 @@ const legalContent = {
       ["Profesional y Empresarial", "Si Hotmart aprueba el reembolso, se revocan la licencia BOJ S7-PLC PRO y el acceso permanente al curso y sus materiales vinculados a esa compra."],
       ["Curso S7-300/400", "La oferta independiente del curso también se procesa en Hotmart y muestra una garantía de 7 días. Si el reembolso es aprobado, se revocan el curso, su material y la licencia PRO incluida."],
       ["Servicios técnicos", "Los servicios profesionales se rigen por la propuesta aceptada y por el trabajo coordinado o realizado."],
-      ["Ayuda", `Si tiene un problema de acceso, escriba a ${contact.email} desde el correo utilizado en Hotmart.`],
+      ["Ayuda con el acceso en Hotmart", <>Escriba a <a href={`mailto:${contact.email}`}>{contact.email}</a> desde el correo utilizado en Hotmart.</>],
     ],
   },
 };
@@ -786,7 +787,14 @@ const legalContent = {
 function LegalPage({ type }) {
   const page = legalContent[type];
   return (
-    <PageShell eyebrow="Información legal" title={page.title} subtitle={page.intro}>
+    <PageShell
+      eyebrow="Información legal"
+      title={page.title}
+      subtitle={page.intro}
+      heroPrimary={page.heroPrimary}
+      heroSecondary={page.heroSecondary}
+    >
+      {type === "refunds" ? <PurchaseHelp /> : null}
       <article className="legal-page">
         <p className="legal-updated">Última actualización: {page.updated}.</p>
         {page.showCommercialIdentity ? (
@@ -849,6 +857,46 @@ function HotmartLink({ href, children }) {
     <a href={href} target="_blank" rel="noopener noreferrer">
       {children}
     </a>
+  );
+}
+
+const courseRecoveryLinks = [
+  ["TIA Portal · Nivel 1", "/cursos/tia-portal#tia-comprar"],
+  ["TIA Portal · Nivel 2", `${tiaLevelTwoPaths.es}#tia-comprar`],
+  ["TIA Portal · Nivel 3", `${tiaLevelThreePaths.es}#tia-comprar`],
+  ["Diagnóstico en TIA Portal", `${tiaDiagnosisPaths.es}#tia-comprar`],
+  ["SolidWorks · Nivel 1", "/cursos/solidworks#sw-compra"],
+];
+
+function PurchaseHelp() {
+  return (
+    <div className="course-help">
+      <section aria-labelledby="mercado-pago">
+        <h2 id="mercado-pago" tabIndex={-1}><Icon name="RefreshCcw" />Compras con Mercado Pago</h2>
+        <p>Si el pago ya se aprobó, revisa tu correo y la carpeta de spam. Para recibir nuevos enlaces, elige tu curso y pulsa <strong>Recuperar mi acceso</strong>. Usa el correo que escribiste en BOJ antes de pagar.</p>
+        <div className="course-help-links">
+          {courseRecoveryLinks.map(([course, href]) => (
+            <a key={href} href={href}>{course}<ArrowRight size={18} aria-hidden="true" /></a>
+          ))}
+        </div>
+        <h3>Ayuda y reembolsos</h3>
+        <p>Si el pago está pendiente, revisa su estado en Mercado Pago antes de volver a pagar. Si falta el botón de acceso, tienes problemas con la descarga o quieres solicitar un reembolso, escríbenos con el nombre del curso y el número de operación. Omite los datos de tu tarjeta.</p>
+        <a href={`mailto:${contact.email}?subject=Curso%20BOJ%20-%20Mercado%20Pago`}><Icon name="Mail" size={18} />{contact.email}</a>
+      </section>
+      <section aria-labelledby="hotmart">
+        <h2 id="hotmart" tabIndex={-1}><Icon name="Globe" />Compras en Hotmart</h2>
+        <p>Inicia sesión con el correo que usaste al comprar en Hotmart. En <strong>Mis compras</strong>, elige tu curso para acceder al material. Para solicitar un reembolso, consulta el plazo de garantía de tu compra.</p>
+        <div className="course-help-links">
+          <HotmartLink href={hotmartLinks.subscriptionManagementUrl}>Ver mis compras en Hotmart<Icon name="ExternalLink" size={17} /></HotmartLink>
+          <HotmartLink href={hotmartLinks.refundRequestUrl}>Solicitar un reembolso<Icon name="ExternalLink" size={17} /></HotmartLink>
+          <HotmartLink href={hotmartLinks.refundTrackingUrl}>Consultar mi reembolso<Icon name="ExternalLink" size={17} /></HotmartLink>
+          <HotmartLink href={hotmartLinks.hotmartBuyerSupportUrl}>Pedir ayuda a Hotmart<Icon name="ExternalLink" size={17} /></HotmartLink>
+        </div>
+        <h3>Suscripción de BOJ S7-PLC PRO</h3>
+        <p>Si contrataste la suscripción mensual, puedes cancelar la renovación desde tu cuenta. Conservarás el acceso hasta que termine el período pagado. Si también deseas un reembolso, debes solicitarlo por separado.</p>
+        <HotmartLink href={hotmartLinks.subscriptionCancellationHelpUrl}>Cómo cancelar la suscripción<Icon name="ExternalLink" size={17} /></HotmartLink>
+      </section>
+    </div>
   );
 }
 

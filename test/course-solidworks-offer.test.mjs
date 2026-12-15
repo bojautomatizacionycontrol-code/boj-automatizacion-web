@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const routeSource = await readFile(new URL("../src/routes/course-solidworks.jsx", import.meta.url), "utf8");
-const coursesSource = await readFile(new URL("../src/routes/courses-index.jsx", import.meta.url), "utf8");
+const coursesSource = await readFile(new URL("../src/routes/course-catalog.js", import.meta.url), "utf8");
 const contentSource = await readFile(new URL("../src/content.js", import.meta.url), "utf8");
 const i18nSource = await readFile(new URL("../src/i18n.js", import.meta.url), "utf8");
 
@@ -26,7 +26,13 @@ test("SolidWorks presenta la oferta confirmada y habilita el checkout oficial de
   assert.doesNotMatch(routeSource, /Programa en desarrollo|Inscripción aún no habilitada|Portada preliminar/);
 });
 
-test("el catálogo muestra la portada del manual junto al botón de SolidWorks", () => {
+test("SolidWorks muestra el brazo robótico en la ficha, conserva la carcasa en el catálogo y explica el título del checkout", () => {
+  assert.ok(coursesSource.includes("solidworks-cad-housing.webp"));
+  assert.ok(routeSource.includes("solidworks-cad-robot-arm.webp"));
+  for (const detail of ["brazo robótico", "robotic arm", "braço robótico"]) {
+    assert.ok(routeSource.includes(detail), detail);
+  }
+  assert.match(routeSource, /En Hotmart figura como «Nivel Principiante»/);
   assert.match(coursesSource, /image: solidworksCourseCover,\s+title: "Diseño en SolidWorks · Nivel 1"/);
   assert.doesNotMatch(coursesSource, /status: "Material finalizado"|"Portada final"/);
   assert.match(coursesSource, /actionLabel: "Ver material y precio"/);

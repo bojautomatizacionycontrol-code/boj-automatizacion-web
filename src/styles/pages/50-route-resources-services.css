@@ -191,9 +191,17 @@
   background: linear-gradient(180deg, #e5f1f8, #f2f7fb);
 }
 
+.resource-tia-versions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.resource-tia-page .resource-tia-versions > p { margin: 0; grid-column: 1 / -1; color: #314b62; }
+
 .resource-tia-download {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 16px 24px;
   padding: clamp(16px, 2.6vw, 32px);
@@ -227,7 +235,7 @@
   color: #deeff8;
 }
 
-.resource-tia-download .mock-btn { padding: 8px 16px; text-align: center; }
+.resource-tia-download .mock-btn { grid-column: 1 / -1; padding: 8px 16px; text-align: center; white-space: normal; }
 .resource-tia-download .mock-btn svg { flex: none; }
 
 .resource-tia-download,
@@ -237,8 +245,7 @@
 
 @media (max-width: 850px) {
   .resource-tia-page .boj-hero-inner--with-aside { grid-template-columns: minmax(0, 1fr); }
-  .resource-tia-download { grid-template-columns: auto minmax(0, 1fr); }
-  .resource-tia-download .mock-btn { grid-column: 1 / -1; justify-self: start; }
+  .resource-tia-versions { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 560px) {

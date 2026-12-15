@@ -10,6 +10,7 @@ import {
 import appEstadoCpuDesktop from "../assets/app-estado-cpu-desktop-316-2dp-20260929.png";
 import appEstadoCpuMobile from "../assets/app-estado-cpu-mobile-313c-20260928.png";
 import heroInicio from "../assets/hero-inicio.jpg";
+import { HomeProjects, HomeCourses } from "./home-showcase.jsx";
 import papeleraTrainingPhoto from "../assets/in-company/papelera-tucuman-capacitacion-plc-s7-grupo.jpg";
 import zingarasTrainingPhoto from "../assets/in-company/zingaras-capacitacion-electricidad-industrial-grupo.jpg";
 import plantVisual from "../assets/old-site/35-47edf350.jpg";
@@ -233,13 +234,14 @@ function HomeLandingRedesign() {
       <Hero
         image={heroInicio}
         title="Diagnóstico de fallas y automatización industrial en PLC Siemens"
-        subtitle="Más de 15 años resolviendo fallas, paradas y puestas en marcha en planta. Servicios de automatización, un curso aplicado de diagnóstico y la app BOJ S7-PLC para mantenimiento industrial."
+        subtitle="Más de 15 años de experiencia en diagnóstico y puesta en marcha en planta. Servicios de automatización, cursos de PLC y SolidWorks y la app BOJ S7-PLC para mantenimiento industrial."
         primary={{ label: "Solicitar diagnóstico", href: whatsappUrl("Hola, escribo desde la web de BOJ para solicitar un diagnóstico industrial.") }}
         secondary={{ label: "Ver cursos", href: "/cursos" }}
         aside={<HomeHeroNavigator />}
       />
 
       <HomeClientStrip />
+      <HomeProjects />
 
       <section className="mock-section mock-problems" data-home-section="problems">
         <div className="mock-home-container">
@@ -297,6 +299,7 @@ function HomeLandingRedesign() {
       </section>
 
       <HomeInCompanyTraining />
+      <HomeCourses />
 
       <S7Testimonials limit={2} />
 
@@ -489,6 +492,7 @@ function EnglishHomePage() {
         </div>
       </section>
 
+      <HomeProjects language="en" />
       <section className="mock-section mock-problems">
         <div className="mock-home-container">
           <h2>Problems we help solve</h2>
@@ -545,6 +549,7 @@ function EnglishHomePage() {
       </section>
 
       <HomeInCompanyTraining language="en" />
+      <HomeCourses language="en" />
 
       <S7Testimonials language="en" limit={2} />
 
@@ -593,11 +598,13 @@ function PortugueseHomePage() {
         aside={<PortugueseHomeHeroNavigator />}
       />
       <section className="mock-clients" data-home-section="clients"><div className="mock-home-container mock-clients-inner"><p className="mock-clients-label">Alguns clientes industriais</p><ul className="mock-clients-list">{homeClientNames.map((name) => <li key={name}>{name}</li>)}</ul><a className="mock-clients-link" href="/pt/projetos">Ver projetos realizados <ArrowRight size={15} /></a></div></section>
+      <HomeProjects language="pt" />
       <section className="mock-section mock-problems"><div className="mock-home-container"><h2>Problemas que ajudamos a resolver</h2><p className="mock-problems-subtitle">Partimos do sintoma real: uma CPU parada, uma rede instável, sinais inconsistentes ou um equipamento que já não responde como deveria.</p><div className="mock-problems-grid">{portugueseHome.problems.map((problem) => <article className="mock-problem-item" key={problem.text}><Icon name={problem.icon} size={36} /><span>{problem.text}</span></article>)}</div></div></section>
       <section className="mock-tech-strip"><div className="mock-home-container"><h2>Foco técnico</h2><p className="mock-tech-subtitle">Tecnologias industriais e áreas abrangidas pelo nosso trabalho.</p><div className="mock-tech-grid">{portugueseHome.specialties.map((item) => <article className="mock-tech-card" key={item.title}><Icon name={item.icon} size={48} /><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></div></section>
       <FounderBlock language="pt" id="pt-home-founder" />
       <section className="mock-section mock-app"><div className="mock-home-container mock-app-grid"><div className="mock-app-copy"><h2>Uma primeira resposta mais clara antes de abrir o STEP 7</h2><p>Informe estados da CPU, LEDs e sintomas de campo. O BOJ S7-PLC PRO organiza hipóteses técnicas e sugere o que verificar primeiro.</p><ul><li>Fluxo orientado por sintomas</li><li>Hipóteses técnicas priorizadas</li><li>Orientação para verificação em campo</li></ul><a className="mock-btn mock-btn-primary" href="/pt/app">Conhecer o app <ArrowRight size={18} /></a></div><AppDiagnosticMockup language="pt" /></div></section>
       <HomeInCompanyTraining language="pt" />
+      <HomeCourses language="pt" />
       <S7Testimonials language="pt" limit={2} />
       <section className="mock-final-cta"><img src={plantVisual} alt="" aria-hidden="true" width="800" height="531" loading="lazy" decoding="async" /><div className="mock-final-overlay" aria-hidden="true" /><div className="mock-home-container mock-final-content"><h2>Sua planta tem uma falha, uma máquina parada ou uma equipe que precisa de capacitação?</h2><p>Conte-nos o que está acontecendo e ajudaremos a identificar o próximo passo adequado.</p><div className="mock-final-actions"><a className="mock-btn mock-btn-whatsapp" href={whatsappUrl("Olá, gostaria de conversar sobre uma falha industrial, um projeto de automação ou uma necessidade de capacitação técnica.")}><Phone size={18} /> Falar pelo WhatsApp</a><a className="mock-btn mock-btn-outline" href="/pt/contato"><Mail size={18} /> Enviar consulta técnica</a></div></div></section>
     </div>

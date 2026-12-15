@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import test from "node:test";
 
 import { renderRouteMetadataFragment, validateFingerprintAssets } from "../scripts/generate-route-html.mjs";
+import { routeFamilies } from "../src/routes/route-families.js";
 import {
   getRouteMetadata,
   getSocialImageFamily,
@@ -156,12 +157,24 @@ test("asigna seis familias OG 1200x630 y metadata social completa sin duplicados
     assert.match(fragment, /name="twitter:image:alt"/);
   }
   assert.deepEqual([...families].sort(), ["app", "contact", "course", "institutional", "resources", "services"]);
-  assert.equal(images.size, 6);
+  assert.equal(images.size, 12);
+  const courses = ["courseS7", "courseTia", "courseTiaLevelTwo", "courseTiaLevelThree", "courseTiaDiagnosis", "courseSolidworks"];
+  const covers = new Set();
+  for (const family of courses) {
+    const variants = routeFamilies[family].map((route) => getRouteMetadata(route).image);
+    assert.equal(new Set(variants).size, 1, family);
+    assert.notEqual(variants[0], getRouteMetadata("/cursos").image);
+    covers.add(variants[0]);
+  }
+  assert.equal(covers.size, courses.length);
+  const fingerprints = new Set();
   for (const image of images) {
     const path = join(root, "public", new URL(image).pathname.slice(1));
     const buffer = await readFile(path);
     assert.deepEqual(jpegDimensions(buffer), { width: 1200, height: 630 }, path);
+    if (covers.has(image)) fingerprints.add(createHash("sha256").update(buffer).digest("hex"));
   }
+  assert.equal(fingerprints.size, courses.length);
 });
 
 test("retira Inter, conserva Geist y reemplaza sólo el enlace oficial WinCC", () => {

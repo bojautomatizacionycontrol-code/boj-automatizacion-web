@@ -29,7 +29,7 @@ const copyByLanguage = {
   },
 };
 
-export default function ProjectPhotoDialog({ photo, index, total, language, title, fixedSize, onClose, onMove, onDialogKeyDown }) {
+export default function ProjectPhotoDialog({ photo, index, total, language, title, fixedSize, lightBackground, onClose, onMove, onDialogKeyDown }) {
   const headingId = useId();
   const copy = copyByLanguage[language] || copyByLanguage.es;
 
@@ -60,7 +60,7 @@ export default function ProjectPhotoDialog({ photo, index, total, language, titl
         </button>
       </header>
       <figure className="project-photo-lightbox-figure">
-        <div className="project-photo-lightbox-stage">
+        <div className="project-photo-lightbox-stage" data-light={lightBackground || undefined}>
           {photo.crop ? (
             <svg
               key={photo.src}

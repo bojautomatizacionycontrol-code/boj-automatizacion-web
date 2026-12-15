@@ -1,10 +1,10 @@
-import { tiaLevelTwoPaths, tiaLevelThreePaths, tiaDiagnosisPaths } from "./routes/route-families.js";
+import { tiaLevelTwoPaths, tiaLevelThreePaths, tiaDiagnosisPaths, turbineAssistantPaths } from "./routes/route-families.js";
 
 export const languageRoutePairs = [
   { es: "/", en: "/en", pt: "/pt" },
   { es: "/inicio", en: "/en", pt: "/pt" },
   { es: "/servicios", en: "/en/services", pt: "/pt/servicos" },
-  { es: "/servicios/copiloto-de-turbinas", en: "/en/services/turbine-copilot", pt: "/pt/servicos/copiloto-de-turbinas" },
+  turbineAssistantPaths,
   { es: "/cursos", en: "/en/courses", pt: "/pt/cursos" },
   { es: "/cursos/s7-300-400", en: "/en/courses/s7-300-400", pt: "/pt/cursos/s7-300-400" },
   { es: "/cursos/tia-portal", en: "/en/courses/tia-portal", pt: "/pt/cursos/tia-portal" },
@@ -24,7 +24,7 @@ export const englishNavItems = [
     path: "/en/services",
     children: [
       { label: "Industrial services", path: "/en/services" },
-      { label: "Turbine Copilot", path: "/en/services/turbine-copilot" },
+      { label: "Turbine Assistant", path: turbineAssistantPaths.en },
     ],
   },
   {
@@ -51,7 +51,7 @@ export const portugueseNavItems = [
     path: "/pt/servicos",
     children: [
       { label: "Serviços industriais", path: "/pt/servicos" },
-      { label: "Copiloto de Turbinas", path: "/pt/servicos/copiloto-de-turbinas" },
+      { label: "Turbine Assistant", path: turbineAssistantPaths.pt },
     ],
   },
   {

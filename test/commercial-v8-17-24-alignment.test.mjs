@@ -171,7 +171,7 @@ test("centraliza las cuatro ofertas verificadas sin alterar precios ni checkouts
   assert.equal(new Set(actualOffers.map(({ url }) => url)).size, 4);
 });
 
-test("distingue al vendedor personal de BOJ S7-PLC del proveedor SAS de Copiloto", () => {
+test("distingue al vendedor personal de BOJ S7-PLC del proveedor SAS de Turbine Assistant", () => {
   const expectedIdentity = {
     seller: "Walter Adrián Boj",
     taxId: "20-36838884-0",
@@ -205,7 +205,7 @@ test("distingue al vendedor personal de BOJ S7-PLC del proveedor SAS de Copiloto
   assert.equal(contact.whatsappNumber, "5493815327469");
   assert.equal(appSource.match(/showCommercialIdentity:\s*true/g)?.length, 3);
   assert.match(appSource, /Vendedor y facturador de los productos digitales BOJ S7-PLC PRO y el curso S7-300\/400:/);
-  assert.match(appSource, /Copiloto de Turbinas se ofrece por \$\{copilotCommercialIdentity\.seller\}/);
+  assert.match(appSource, /Turbine Assistant se ofrece por \$\{copilotCommercialIdentity\.seller\}/);
   assert.match(appSource, /className="legal-business-facts"/);
   assert.match(appSource, /commercialIdentity\.supportEmail/);
   assert.match(appSource, /commercialIdentity\.taxStatus/);
@@ -276,7 +276,8 @@ test("actualiza los tres documentos comerciales y conserva el contrato técnico"
   assert.match(appSource, /fecha y hora UTC equivalente del mes siguiente/);
   assert.match(appSource, /La activación posterior en un dispositivo no reinicia ni extiende el plazo/);
   assert.equal(appSource.match(/updated: "30 de agosto de 2026"/g), null);
-  assert.equal(appSource.match(/updated: "27 de septiembre de 2026"/g)?.length, 3);
+  assert.equal(appSource.match(/updated: "27 de septiembre de 2026"/g)?.length, 1);
+  assert.equal(appSource.match(/updated: "15 de diciembre de 2026"/g)?.length, 2);
   assert.equal(appSource.match(/updated: "14 de diciembre de 2026"/g)?.length, 1);
   assert.match(legalStylesSource, /\.legal-offer-grid\s*\{[\s\S]*?grid-template-columns:\s*repeat\(2,/);
   assert.match(legalStylesSource, /@media \(max-width: 760px\)[\s\S]*?\.legal-offer-grid\s*\{[\s\S]*?grid-template-columns:\s*minmax\(0, 1fr\);/);

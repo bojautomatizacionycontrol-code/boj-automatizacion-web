@@ -1,3 +1,9 @@
+export const turbineAssistantPaths = Object.freeze({
+  es: "/servicios/turbine-assistant",
+  en: "/en/services/turbine-assistant",
+  pt: "/pt/servicos/turbine-assistant",
+});
+
 export const tiaLevelTwoPaths = Object.freeze({
   es: "/cursos/tia-portal-nivel-2",
   en: "/en/courses/tia-portal-level-2",
@@ -26,11 +32,7 @@ export const routeFamilies = Object.freeze({
     "/pt/servicos",
     "/pt/projetos",
   ]),
-  copilot: Object.freeze([
-    "/servicios/copiloto-de-turbinas",
-    "/en/services/turbine-copilot",
-    "/pt/servicos/copiloto-de-turbinas",
-  ]),
+  copilot: Object.freeze(Object.values(turbineAssistantPaths)),
   coursesIndex: Object.freeze(["/cursos", "/en/courses", "/pt/cursos"]),
   courseS7: Object.freeze([
     "/cursos/s7-300-400",

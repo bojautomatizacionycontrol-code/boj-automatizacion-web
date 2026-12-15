@@ -140,6 +140,23 @@
   flex: 1 1 0;
 }
 
+.project-photo-lightbox-panel--fixed:has(.project-photo-lightbox-stage[data-light]) {
+  height: auto;
+}
+
+.project-photo-lightbox-panel--fixed .project-photo-lightbox-stage[data-light] {
+  position: relative;
+  flex: 0 1 auto;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #fff;
+}
+
+.project-photo-lightbox-stage[data-light] .project-photo-lightbox-image {
+  position: absolute;
+  inset: 0;
+}
+
 .project-photo-lightbox-panel--fixed .project-photo-lightbox-image {
   height: 100%;
   max-height: none;

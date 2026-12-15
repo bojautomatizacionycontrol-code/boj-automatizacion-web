@@ -2,6 +2,7 @@ export const checkoutCopy = {
   es: {
     level: "Nivel", methods: "Opciones de compra", international: "Internacional",
     installments: "Hasta 3 cuotas", hotmart: "Pago único",
+    directMaterial: "Enlaces por correo", hotmartMaterial: "Descargas en Hotmart",
     pay: "Pagar con Mercado Pago", preview: "Prueba sin cargo",
     recover: "Recuperar mi acceso", recoverTitle: "Recupera tus descargas",
     recoverIntro: "Solo para compras con Mercado Pago. Escribe el correo que ingresaste en BOJ antes de pagar.",
@@ -35,6 +36,7 @@ export const checkoutCopy = {
   en: {
     level: "Level", methods: "Purchase options", international: "International",
     installments: "Up to 3 installments", hotmart: "One-time payment",
+    directMaterial: "Links by email", hotmartMaterial: "Downloads on Hotmart",
     pay: "Pay with Mercado Pago", preview: "Test checkout · No charge",
     recover: "Recover my access", recoverTitle: "Recover your downloads",
     recoverIntro: "For Mercado Pago purchases only. Enter the email address you provided on BOJ before paying.",
@@ -68,6 +70,7 @@ export const checkoutCopy = {
   pt: {
     level: "Nível", methods: "Opções de compra", international: "Internacional",
     installments: "Até 3 parcelas", hotmart: "Pagamento único",
+    directMaterial: "Links por e-mail", hotmartMaterial: "Downloads na Hotmart",
     pay: "Pagar com Mercado Pago", preview: "Teste sem cobrança",
     recover: "Recuperar meu acesso", recoverTitle: "Recupere seus downloads",
     recoverIntro: "Apenas para compras pelo Mercado Pago. Digite o e-mail que você informou na BOJ antes de pagar.",

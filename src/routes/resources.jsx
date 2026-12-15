@@ -14,7 +14,7 @@ import logoSoftComfortResourceVisual from "../assets/Logo comfort - 1.jpg";
 import winccResourceVisual from "../assets/WinCC-1.jfif";
 import { M2Picture, m2ImageSpecs, registerM2Images, whatsappUrl } from "../app/shared-eager.jsx";
 import { CheckItem, NotFound, PageShell, PrimaryLink, RouteCTA } from "./shared.jsx";
-import { tiaPortalResourcePath, tiaV18DownloadAnchor, tiaV18OfficialUrl } from "./tia-portal-links.js";
+import { tiaPortalResourcePath, tiaV18DownloadAnchor, tiaV18OfficialUrl, tiaV20DownloadAnchor, tiaV20OfficialUrl } from "./tia-portal-links.js";
 import { tiaHeroBackdrop } from "./tia-portal-visuals.js";
 
 // La captura de estado de CPU reutiliza las variantes AVIF/WebP generadas para Inicio.
@@ -144,7 +144,7 @@ function TiaPortalResourcePage({ title, children }) {
         title={title}
         subtitle="Programación LAD, configuración de hardware y diagnóstico para PLC Siemens S7-1200 y S7-1500."
         heroImage={tiaHeroBackdrop}
-        heroPrimary={{ label: "Ver descargas de la V18", href: `#${tiaV18DownloadAnchor}` }}
+        heroPrimary={{ label: "Descargas V18 y V20", href: `#${tiaV18DownloadAnchor}` }}
         heroSecondary={{ label: "Ver contenido técnico", href: `#${tiaResourceArticleId}` }}
         heroAside={(
           <figure className="resource-tia-hero-preview">
@@ -154,16 +154,24 @@ function TiaPortalResourcePage({ title, children }) {
         )}
         afterHero={(
           <div className="resource-tia-download-strip">
-            <section id={tiaV18DownloadAnchor} className="section-container resource-tia-download" aria-labelledby="tia-v18-download-title">
-              <span className="resource-tia-download-icon" aria-hidden="true"><Download size={25} /></span>
-              <div className="resource-tia-download-copy">
-                <h2 id="tia-v18-download-title">Descargas de TIA Portal V18</h2>
-                <p>Instaladores oficiales de STEP 7 y S7-PLCSIM V18. Siemens requiere una cuenta registrada y ofrece una prueba de 21 días.</p>
-              </div>
-              <a className="mock-btn mock-btn-primary" href={tiaV18OfficialUrl} target="_blank" rel="noreferrer">
-                Descargar TIA Portal V18 en Siemens <ExternalLink size={16} aria-hidden="true" />
-              </a>
-            </section>
+            <div className="section-container resource-tia-versions">
+              {[
+                [tiaV18DownloadAnchor, "V18", "Niveles 1 y 2 de programación LAD", tiaV18OfficialUrl],
+                [tiaV20DownloadAnchor, "V20", "Nivel 3 y Diagnóstico en TIA Portal", tiaV20OfficialUrl],
+              ].map(([anchor, version, courses, url]) => (
+                <section id={anchor} key={anchor} className="resource-tia-download" aria-labelledby={`${anchor}-title`}>
+                  <span className="resource-tia-download-icon" aria-hidden="true"><Download size={25} /></span>
+                  <div>
+                    <h2 id={`${anchor}-title`}>TIA Portal {version}</h2>
+                    <p>{courses}</p>
+                  </div>
+                  <a className="mock-btn mock-btn-primary" href={url} target="_blank" rel="noreferrer">
+                    Descargar TIA Portal {version} en Siemens <ExternalLink size={16} aria-hidden="true" />
+                  </a>
+                </section>
+              ))}
+              <p>Para descargar las versiones de prueba de STEP 7 y S7-PLCSIM, inicia sesión en Siemens. Puedes usar el simulador del curso en el navegador sin instalar estos programas.</p>
+            </div>
           </div>
         )}
       >

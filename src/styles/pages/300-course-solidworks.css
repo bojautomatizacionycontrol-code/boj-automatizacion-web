@@ -158,11 +158,16 @@
   padding-inline: 18px;
   border-radius: 8px;
   font-size: 0.94rem;
+  text-align: center;
+  line-height: 1.3;
 }
+
+.solidworks-hero-actions svg,
+.solidworks-purchase-link svg { flex: none; }
 
 .solidworks-cover {
   position: relative;
-  width: min(100%, 286px);
+  width: min(100%, 540px);
   justify-self: center;
   margin: 0;
 }
@@ -181,7 +186,7 @@
   overflow: hidden;
   border: 1px solid rgba(97, 214, 245, 0.42);
   border-radius: 8px;
-  background: #071420;
+  background: radial-gradient(ellipse at 50% 45%, #195675, #061929 78%);
   box-shadow: 0 34px 70px rgba(0, 5, 12, 0.42), 0 0 52px rgba(0, 158, 211, 0.12);
 }
 
@@ -278,6 +283,14 @@
   font-size: 1.6rem;
   letter-spacing: -0.04em;
   line-height: 1;
+}
+
+.solidworks-status-price .solidworks-purchase-link {
+  margin-top: 12px;
+  min-height: 48px;
+  padding: 10px 14px;
+  line-height: 1.3;
+  text-align: center;
 }
 
 .solidworks-preview,
@@ -917,12 +930,18 @@
     grid-template-columns: 1fr;
   }
 
-  .solidworks-hero {
-    padding-block: 58px 64px;
-  }
+  .solidworks-hero { padding-block: 30px 40px; }
+  .solidworks-hero-grid { gap: 22px; }
+  .solidworks-hero h1 { margin-bottom: 18px; }
+  .solidworks-product-format,
+  .solidworks-hero-lead,
+  .solidworks-hero-facts,
+  .solidworks-author { margin-bottom: 16px; }
+  .solidworks-hero-lead { font-size: 1rem; line-height: 1.45; }
+  .solidworks-hero-facts { gap: 6px 14px; }
 
   .solidworks-cover {
-    width: min(68%, 250px);
+    width: min(90%, 420px);
     margin-top: 12px;
   }
 
@@ -982,7 +1001,7 @@
   }
 
   .solidworks-cover {
-    width: min(68%, 220px);
+    width: min(90%, 320px);
   }
 
   .solidworks-status-inner {
