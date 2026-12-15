@@ -8,7 +8,7 @@ export const returnUnavailable = {
   pt: "Não foi possível consultar o pagamento. Confira seu e-mail e o status da operação no Mercado Pago antes de comprar novamente.",
 };
 
-export function useCourseCheckout(product) {
+export function useCourseCheckout(product, requiresDiagnosis = false) {
   const [checkout, setCheckout] = useState(null);
   const [unavailable, setUnavailable] = useState(false);
 
@@ -16,8 +16,8 @@ export function useCourseCheckout(product) {
     // The static page always has a working international offer.
     const controller = new AbortController();
     async function loadCheckout() {
-      const { mode } = await requestCourse("config", controller.signal, undefined, product);
-      if (!["demo", "test", "live"].includes(mode)) throw new Error();
+      const { mode, diagnosis } = await requestCourse("config", controller.signal, undefined, product);
+      if (!["demo", "test", "live"].includes(mode) || (requiresDiagnosis && diagnosis !== true)) throw new Error();
       const { default: Component } = await import("./course-tia-checkout.jsx");
       if (!controller.signal.aborted) setCheckout({ Component, mode, product, payment: takeTiaReturn(window.location.pathname) });
     }
@@ -25,7 +25,7 @@ export function useCourseCheckout(product) {
       if (!controller.signal.aborted && takeTiaReturn(window.location.pathname)) setUnavailable(true);
     });
     return () => controller.abort();
-  }, [product]);
+  }, [product, requiresDiagnosis]);
 
   return { checkout, unavailable };
 }

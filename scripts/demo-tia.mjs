@@ -4,6 +4,7 @@ import { createService, httpAdapter } from "../server/tia/service.js";
 import { escape } from "../server/tia/mail.js";
 import { mac, coursePath } from "../server/tia/mercadopago.js";
 import { createReadStream } from "node:fs";
+import { diagnosisLevel } from "../shared/tia-prices.js";
 
 const nonce = () => randomBytes(32).toString("hex");
 const money = n => "$" + n.toLocaleString("es-AR");
@@ -33,7 +34,7 @@ export function createDemo(origin, manifest, product = "tia") {
   const sw = product === "solidworks";
   const demoPage=(res,title,inner)=>renderDemo(res,title,inner,sw);
   if (new URL(origin).hostname!=="127.0.0.1") throw new Error("La simulación solo permite acceso local");
-  const config = {mode:"demo", product, origin, secret:nonce(), webhook:nonce(), collector:sw ? "9000002" : "9000001", owner:sw ? "ventas-sw@boj.invalid" : "ventas@boj.invalid", cron:nonce()};
+  const config = {mode:"demo", product, origin, diagnosis:!sw && !!manifest[diagnosisLevel], secret:nonce(), webhook:nonce(), collector:sw ? "9000002" : "9000001", owner:sw ? "ventas-sw@boj.invalid" : "ventas@boj.invalid", cron:nonce()};
   const rows = new Map(), prefs = new Map(), payments = new Map(), outbox = new Map(), links = new Map(), limits = new Map();
   const store = {
     async get(id){return rows.get(id) || null;},
@@ -128,7 +129,8 @@ export function createDemo(origin, manifest, product = "tia") {
       if (expires<=Date.now()) {res.writeHead(410).end();return true;}
       const file=manifest[level][kind];
       res.setHeader("Content-Type",kind==="zip" ? "application/zip" : "application/pdf");
-      res.setHeader("Content-Disposition",'attachment; filename="BOJ-'+(sw?"SolidWorks":"TIA")+'-Nivel-'+level+'-'+(sw?(kind==="zip"?"Taller-y-practicas.zip":"Manual.pdf"):(kind==="zip"?"curso.zip":"guia.pdf"))+'"');
+      const label = level === diagnosisLevel ? "Diagnostico" : "Nivel-" + level;
+      res.setHeader("Content-Disposition",'attachment; filename="BOJ-'+(sw?"SolidWorks":"TIA")+'-'+label+'-'+(sw?(kind==="zip"?"Taller-y-practicas.zip":"Manual.pdf"):(kind==="zip"?"curso.zip":"guia.pdf"))+'"');
       createReadStream(file).on("error",()=>res.destroy()).pipe(res);
       return true;
     }

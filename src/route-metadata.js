@@ -1,6 +1,6 @@
-import { commercialIdentity, contact, offer } from "./content.js";
+import { commercialIdentity, contact, offer, tiaDiagnosisOffer } from "./content.js";
 import { languageRoutePairs } from "./i18n.js";
-import { tiaLevelTwoPaths, tiaLevelThreePaths } from "./routes/route-families.js";
+import { tiaLevelTwoPaths, tiaLevelThreePaths, tiaDiagnosisPaths } from "./routes/route-families.js";
 
 export const SITE_ORIGIN = "https://www.bojautomatizacion.com";
 
@@ -86,7 +86,7 @@ export const routeMetadata = Object.freeze({
   "/cursos": {
     title: "Cursos de PLC Siemens y SolidWorks Nivel 1 | BOJ",
     description:
-      "Cursos BOJ de diagnóstico Siemens S7-300/400, programación LAD en TIA Portal en dos niveles y diseño en SolidWorks Nivel 1. Consulta la lección gratuita de TIA Portal.",
+      "Tres niveles de TIA Portal, diagnóstico de PLC Siemens S7-300/400 y S7-1200/1500 y diseño en SolidWorks. Prueba las lecciones interactivas de BOJ.",
   },
   "/cursos/s7-300-400": {
     title: "Curso diagnóstico industrial PLC Siemens S7-300/400 | BOJ",
@@ -97,6 +97,10 @@ export const routeMetadata = Object.freeze({
     title: "Programación LAD en TIA Portal · Nivel 1 | BOJ",
     description:
       "23 lecciones de LAD en 6 módulos con TIA Portal V18 o superior y S7-1200. Guía PDF de 46 páginas. Prueba el enclavamiento marcha-paro y el temporizador TON.",
+  },
+  [tiaDiagnosisPaths.es]: {
+    title: "Diagnóstico de PLC S7-1200 y S7-1500 en TIA Portal | BOJ",
+    description: "Practica el diagnóstico y mantenimiento de PLC Siemens con una cinta simulada. Prueba dos lecciones sobre los LED de la CPU y el búfer de TIA Portal V20.",
   },
   [tiaLevelThreePaths.es]: {
     title: "TIA Portal · Nivel 3 · SCL, GRAPH y puesta en marcha | BOJ",
@@ -210,7 +214,7 @@ export const routeMetadata = Object.freeze({
   "/en/courses": {
     title: "Siemens PLC and SolidWorks Level 1 courses | BOJ",
     description:
-      "BOJ technical training in Siemens S7-300/400 diagnostics, TIA Portal Levels 1 and 2, and SolidWorks Level 1. Try a free TIA Portal lesson.",
+      "Explore three TIA Portal levels, Siemens PLC diagnostics for S7-300/400 and S7-1200/1500, and SolidWorks design. Try free interactive lessons from BOJ.",
   },
   "/en/courses/s7-300-400": {
     title: "Siemens S7-300/400 industrial diagnostics course | BOJ",
@@ -221,6 +225,10 @@ export const routeMetadata = Object.freeze({
     title: "LAD programming in TIA Portal · Level 1 | BOJ",
     description:
       "23 interactive LAD lessons in Spanish with TIA Portal V18 or later and S7-1200. Includes a 46-page PDF. Try start/stop seal-in circuits and TON timers.",
+  },
+  [tiaDiagnosisPaths.en]: {
+    title: "S7-1200 and S7-1500 PLC diagnostics in TIA Portal | BOJ",
+    description: "Diagnose faults on a simulated conveyor. Try two free Spanish lessons on CPU LEDs and the diagnostic buffer. Includes 20 lessons and a 47-page PDF guide.",
   },
   [tiaLevelThreePaths.en]: {
     title: "TIA Portal · Level 3 · SCL, GRAPH and commissioning | BOJ",
@@ -269,7 +277,7 @@ export const routeMetadata = Object.freeze({
   "/pt/cursos": {
     title: "Cursos de PLC Siemens e SolidWorks Nível 1 | BOJ",
     description:
-      "Cursos BOJ de diagnóstico Siemens S7-300/400, programação LAD no TIA Portal em dois níveis e SolidWorks Nível 1. Experimente a lição grátis de TIA Portal.",
+      "Três níveis de TIA Portal, diagnóstico de CLPs Siemens S7-300/400 e S7-1200/1500 e projetos em SolidWorks. Experimente as aulas interativas da BOJ.",
   },
   "/pt/cursos/s7-300-400": {
     title: "Curso de diagnóstico industrial Siemens S7-300/400 | BOJ",
@@ -280,6 +288,10 @@ export const routeMetadata = Object.freeze({
     title: "Programação LAD no TIA Portal · Nível 1 | BOJ",
     description:
       "23 lições de LAD em espanhol com TIA Portal V18 ou superior e S7-1200. Guia PDF de 46 páginas. Experimente o selo de partida e parada e o temporizador TON.",
+  },
+  [tiaDiagnosisPaths.pt]: {
+    title: "Diagnóstico de CLPs S7-1200 e S7-1500 no TIA Portal | BOJ",
+    description: "Investigue falhas em uma esteira simulada. Teste duas aulas em espanhol sobre os LEDs da CPU e o buffer de diagnóstico. Inclui 20 aulas e um guia de 47 páginas.",
   },
   [tiaLevelThreePaths.pt]: {
     title: "TIA Portal · Nível 3 · SCL, GRAPH e comissionamento | BOJ",
@@ -420,7 +432,8 @@ export function getRouteJsonLd(route, metadata) {
 
   graph.push(webPageNode(metadata));
 
-  if (s7CourseRouteSet.has(route)) {
+  const isDiagnosis = Object.values(tiaDiagnosisPaths).includes(route);
+  if (s7CourseRouteSet.has(route) || isDiagnosis) {
     graph.push({
       "@type": "Course",
       "@id": `${metadata.canonical}#course`,
@@ -435,10 +448,10 @@ export function getRouteJsonLd(route, metadata) {
       },
       offers: {
         "@type": "Offer",
-        price: String(offer.course.priceValue),
+        price: String(isDiagnosis ? tiaDiagnosisOffer.priceValue : offer.course.priceValue),
         priceCurrency: "USD",
         category: "Paid",
-        url: offer.course.checkout.checkoutUrl,
+        url: isDiagnosis ? tiaDiagnosisOffer.checkoutUrl : offer.course.checkout.checkoutUrl,
         seller: { "@id": `${SITE_ORIGIN}/#owner` },
       },
     });

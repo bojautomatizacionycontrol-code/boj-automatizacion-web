@@ -792,6 +792,9 @@ html:has(.tia-mp-dialog[open]) { overflow: hidden; }
 .tia-course-support p { max-width: 62ch; margin-top: 6px; color: #deeff8; }
 
 @media (max-width: 850px) {
+  .tia-course-page[data-course="diagnosis"] .boj-hero-shade {
+    background: linear-gradient(165deg, #040e19fa 0%, #061625eb 49%, #082437ae 85%, #040e19ef);
+  }
   .tia-course-page .boj-hero-inner--with-aside { grid-template-columns: minmax(0, 1fr); }
   .tia-course-page .boj-hero-title { max-width: 21ch; }
   .tia-hero-figure { max-width: 660px; }

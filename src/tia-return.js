@@ -14,7 +14,7 @@ export function prepareTiaReturn({ location, history }) {
   const path = location.pathname.replace(/\/$/, "");
   const family = getRouteFamily(path);
   const solidworks = family === "courseSolidworks";
-  if (!solidworks && !["courseTia", "courseTiaLevelTwo", "courseTiaLevelThree"].includes(family)) return;
+  if (!solidworks && !["courseTia", "courseTiaLevelTwo", "courseTiaLevelThree", "courseTiaDiagnosis"].includes(family)) return;
   const params = new URLSearchParams(location.search);
   if (!["pedido", "payment_id", "order_id", "external_reference", "collection_id"].some(key => params.has(key))) return;
   const campaign = readCampaign(location.search);

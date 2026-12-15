@@ -3,13 +3,15 @@ import { readFileSync,statSync,createReadStream } from "node:fs";
 import { extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createDemo } from "./demo-tia.mjs";
+import { diagnosisLevel } from "../shared/tia-prices.js";
 
 const base=fileURLToPath(new URL("../", import.meta.url));
 const root=resolve(base,"dist");
 const sw = process.argv[3] === "solidworks";
 const source=JSON.parse(readFileSync(resolve(base,sw?".local-tia/sw/manifest.json":".local-tia/manifest.json"),"utf8").replace(/^\uFEFF/,""));
 const manifest=sw?{1:{zip:source.zip.path,pdf:source.pdf.path}}:source;
-for(const level of sw?[1]:[1,2,3]) for(const kind of ["zip","pdf"]){
+const levels = sw ? [1] : [1,2,3,...(manifest[diagnosisLevel] ? [diagnosisLevel] : [])];
+for(const level of levels) for(const kind of ["zip","pdf"]){
   const file=manifest[level][kind];
   if(!file.toLowerCase().endsWith("."+kind) || !statSync(file).isFile()) throw new Error("Falta material para el nivel "+level);
 }

@@ -5,11 +5,12 @@ import { readRuntimeAppSource, readRuntimeStylesSource } from "./helpers/runtime
 import assert from "node:assert/strict";
 import { access, readFile, readdir } from "node:fs/promises";
 import test from "node:test";
-import { tiaLevelOnePrice, tiaLevelTwoPrice, tiaLevelThreePrice } from "../src/content.js";
+import { tiaLevelOnePrice, tiaLevelTwoPrice, tiaLevelThreePrice, tiaDiagnosisPrice } from "../src/content.js";
 import { getTiaCheckoutUrl, tiaLevelOne, tiaPreviewAnchors } from "../src/routes/course-tia-content.js";
+import { tiaDiagnosis } from "../src/routes/course-tia-diagnosis-content.js";
 import { tiaLevelThree } from "../src/routes/course-tia-level-three-content.js";
 import { tiaLevelTwo } from "../src/routes/course-tia-level-two-content.js";
-import { tiaLevelOneSamples, tiaLevelTwoSamples, tiaLevelThreeSamples } from "../src/routes/course-tia-samples.js";
+import { tiaLevelOneSamples, tiaLevelTwoSamples, tiaLevelThreeSamples, tiaDiagnosisSamples } from "../src/routes/course-tia-samples.js";
 
 const appSource = await readRuntimeAppSource();
 const [tiaSource, tiaLevelTwoSource, tiaLevelThreeSource, tiaSharedSource] = await Promise.all(
@@ -27,7 +28,7 @@ const sourceBetween = (startMarker, endMarker) => {
   return appSource.slice(start, end);
 };
 
-test("las tarjetas de TIA coinciden con los módulos, las lecciones y la guía de cada nivel", async (t) => {
+test("las tarjetas de TIA coinciden con los módulos, las lecciones y la guía de cada curso", async (t) => {
   const server = await createServer({ logLevel: "silent", server: { middlewareMode: true, hmr: false } });
   t.after(() => server.close());
   const { default: Courses } = await server.ssrLoadModule("/src/routes/courses-index.jsx");
@@ -35,11 +36,12 @@ test("las tarjetas de TIA coinciden con los módulos, las lecciones y la guía d
     [tiaLevelOne, 23, 6, "V18 o superior", "S7-1200 · 1214C", 46, tiaLevelOnePrice],
     [tiaLevelTwo, 22, 7, "V18", "S7-1200 · 1214C", 44, tiaLevelTwoPrice],
     [tiaLevelThree, 22, 8, "V20", "S7-1500 · 1511-1 PN", 35, tiaLevelThreePrice],
+    [tiaDiagnosis, 20, 7, "V20", "S7-1200 / S7-1500", 47, tiaDiagnosisPrice],
   ];
   for (const [language, route] of Object.entries({ es: "/cursos", en: "/en/courses", pt: "/pt/cursos" })) {
     const html = renderToStaticMarkup(createElement(Courses, { route })).replaceAll("\u00a0", " ");
     const cards = [...html.matchAll(/<dl class="tia-card-data">([\s\S]*?)<\/dl>/g)];
-    assert.equal(cards.length, 3);
+    assert.equal(cards.length, expected.length);
     for (const [i, [course, lessons, modules, version, cpu, pages, price]] of expected.entries()) {
       const data = [...cards[i][1].matchAll(/<dd>([^<]+)<\/dd>/g)].map(([, value]) => value);
       const copy = course[language];
@@ -69,6 +71,7 @@ test("cada nivel de TIA Portal tiene precio y checkout independientes", () => {
   assert.equal(tiaLevelTwoPrice, "USD 29");
   assert.equal(tiaPreviewAnchors.levelTwo, "tia-nivel-2");
   assert.equal(tiaLevelThreePrice, "USD 49");
+  assert.equal(tiaDiagnosisPrice, "USD 49");
   const checkouts = [
     [tiaLevelThreeSource, "VITE_TIA_LEVEL_THREE_CHECKOUT_URL", "tiaLevelThreePrice"],
     [tiaSource, "VITE_TIA_LEVEL_ONE_CHECKOUT_URL", "tiaLevelOnePrice"],
@@ -124,7 +127,7 @@ test("los tres niveles ofrecen un solo pago en Hotmart en los tres idiomas", asy
   }
 });
 
-test("las fichas enlazan seis lecciones completas con sus capturas y conservan privados los descargables", async () => {
+test("las fichas enlazan ocho lecciones completas con sus recursos y conservan privados los descargables", async () => {
   assert.match(tiaSource, /path: tiaLevelOneSamples\[0\]\.path[\s\S]*?path: tiaLevelOneSamples\[1\]\.path/);
   assert.match(tiaLevelTwoSource, /samples: tiaLevelTwoSamples\.map\(/);
   assert.match(tiaSharedSource, /samples\.map\(\(\{ path, image \}, index\)[\s\S]*?const lesson = copy\.samples\[index\]/);
@@ -132,7 +135,7 @@ test("las fichas enlazan seis lecciones completas con sus capturas y conservan p
   assert.doesNotMatch(tiaSource + tiaLevelTwoSource + tiaSharedSource, /LadderDemo/);
   assert.match(tiaLevelOne.es.companionPdf, /guía práctica en PDF/);
 
-  const lessonsByLevel = [
+  const lessonsByCourse = [
     {
       folder: "/muestras/tia-portal/",
       registry: tiaLevelOneSamples,
@@ -164,14 +167,27 @@ test("las fichas enlazan seis lecciones completas con sus capturas y conservan p
         ["graph-intro", "graph-intro", /Primera secuencia GRAPH/, ["tia-graph-intro.jpg", "tia-graph-intro-2.jpg"]],
       ],
     },
+    {
+      folder: "/muestras/diagnostico-tia-portal/",
+      registry: tiaDiagnosisSamples,
+      lessonId: /LS\.push\(dgLesson\(\{id:'([^']+)'/g,
+      style: "muestra.css",
+      lessons: [
+        ["led-cpu", "led-cpu", /Los LED de la CPU y el display de la S7-1500/, []],
+        ["bufer", "bufer", /El búfer de diagnóstico: leer una entrada/, []],
+      ],
+    },
   ];
-  for (const { folder, registry, lessonId, style, lessons, extra = [] } of lessonsByLevel) {
+  for (const { folder, registry, lessonId, style, lessons, extra = [] } of lessonsByCourse) {
     assert.deepEqual(registry.map(({ path }) => path), lessons.map(([slug]) => folder + slug));
     const directory = new URL("../public" + folder, import.meta.url);
     const files = lessons.flatMap(([slug]) => [slug + ".html", slug + ".js"]);
-    assert.deepEqual((await readdir(directory)).sort(), [...files, style, "img", ...extra].sort());
     const images = lessons.flatMap(([, , , images]) => images);
-    assert.deepEqual((await readdir(new URL("img/", directory))).sort(), images.sort());
+    if (images.length) {
+      files.push("img");
+      assert.deepEqual((await readdir(new URL("img/", directory))).sort(), images.sort());
+    }
+    assert.deepEqual((await readdir(directory)).sort(), [...files, style, ...extra].sort());
 
     for (const [index, [slug, id, topics, images]] of lessons.entries()) {
       const document = await readFile(new URL(slug + ".html", directory), "utf8");

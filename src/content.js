@@ -1,4 +1,5 @@
-import { tiaLevelTwoPaths, tiaLevelThreePaths } from "./routes/route-families.js";
+import { tiaLevelTwoPaths, tiaLevelThreePaths, tiaDiagnosisPaths } from "./routes/route-families.js";
+import { diagnosisUsd } from "../shared/tia-prices.js";
 
 export const lm2500Path = "/recursos/turbina-ge-lm2500";
 
@@ -58,6 +59,7 @@ export const navItems = [
       { label: "TIA Portal — Nivel 1", path: "/cursos/tia-portal" },
       { label: "TIA Portal — Nivel 2", path: tiaLevelTwoPaths.es },
       { label: "TIA Portal — Nivel 3", path: tiaLevelThreePaths.es },
+      { label: "Diagnóstico S7-1200/1500", path: tiaDiagnosisPaths.es },
     ],
   },
   { label: "App S7-PLC", path: "/app" },
@@ -391,6 +393,11 @@ export const services = [
 export const tiaLevelOnePrice = "USD 29";
 export const tiaLevelTwoPrice = "USD 29";
 export const tiaLevelThreePrice = "USD 49";
+export const tiaDiagnosisOffer = Object.freeze({
+  priceValue: diagnosisUsd,
+  checkoutUrl: "https://pay.hotmart.com/V108983801S",
+});
+export const tiaDiagnosisPrice = `USD ${tiaDiagnosisOffer.priceValue}`;
 export const tiaLevelTwoAnchor = "tia-nivel-2";
 
 export const courses = [
