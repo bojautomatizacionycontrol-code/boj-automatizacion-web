@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, BookOpen, CheckCircle2, Clock, CreditCard, Globe, Mail, RefreshCcw, ShieldCheck, TriangleAlert, X } from "lucide-react";
 import { prices } from "../../shared/tia-prices.js";
+import { solidworksPrice } from "../../shared/solidworks.js";
 import { hotmartLinks } from "../hotmart-links.js";
 import { tiaPreviewAnchors as anchors } from "./course-tia-links.js";
 import { checkoutCopy } from "./course-tia-checkout-copy.js";
-import { checkoutDestination, demoInbox, paymentResult, requestTia } from "./course-tia-checkout.js";
+import { checkoutDestination, demoInbox, paymentResult, requestCourse } from "./course-tia-checkout.js";
 
 const contact = { es: "/contacto", en: "/en/contact", pt: "/pt/contato" };
 const retryAfter = [2000, 4000, 8000, 12000, 16000];
@@ -20,7 +21,7 @@ function Inbox({ url, mode, labels }) {
   );
 }
 
-function PaymentStatus({ order, level, mode, labels, language, navigate }) {
+function PaymentStatus({ order, level, mode, labels, language, navigate, product }) {
   const [result, setResult] = useState({ state: order ? "checking" : "unknown" });
   const [retry, setRetry] = useState(0);
 
@@ -31,7 +32,7 @@ function PaymentStatus({ order, level, mode, labels, language, navigate }) {
     async function check(attempt) {
       try {
         // Keep each lookup out of GET caches and send only the opaque order ID.
-        const response = await requestTia("status", controller.signal, { order });
+        const response = await requestCourse("status", controller.signal, { order }, product);
         if (controller.signal.aborted) return;
         const state = response.level === level ? paymentResult(response) : "unknown";
         setResult({ state, inbox: response.inbox });
@@ -47,7 +48,7 @@ function PaymentStatus({ order, level, mode, labels, language, navigate }) {
       controller.abort();
       clearTimeout(timer);
     };
-  }, [retry, order, level]);
+  }, [retry, order, level, product]);
 
   const { state, inbox } = result;
   const [Icon, title, note] = {
@@ -80,7 +81,7 @@ function PaymentStatus({ order, level, mode, labels, language, navigate }) {
   );
 }
 
-export function PurchaseForm({ recovery, mode, labels, language, level, amount }) {
+export function PurchaseForm({ recovery, mode, labels, language, level, amount, product = "tia" }) {
   const [sent, setSent] = useState(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -118,7 +119,7 @@ export function PurchaseForm({ recovery, mode, labels, language, level, amount }
     setError("");
     try {
       const data = recovery ? { email } : { level, language, name, email };
-      const response = await requestTia(recovery ? "recover" : "checkout", controller.signal, data);
+      const response = await requestCourse(recovery ? "recover" : "checkout", controller.signal, data, product);
       if (controller.signal.aborted) return;
       if (recovery && response.ok === true) {
         setSent(response);
@@ -174,6 +175,7 @@ export function PurchaseForm({ recovery, mode, labels, language, level, amount }
           </label>
           <div className="tia-mp-total">
             <span>{labels.base}</span><strong>{amount}</strong>
+            {mode === "live" && labels.seller && <p>{labels.seller}</p>}
             <p>{labels.finance}</p>
           </div>
         </>
@@ -214,20 +216,21 @@ export function CheckoutDialog({ mode, labels, course, close, children }) {
   );
 }
 
-export default function CourseCheckout({ mode, copy, price, language, level, children, payment }) {
-  const labels = checkoutCopy[language];
-  const amount = "ARS " + prices[level].toLocaleString(language === "en" ? "en-US" : "es-AR");
-  const course = "TIA Portal · " + labels.level + " " + level;
+export default function CourseCheckout({ mode, copy, price, language, level, children, payment, product = "tia" }) {
+  const solidworks = product === "solidworks";
+  const labels = solidworks ? { ...checkoutCopy[language], ...copy.checkout } : checkoutCopy[language];
+  const amount = "ARS " + (solidworks ? solidworksPrice : prices[level]).toLocaleString(language === "en" ? "en-US" : "es-AR");
+  const course = (solidworks ? "SolidWorks" : "TIA Portal") + " · " + labels.level + " " + level;
   const [flow, navigate] = useState(payment ? "status" : null);
 
   return (
-    <section id={anchors.purchase} className="tia-purchase" aria-label={labels.methods}>
-      <div id="tia-compra" className="section-container">
+    <section id={solidworks ? "sw-compra" : anchors.purchase} className="tia-purchase" aria-label={labels.methods}>
+      <div id={solidworks ? undefined : "tia-compra"} className="section-container">
         <div className="tia-purchase-inner tia-dual">
           <div className="tia-dual-intro">
             <h2>{course}</h2>
             <p>{copy.companionPdf}</p>
-            <a className="tia-purchase-guide" href={"#" + anchors.pdf}><BookOpen size={16} aria-hidden="true" /> {copy.pdfLink}</a>
+            <a className="tia-purchase-guide" href={solidworks ? "#material" : "#" + anchors.pdf}><BookOpen size={16} aria-hidden="true" /> {copy.pdfLink}</a>
           </div>
           <section className="tia-channel">
             <h3><CreditCard size={17} aria-hidden="true" /> Argentina</h3>
@@ -254,8 +257,8 @@ export default function CourseCheckout({ mode, copy, price, language, level, chi
       {flow && (
         <CheckoutDialog key={flow} labels={labels} mode={mode} course={course} close={() => navigate(null)}>
           {flow === "status"
-            ? <PaymentStatus level={level} mode={mode} labels={labels} order={payment?.order} language={language} navigate={navigate} />
-            : <PurchaseForm mode={mode} labels={labels} language={language} level={level} amount={amount} recovery={flow === "recover"} />}
+            ? <PaymentStatus product={product} level={level} mode={mode} labels={labels} order={payment?.order} language={language} navigate={navigate} />
+            : <PurchaseForm product={product} mode={mode} labels={labels} language={language} level={level} amount={amount} recovery={flow === "recover"} />}
         </CheckoutDialog>
       )}
     </section>

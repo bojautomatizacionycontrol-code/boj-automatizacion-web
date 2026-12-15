@@ -108,9 +108,9 @@ export const routeMetadata = Object.freeze({
       "Nivel 2 de LAD en TIA Portal V18 para S7-1200. Señales analógicas, FC y FB, diagnóstico y secuencias en 22 lecciones interactivas. Incluye guía PDF.",
   },
   "/cursos/solidworks": {
-    title: "Manual de SolidWorks Nivel 1 · USD 29 | BOJ",
+    title: "Curso de SolidWorks Nivel 1 · USD 29 | BOJ",
     description:
-      "Manual teórico-práctico de SolidWorks Nivel 1 en español. Incluye 222 páginas, seis módulos, ejercicios, cuestionarios y 30 días de soporte. USD 29.",
+      "Aprende SolidWorks en español con 6 módulos y un manual PDF de 222 páginas. En Argentina, la compra con Mercado Pago incluye un taller interactivo de 30 lecciones.",
   },
   "/app": {
     title: "BOJ S7-PLC PRO | App de diagnóstico PLC Siemens S7-300/400",
@@ -232,9 +232,9 @@ export const routeMetadata = Object.freeze({
       "Level 2 LAD for TIA Portal V18 and S7-1200. Explore analog signals, FCs, FBs, diagnostics and sequences in 22 interactive Spanish lessons. Includes a PDF guide.",
   },
   "/en/courses/solidworks": {
-    title: "SolidWorks Level 1 manual · USD 29 | BOJ",
+    title: "SolidWorks Level 1 course · USD 29 | BOJ",
     description:
-      "SolidWorks Level 1 manual in Spanish. Includes 222 pages, six modules, exercises, questionnaires and 30 days of support. USD 29.",
+      "Learn SolidWorks in Spanish with 6 modules and a 222-page PDF manual. In Argentina, purchases through Mercado Pago include a 30-lesson interactive workshop.",
   },
   "/en/app": {
     title: "BOJ S7-PLC PRO | Siemens S7-300/400 diagnostics app",
@@ -291,9 +291,9 @@ export const routeMetadata = Object.freeze({
       "LAD no TIA Portal V18 para S7-1200. Nível 2 com 22 lições em espanhol sobre sinais analógicos, FC, FB, diagnóstico e sequências. Inclui guia em PDF.",
   },
   "/pt/cursos/solidworks": {
-    title: "Manual de SolidWorks Nível 1 · USD 29 | BOJ",
+    title: "Curso de SolidWorks Nível 1 · USD 29 | BOJ",
     description:
-      "Manual teórico-prático de SolidWorks Nível 1 em espanhol. Inclui 222 páginas, seis módulos, exercícios, questionários e 30 dias de suporte. USD 29.",
+      "Aprenda SolidWorks em espanhol com 6 módulos e um manual em PDF de 222 páginas. Na Argentina, a compra pelo Mercado Pago inclui uma oficina interativa de 30 aulas.",
   },
   "/pt/app": {
     title: "BOJ S7-PLC PRO | App de diagnóstico Siemens S7-300/400",

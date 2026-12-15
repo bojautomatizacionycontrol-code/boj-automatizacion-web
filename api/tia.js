@@ -35,8 +35,17 @@ function publicData(action, data, mode) {
   return url ? { url } : null;
 }
 
-export function configure(env, fetchImpl = fetch) {
-  const { TIA_MODE: mode, TIA_ORIGIN: origin, TIA_WORKER_ORIGIN: worker, TIA_PROXY_SECRET: secret } = env;
+export function configure(env, fetchImpl = fetch, product = "tia") {
+  const sw = product === "solidworks";
+  const prefix = sw ? "SW_" : "TIA_";
+  const mode = env[prefix+"MODE"], origin = env[prefix+"ORIGIN"];
+  const worker = env[prefix+"WORKER_ORIGIN"], secret = env[prefix+"PROXY_SECRET"];
+  if (sw && (worker === env.TIA_WORKER_ORIGIN || secret === env.TIA_PROXY_SECRET ||
+      !/^https:\/\/boj-sw-[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev$/.test(worker) ||
+      !env.SW_MAIL_SECRET || env.SW_MAIL_SECRET.length < 32 || [env.TIA_MAIL_SECRET, env.TIA_PROXY_SECRET, secret].includes(env.SW_MAIL_SECRET) ||
+      secret === env.TIA_MAIL_SECRET ||
+      (mode === "test" && !/^[^@\s,;<>]+@[^@\s,;<>]+\.[a-z]{2,}$/i.test(env.SW_TEST_EMAIL || "")) ||
+      !env.RESEND_API_KEY || !env.CONTACT_FROM_EMAIL || !/^[^@\s,;<>]+@[^@\s,;<>]+\.[a-z]{2,}$/i.test(env.SW_SELLER_EMAIL || ""))) return null;
   if (!["live", "test"].includes(mode) || (mode === "live") !== (env.VERCEL_ENV === "production")) return null;
   if (!isOrigin(origin) || (mode === "live") !== (origin === productionOrigin)) return null;
   if (!isOrigin(worker) || (worker !== downloadOrigin && !worker.endsWith(".workers.dev"))) return null;
@@ -51,7 +60,7 @@ export function configure(env, fetchImpl = fetch) {
     if (method !== (post ? "POST" : "GET")) return error(405);
     if (query.size !== (action === "status" && !lookup ? 2 : 1)) return error(400);
 
-    const target = new URL("/api/tia", worker);
+    const target = new URL(sw ? "/api/solidworks" : "/api/tia", worker);
     target.searchParams.set("action", action);
     if (action === "status") {
       const order = lookup ? body?.order : query.get("order");
@@ -63,6 +72,7 @@ export function configure(env, fetchImpl = fetch) {
       if (headers.origin !== origin || !/^application\/json(?:\s*;|$)/i.test(headers["content-type"] || "")) return error(403);
       if (!body || typeof body !== "object" || Array.isArray(body) || JSON.stringify(body).length > 2048) return error(400);
       const { level, language, name, email } = body;
+      if (sw && action === "checkout" && level !== 1) return error(400);
       payload = JSON.stringify(lookup ? { order: body.order } : action === "checkout" ? { level, language, name, email } : { email });
     }
 
@@ -77,6 +87,7 @@ export function configure(env, fetchImpl = fetch) {
       });
       if (!response.ok) return error([400, 403, 404, 405, 429].includes(response.status) ? response.status : 503);
       const data = publicData(action, await response.json(), mode);
+      if (sw && action === "status" && data?.level !== 1) return error(503);
       return data ? { code: 200, data } : error(503);
     } catch {
       return error(503);

@@ -20,8 +20,9 @@ const reply = (status, data = {error:"Servicio no disponible."}) => {
   }});
 };
 
-function setup(env,ctx) {
+function setup(env,ctx,{product,filesFor,validateSeller}) {
   const config = {
+    product,
     mode:env.TIA_MODE, origin:env.TIA_ORIGIN, downloadOrigin:env.TIA_WORKER_ORIGIN,
     appId:env.MP_APPLICATION_ID, collector:env.MP_COLLECTOR_ID, owner:env.TIA_MAIL_SECRET ? "seller@boj.invalid" : env.CONTACT_TO_EMAIL,
     secret:env.TIA_SIGNING_SECRET, webhook:env.MP_WEBHOOK_SECRET,
@@ -46,23 +47,24 @@ function setup(env,ctx) {
       new Set([config.secret,env.TIA_PROXY_SECRET,config.webhook]).size!==3 ||
       (!live && !/^[^@\s,;<>]+@[^@\s,;<>]+\.[a-z]{2,}$/i.test(env.TIA_TEST_EMAIL||""))) return null;
 
-  const files = createFiles(env.FILES,manifest);
+  const files = filesFor(env.FILES);
   const gateway = createGateway({mode:config.mode,token,collector:config.collector,appId:config.appId});
   const start = gateway.start;
   // A test credential can also start with APP_USR. Verify who owns it before any POST.
-  if (!live) gateway.start = async body=>{
+  if (!live || validateSeller) gateway.start = async body=>{
     const response = await fetch("https://api.mercadolibre.com/users/me",{
       headers:{Authorization:"Bearer "+token},redirect:"manual",signal:AbortSignal.timeout(4000)
     });
-    if (!response.ok) throw Error("No se pudo validar la cuenta de prueba");
+    if (!response.ok) throw Error("No se pudo validar la cuenta");
     const account = await response.json();
     if (String(account.id)!==config.collector || account.site_id!=="MLA" ||
-        !Array.isArray(account.tags) || !account.tags.includes("test_user")) throw Error("Cuenta de prueba incorrecta");
+        !Array.isArray(account.tags) || account.tags.includes("test_user")===live ||
+        (validateSeller && !validateSeller(account,env))) throw Error("Cuenta de cobro incorrecta");
     return start(body);
   };
   const service = createService({
     config, gateway, defer:task=>ctx.waitUntil(task),
-    store:{...createD1Store(env.ORDERS), check:files.check, sign:files.response},
+    store:{...createD1Store(env.ORDERS,product), check:files.check, sign:files.response},
     mail:relay ? createRelayMailer({config,secret:relay}) : createMailer({resend:env.RESEND_API_KEY, from:env.CONTACT_FROM_EMAIL, mode:config.mode, testEmail:env.TIA_TEST_EMAIL}),
   });
   return {service,config};
@@ -86,42 +88,51 @@ async function readBody(request,limit) {
   return text ? JSON.parse(text) : {};
 }
 
-export default {
-  async fetch(request,env,ctx) {
-    try {
-      const url=new URL(request.url);
-      const query=url.searchParams, method=request.method, action=query.get("action");
-      if (url.origin!==env.TIA_WORKER_ORIGIN || url.pathname!=="/api/tia") return reply(404);
-      if (query.getAll("action").length!==1) return reply(400);
-      const headers=Object.fromEntries(request.headers);
-      const isProxy=privateRoutes.has(action);
-      if (isProxy) {
-        if (method!==privateRoutes.get(action) && !(action==="status" && method==="POST")) return reply(405);
-        if (!env.TIA_PROXY_SECRET || !same(headers.authorization,"Bearer "+env.TIA_PROXY_SECRET) ||
-           headers["x-boj-mode"]!==env.TIA_MODE || headers.origin!==env.TIA_ORIGIN) return reply(403);
-      } else if (!(action==="webhook" && method==="POST") && !(action==="download" && method==="GET")) {
-        return reply(404);
+export function courseWorker(options) {
+  const path = "/api/" + options.product;
+  return {
+    async fetch(request,bindings,ctx) {
+      const env = options.environment(bindings);
+      try {
+        const url=new URL(request.url);
+        const query=url.searchParams, method=request.method, action=query.get("action");
+        if (url.origin!==env.TIA_WORKER_ORIGIN || url.pathname!==path) return reply(404);
+        if (query.getAll("action").length!==1) return reply(400);
+        const headers=Object.fromEntries(request.headers);
+        const isProxy=privateRoutes.has(action);
+        if (isProxy) {
+          if (method!==privateRoutes.get(action) && !(action==="status" && method==="POST")) return reply(405);
+          if (!env.TIA_PROXY_SECRET || !same(headers.authorization,"Bearer "+env.TIA_PROXY_SECRET) ||
+             headers["x-boj-mode"]!==env.TIA_MODE || headers.origin!==env.TIA_ORIGIN) return reply(403);
+        } else if (!(action==="webhook" && method==="POST") && !(action==="download" && method==="GET")) {
+          return reply(404);
+        }
+        if ((action==="checkout" || action==="config") && env.checkoutDisabled) return reply(503);
+        const app=setup(env,ctx,options);
+        if (!app) return reply(503);
+        let body;
+        if (method==="POST") {
+          try {body=await readBody(request,isProxy ? 4096 : 32768);}
+          catch {return reply(400);}
+        }
+        const result=await app.service({method,query,headers,body,ip:isProxy ? headers["x-boj-ip"] || "unknown" : undefined});
+        return result.response || reply(result.code,result.text || result.data);
+      } catch {
+        // Retryable without returning upstream bodies, credentials or buyer data.
+        return reply(503);
       }
-      const app=setup(env,ctx);
-      if (!app) return reply(503);
-      let body;
-      if (method==="POST") {
-        try {body=await readBody(request,isProxy ? 4096 : 32768);}
-        catch {return reply(400);}
-      }
-      const result=await app.service({method,query,headers,body,ip:isProxy ? headers["x-boj-ip"] || "unknown" : undefined});
-      return result.response || reply(result.code,result.text || result.data);
-    } catch {
-      // Retryable without returning upstream bodies, credentials or buyer data.
-      return reply(503);
-    }
-  },
+    },
 
-  async scheduled(_event,env,ctx) {
-    const app=setup(env,ctx);
-    if (!app) throw Error("Configuración incompleta");
-    const result=await app.service({method:"POST",query:new URLSearchParams({action:"retry"}),
-      headers:{authorization:"Bearer "+app.config.cron}});
-    if (result.code!==200) throw Error("Quedan entregas pendientes");
-  },
-};
+    async scheduled(_event,bindings,ctx) {
+      const app=setup(options.environment(bindings),ctx,options);
+      if (!app) throw Error("Configuración incompleta");
+      const result=await app.service({method:"POST",query:new URLSearchParams({action:"retry"}),
+        headers:{authorization:"Bearer "+app.config.cron}});
+      if (result.code!==200) throw Error("Quedan entregas pendientes");
+    },
+  };
+}
+
+export default courseWorker({
+  product:"tia", environment:env=>env, filesFor:kv=>createFiles(kv,manifest),
+});

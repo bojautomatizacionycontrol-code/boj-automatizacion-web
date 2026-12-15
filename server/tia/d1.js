@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { createRecoveries } from "../solidworks/recoveries.js";
 
 const editable = new Set(["status", "mp_order_id", "payment_id", "paid_at", "sent_at", "notified_at"]);
 const columns = `id, level, amount, name, email, status, mp_order_id, payment_id,
@@ -47,15 +48,21 @@ async function safe(run) {
     return await run();
   } catch (cause) {
     const error = new Error("Almacenamiento D1 no disponible");
-    if (/UNIQUE constraint failed: tia_orders\.(mp_order_id|payment_id)/i.test(cause?.message)) {
+    if (/UNIQUE constraint failed: (?:tia|sw)_orders\.(mp_order_id|payment_id)/i.test(cause?.message)) {
       error.code = "payment_conflict";
     }
     throw error;
   }
 }
 
-export function createD1Store(db) {
+export function createD1Store(binding, product="tia") {
+  // Fixed SQL identifiers as a second boundary if the wrong D1 binding is supplied.
+  const db = product === "solidworks" ? {
+    prepare: sql => binding.prepare(sql.replaceAll("tia_orders","sw_orders").replaceAll("tia_limits","sw_limits")),
+    batch: statements => binding.batch(statements),
+  } : binding;
   return {
+    ...(product === "solidworks" ? {recoveries:createRecoveries(db,safe)} : {}),
     async create(order) {
       validOrder(order.id);
       const created = new Date(order.created_at ?? Date.now()).toISOString();

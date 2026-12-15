@@ -1,3 +1,4 @@
+import { solidworksPath } from "../../shared/solidworks.js";
 import { Buffer } from "node:buffer";
 import { createHmac, timingSafeEqual } from "node:crypto";
 
@@ -32,14 +33,16 @@ export function coursePath(level, language = "es") {
   return level === 1 ? path : path + (lang === "en" ? "-level-" : "-nivel-") + level;
 }
 
-export function checkoutOrder(order, language, origin, mode) {
-  const back = origin + coursePath(order.level,language) + "?pedido=" + order.id;
+export function checkoutOrder(order, language, origin, mode, product = "tia") {
+  const sw = product === "solidworks";
+  if (sw && order.level !== 1) throw new Error("Nivel de SolidWorks inválido");
+  const back = origin + (sw ? solidworksPath(language) : coursePath(order.level,language)) + "?pedido=" + order.id;
   const price=order.amount.toFixed(2);
   return {
     type:"online", processing_mode:"manual", external_reference:order.id, total_amount:price,
     payer:{email: mode==="test" ? "test_boj_pago@testuser.com" : order.email},
-    items:[{title:"BOJ · TIA Portal · Nivel " + order.level, quantity:1, unit_price:price}],
-    description:"Curso interactivo de TIA Portal Nivel " + order.level + " y guía de ejercicios en PDF",
+    items:[{title:sw ? "BOJ · SolidWorks · Nivel 1" : "BOJ · TIA Portal · Nivel " + order.level, quantity:1, unit_price:price}],
+    description:sw ? "SolidWorks · Nivel 1, taller de 30 lecciones, manual PDF y prácticas" : "Curso interactivo de TIA Portal Nivel " + order.level + " y guía de ejercicios en PDF",
     config:{
       online:{success_url:back, failure_url:back, pending_url:back, auto_return:"approved"},
       payment_method:{max_installments:3,installments:{interest_free:{type:"none"}}},

@@ -191,6 +191,29 @@
   height: auto;
 }
 
+#sw-compra { scroll-margin-top: 94px; }
+
+.solidworks-course-page .tia-purchase {
+  background: linear-gradient(#061b2b, #09293c);
+  border-color: #20445a;
+}
+
+.solidworks-price-card h3 {
+  margin: 0 0 10px;
+  font-size: 1.45rem;
+  color: white;
+  letter-spacing: -.025em;
+}
+
+.solidworks-methods-note {
+  margin-bottom: 20px;
+  font-size: .95rem;
+  line-height: 1.55;
+  color: #d9f4fb;
+}
+
+.solidworks-price-card .solidworks-purchase-link + .solidworks-support-link { margin-top: 18px; }
+
 .solidworks-status {
   padding: 24px 0;
   border-block: 1px solid rgba(73, 194, 228, 0.29);

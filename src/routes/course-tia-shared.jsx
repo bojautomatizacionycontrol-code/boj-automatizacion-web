@@ -3,7 +3,7 @@ import { ArrowRight, BookOpen, ChevronDown, ExternalLink, MonitorPlay, ShoppingC
 import DeferredManualFlipbook from "../components/DeferredManualFlipbook.jsx";
 import "../ProjectPhotoGallery.css";
 import { tiaPreviewAnchors as anchors } from "./course-tia-links.js";
-import { takeTiaReturn } from "../tia-return.js";
+import { returnUnavailable, useCourseCheckout } from "./use-course-checkout.js";
 import { PageShell } from "./shared.jsx";
 import { tiaPortalResourcePath, tiaV18DownloadAnchor, tiaV18OfficialUrl } from "./tia-portal-links.js";
 import { tiaHeroBackdrop } from "./tia-portal-visuals.js";
@@ -23,11 +23,6 @@ const paymentOptions = {
 };
 
 const contactPaths = { es: "/contacto", en: "/en/contact", pt: "/pt/contato" };
-const returnUnavailable = {
-  es: "No pudimos consultar tu pago. Revisa tu correo y el estado de la operación en Mercado Pago antes de volver a comprar.",
-  en: "We couldn’t check your payment. Check your email and the payment status in Mercado Pago before buying again.",
-  pt: "Não foi possível consultar o pagamento. Confira seu e-mail e o status da operação no Mercado Pago antes de comprar novamente.",
-};
 
 function CoursePurchaseControls({ checkoutUrl, copy }) {
   return (
@@ -49,35 +44,11 @@ function CoursePurchaseControls({ checkoutUrl, copy }) {
 }
 
 function CoursePurchaseStrip({ copy, price, checkoutUrl, language, level }) {
-  const [checkout, setCheckout] = useState(null);
-  const [unavailable, setUnavailable] = useState(false);
-
-  useEffect(() => {
-    // Keep the server-rendered Hotmart offer available even if the local channel is offline.
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 15000);
-    let active = true;
-    async function loadCheckout() {
-      const response = await fetch("/api/tia?action=config", { cache: "no-store", redirect: "error", referrerPolicy: "origin", signal: controller.signal });
-      if (!response.ok) throw new Error();
-      const { mode } = await response.json();
-      if (!["demo", "test", "live"].includes(mode)) throw new Error();
-      const { default: Component } = await import("./course-tia-checkout.jsx");
-      if (active) setCheckout({ Component, mode, payment: takeTiaReturn(window.location.pathname) });
-    }
-    loadCheckout().catch(() => {
-      if (active && takeTiaReturn(window.location.pathname)) setUnavailable(true);
-    }).finally(() => clearTimeout(timeout));
-    return () => {
-      active = false;
-      clearTimeout(timeout);
-      controller.abort();
-    };
-  }, []);
+  const { checkout, unavailable } = useCourseCheckout("tia");
 
   if (checkout) {
     return (
-      <checkout.Component mode={checkout.mode} payment={checkout.payment} copy={copy} price={price} language={language} level={level}>
+      <checkout.Component mode={checkout.mode} product={checkout.product} payment={checkout.payment} copy={copy} price={price} language={language} level={level}>
         <CoursePurchaseControls checkoutUrl={checkoutUrl} copy={copy} />
       </checkout.Component>
     );

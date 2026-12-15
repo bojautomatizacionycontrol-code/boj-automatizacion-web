@@ -119,13 +119,13 @@ const coursesAvailableCards = [
 
     actionLabel: "Ver material y precio",
     quickFacts: [
-      { icon: "ClipboardCheck", title: "Formato", text: "Manual + práctica" },
+      { icon: "ClipboardCheck", title: "Formato", text: "Curso en español" },
       { icon: "FileSearch", title: "Precio", text: "USD 29" },
     ],
     bullets: [
-      "Manual teórico-práctico de 222 páginas en español.",
-      "Carpeta separada con ejercicios y cuestionarios.",
-      "Seis módulos: bocetos, piezas, ensamblajes y planos.",
+      "6 módulos de croquis, piezas, ensamblajes y planos.",
+      "Manual PDF de 222 páginas, guías de práctica y solucionarios por módulo.",
+      "Con Mercado Pago en Argentina se incluye un taller interactivo de 30 lecciones para navegador de escritorio.",
       "30 días de soporte por correo electrónico.",
     ],
   },
@@ -161,7 +161,7 @@ function CoursesPage() {
       <Hero
         image={heroCursos}
         title="Cursos técnicos de PLC Siemens y diseño en SolidWorks"
-        subtitle="Formación en diagnóstico y programación PLC, junto con un manual teórico-práctico de SolidWorks Nivel 1."
+        subtitle="Formación en diagnóstico y programación PLC, junto con el curso de diseño en SolidWorks Nivel 1."
         primary={{ label: "Ver cursos", href: "/cursos", onClick: scrollToCourses }}
         secondary={{ label: "Consultar capacitación", href: whatsappUrl("Hola, escribo desde la web de BOJ para consultar por capacitación técnica industrial.") }}
       />
@@ -307,8 +307,13 @@ function EnglishCourseAvailableCard({ type }) {
         image: solidworksCourseCover,
         path: "/en/courses/solidworks",
         icon: "Settings",
-        facts: [["Format", "Manual + practice"], ["Price", "USD 29"]],
-        bullets: ["222-page Spanish-language manual", "Separate exercises and questionnaires folder", "Six modules from sketches to drawings", "30 days of support by email"],
+        facts: [["Format", "Course in Spanish"], ["Price", "USD 29"]],
+        bullets: [
+          "6 modules covering sketches, parts, assemblies and drawings",
+          "222-page PDF manual with practice guides and solutions for each module",
+          "Pay through Mercado Pago in Argentina to get a 30-lesson interactive workshop for desktop browsers",
+          "30 days of support by email",
+        ],
       };
 
   return (
@@ -336,7 +341,7 @@ function EnglishCoursesPage() {
       <Hero
         image={heroCursos}
         title="Technical training in Siemens PLCs and SolidWorks design"
-        subtitle="Explore S7-300/400 diagnostics, TIA Portal Levels 1 and 2 and a SolidWorks Level 1 self-study manual."
+        subtitle="Explore S7-300/400 diagnostics, TIA Portal Levels 1 and 2 and the SolidWorks Level 1 design course."
         primary={{ label: "View courses", href: "#en-courses-available" }}
         secondary={{ label: "Ask about training", href: "/en/contact" }}
       />
@@ -380,7 +385,19 @@ function PortugueseCourseAvailableCard({ type }) {
   const isSolidworks = type === "solidworks";
   const course = isS7
     ? { title: "Diagnóstico industrial para Siemens S7-300/400", image: courseS7400Visual, path: "/pt/cursos/s7-300-400", icon: "Cpu", facts: [["Formato", "Online"], ["Idioma dos PDFs", "Espanhol e português do Brasil"], ["Acesso", "Permanente"], ["Inclui", "1 mês de App PRO"]], bullets: ["STEP 7 Classic e SIMATIC Manager", "Estados da CPU, SF/BF e Diagnostic Buffer", "PROFIBUS, módulos e sinais de campo"] }
-    : { title: "Design em SolidWorks · Nível 1", image: solidworksCourseCover, path: "/pt/cursos/solidworks", icon: "Settings", facts: [["Formato", "Manual + prática"], ["Preço", "USD 29"]], bullets: ["Manual de 222 páginas em espanhol", "Pasta separada com exercícios e questionários", "Seis módulos dos esboços aos desenhos", "30 dias de suporte por e-mail"] };
+    : {
+        title: "Design em SolidWorks · Nível 1",
+        image: solidworksCourseCover,
+        path: "/pt/cursos/solidworks",
+        icon: "Settings",
+        facts: [["Formato", "Curso em espanhol"], ["Preço", "USD 29"]],
+        bullets: [
+          "6 módulos sobre esboços, peças, montagens e desenhos técnicos",
+          "Manual em PDF de 222 páginas, guias de prática e soluções por módulo",
+          "Com Mercado Pago na Argentina, o curso inclui uma oficina interativa de 30 aulas no navegador do computador",
+          "30 dias de suporte por e-mail",
+        ],
+      };
   return (
     <article className={`course-available-card${isSolidworks ? " course-available-card--solidworks" : ""}`}>
       <div className="course-available-content">
