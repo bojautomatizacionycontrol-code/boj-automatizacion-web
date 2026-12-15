@@ -26,9 +26,12 @@ test("SolidWorks presenta la oferta confirmada y habilita el checkout oficial de
   assert.doesNotMatch(routeSource, /Programa en desarrollo|Inscripción aún no habilitada|Portada preliminar/);
 });
 
-test("la ficha y el catálogo muestran la pieza CAD de SolidWorks y explican el título del checkout", () => {
+test("SolidWorks muestra el brazo robótico en la ficha, conserva la carcasa en el catálogo y explica el título del checkout", () => {
   assert.ok(coursesSource.includes("solidworks-cad-housing.webp"));
-  assert.ok(routeSource.includes("solidworks-cad-bracket.webp"));
+  assert.ok(routeSource.includes("solidworks-cad-robot-arm.webp"));
+  for (const detail of ["brazo robótico", "robotic arm", "braço robótico"]) {
+    assert.ok(routeSource.includes(detail), detail);
+  }
   assert.match(routeSource, /En Hotmart figura como «Nivel Principiante»/);
   assert.match(coursesSource, /image: solidworksCourseCover,\s+title: "Diseño en SolidWorks · Nivel 1"/);
   assert.doesNotMatch(coursesSource, /status: "Material finalizado"|"Portada final"/);
