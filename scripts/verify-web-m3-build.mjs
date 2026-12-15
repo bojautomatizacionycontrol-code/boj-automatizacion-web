@@ -41,10 +41,11 @@ const ROUTE_BUDGET_OVERRIDES = Object.freeze({
   "src/routes/services.jsx": Object.freeze({ raw: 405_000, gzip: 122_000 }),
 });
 const CSS_BUDGET = Object.freeze({ raw: 400_000, gzip: 70_000 });
-const TIA_SAMPLE_DOCUMENTS = tiaSamplePages.map(({ path, stylesheet, images, licenses = [] }) => ({
+const TIA_SAMPLE_DOCUMENTS = tiaSamplePages.map(({ path, stylesheet, images, licenses = [], headScripts = [] }) => ({
   licenseFiles: licenses.map((license) => license.slice(1)),
   name: `MUESTRA-TIA ${path}`,
   documentPath: `${path.slice(1)}.html`,
+  headScripts: headScripts.map((script) => script.slice(1)),
   scriptPath: `${path.slice(1)}.js`,
   stylePath: stylesheet.slice(1),
   referencedAssets: images.map((image) => image.slice(1)),
@@ -124,13 +125,15 @@ function extractBuildYear(html, route) {
 }
 
 async function verifyStandaloneDocument(outDir, {
-  name, documentPath, scriptPath, stylePath, referencedAssets, licenseFiles = [], externalStyles = [],
+  name, documentPath, scriptPath, stylePath, referencedAssets, licenseFiles = [], externalStyles = [], headScripts = [],
 }) {
   const html = await readFile(join(outDir, documentPath), "utf8");
   const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
-  const scriptSrc = scripts[0]?.[1].match(/\ssrc\s*=\s*(["'])(.*?)\1/i)?.[2];
-  if (scripts.length !== 1 || scriptSrc !== `/${scriptPath}` || scripts[0][2].trim()) {
-    throw new Error(`${name}: se esperaba únicamente el script externo /${scriptPath}`);
+  const expectedScripts = [...headScripts, scriptPath];
+  if (scripts.length !== expectedScripts.length || scripts.some(([, attributes, content], index) =>
+    attributes.match(/\ssrc\s*=\s*(["'])(.*?)\1/i)?.[2] !== `/${expectedScripts[index]}` || content.trim()
+  )) {
+    throw new Error(`${name}: scripts externos esperados ${expectedScripts.join(", ")}`);
   }
   if (/<(?:style|iframe|object|embed)\b|<[a-z][^>]*\s(?:style|on[a-z]+)\s*=/i.test(html)) {
     throw new Error(`${name}: estilos, manejadores inline y contenido embebido prohibidos por CSP`);
@@ -144,7 +147,7 @@ async function verifyStandaloneDocument(outDir, {
   )) {
     throw new Error(`${name}: se esperaba la hoja de estilos local y solo orígenes de estilos permitidos por CSP`);
   }
-  for (const path of [scriptPath, stylePath, ...referencedAssets, ...licenseFiles]) {
+  for (const path of [...expectedScripts, stylePath, ...referencedAssets, ...licenseFiles]) {
     const assetFile = await stat(join(outDir, path)).catch(() => null);
     if (!assetFile?.isFile() || !assetFile.size) {
       throw new Error(`${name}: asset inexistente o vacío /${path}`);

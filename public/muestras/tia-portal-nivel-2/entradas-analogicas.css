@@ -6,6 +6,27 @@
    LAYOUT laptop: lesson rail left, ladder + bench side by side, missions under bench; phone: chips row, ladder, bench, theory */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1416);--ink:light-dark(#13201f,#e4ebe9);--mut:light-dark(#566565,#97a6a5);--line:light-dark(#d8dfde,#243238);--sheet:light-dark(#f8faf9,#111a1d);--soft:light-dark(#eef3f2,#16232a);--pe:#0d4a52;--pe2:#0a3a41;--bench:#1b2a30;--bench2:#243840;--on:light-dark(#13a137,#38d15c);--off:light-dark(#2d6bd4,#5f92f0);--acc:#ffb000;--bad:light-dark(#c7362a,#ff6b5c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+
+.thm {
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid #ffffff40;
+  border-radius: 999px;
+  background: #ffffff1a;
+  color: #fff;
+  font: 600 13px/1 Barlow, system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.thm:hover { background: #ffffff33; }
+.top .thm { margin-inline-start: auto; }
+.nh .thm { display: block; margin-top: 10px; }
+:root:not([data-theme=dark]) .thm-to-light,
+:root[data-theme=dark] .thm-to-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .thm-to-light { display: inline; }
+  :root:not([data-theme]) .thm-to-dark { display: none; }
+}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -413,6 +434,7 @@ body{padding-bottom:92px}
 .scroll, .ovv, .ovd, .th { overflow-x: auto; }
 @media (max-width: 560px) {
   .top { flex-wrap: wrap; }
+  .top .thm { margin-inline-start: 0; }
   .prog { max-width: 100%; min-width: 0; }
   .wrap, #main, .lab, .side, .ins, .ed, .cols, .rg { min-width: 0; }
   .fx { white-space: pre-wrap; overflow-wrap: anywhere; }

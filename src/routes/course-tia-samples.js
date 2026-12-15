@@ -14,9 +14,11 @@ export const tiaLevelOneSamples = [
   },
 ];
 
+const levelTwoThemeScript = "/muestras/tia-portal-nivel-2/tema.js";
 export const tiaLevelTwoSamples = [
   {
     path: "/muestras/tia-portal-nivel-2/entradas-analogicas",
+    headScripts: [levelTwoThemeScript],
     stylesheet: "/muestras/tia-portal-nivel-2/entradas-analogicas.css",
     images: [
       "/muestras/tia-portal-nivel-2/img/tia-analog-entrada.jpg",
@@ -25,6 +27,7 @@ export const tiaLevelTwoSamples = [
   },
   {
     path: "/muestras/tia-portal-nivel-2/fb-db-instancia",
+    headScripts: [levelTwoThemeScript],
     stylesheet: "/muestras/tia-portal-nivel-2/entradas-analogicas.css",
     images: [
       "/muestras/tia-portal-nivel-2/img/tia-fb.jpg",
