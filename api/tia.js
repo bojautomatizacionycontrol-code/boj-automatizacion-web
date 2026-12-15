@@ -2,6 +2,7 @@ import { mercadoPagoRedirect } from "../shared/tia-mp-redirect.js";
 import { isIP } from "node:net";
 import { httpAdapter } from "../server/tia/service.js";
 import { validId } from "../server/tia/mercadopago.js";
+import { readSampleOpen } from "../server/tia/funnel.js";
 import { prices } from "../shared/tia-prices.js";
 
 const productionOrigin = "https://www.bojautomatizacion.com";
@@ -25,7 +26,7 @@ const error = code => ({ code, data: { error: "No fue posible completar la solic
 function publicData(action, data, mode) {
   if (!data || typeof data !== "object" || Array.isArray(data)) return null;
   if (action === "config") return data.mode === mode ? { mode, ...(data.diagnosis === true ? { diagnosis: true } : {}) } : null;
-  if (action === "recover") return data.ok === true ? { ok: true } : null;
+  if (action === "recover" || action === "sample-open") return data.ok === true ? { ok: true } : null;
   if (action === "status") {
     const { level, status, delivery } = data;
     if (!Number.isInteger(level) || !Object.hasOwn(prices, level) || !["pending", "sent"].includes(delivery) ||
@@ -55,9 +56,10 @@ export function configure(env, fetchImpl = fetch, product = "tia") {
   return async function proxy({ method, query, headers, body, ip }) {
     const action = query.get("action");
     if (query.getAll("action").length !== 1) return error(400);
-    if (!["config", "status", "checkout", "recover"].includes(action)) return error(404);
+    if (!["config", "status", "checkout", "recover", "sample-open"].includes(action) ||
+        (sw && action === "sample-open")) return error(404);
     const lookup = action === "status" && method === "POST";
-    const post = action === "checkout" || action === "recover" || lookup;
+    const post = action === "checkout" || action === "recover" || action === "sample-open" || lookup;
     if (method !== (post ? "POST" : "GET")) return error(405);
     if (query.size !== (action === "status" && !lookup ? 2 : 1)) return error(400);
 
@@ -74,7 +76,16 @@ export function configure(env, fetchImpl = fetch, product = "tia") {
       if (!body || typeof body !== "object" || Array.isArray(body) || JSON.stringify(body).length > 2048) return error(400);
       const { level, language, name, email } = body;
       if (sw && action === "checkout" && level !== 1) return error(400);
-      payload = JSON.stringify(lookup ? { order: body.order } : action === "checkout" ? { level, language, name, email } : { email });
+      if (action === "sample-open") {
+        const sampleOpen = readSampleOpen(body);
+        if (!sampleOpen) return error(400);
+        payload = JSON.stringify(sampleOpen);
+      } else if (action === "checkout") {
+        const visit = !sw && level === 1 && validId(body.visit) ? body.visit : undefined;
+        payload = JSON.stringify({ level, language, name, email, visit });
+      } else {
+        payload = JSON.stringify(lookup ? { order: body.order } : { email });
+      }
     }
 
     try {

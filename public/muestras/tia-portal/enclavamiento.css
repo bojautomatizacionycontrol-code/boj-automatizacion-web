@@ -776,6 +776,56 @@ nav .nh .return{color:#fff2a7;text-decoration:underline;text-underline-offset:3p
 nav a.other,.nx a{background:var(--soft);color:var(--ink)}
 #ms li{overflow-wrap:anywhere}
 .ms-next{margin-top:8px;font-size:14px;color:var(--mut)}
+.sample-offer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px 28px;
+  margin-top: 28px;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid #1b5f7b;
+  border-left: 4px solid #26bedf;
+  border-radius: 12px;
+  background: #0d2638;
+  box-shadow: 0 10px 30px #081b281f;
+  color: #f4faff;
+}
+.sample-offer h3 {
+  margin: 0;
+  font-size: clamp(21px, 2.1vw, 26px);
+  line-height: 1.2;
+}
+.sample-offer p {
+  max-width: 54ch;
+  margin: 7px 0 0;
+  color: #cbdde9;
+  line-height: 1.5;
+}
+.sample-offer-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 10px 16px;
+  border: 1px solid #91edff;
+  border-radius: 8px;
+  background: #6ce2f9;
+  color: #092435;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+.sample-offer-link:hover { background: #b1f3ff; color: #092435; }
+.sample-offer-link:focus-visible { outline: 2px solid #f8fbfd; outline-offset: 3px; }
+.sample-offer-link span { flex: none; }
+@media (max-width: 920px) {
+  .sample-offer { grid-template-columns: minmax(0, 1fr); }
+  .sample-offer-link { justify-self: start; }
+}
+@media (max-width: 480px) {
+  .sample-offer-link { justify-self: stretch; }
+}
 @media(max-width:1100px){
  .lab .flb{order:5}
  .lab .cpb{order:6}

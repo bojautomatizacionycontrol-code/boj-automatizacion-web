@@ -159,12 +159,26 @@ try {
   const files = await mf.getKVNamespace("FILES", "boj-tia-qa");
   const sql = readFileSync("server/tia/d1.sql", "utf8");
   await db.batch(sql.split(";").map(s => s.trim()).filter(Boolean).map(s => db.prepare(s)));
+  const funnelSchema = readFileSync("server/tia/funnel.sql", "utf8");
+  await db.batch(funnelSchema.split(";").map(s => s.trim()).filter(Boolean).map(s => db.prepare(s)));
+  const reportSql = readFileSync("server/tia/funnel-report.sql", "utf8");
+  const report = () => db.prepare(reportSql).first();
   if (diagnosis) {
     const sql = readFileSync("server/tia/diagnosis.sql", "utf8");
     await db.batch(sql.split(";").map(s => s.trim()).filter(Boolean).map(s => db.prepare(s)));
   }
 
-  const checkout = level => ({ ...student, level, language: "es", amount: 1 });
+  const visit = randomUUID();
+  const entry = { visit, sample: "enclavamiento", utm_source: "facebook", utm_medium: "organic", utm_campaign: "n1_piloto" };
+  assert.equal((await send(url + "sample-open", entry)).status, 403);
+  assert.deepEqual(await json(await proxy("sample-open", entry), "Apertura de muestra"), { ok: true });
+  assert.deepEqual(await json(await proxy("sample-open", entry), "Recarga de muestra"), { ok: true });
+  assert.deepEqual(await json(await proxy("sample-open", { ...entry, sample: "temporizador-ton" }), "Segunda muestra"), { ok: true });
+  assert.equal((await report()).visits, 1);
+  assert.equal((await report()).enclavamiento, 1);
+  assert.equal((await report()).temporizador_ton, 1);
+
+  const checkout = level => ({ ...student, level, language: "es", amount: 1, ...(level === 1 ? { visit } : {}) });
   assert.ok([401, 403, 404].includes((await send(url + "checkout", checkout(1))).status));
   assert.ok([401, 403, 404].includes((await direct("checkout", checkout(1), {"x-boj-mode": "live"})).status));
   assert.equal((await direct("checkout", checkout(1), {origin: "https://other.invalid"})).status, 403);
@@ -193,6 +207,10 @@ try {
       testUser = true;
     }
     const payment = await json(await proxy("checkout", checkout(level)), "Crear orden");
+    if (level === 1) {
+      assert.equal((await report()).checkout_orders, 1);
+      assert.equal((await report()).paid_orders, 0);
+    }
     const remote = orders.get(new URL(payment.url).searchParams.get("order_id"));
     assert.equal(payment.url, remote.checkout_url);
     assert.equal(remote.total_amount, prices[level].toFixed(2));
@@ -230,6 +248,10 @@ try {
     assert.equal((await webhook(remote.id)).status, 200);
     assert.equal(outbox.size, level * 2);
     assert.equal(mailAttempts, level * 2);
+    if (level === 1) {
+      assert.equal((await report()).paid_orders, 1);
+      assert.equal((await report()).approved_ars, prices[1]);
+    }
     const message = [...outbox.values()].find(m => m.html && m.subject.endsWith(title));
     const downloads = links(message);
     assert.equal(downloads.length, 2);
@@ -263,6 +285,9 @@ try {
     for (const link of downloads) assert.equal((await send(link)).status, 410);
     assert.equal((await state()).status, "refunded");
   }
+  assert.equal((await report()).approved_orders, 0);
+  assert.equal((await report()).refunds, 1);
+  console.log("Piloto Nivel 1 · apertura, checkout y compra acreditada verificados en el Worker local");
   assert.deepEqual(unexpected, []);
   console.log("Proxy, Worker, D1 y KV locales · " + courses.length * 2 + " archivos · " + total + " bytes · webhook, cron, recuperación y revocación correctas");
 } finally {

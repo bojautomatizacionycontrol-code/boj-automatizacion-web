@@ -6,10 +6,11 @@ import { createGateway, same } from "./mercadopago.js";
 import { createRelayMailer } from "./relay.js";
 import { createMailer } from "./mail.js";
 import { createService } from "./service.js";
+import { createFunnelStore } from "./funnel.js";
 
 const site = "https://www.bojautomatizacion.com";
 const hostname = /^https:\/\/(?:[a-z0-9][a-z0-9-]*\.)+[a-z]{2,}$/;
-const privateRoutes = new Map([["config","GET"],["status","GET"],["recover","POST"],["checkout","POST"]]);
+const privateRoutes = new Map([["config","GET"],["status","GET"],["recover","POST"],["checkout","POST"],["sample-open","POST"]]);
 const reply = (status, data = {error:"Servicio no disponible."}) => {
   const text = typeof data === "string";
   return new Response(text ? data : JSON.stringify(data), {status, headers:{
@@ -66,6 +67,7 @@ function setup(env,ctx,{product,filesFor,validateSeller}) {
   const service = createService({
     config, gateway, defer:task=>ctx.waitUntil(task),
     store:{...createD1Store(env.ORDERS,product,config.diagnosis), check:files.check, sign:files.response},
+    funnel: product === "tia" ? createFunnelStore(env.ORDERS) : undefined,
     mail:relay ? createRelayMailer({config,secret:relay}) : createMailer({resend:env.RESEND_API_KEY, from:env.CONTACT_FROM_EMAIL, mode:config.mode, testEmail:env.TIA_TEST_EMAIL}),
   });
   return {service,config};

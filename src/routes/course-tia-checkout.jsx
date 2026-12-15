@@ -4,6 +4,7 @@ import { diagnosisLevel, prices } from "../../shared/tia-prices.js";
 import { solidworksPrice } from "../../shared/solidworks.js";
 import { focusHashTarget } from "../accessibility.js";
 import { hotmartLinks } from "../hotmart-links.js";
+import { checkoutSampleVisit } from "../tia-level-one-visit.js";
 import { tiaPreviewAnchors as anchors } from "./course-tia-links.js";
 import { checkoutCopy } from "./course-tia-checkout-copy.js";
 import { checkoutDestination, demoInbox, paymentResult, requestCourse } from "./course-tia-checkout.js";
@@ -119,7 +120,8 @@ export function PurchaseForm({ recovery, mode, labels, language, level, amount, 
     setBusy(true);
     setError("");
     try {
-      const data = recovery ? { email } : { level, language, name, email };
+      const visit = !recovery && product === "tia" && level === 1 ? checkoutSampleVisit(window) : null;
+      const data = recovery ? { email } : { level, language, name, email, ...(visit ? { visit } : {}) };
       const response = await requestCourse(recovery ? "recover" : "checkout", controller.signal, data, product);
       if (controller.signal.aborted) return;
       if (recovery && response.ok === true) {
