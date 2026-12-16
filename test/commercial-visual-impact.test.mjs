@@ -109,17 +109,16 @@ test("la consulta final de inicio usa el formulario interno", () => {
   assert.doesNotMatch(finalCtaSource, /mailtoUrl|mailto:/);
 });
 
-test("el curso se diferencia con una vista previa sin alterar sus checkouts", () => {
-  const previewSource = sourceBetween("function CourseHeroPreview()", "function S7CoursePage()");
+test("la portada S7 muestra la foto de planta con texto alternativo y sin enlaces de compra adicionales", () => {
+  const photoSource = sourceBetween("function CourseHeroPhoto(", "function S7CoursePage()");
   const salesSource = sourceBetween("function S7SalesLanding", "const localizedS7SalesCopy =");
+  const localizedSales = sourceBetween("function LocalizedS7SalesLanding(", "function EnglishS7CoursePage()");
 
-  assert.match(previewSource, /manualPreviewImages\[0\]/);
-  assert.match(previewSource, /\{offer\.course\.price\}/);
-  assert.match(previewSource, /Pago único · Acceso permanente al curso/);
-  assert.match(previewSource, /Curso autoguiado en PDF/);
-  assert.match(previewSource, /App PRO: 1 mes · 1 dispositivo/);
-  assert.doesNotMatch(previewSource, /href=|pay\.hotmart\.com/);
-  assert.match(salesSource, /aside=\{<CourseHeroPreview \/>\}/);
+  assert.match(photoSource, /<img\b[^>]*src=\{courseS7Photo\}[^>]*alt=\{alt\}/);
+  assert.doesNotMatch(photoSource, /manualPreviewImages|offer\.course\.price|href=|pay\.hotmart\.com/);
+  assert.match(salesSource, /<CourseHeroPhoto\s+alt="[^"]*S7-400[^"]*"/);
+  assert.match(localizedSales, /<CourseHeroPhoto\s+alt=\{copy\.photoAlt\}/);
+  assert.match(salesSource, /primary=\{heroPurchaseAction\}/);
 });
 
 test("el sistema visual nuevo es responsive, accesible y respeta movimiento reducido", () => {
@@ -129,7 +128,7 @@ test("el sistema visual nuevo es responsive, accesible y respeta movimiento redu
     /@media \(max-width: 980px\)[\s\S]*?\.app-pro-page > \.boj-hero \.boj-hero-inner--with-aside/,
     /\.app-hero-devices \.app-product-stage\s*\{[\s\S]*?width:\s*min\(100%, 720px\);/,
     /@media \(max-width: 980px\)[\s\S]*?\.app-hero-devices \.app-product-stage\s*\{[\s\S]*?width:\s*min\(100%, 640px\);/,
-    /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.home-hero-navigator a,\s*\.course-hero-preview-media img\s*\{[\s\S]*?transition:\s*none;/,
+    /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.home-hero-navigator a\s*\{\s*transition:\s*none;/,
   ];
 
   for (const pattern of requiredPatterns) {

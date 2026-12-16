@@ -1,5 +1,6 @@
 import { ArrowRight, ChevronRight, CheckCircle2 } from "lucide-react";
 import heroCursos from "../assets/hero-cursos.jpg";
+import classicCatalogCover from "../assets/course-s7-400-planta.webp";
 import solidworksCatalogCover from "../assets/solidworks-cad-flange.webp";
 import { M2Picture } from "../app/shared-eager.jsx";
 import { catalogCopy, courseCardImageDimensions, courseGroups } from "./course-catalog.js";
@@ -23,8 +24,6 @@ function CourseChooser({ groups, label }) {
     </nav>
   );
 }
-
-const solidworksCover = { src: solidworksCatalogCover, width: 1536, height: 1024 };
 
 function CourseAvailableCard({ course, cover }) {
   const image = cover ?? { src: course.image, ...courseCardImageDimensions[course.image] };
@@ -64,6 +63,10 @@ function CoursesIndexRoutes({ route }) {
   const language = route === "/en/courses" ? "en" : route === "/pt/cursos" ? "pt" : "es";
   const page = catalogCopy[language];
   const groups = courseGroups(language);
+  const catalogCovers = {
+    [page.classic.path]: { src: classicCatalogCover, width: 1152, height: 648 },
+    [page.solidworks.path]: { src: solidworksCatalogCover, width: 1536, height: 1024 },
+  };
   return (
     <div className="courses-redesign-page">
       <Hero
@@ -81,8 +84,7 @@ function CoursesIndexRoutes({ route }) {
           </div>
           <div className="courses-available-list">
             {groups.flatMap((group) => group.courses).map((course) => (
-              <CourseAvailableCard key={course.path} course={course}
-                cover={course.path === page.solidworks.path ? solidworksCover : undefined} />
+              <CourseAvailableCard key={course.path} course={course} cover={catalogCovers[course.path]} />
             ))}
           </div>
         </div>
