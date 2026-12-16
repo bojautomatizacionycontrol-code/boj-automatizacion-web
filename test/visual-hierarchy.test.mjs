@@ -31,7 +31,7 @@ test("las dos descargas oficiales y la obra de portada conservan sus destinos", 
   }
   for (const [route, path] of [["/", "/obras"], ["/en", "/en/projects"], ["/pt", "/pt/projetos"]]) {
     const home = renderToStaticMarkup(createElement(Home, { route }));
-    assert.ok(home.includes('href="' + path + '#ypf-s7-1500"'), path);
+    assert.ok(home.includes('href="' + path + '#ledesma-bt40"'), path);
     assert.ok(!home.includes("un curso aplicado"));
   }
 });
