@@ -1,5 +1,6 @@
 import { ArrowRight, ChevronRight, CheckCircle2 } from "lucide-react";
 import heroCursos from "../assets/hero-cursos.jpg";
+import solidworksCatalogCover from "../assets/solidworks-cad-flange.webp";
 import { M2Picture } from "../app/shared-eager.jsx";
 import { catalogCopy, courseCardImageDimensions, courseGroups } from "./course-catalog.js";
 import { Hero, Icon } from "./shared.jsx";
@@ -23,11 +24,14 @@ function CourseChooser({ groups, label }) {
   );
 }
 
-function CourseAvailableCard({ course }) {
+const solidworksCover = { src: solidworksCatalogCover, width: 1536, height: 1024 };
+
+function CourseAvailableCard({ course, cover }) {
+  const image = cover ?? { src: course.image, ...courseCardImageDimensions[course.image] };
   return (
     <article id={course.anchor} className="course-available-card">
       <div className="course-available-visual">
-        <M2Picture src={course.image} alt="" aria-hidden="true" loading="lazy" {...courseCardImageDimensions[course.image]} />
+        <M2Picture {...image} alt="" aria-hidden="true" loading="lazy" />
       </div>
       <div className="course-available-content">
         <h3>{course.title}<span className="tia-card-topic">{course.subtitle}</span></h3>
@@ -77,7 +81,8 @@ function CoursesIndexRoutes({ route }) {
           </div>
           <div className="courses-available-list">
             {groups.flatMap((group) => group.courses).map((course) => (
-              <CourseAvailableCard key={course.path} course={course} />
+              <CourseAvailableCard key={course.path} course={course}
+                cover={course.path === page.solidworks.path ? solidworksCover : undefined} />
             ))}
           </div>
         </div>

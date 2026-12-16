@@ -26,7 +26,7 @@ test("SolidWorks presenta la oferta confirmada y habilita el checkout oficial de
   assert.doesNotMatch(routeSource, /Programa en desarrollo|Inscripción aún no habilitada|Portada preliminar/);
 });
 
-test("SolidWorks muestra una brida mecanizada en la ficha, conserva la carcasa en el catálogo y explica el título del checkout", () => {
+test("SolidWorks muestra una brida mecanizada en la ficha, conserva la carcasa para Inicio y explica el título del checkout", () => {
   assert.ok(coursesSource.includes("solidworks-cad-housing.webp"));
   assert.ok(routeSource.includes("solidworks-cad-flange.webp"));
   for (const detail of ["brida metálica", "metal flange", "flange metálica"]) {

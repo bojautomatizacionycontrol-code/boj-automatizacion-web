@@ -52,6 +52,11 @@ test("después de In Company aparecen los seis cursos con precios y enlaces idé
     assert.equal(offerLinks(cards).length, 6);
     assert.deepEqual(offerLinks(cards), offerLinks(chooser));
     assert.equal((cards.match(/<img /g) || []).length, 6);
+    const link = 'href="' + courses + '/solidworks"';
+    const homeSolidworks = cards.split(link)[1]?.split("</a>")[0];
+    const catalogSolidworks = catalog.match(/<article [^]*?<\/article>/g)?.find((card) => card.includes(link));
+    assert.match(homeSolidworks, /solidworks-cad-housing[^"]*\.webp/);
+    assert.match(catalogSolidworks, /solidworks-cad-flange[^"]*\.webp/);
     const summaries = [...cards.matchAll(/<small>([^<]+)<\/small>/g)].map(([, text]) => text);
     assert.equal(summaries.length, 6);
     for (const [index, lessons, modules] of [[0, 23, 6], [1, 22, 7], [2, 22, 8], [4, 20, 7]]) {
