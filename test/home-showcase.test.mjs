@@ -14,8 +14,26 @@ const server = await createServer({ logLevel: "silent", server: { middlewareMode
 test.after(async () => { await server.close(); await closeWorksSsrRuntime(); });
 const { default: Home } = await server.ssrLoadModule("/src/routes/home.jsx");
 const { default: Catalog } = await server.ssrLoadModule("/src/routes/courses-index.jsx");
+const { default: CourseS7 } = await server.ssrLoadModule("/src/routes/course-s7.jsx");
+const { offer } = await server.ssrLoadModule("/src/content.js");
 const { homeProjects } = await server.ssrLoadModule("/src/routes/home-projects.js");
 const render = (Component, route) => renderToStaticMarkup(createElement(Component, { route }));
+
+test("la portada S7 conserva el fondo original y muestra solo la imagen del catálogo en el cuadro lateral", () => {
+  for (const [, , courses] of languages) {
+    const catalog = render(Catalog, courses);
+    const page = render(CourseS7, courses + "/s7-300-400");
+    const hero = page.split("</section>")[0];
+    const photo = catalog.match(/src="([^"]*course-s7-400-planta[^"]*\.webp)"/)?.[1];
+    assert.ok(photo);
+    assert.match(hero, /<img [^>]*src="[^"]*hero-curso-s7\.jpg"[^>]*class="boj-hero-bg"/);
+    const aside = hero.match(/<div class="boj-hero-aside">(<img [^>]*alt="[^"]+"[^>]*>)<\/div>/)?.[1];
+    assert.ok(aside?.includes(`src="${photo}"`));
+    assert.ok(!hero.includes(offer.course.price));
+    assert.match(page, /class="s7-sales-include-card s7-sales-include-course"[^]*?data-deferred-manual-flipbook/);
+    assert.equal(page.match(/class="s7-sales-offer-price">[^]*?<strong>([^<]+)<\/strong>/)?.[1], offer.course.price);
+  }
+});
 
 test("Inicio conserva un primer proyecto visible y enlaza cada obra a una ficha única del mismo idioma", async () => {
   assert.equal(homeProjects.length, 6);
@@ -52,11 +70,15 @@ test("después de In Company aparecen los seis cursos con precios y enlaces idé
     assert.equal(offerLinks(cards).length, 6);
     assert.deepEqual(offerLinks(cards), offerLinks(chooser));
     assert.equal((cards.match(/<img /g) || []).length, 6);
-    const link = 'href="' + courses + '/solidworks"';
-    const homeSolidworks = cards.split(link)[1]?.split("</a>")[0];
-    const catalogSolidworks = catalog.match(/<article [^]*?<\/article>/g)?.find((card) => card.includes(link));
-    assert.match(homeSolidworks, /solidworks-cad-housing[^"]*\.webp/);
-    assert.match(catalogSolidworks, /solidworks-cad-flange[^"]*\.webp/);
+    const catalogCards = catalog.match(/<article [^]*?<\/article>/g);
+    for (const [slug, homeImage, catalogImage] of [
+      ["solidworks", /solidworks-cad-housing[^"]*\.webp/, /solidworks-cad-flange[^"]*\.webp/],
+      ["s7-300-400", /course-s7-400\.jpg/, /course-s7-400-planta[^"]*\.webp/],
+    ]) {
+      const link = `href="${courses}/${slug}"`;
+      assert.match(cards.split(link)[1]?.split("</a>")[0], homeImage);
+      assert.match(catalogCards.find((card) => card.includes(link)), catalogImage);
+    }
     const summaries = [...cards.matchAll(/<small>([^<]+)<\/small>/g)].map(([, text]) => text);
     assert.equal(summaries.length, 6);
     for (const [index, lessons, modules] of [[0, 23, 6], [1, 22, 7], [2, 22, 8], [4, 20, 7]]) {

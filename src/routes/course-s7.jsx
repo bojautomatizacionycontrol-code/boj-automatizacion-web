@@ -20,6 +20,7 @@ import {
 import { englishS7Course, portugueseS7Course } from "../i18n.js";
 import walterBojAvatar from "../assets/walter-boj-avatar-field.jpeg";
 import heroCursoS7 from "../assets/hero-curso-s7.jpg";
+import courseS7Photo from "../assets/course-s7-400-planta.webp";
 import AppTourPreview from "../components/AppTourPreview.jsx";
 import { track, whatsappUrl } from "../app/shared-eager.jsx";
 import ManualFlipbook from "../components/DeferredManualFlipbook.jsx";
@@ -40,21 +41,17 @@ const manualPreviewImages = Object.keys(manualPreviewModules)
   .sort()
   .map((key) => manualPreviewModules[key]);
 
-function CourseHeroPreview() {
+function CourseHeroPhoto({ alt }) {
   return (
-    <aside className="course-hero-preview" aria-label="Vista previa de la oferta del curso">
-      <div className="course-hero-preview-media">
-        <img src={manualPreviewImages[0]} alt="Portada del manual de diagnóstico S7-300/400" width="1100" height="1556" decoding="async" />
-      </div>
-      <div className="course-hero-preview-copy">
-        <strong>{offer.course.price}</strong>
-        <small>Pago único · Acceso permanente al curso</small>
-        <ul>
-          <li><CheckCircle2 size={15} aria-hidden="true" /> Curso autoguiado en PDF</li>
-          <li><CheckCircle2 size={15} aria-hidden="true" /> App PRO: 1 mes · 1 dispositivo</li>
-        </ul>
-      </div>
-    </aside>
+    <img
+      className="course-hero-photo"
+      src={courseS7Photo}
+      alt={alt}
+      width="1152"
+      height="648"
+      loading="eager"
+      decoding="async"
+    />
   );
 }
 
@@ -365,7 +362,7 @@ function S7SalesLanding({ course, eyebrow }) {
         primary={heroPurchaseAction}
         secondary={{ label: "Ver qué incluye", href: "/cursos/s7-300-400", onClick: (event) => scrollToCourseSection(event, "curso-s7-incluye") }}
         note={guaranteeNote}
-        aside={<CourseHeroPreview />}
+        aside={<CourseHeroPhoto alt="Tablero con un PLC Siemens S7-400 y una programadora de campo con STEP 7 Classic" />}
       />
 
       <S7ProofStrip />
@@ -797,10 +794,7 @@ const localizedS7SalesCopy = {
     buy: "Buy course + PRO App",
     viewIncludes: "See what is included",
     note: "One-time payment · Permanent course access · 1 month of BOJ S7-PLC PRO · 1 device",
-    heroPreviewAria: "Course offer preview",
-    manualAlt: "Cover of the S7-300/400 diagnostics manual",
-    paymentMeta: "One-time payment · Permanent course access",
-    heroBullets: ["Applied diagnostics method", "1 month of BOJ S7-PLC PRO"],
+    photoAlt: "Control cabinet with a Siemens S7-400 PLC and a field programming device running STEP 7 Classic",
     learningKicker: "What you will learn",
     includesTitle: "Applied training plus a professional tool for clearer Siemens S7-300/400 diagnostics.",
     courseCardTitle: "Applied S7-300/400 course",
@@ -858,10 +852,7 @@ const localizedS7SalesCopy = {
     buy: "Comprar curso + App PRO",
     viewIncludes: "Ver o que está incluído",
     note: "Pagamento único · Acesso permanente · 1 mês de BOJ S7-PLC PRO · 1 dispositivo",
-    heroPreviewAria: "Resumo da oferta do curso",
-    manualAlt: "Capa do manual de diagnóstico S7-300/400",
-    paymentMeta: "Pagamento único · Acesso permanente ao curso",
-    heroBullets: ["Método de diagnóstico aplicado", "1 mês de BOJ S7-PLC PRO"],
+    photoAlt: "Painel com um CLP Siemens S7-400 e um computador de programação de campo com STEP 7 Classic",
     learningKicker: "O que você vai aprender",
     includesTitle: "Formação aplicada e uma ferramenta profissional para diagnosticar Siemens S7-300/400 com mais critério.",
     courseCardTitle: "Curso aplicado S7-300/400",
@@ -962,12 +953,7 @@ function LocalizedS7SalesLanding({ language, courseCopy }) {
         primary={{ label: copy.buy, href: checkoutUrl, external: true, onClick: checkoutAction(`${language}_course_hero`) }}
         secondary={{ label: copy.viewIncludes, href: `#${copy.includesId}` }}
         note={copy.note}
-        aside={(
-          <aside className="course-hero-preview" aria-label={copy.heroPreviewAria}>
-            <div className="course-hero-preview-media"><img src={manualPreviewImages[0]} alt={copy.manualAlt} width="1100" height="1556" decoding="async" /></div>
-            <div className="course-hero-preview-copy"><strong>{offer.course.price}</strong><small>{copy.paymentMeta}</small><ul>{copy.heroBullets.map((item) => <li key={item}><CheckCircle2 size={15} />{item}</li>)}</ul></div>
-          </aside>
-        )}
+        aside={<CourseHeroPhoto alt={copy.photoAlt} />}
       />
 
       <S7ProofStrip language={language} />

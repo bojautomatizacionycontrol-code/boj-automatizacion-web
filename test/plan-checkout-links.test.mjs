@@ -164,7 +164,7 @@ test("actualiza el curso a 65 USD, pago único y su oferta exacta", () => {
   assert.equal(offer.course.checkout.appMonths, 1);
   assert.equal(offer.course.checkout.devices, 1);
   assert.equal("promotionEndsAt" in offer.course, false);
-  assert.match(appSource, /Pago único · Acceso permanente al curso/);
+  assert.match(appSource, /className="s7-sales-offer-regular">Pago único<\/span>\s*<strong>\{offer\.course\.price\}<\/strong>\s*<p>[^<]*PDF con acceso permanente/);
   assert.doesNotMatch(appSource, /Precio de lanzamiento/);
   const courseSchema = getRouteMetadata("/cursos/s7-300-400").jsonLd["@graph"]
     .find((node) => node["@type"] === "Course");

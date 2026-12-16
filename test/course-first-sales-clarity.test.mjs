@@ -13,22 +13,25 @@ function section(source, start, end) {
   return source.slice(first, last);
 }
 
-const heroPreview = section(courseSource, "function CourseHeroPreview()", "function S7CoursePage()");
 const landing = section(courseSource, "function S7SalesLanding({ course, eyebrow })", "const localizedS7SalesCopy =");
 const hero = section(landing, "<Hero", "<S7ProofStrip />");
+const offerPrice = section(landing, 'className="s7-sales-offer-price"', 'className="s7-sales-valuestack"');
 const courseCard = section(landing, 'className="s7-sales-include-card s7-sales-include-course"', 'className="s7-sales-include-card s7-sales-include-app"');
 const appCard = section(landing, 'className="s7-sales-include-card s7-sales-include-app"', "{/* Slot del video demo");
 const spanishApp = section(appSource, "function AppPage()", "function EnglishAppHeroDiagnosticPreview()");
 
-test("el primer pantallazo distingue el formato PDF permanente de la licencia temporal", () => {
+test("la portada presenta el curso en PDF y la duración de la licencia sin repetir el precio ni la tapa del manual", () => {
   assert.match(hero, /autoguiad[oa][\s\S]*PDF/i);
   assert.match(hero, /(?:1|un) mes[\s\S]*BOJ S7-PLC PRO/i);
   assert.match(hero, /(?:1|un) dispositivo/i);
+  assert.doesNotMatch(hero, /offer\.course\.price|manualPreviewImages/);
+});
 
-  assert.match(heroPreview, /PDF/i);
-  assert.match(heroPreview, /Acceso permanente al curso/i);
-  assert.match(heroPreview, /App PRO[\s\S]*(?:1|un) mes/i);
-  assert.match(heroPreview, /(?:1|un) dispositivo/i);
+test("la sección de compra mantiene el precio y distingue el acceso permanente al PDF de la licencia temporal", () => {
+  assert.match(offerPrice, /Pago único/);
+  assert.match(offerPrice, /\{offer\.course\.price\}/);
+  assert.match(offerPrice, /PDF con acceso permanente/i);
+  assert.match(offerPrice, /App PRO[\s\S]*(?:1|un) mes[\s\S]*(?:1|un) dispositivo/i);
 });
 
 test("el cuerpo explica qué aporta cada parte de la compra sin prometer una conexión de la app al PLC", () => {

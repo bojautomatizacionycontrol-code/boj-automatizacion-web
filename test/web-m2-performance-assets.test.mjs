@@ -114,7 +114,7 @@ test("reserva aspecto, prioriza sólo el hero y difiere fondos fuera del viewpor
   assert.match(appSource, /stem: "course-s7-400"[\s\S]{0,180}sizes: "\(max-width: 760px\) 100vw, 35vw"/);
   assert.doesNotMatch(appSource, /src=\{plantVisual\} alt="" aria-hidden="true" \/>/);
   assert.ok((appSource.match(/src=\{plantVisual\} alt="" aria-hidden="true" width="800" height="531" loading="lazy" decoding="async"/g) || []).length >= 6);
-  assert.match(appSource, /src=\{manualPreviewImages\[0\]\}[^>]+width="1100" height="1556" decoding="async"/);
+  assert.match(appSource, /src=\{courseS7Photo\}[^>]*width="1152"\s+height="648"\s+loading="eager"\s+decoding="async"/);
   assert.match(appSource, /src=\{appEstadoCpuDesktop\}[\s\S]{0,140}width="1920"[\s\S]{0,80}height="888"[\s\S]{0,80}loading="eager"[\s\S]{0,40}decoding="async"/);
 });
 
