@@ -295,8 +295,6 @@
 
 .solidworks-preview,
 .solidworks-offer,
-.solidworks-audience,
-.solidworks-program,
 .solidworks-outcomes,
 .solidworks-close {
   padding: clamp(66px, 7vw, 108px) 0;
@@ -610,6 +608,7 @@
 }
 
 .solidworks-audience {
+  padding-block: clamp(32px, 4vw, 62px);
   color: #f8fbfe;
   background: linear-gradient(145deg, #071d2e, #051521 72%);
 }
@@ -626,6 +625,15 @@
   line-height: 1.6;
 }
 
+.solidworks-audience .solidworks-section-heading {
+  margin-bottom: 20px;
+}
+
+.solidworks-audience .solidworks-section-heading h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 2.7vw, 2.55rem);
+}
+
 .solidworks-audience-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -633,8 +641,7 @@
 }
 
 .solidworks-audience-card {
-  min-height: 211px;
-  padding: 26px;
+  padding: clamp(15px, 2vw, 21px);
   border: 1px solid rgba(76, 198, 231, 0.22);
   border-radius: 10px;
   background: rgba(12, 43, 62, 0.58);
@@ -659,7 +666,7 @@
   display: flex;
   gap: 9px;
   align-items: flex-start;
-  margin: 19px 0 0;
+  margin: 14px 0 0;
   color: #abc8d6;
   font-size: 0.86rem;
   line-height: 1.52;
@@ -671,9 +678,24 @@
 }
 
 .solidworks-program {
+  padding-block: clamp(45px, 5.4vw, 88px);
   color: var(--sw-ink);
-  background: #fff;
+  background: linear-gradient(180deg, #eaf6fb, #f7fbfd 68%);
+  border-top: 1px solid #9ed5e6;
   scroll-margin-top: 84px;
+}
+
+.solidworks-program .solidworks-section-heading {
+  padding-inline-start: clamp(14px, 2.1vw, 24px);
+  border-inline-start: 4px solid #008cb8;
+}
+
+.solidworks-program .solidworks-section-heading h2 {
+  margin: 0;
+}
+
+.solidworks-program .solidworks-section-heading > p {
+  margin: 10px 0 0;
 }
 
 .solidworks-module-list {
@@ -682,14 +704,16 @@
 }
 
 .solidworks-module {
-  border: 1px solid #d8e6ed;
+  border: 1px solid #c8e2ed;
+  border-inline-start: 4px solid #b5dce9;
   border-radius: 10px;
   background: #fff;
   box-shadow: 0 10px 24px rgba(8, 31, 47, 0.035);
 }
 
 .solidworks-module[open] {
-  border-color: #9bd8e9;
+  border-color: #8bc8db;
+  border-inline-start-color: #008cb8;
   box-shadow: 0 18px 32px rgba(8, 71, 99, 0.085);
 }
 
@@ -714,7 +738,7 @@
 }
 
 .solidworks-module-number {
-  color: #007eaa;
+  color: #006f97;
   font-size: 0.94rem;
   font-weight: 860;
   letter-spacing: 0.07em;
@@ -738,14 +762,14 @@
 
 .solidworks-module-heading strong {
   color: #0a2637;
-  font-size: 1.12rem;
+  font-size: 1.2rem;
   line-height: 1.25;
 }
 
 .solidworks-module-heading small {
   margin-top: 5px;
   color: #587080;
-  font-size: 0.86rem;
+  font-size: 0.92rem;
   font-weight: 450;
   line-height: 1.45;
 }
@@ -979,10 +1003,7 @@
 
   .solidworks-audience-grid {
     grid-template-columns: 1fr;
-  }
-
-  .solidworks-audience-card {
-    min-height: 0;
+    gap: 10px;
   }
 
   .solidworks-module > ul {
