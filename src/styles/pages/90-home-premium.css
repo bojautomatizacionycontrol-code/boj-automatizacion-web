@@ -161,6 +161,7 @@
   object-fit: cover;
   background: #071926;
 }
+.home-course-grid .home-course-solidworks-cover { object-fit: contain; background: #071e30; }
 .home-course-grid .m2-picture { display: block; }
 .home-course-grid picture img { object-position: 82% center; }
 .home-course-grid > a > div {
