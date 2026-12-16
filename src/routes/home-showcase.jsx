@@ -76,7 +76,7 @@ export function HomeProjects({ language = "es" }) {
     >
       <div className="home-project-media">
         {projects.map((project, index) => (
-          <img key={project.id} src={project.image} alt={project[language][2]} aria-hidden={current !== index}
+          <img key={project.id} data-project={project.id} src={project.image} alt={project[language][2]} aria-hidden={current !== index}
             width={project.width} height={project.height} loading="lazy" decoding="async" />
         ))}
         {interactive && <div className="home-project-controls">
