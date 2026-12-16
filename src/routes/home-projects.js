@@ -8,25 +8,6 @@ import packagingHmi from "../assets/works-real/rivoli-hmi.jpg";
 // Each id targets the same project in all three versions of the portfolio.
 export const homeProjects = [
   {
-    id: "ypf-s7-1500",
-    image: waterPlant, width: 960, height: 1280,
-    es: [
-      "Del S5 al S7-1500 en la planta de agua de YPF",
-      "Relevamos las señales de campo, adaptamos la lógica del PLC y pusimos en marcha el bombeo con la nueva interfaz HMI.",
-      "Tablero de la planta de agua de YPF con CPU S7-1500 y módulos de señales.",
-    ],
-    en: [
-      "From S5 to S7-1500 at YPF’s water plant",
-      "We mapped the field signals, adapted the PLC logic and commissioned the pumping system with its new HMI.",
-      "YPF water plant control panel with S7-1500 CPU and signal modules.",
-    ],
-    pt: [
-      "Do S5 ao S7-1500 na estação de água da YPF",
-      "Mapeamos os sinais de campo, adaptamos a lógica do CLP e colocamos o sistema de bombeamento em operação com a nova IHM.",
-      "Painel da estação de água da YPF com CPU S7-1500 e módulos de sinais.",
-    ],
-  },
-  {
     id: "ledesma-bt40",
     image: turbineGenerator, width: 1280, height: 589,
     es: [
@@ -119,6 +100,25 @@ export const homeProjects = [
       "Controle eletrônico da empacotadora Rivoli",
       "Substituímos os cames mecânicos por um CLP S7-1200 e um encoder para sincronizar a sequência de embalagem.",
       "IHM Siemens com a sequência de operação da empacotadora da Rivoli.",
+    ],
+  },
+  {
+    id: "ypf-s7-1500",
+    image: waterPlant, width: 960, height: 1280,
+    es: [
+      "Del S5 al S7-1500 en la planta de agua de YPF",
+      "Relevamos las señales de campo, adaptamos la lógica del PLC y pusimos en marcha el bombeo con la nueva interfaz HMI.",
+      "Tablero de la planta de agua de YPF con CPU S7-1500 y módulos de señales.",
+    ],
+    en: [
+      "From S5 to S7-1500 at YPF’s water plant",
+      "We mapped the field signals, adapted the PLC logic and commissioned the pumping system with its new HMI.",
+      "YPF water plant control panel with S7-1500 CPU and signal modules.",
+    ],
+    pt: [
+      "Do S5 ao S7-1500 na estação de água da YPF",
+      "Mapeamos os sinais de campo, adaptamos a lógica do CLP e colocamos o sistema de bombeamento em operação com a nova IHM.",
+      "Painel da estação de água da YPF com CPU S7-1500 e módulos de sinais.",
     ],
   },
 ];
