@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { M2Picture } from "../app/shared-eager.jsx";
 import { catalogCopy, courseCardImageDimensions, courseGroups } from "./course-catalog.js";
 import { homeProjects } from "./home-projects.js";
+import solidworksHomeCover from "../assets/solidworks-cad-flange.webp";
 
 const projectCopy = {
   es: {
@@ -119,7 +120,7 @@ const courseCopy = {
 
 export function HomeCourses({ language = "es" }) {
   const [title, path] = courseCopy[language];
-  const { compare, anchor } = catalogCopy[language];
+  const { compare, anchor, solidworks } = catalogCopy[language];
   const courses = courseGroups(language).flatMap((group) => group.courses);
   return (
     <section className="home-courses" id="cursos" aria-labelledby="home-courses-title">
@@ -131,7 +132,11 @@ export function HomeCourses({ language = "es" }) {
         <div className="home-course-grid">
           {courses.map((course) => (
             <a key={course.path} href={course.path}>
-              <M2Picture src={course.image} alt="" sizes="160px" {...courseCardImageDimensions[course.image]} />
+              {course.path === solidworks.path ? (
+                <M2Picture src={solidworksHomeCover} alt="" width={1536} height={1024} className="home-course-solidworks-cover" />
+              ) : (
+                <M2Picture src={course.image} alt="" sizes="160px" {...courseCardImageDimensions[course.image]} />
+              )}
               <div>
                 <h3>{course.shortTitle}</h3>
                 <p>{course.topic || course.subtitle}</p>
