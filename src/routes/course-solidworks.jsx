@@ -22,7 +22,7 @@ import { returnUnavailable, useCourseCheckout } from "./use-course-checkout.js";
 import { coursePriceAction } from "./course-tia-links.js";
 import DeferredManualFlipbook from "../components/DeferredManualFlipbook.jsx";
 import { contact } from "../content.js";
-import courseCover from "../assets/solidworks-cad-robot-arm.webp";
+import courseCover from "../assets/solidworks-cad-flange.webp";
 import manualAssemblies from "../assets/solidworks-manual-preview/assemblies.webp";
 import manualGuidedPractice from "../assets/solidworks-manual-preview/guided-practice.webp";
 import manualObjectives from "../assets/solidworks-manual-preview/objectives.webp";
@@ -93,7 +93,7 @@ const copyByLanguage = {
     materialAction: "Ver el material real",
     inquiryAction: "Consultar antes de comprar",
     inquirySubject: "Consulta sobre el manual de SolidWorks · Nivel 1",
-    coverAlt: "Ilustración de un brazo robótico articulado con base giratoria y eslabones de aluminio.",
+    coverAlt: "Modelo CAD de una brida metálica con perforaciones, líneas de cota y vista frontal.",
     statusTitle: "SolidWorks · Nivel 1 en Hotmart",
     statusText: "En Hotmart figura como «Nivel Principiante». Incluye el manual de 222 páginas en PDF, ejercicios y cuestionarios en español.",
     previewTitle: "Muestra del manual",
@@ -152,7 +152,7 @@ const copyByLanguage = {
     materialAction: "See the real material",
     inquiryAction: "Ask before buying",
     inquirySubject: "Inquiry about the SolidWorks Level 1 manual",
-    coverAlt: "Illustration of an articulated robotic arm with a rotating base and aluminum links.",
+    coverAlt: "CAD model of a metal flange with drilled holes, dimension lines, and a front view.",
     statusTitle: "SolidWorks · Level 1 on Hotmart",
     statusText: "Listed as “Nivel Principiante” on Hotmart. Includes the 222-page PDF manual, exercises and quizzes in Spanish.",
     previewTitle: "Manual preview",
@@ -211,7 +211,7 @@ const copyByLanguage = {
     materialAction: "Ver o material real",
     inquiryAction: "Consultar antes de comprar",
     inquirySubject: "Consulta sobre o manual de SolidWorks · Nível 1",
-    coverAlt: "Ilustração de um braço robótico articulado com base giratória e elos de alumínio.",
+    coverAlt: "Modelo CAD de uma flange metálica com furos, linhas de cota e vista frontal.",
     statusTitle: "SolidWorks · Nível 1 na Hotmart",
     statusText: "Na Hotmart, aparece como “Nivel Principiante”. Inclui o manual de 222 páginas em PDF, exercícios e questionários em espanhol.",
     previewTitle: "Prévia do manual",
