@@ -32,11 +32,8 @@ test("Diagnóstico publica una única oferta de Hotmart y dos prácticas en los 
       assert.ok(html.includes('id="' + anchor + '"'));
     }
     const slides = [...html.matchAll(/class="tia-hero-slide"[^>]*><img src="\/images\/diagnostico-tia-portal\/([^"]+)"/g)];
-    assert.deepEqual(slides.map(([, file]) => file), [
-      "tia-1.webp", "tia-2.webp", "tia-3.webp",
-      "sim-1.webp", "sim-2.webp", "sim-3.webp", "sim-4.webp", "sim-5.webp",
-    ]);
-    assert.equal(copy.heroSlides.length, slides.length);
+    assert.deepEqual(slides.map(([, file]) => file), ["tia-1.webp"]);
+    assert.equal(copy.heroSlides.length, 8);
     assert.match(html, /class="tia-hero-slide" data-fit="contain" aria-hidden="false"><img src="\/images\/diagnostico-tia-portal\/tia-1.webp"/);
     assert.deepEqual(copy.heroSlides.slice(0, 3), copy.captures.map(({ title, alt }) => ({
       caption: `TIA Portal V20 · ${title}`,

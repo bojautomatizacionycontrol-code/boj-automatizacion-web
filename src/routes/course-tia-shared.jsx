@@ -318,6 +318,7 @@ const heroPreviewCopy = {
 
 function CourseHeroPreview({ course, copy, language }) {
   const labels = heroPreviewCopy[language];
+  const [interactive, setInteractive] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -328,8 +329,11 @@ function CourseHeroPreview({ course, copy, language }) {
   ].map((image, index) => ({ ...image, ...copy.heroSlides[index] }));
   const slideCount = slides.length;
   const slide = slides[activeIndex];
+  // The first slide is visible before the slideshow becomes interactive.
+  const visibleSlides = interactive ? slides : [slides[0]];
 
   useEffect(() => {
+    setInteractive(true);
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     function respectMotionPreference() {
       if (preference.matches) setPaused(true);
@@ -369,7 +373,7 @@ function CourseHeroPreview({ course, copy, language }) {
         onFocus={(event) => { if (event.target.matches(":focus-visible")) setPaused(true); }}
       >
         <div className="tia-hero-media">
-          {slides.map(({ src, alt, width, height, fit }, index) => (
+          {visibleSlides.map(({ src, alt, width, height, fit }, index) => (
             <div key={src} className="tia-hero-slide" data-fit={fit} aria-hidden={index !== activeIndex}>
               <img src={src} alt={index === activeIndex ? alt : ""} width={width} height={height} loading={index === 0 ? "eager" : "lazy"} decoding="async" />
             </div>

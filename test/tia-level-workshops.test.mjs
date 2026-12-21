@@ -36,14 +36,16 @@ test("Los tres niveles de TIA Portal muestran sus capturas, guía y taller en ca
         const html = renderToStaticMarkup(createElement(Page, { route }));
         const content = level.content[route.startsWith("/cursos/") ? "es" : route.split("/")[1]];
         const slides = [...html.matchAll(/class="tia-hero-slide"[^>]*><img src="([^"]+)"/g)];
-        assert.equal(slides.length, 8);
+        assert.equal(slides.length, 1);
+        assert.equal(content.heroSlides.length, 8);
         assert.match(slides[0][0], /aria-hidden="false"/);
-        assert.deepEqual(slides.slice(0, 3).map(([, src]) => src.split("/").pop()), level.captures);
+        assert.equal(slides[0][1].split("/").pop(), level.captures[0]);
 
         const gallery = [...html.matchAll(/<figure class="tia-capture">([\s\S]*?)<\/figure>/g)];
         assert.equal(gallery.length, 3);
         for (const [index, [, card]] of gallery.entries()) {
-          assert.ok(card.includes('src="' + slides[index][1] + '"'));
+          const src = card.match(/<img src="([^"]+)"/)?.[1];
+          assert.equal(src?.split("/").pop(), level.captures[index]);
           assert.ok(card.includes('aria-haspopup="dialog"'));
         }
 
