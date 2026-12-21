@@ -5574,3 +5574,109 @@
     border: 2px solid Highlight;
   }
 }
+
+/* Purchase and activation in the App plans section. */
+.app-pro-quick-access-heading p {
+  margin: 0.55rem 0 0;
+  color: #344e60;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.app-purchase-access {
+  margin-block: 24px 20px;
+  padding: clamp(16px, 2.4vw, 26px);
+  border: 1px solid rgba(35, 199, 244, 0.24);
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(35, 199, 244, 0.1), rgba(255, 255, 255, 0.025));
+}
+
+.app-purchase-access h3 {
+  margin: 0 0 14px;
+  color: #fff;
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  line-height: 1.25;
+}
+
+.app-purchase-access-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 24px;
+  margin: 0;
+  padding-inline-start: 1.4rem;
+  list-style: decimal outside;
+}
+
+.app-purchase-access-steps li {
+  min-width: 0;
+  padding-inline-start: 4px;
+}
+
+.app-purchase-access-steps li:not(:first-child) {
+  margin-inline-start: 1.15rem;
+}
+
+.app-purchase-access-steps li::marker {
+  color: var(--app-cyan-2, #7ee9ff);
+  font-weight: 750;
+}
+
+.app-purchase-access-steps strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #fff;
+  line-height: 1.35;
+}
+
+.app-purchase-access-steps p,
+.app-purchase-access-footer p {
+  margin: 0;
+  color: rgba(246, 251, 255, 0.83);
+  font-size: 0.935rem;
+  line-height: 1.55;
+}
+
+.app-purchase-access-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 18px;
+  margin-top: 16px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.app-purchase-access-footer p {
+  flex: 1 1 28rem;
+}
+
+.app-purchase-access-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 6px;
+  color: var(--app-cyan-2, #7ee9ff);
+  font-size: 0.935rem;
+  font-weight: 700;
+  text-underline-offset: 0.18em;
+}
+
+.app-purchase-access-link svg {
+  flex: none;
+}
+
+.app-purchase-access-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .app-purchase-access-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .app-purchase-access-steps li:not(:first-child) {
+    margin-inline-start: 0;
+  }
+}

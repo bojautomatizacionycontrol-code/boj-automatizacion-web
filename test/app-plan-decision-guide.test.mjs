@@ -39,16 +39,18 @@ test("la orientación comercial mantiene los derechos exactos de cada plan", () 
   assert.match(appSource, /Seis meses, diez dispositivos y curso incluido\./);
 });
 
-test("la franja de confianza usa sólo hechos verificados y no altera checkouts", () => {
-  const confidenceStart = appSource.indexOf('<ul className="app-pro-purchase-confidence"');
-  const confidenceEnd = appSource.indexOf("</ul>", confidenceStart);
-  const confidenceSource = appSource.slice(confidenceStart, confidenceEnd);
+test("la guía de acceso explica la activación sin alterar los checkouts", async () => {
+  const accessSource = await readFile(new URL("../src/routes/AppPurchaseAccess.jsx", import.meta.url), "utf8");
 
-  assert.notEqual(confidenceStart, -1);
-  assert.match(confidenceSource, /Compra gestionada por Hotmart/);
-  assert.match(confidenceSource, /Precio y modalidad visibles antes de confirmar/);
-  assert.match(confidenceSource, /Activación con el correo electrónico utilizado en la compra/);
-  assert.doesNotMatch(confidenceSource, /garantiz|reembolso|descuento|pay\.hotmart\.com/iu);
+  for (const language of ["es", "en", "pt"]) {
+    assert.ok(appSource.includes(`<AppPurchaseAccess language="${language}" appUrl={appProductUrl} />`));
+  }
+  assert.match(accessSource, /Completa la compra en Hotmart/);
+  assert.match(accessSource, /el mismo correo que usaste en Hotmart/);
+  assert.match(accessSource, /Mi licencia para verificar el estado PRO/);
+  assert.match(accessSource, /vigencia y renovación indicadas en su tarjeta/);
+  assert.match(accessSource, /href=\{appUrl\}/);
+  assert.doesNotMatch(accessSource, /garantiz|reembolso|descuento|pay\.hotmart\.com|play\.google\.com/iu);
   assert.match(appSource, /href=\{plan\.url\}/);
 });
 
