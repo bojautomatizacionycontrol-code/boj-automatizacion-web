@@ -1,7 +1,8 @@
 import { mac } from "./mercadopago.js";
+import { materialKinds } from "./materials.js";
 import { mailCourse, ticket } from "./mail.js";
 
-// The Worker signs the two links. Vercel keeps its provider key and renders
+// The Worker signs each required link. Vercel keeps its provider key and renders
 // the mail from structured data. Neither side needs the other's signing key.
 export function createRelayMailer({config, secret, fetchImpl = fetch}) {
   const course = mailCourse(config.product);
@@ -11,9 +12,9 @@ export function createRelayMailer({config, secret, fetchImpl = fetch}) {
     const owner = key.includes("-notified_at-");
     const items = orders.map(o => ({
       id:o.id, level:o.level,
-      ...(owner ? {payment_id:o.payment_id, amount:o.amount} : {
-        zip:ticket(o,"zip",time+604800000,config), pdf:ticket(o,"pdf",time+604800000,config),
-      }),
+      ...(owner ? {payment_id:o.payment_id, amount:o.amount} : Object.fromEntries(
+        materialKinds(o.level).map(file => [file,ticket(o,file,time+604800000,config)])
+      )),
     }));
     const payload = JSON.stringify({product:course.id, mode:config.mode, downloadOrigin:config.downloadOrigin, key, time, items,
       email:orders[0].email, ...(owner ? {} : {name:orders[0].name})});

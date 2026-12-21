@@ -1,5 +1,6 @@
 import { mac, same, validId } from "./mercadopago.js";
-import { diagnosisLevel, diagnosisName } from "../../shared/tia-prices.js";
+import { materialKinds } from "./materials.js";
+import { diagnosisLevel, diagnosisName, s7Level, s7Name } from "../../shared/tia-prices.js";
 import { escape, renderStudentEmail } from "./student-email.js";
 
 export { escape } from "./student-email.js";
@@ -7,7 +8,7 @@ const day = 86400000;
 const previousBody = Symbol("previous student email");
 
 const tia = {
-  id:"tia", name:"TIA Portal", levels:[1,2,3,diagnosisLevel],
+  id:"tia", name:"TIA Portal", levels:[1,2,3,diagnosisLevel,s7Level],
   zip:"curso", pdf:"guía", textZip:"Curso ZIP", textPdf:"Guía PDF",
   instructions:"Descomprime el ZIP y abre el archivo HTML en tu navegador.",
 };
@@ -17,7 +18,16 @@ const solidworks = {
   instructions:"Descarga el manual de 222 páginas y extrae todo el ZIP en tu computadora. Abre «Taller SolidWorks - Nivel 1.html» en un navegador actualizado con WebGL 2. Mantén la hoja de referencia junto al taller. En Ejercicios_NivelPrincipiante encontrarás las guías y los solucionarios de los seis módulos.",
 };
 
-const titleFor = (course, level) => course === tia && level === diagnosisLevel ? diagnosisName : course.name + " · Nivel " + level;
+const titleFor = (course, level) => {
+  if (level === s7Level) return s7Name;
+  if (level === diagnosisLevel) return diagnosisName;
+  return course.name + " · Nivel " + level;
+};
+
+export function recoveryTitle(course, orders) {
+  if (!orders.some(o => o.level === s7Level)) return course.name;
+  return orders.length === 1 ? s7Name : "BOJ";
+}
 
 // The original TIA worker has no product field. Reject unknown products.
 export function mailCourse(product = "tia") {
@@ -28,7 +38,7 @@ export function mailCourse(product = "tia") {
 
 export function ticket(order, file, until, config) {
   const course = mailCourse(config.product);
-  if (!course.levels.includes(order.level)) throw Error("Nivel inválido");
+  if (!course.levels.includes(order.level) || !materialKinds(order.level).includes(file)) throw Error("Material inválido");
   const fields = [config.mode,order.id,order.payment_id,order.level,file,until];
   // Preserve existing TIA links and domain-separate new signatures.
   if (course !== tia) fields.unshift(course.id);
@@ -39,7 +49,8 @@ export async function download(token, store, config, now, confirm) {
   const [id,file,until] = String(token).split(".");
   if (!validId(id) || !["zip","pdf"].includes(file) || !/^\d{13}$/.test(until) || Number(until) < now) return null;
   const order = await store.get(id);
-  if (!order || !mailCourse(config.product).levels.includes(order.level) || order.status !== "approved" || !order.payment_id || !same(ticket(order,file,until,config),token)) return null;
+  if (!order || !mailCourse(config.product).levels.includes(order.level) || !materialKinds(order.level).includes(file) ||
+      order.status !== "approved" || !order.payment_id || !same(ticket(order,file,until,config),token)) return null;
   if (!await confirm(order)) return null;
   return store.sign(order.level, file);
 }
@@ -56,7 +67,14 @@ function legacyStudentHtml(items, course, intro, help) {
 }
 
 export function studentMessage(orders,config,sentTime) {
-  const course = mailCourse(config.product);
+  const baseCourse = mailCourse(config.product);
+  const includesS7 = orders.some(o => o.level === s7Level);
+  const course = includesS7 ? {
+    ...baseCourse,
+    name: "BOJ",
+    instructions: "Extrae todo el ZIP de S7-300/400 en tu computadora. Lee la guía LÉEME y abre el simulador HTML en tu navegador. El ZIP incluye los dos manuales en PDF y el proyecto opcional de STEP 7 Classic para S7-PLCSIM." +
+      (orders.length > 1 ? " Para TIA Portal, descarga también la guía PDF de cada curso." : ""),
+  } : baseCourse;
   if (!orders.length || orders.length > course.levels.length || orders.some(o => !course.levels.includes(o.level))) {
     throw Error("Niveles inválidos");
   }
@@ -64,13 +82,21 @@ export function studentMessage(orders,config,sentTime) {
   const base = (config.downloadOrigin || config.origin) + "/api/" + course.id +
     "?action=download&" + (config.downloadOrigin ? "token=" : "t=");
   const link = (order,file) => base + (config.issuedToken ? config.issuedToken(order,file) : ticket(order,file,until,config));
-  const items = orders.map(o=>({title:titleFor(course,o.level),zip:link(o,"zip"),pdf:link(o,"pdf")}));
+  const items = orders.map(o => ({
+    title:titleFor(baseCourse,o.level),
+    ...Object.fromEntries(materialKinds(o.level).map(kind => [kind,link(o,kind)])),
+  }));
   const subject = orders.length === 1 ? "Tu curso de " + items[0].title : "Tus cursos de " + course.name;
   const intro = "Hola, " + orders[0].name + ". Ya puedes descargar el material de tu compra.";
   const linkNotice = "Los enlaces son personales y vencen en 7 días. Puedes solicitar otros desde «Recuperar mi acceso» en la página del curso.";
   const help = course.instructions + " " + linkNotice;
   const html = renderStudentEmail({ items, course, intro, linkNotice });
-  const message = {to:orders[0].email,subject,html,text:[intro,...items.map(t=>[t.title,course.textZip+": "+t.zip,course.textPdf+": "+t.pdf].join("\n")),help,"contacto@bojautomatizacion.com"].join("\n\n")};
+  const materials = items.map(t => [
+    t.title, course.textZip+": "+t.zip, ...(t.pdf ? [course.textPdf+": "+t.pdf] : []),
+  ].join("\n"));
+  const message = {to:orders[0].email,subject,html,text:[intro,...materials,help,"contacto@bojautomatizacion.com"].join("\n\n")};
+  // No legacy S7 emails were issued with separate PDF links.
+  if (includesS7) return message;
   return Object.defineProperty(message, previousBody, {value: () => legacyStudentHtml(items, course, intro, help)});
 }
 
@@ -78,7 +104,7 @@ export function ownerMessage(order,config) {
   const course = mailCourse(config.product);
   if (!course.levels.includes(order.level)) throw Error("Nivel inválido");
   const title = titleFor(course,order.level);
-  const detail = course === tia && order.level === diagnosisLevel ? title : "Nivel " + order.level;
+  const detail = [diagnosisLevel, s7Level].includes(order.level) ? title : "Nivel " + order.level;
   return {to:config.owner,subject:"Venta confirmada · " + title,
     text:["Cobro aprobado en Mercado Pago.",detail + " · ARS " + order.amount.toLocaleString("es-AR"),
       "Pedido " + order.id, "Pago " + order.payment_id, "Acceso enviado a " + order.email].join("\n")};

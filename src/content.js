@@ -1,5 +1,5 @@
 import { tiaLevelTwoPaths, tiaLevelThreePaths, tiaDiagnosisPaths, turbineAssistantPaths } from "./routes/route-families.js";
-import { diagnosisUsd } from "../shared/tia-prices.js";
+import { diagnosisUsd, s7Usd } from "../shared/tia-prices.js";
 
 export const lm2500Path = "/recursos/turbina-ge-lm2500";
 
@@ -468,9 +468,9 @@ export const s7Course = {
     { question: "¿Necesito un PLC o STEP 7 para hacer el curso?", answer: "Puedes completar las 26 lecciones con el simulador y el manual. Abre el archivo HTML en Chrome, Edge o Firefox. Funciona sin conexión y sin instalar software adicional. Para ver todo el tablero, te recomendamos usar una computadora." },
     { question: "¿Qué necesito para abrir el proyecto de práctica?", answer: "El proyecto es opcional. Requiere STEP 7 Classic V5.5 o posterior de la serie V5.x y S7-PLCSIM. En SIMATIC Manager, usa Archivo > Desarchivar para abrir BOJ_S7C.zip. El proyecto genera fallas de forma intencional. Practica en PLCSIM y nunca lo cargues en una máquina." },
     { question: "¿En qué idiomas está disponible el curso?", answer: "Recibes los dos manuales y puedes cambiar el idioma del simulador entre español y portugués de Brasil. Las capturas de STEP 7 están en español." },
-    { question: "¿Cómo descargo el curso?", answer: "Cuando se confirme el pago, ingresa en Hotmart con el correo de la compra. Abre el curso en Mis compras, descarga el ZIP y extrae su contenido en una carpeta. Lee el archivo LÉEME y abre el simulador. El acceso al curso es permanente." },
+    { question: "¿Cómo descargo el curso en Hotmart?", answer: "Cuando se confirme el pago, ingresa en Hotmart con el correo de la compra. Abre el curso en Mis compras, descarga el ZIP y extrae su contenido en una carpeta. Lee el archivo LÉEME y abre el simulador. El acceso al curso es permanente." },
     { question: "¿Puedo continuar en otra computadora?", answer: "Sí. El simulador guarda el avance en tu navegador. Antes de cambiar de equipo o de navegador, selecciona «Exportar progreso». En el nuevo equipo, elige «Importar progreso» y abre el archivo guardado." },
-    { question: "¿Cuál es el plazo de garantía?", answer: "La compra tiene una garantía de 7 días. Puedes solicitar el reembolso a través de Hotmart dentro de ese plazo, según las condiciones de la plataforma." },
+    { question: "¿Cuál es el plazo de garantía en Hotmart?", answer: "La compra en Hotmart tiene una garantía de 7 días. Puedes solicitar el reembolso a través de Hotmart dentro de ese plazo, según las condiciones de la plataforma." },
   ],
 };
 
@@ -1193,10 +1193,10 @@ export const offer = {
   // Curso Diagnóstico S7-300/400 con STEP 7 Classic
   course: {
     // Precio vigente. Alimenta hero, total, CTA final y tracking.
-    price: "65 USD",
-    priceValue: 65,
+    price: `${s7Usd} USD`,
+    priceValue: s7Usd,
     priceCurrency: "USD",
-    purchaseMessage: "Quiero comprar el curso de diagnóstico S7-300/400 con STEP 7 Classic por 65 USD.",
+    purchaseMessage: `Quiero comprar el curso de diagnóstico S7-300/400 con STEP 7 Classic por ${s7Usd} USD.`,
     // Slot del video demo de la landing: con "" la sección no se renderiza.
     demoVideoUrl: "",
     // Estado del checkout definitivo (Hotmart). El corte del bloque 3B consiste

@@ -1,5 +1,6 @@
 import { mac, same, validId } from "../server/tia/mercadopago.js";
-import { mailCourse, studentMessage, ownerMessage, createMailer } from "../server/tia/mail.js";
+import { materialKinds } from "../server/tia/materials.js";
+import { mailCourse, recoveryTitle, studentMessage, ownerMessage, createMailer } from "../server/tia/mail.js";
 
 const emailOK = s => typeof s==="string" && s.length<=128 && /^[^\s,;<>@]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(s);
 
@@ -23,12 +24,16 @@ function render(payload, settings) {
   if (!recovery && (items.length!==1 || !key.startsWith(base) || !/^sent_at-\d+$/.test(key.slice(base.length)))) return;
   if (time>Date.now()+300000 || time+604800000<=Date.now() || typeof name!=="string" ||
       name.length<2 || name.length>80 || /[<>\x00-\x1f\x7f]/.test(name)) return;
-  for (const item of items) for (const f of ["zip","pdf"]) {
-    const prefix = item.id+"."+f+"."+(time+604800000)+".";
-    if (typeof item[f]!=="string" || !item[f].startsWith(prefix) || !/^[a-f0-9]{64}$/.test(item[f].slice(prefix.length))) return;
+  for (const item of items) {
+    const files = materialKinds(item.level);
+    if (!files.includes("pdf") && Object.hasOwn(item,"pdf")) return;
+    for (const f of files) {
+      const prefix = item.id+"."+f+"."+(time+604800000)+".";
+      if (typeof item[f]!=="string" || !item[f].startsWith(prefix) || !/^[a-f0-9]{64}$/.test(item[f].slice(prefix.length))) return;
+    }
   }
   const message = studentMessage(items.map(i=>({...i,email,name})),config,time);
-  if (recovery) message.subject="Recuperación de acceso · " + course.name;
+  if (recovery) message.subject="Recuperación de acceso · " + recoveryTitle(course,items);
   return {key,message};
 }
 

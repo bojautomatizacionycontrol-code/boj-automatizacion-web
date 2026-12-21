@@ -9,14 +9,15 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { build } from "esbuild";
 import { configure } from "../api/tia.js";
 import { assetSpec } from "../server/tia/kv.js";
-import { diagnosisLevel, diagnosisName, prices } from "../shared/tia-prices.js";
+import { diagnosisLevel, diagnosisName, s7Level, s7Name, prices } from "../shared/tia-prices.js";
 
 const { Miniflare } = createRequire(resolve(process.argv[2] || ".", "package.json"))("miniflare");
 const readJson = path => JSON.parse(readFileSync(path, "utf8").replace(/^\uFEFF/, ""));
 const originals = readJson(".local-tia/manifest.json");
 const assets = readJson("server/tia/assets.json");
 const diagnosis = !!originals[diagnosisLevel];
-const courses = diagnosis ? [1, 2, 3, diagnosisLevel] : [1, 2, 3];
+const s7 = !!originals[s7Level];
+const courses = [1, 2, 3, ...[diagnosisLevel, s7Level].filter(level => originals[level])];
 const sha256 = b => createHash("sha256").update(b).digest("hex");
 const secret = () => randomBytes(24).toString("hex");
 const env = {
@@ -28,6 +29,7 @@ const env = {
   CONTACT_FROM_EMAIL: "course@example.invalid", CONTACT_TO_EMAIL: "owner@example.invalid",
   RESEND_API_KEY: "re_" + secret(),
   ...(diagnosis ? { TIA_DIAGNOSIS_ENABLED: "1" } : {}),
+  ...(s7 ? { TIA_S7_ENABLED: "1" } : {}),
 };
 const url = env.TIA_WORKER_ORIGIN + "/api/tia?action=";
 const student = { name: "Alumno QA", email: "qa@example.invalid" };
@@ -145,7 +147,7 @@ function links(message) {
 }
 async function waitForMail(db, id, level) {
   const end = Date.now() + 5000;
-  const table = level === diagnosisLevel ? "tia_diagnosis_orders" : "tia_orders";
+  const table = level === s7Level ? "s7_orders" : level === diagnosisLevel ? "tia_diagnosis_orders" : "tia_orders";
   while (Date.now() < end) {
     const order = await db.prepare("SELECT * FROM " + table + " WHERE id = ?").bind(id).first();
     if (order?.sent_at && order.notified_at) return order;
@@ -163,8 +165,9 @@ try {
   await db.batch(funnelSchema.split(";").map(s => s.trim()).filter(Boolean).map(s => db.prepare(s)));
   const reportSql = readFileSync("server/tia/funnel-report.sql", "utf8");
   const report = () => db.prepare(reportSql).first();
-  if (diagnosis) {
-    const sql = readFileSync("server/tia/diagnosis.sql", "utf8");
+  for (const [enabled, schema] of [[diagnosis,"diagnosis"], [s7,"s7"]]) {
+    if (!enabled) continue;
+    const sql = readFileSync("server/tia/" + schema + ".sql", "utf8");
     await db.batch(sql.split(";").map(s => s.trim()).filter(Boolean).map(s => db.prepare(s)));
   }
 
@@ -182,17 +185,21 @@ try {
   assert.ok([401, 403, 404].includes((await send(url + "checkout", checkout(1))).status));
   assert.ok([401, 403, 404].includes((await direct("checkout", checkout(1), {"x-boj-mode": "live"})).status));
   assert.equal((await direct("checkout", checkout(1), {origin: "https://other.invalid"})).status, 403);
-  assert.deepEqual(await json(await proxy("config"), "Configuración"), { mode: "test", ...(diagnosis ? {diagnosis:true} : {}) });
+  assert.deepEqual(await json(await proxy("config"), "Configuración"), { mode: "test", ...(diagnosis ? {diagnosis:true} : {}), ...(s7 ? {s7:true} : {}) });
   assert.equal((await proxy("download&token=unauthorized")).status, 404);
   assert.equal((await send(url + "retry")).status, 404);
   assert.ok((await proxy("checkout", checkout(1))).status >= 400, "No se debe vender sin ambos archivos");
   assert.equal(orders.size, 0);
 
+  assert.equal((await proxy("checkout", checkout(s7Level))).status, s7 ? 503 : 400);
+  assert.equal(orders.size, 0, "No se debe vender S7 sin el ZIP");
+
   let total = 0;
   const results = [];
-  for (const level of courses) {
-    const title = level === diagnosisLevel ? diagnosisName : "Nivel " + level;
-    for (const kind of ["zip", "pdf"]) {
+  for (const [index, level] of courses.entries()) {
+    const expectedKinds = level === s7Level ? ["zip"] : ["zip", "pdf"];
+    const title = level === s7Level ? s7Name : level === diagnosisLevel ? diagnosisName : "Nivel " + level;
+    for (const kind of expectedKinds) {
       const { key, metadata } = assetSpec(level, kind, assets);
       const data = readFileSync(originals[level][kind]);
       assert.equal(data.length, metadata.bytes);
@@ -215,9 +222,9 @@ try {
     assert.equal(payment.url, remote.checkout_url);
     assert.equal(remote.total_amount, prices[level].toFixed(2));
     assert.ok(remote.items[0].title.endsWith(title));
-    if (level === diagnosisLevel) {
+    if (level === diagnosisLevel || level === s7Level) {
       const back = new URL(remote.config.online.success_url);
-      assert.equal(back.pathname, "/cursos/diagnostico-tia-portal");
+      assert.equal(back.pathname, level === s7Level ? "/cursos/s7-300-400" : "/cursos/diagnostico-tia-portal");
       assert.equal(back.searchParams.get("pedido"),remote.external_reference);
     }
     assert.equal(remote.config.payment_method.max_installments, 3);
@@ -227,7 +234,7 @@ try {
     assert.equal((await proxy("status&order=" + id + "&status=approved")).status, 400);
     if (level !== 3) assert.equal((await state()).status, "pending");
     assert.equal((await webhook(remote.id)).status, 200);
-    assert.equal(outbox.size, (level - 1) * 2);
+    assert.equal(outbox.size, index * 2);
     const paid = {status: "processed", status_detail: "accredited"};
     const transaction = { ...paid, id: "PAYTST" + level, amount: remote.total_amount };
     Object.assign(remote, paid, { total_paid_amount: remote.total_amount, transactions: {payments: [transaction]} });
@@ -246,24 +253,24 @@ try {
     assert.equal(row.email, student.email);
     assert.deepEqual(await state(), { level, status: "approved", delivery: "sent" });
     assert.equal((await webhook(remote.id)).status, 200);
-    assert.equal(outbox.size, level * 2);
-    assert.equal(mailAttempts, level * 2);
+    assert.equal(outbox.size, (index + 1) * 2);
+    assert.equal(mailAttempts, (index + 1) * 2);
     if (level === 1) {
       assert.equal((await report()).paid_orders, 1);
       assert.equal((await report()).approved_ars, prices[1]);
     }
     const message = [...outbox.values()].find(m => m.html && m.subject.endsWith(title));
     const downloads = links(message);
-    assert.equal(downloads.length, 2);
+    assert.equal(downloads.length, expectedKinds.length);
     const kinds = new Set();
     for (const link of downloads) {
       assert.equal((await send(link + "0")).status, 410);
       const response = await send(link);
       assert.equal(response.status, 200);
       const kind = response.headers.get("content-type").split("/")[1];
-      assert.ok(["zip", "pdf"].includes(kind));
+      assert.ok(expectedKinds.includes(kind));
       assert.match(response.headers.get("cache-control"), /no-store/);
-      const filePrefix = level === diagnosisLevel ? "BOJ-TIA-Diagnostico-" : "BOJ-TIA-Nivel-" + level + "-";
+      const filePrefix = level === s7Level ? "BOJ-S7-300-400-STEP7-Classic-ES-PT-BR.zip" : level === diagnosisLevel ? "BOJ-TIA-Diagnostico-" : "BOJ-TIA-Nivel-" + level + "-";
       assert.ok(response.headers.get("content-disposition").includes(filePrefix));
       const data = Buffer.from(await response.arrayBuffer());
       assert.equal(data.length, assets[level][kind].bytes);
@@ -271,15 +278,16 @@ try {
       total += data.length;
       kinds.add(kind);
     }
-    assert.equal(kinds.size, 2);
+    assert.equal(kinds.size, expectedKinds.length);
     results.push({ remote, downloads, state });
-    console.log(title + " · ARS " + row.amount + " · ZIP y PDF con SHA-256 correcto");
+    console.log(title + " · ARS " + row.amount + " · " + expectedKinds.join(" y ").toUpperCase() + " con SHA-256 correcto");
   }
 
   assert.ok(userChecks > 0, "Debe validar la cuenta de prueba");
   assert.deepEqual(await json(await proxy("recover", { email: student.email }), "Recuperación"), { ok: true });
   assert.equal(outbox.size, courses.length * 2 + 1);
-  assert.equal(links([...outbox.values()].at(-1)).length, courses.length * 2);
+  const filesChecked = courses.length * 2 - Number(s7);
+  assert.equal(links([...outbox.values()].at(-1)).length, filesChecked);
   for (const {remote, downloads, state} of results) {
     remote.status = "refunded";
     for (const link of downloads) assert.equal((await send(link)).status, 410);
@@ -289,7 +297,7 @@ try {
   assert.equal((await report()).refunds, 1);
   console.log("Piloto Nivel 1 · apertura, checkout y compra acreditada verificados en el Worker local");
   assert.deepEqual(unexpected, []);
-  console.log("Proxy, Worker, D1 y KV locales · " + courses.length * 2 + " archivos · " + total + " bytes · webhook, cron, recuperación y revocación correctas");
+  console.log("Proxy, Worker, D1 y KV locales · " + filesChecked + " archivos · " + total + " bytes · webhook, cron, recuperación y revocación correctas");
 } finally {
   await mf.dispose();
 }

@@ -1,5 +1,6 @@
 import { lazy, Suspense, useState } from "react";
 import { ArrowRight, CheckCircle2, ChevronDown, ScanSearch, ShieldCheck, TriangleAlert } from "lucide-react";
+import { s7Level } from "../../shared/tia-prices.js";
 import { focusHashTarget } from "../accessibility.js";
 import { contact, offer, s7Course, s7ManualPages } from "../content.js";
 import { englishS7Course, portugueseS7Course } from "../i18n.js";
@@ -11,6 +12,8 @@ import simulatorPt from "../assets/course-s7-simulator-pt.webp";
 import { track, whatsappUrl } from "../app/shared-eager.jsx";
 import ManualFlipbook from "../components/DeferredManualFlipbook.jsx";
 import { Hero, Icon, S7ProofStrip } from "./shared.jsx";
+import { coursePriceAction } from "./course-tia-links.js";
+import { returnUnavailable, useCourseCheckout } from "./use-course-checkout.js";
 import { courseS7Copy } from "./course-s7-copy.js";
 import "../ProjectPhotoGallery.css";
 import "./course-s7.css";
@@ -165,34 +168,45 @@ function purchaseCtaTarget() {
 }
 
 function PurchaseCTA({ action, className }) {
-  if (!action.external) {
+  if (action.href === "#") {
     return <span className={`${className} is-disabled`} aria-disabled="true">{action.label}</span>;
   }
   return (
-    <a className={className} href={action.href} target="_blank" rel="noreferrer" onClick={action.onClick}>
+    <a className={className} href={action.href} target={action.external ? "_blank" : undefined} rel={action.external ? "noreferrer" : undefined} onClick={action.onClick}>
       {action.label}
     </a>
   );
 }
 
 function S7SalesLanding({ course, language }) {
+  const { checkout, unavailable } = useCourseCheckout("tia", "s7");
+  return <S7SalesContent course={course} language={language} checkout={checkout} unavailable={unavailable} />;
+}
+
+export function S7SalesContent({ course, language, checkout, unavailable }) {
   const copy = courseS7Copy[language];
   const purchaseTarget = purchaseCtaTarget();
+  const dual = checkout && purchaseTarget.isLive;
   const buy = language === "es" ? offer.course.checkout.ctaLabel : copy.buy;
-  const guaranteeNote = purchaseTarget.isFlowValidated ? copy.guarantee : copy.access;
+  const guaranteeNote = dual ? copy.dualNote : purchaseTarget.isFlowValidated ? copy.guarantee : copy.access;
+  const process = dual ? [...copy.dualProcess, copy.process[2]] : copy.process;
   const manualPages = s7ManualPages.map((page) => ({
     label: language === "es" ? page.label : page[`${language}Label`],
   }));
+  const faq = dual ? [...course.faq, copy.directFaq] : course.faq;
   const courseFaqColumns = [
-    course.faq.filter((_, index) => index % 2 === 0),
-    course.faq.filter((_, index) => index % 2 === 1),
+    faq.filter((_, index) => index % 2 === 0),
+    faq.filter((_, index) => index % 2 === 1),
   ];
 
   function purchaseAction(position) {
     if (purchaseTarget.isPreview) {
       return { label: copy.preview, href: "#", onClick: (event) => event.preventDefault() };
     }
-    const label = position === "final" ? `${buy} — ${offer.course.price}` : buy;
+    if (dual && position !== "offer") {
+      return { label: coursePriceAction[language], ...sectionLink(copy.purchaseId) };
+    }
+    const label = dual ? copy.buyHotmart : position === "final" ? `${buy} — ${offer.course.price}` : buy;
     return {
       label: purchaseTarget.isLive ? label : copy.contact,
       href: purchaseTarget.href,
@@ -221,6 +235,9 @@ function S7SalesLanding({ course, language }) {
   }
 
   const heroPurchaseAction = purchaseAction("hero");
+  const offerAction = (
+    <PurchaseCTA action={purchaseAction("offer")} className={dual ? "mock-btn mock-btn-primary" : "s7-sales-btn s7-sales-btn-primary"} />
+  );
   return (
     <div className={`s7-sales-page ${copy.pageClass}`.trim()} data-language={language}>
       <Hero
@@ -367,19 +384,27 @@ function S7SalesLanding({ course, language }) {
         <div className="s7-sales-container">
           <div className="s7-sales-offer-heading">
             <h2>{copy.offerTitle}</h2>
+            {unavailable && <p role="alert">{returnUnavailable[language]}</p>}
           </div>
           <div className="s7-sales-offer-panel">
-            <div className="s7-sales-offer-summary">
-              <div className="s7-sales-offer-product">
-                <h2>{copy.offerProduct}</h2>
-                <span className="s7-sales-offer-tagline">{copy.tagline}</span>
+            {dual ? (
+              <checkout.Component mode={checkout.mode} product={checkout.product} payment={checkout.payment}
+                copy={copy} price={offer.course.price} language={language} level={s7Level}>
+                {offerAction}
+              </checkout.Component>
+            ) : (
+              <div className="s7-sales-offer-summary">
+                <div className="s7-sales-offer-product">
+                  <h2>{copy.offerProduct}</h2>
+                  <span className="s7-sales-offer-tagline">{copy.tagline}</span>
+                </div>
+                <div className="s7-sales-offer-price">
+                  <span className="s7-sales-offer-regular">{copy.oneTime}</span>
+                  <strong>{offer.course.price}</strong>
+                  <p>{copy.offerAccess}</p>
+                </div>
               </div>
-              <div className="s7-sales-offer-price">
-                <span className="s7-sales-offer-regular">{copy.oneTime}</span>
-                <strong>{offer.course.price}</strong>
-                <p>{copy.offerAccess}</p>
-              </div>
-            </div>
+            )}
 
             <div className="s7-sales-offer-content">
               <div className="s7-sales-offer-content-heading">
@@ -401,7 +426,7 @@ function S7SalesLanding({ course, language }) {
                   <h3>{copy.processTitle}</h3>
                 </div>
                 <ol className="s7-sales-howto">
-                  {copy.process.map(([heading, text]) => (
+                  {process.map(([heading, text]) => (
                     <li key={heading}>
                       <strong>{heading}</strong>
                       <span>{text}</span>
@@ -411,21 +436,23 @@ function S7SalesLanding({ course, language }) {
               </div>
             ) : null}
 
-            <div className="s7-sales-offer-decision">
-              <div className="s7-sales-offer-actions">
-                <PurchaseCTA action={purchaseAction("offer")} className="s7-sales-btn s7-sales-btn-primary" />
-                <a className="s7-sales-btn s7-sales-btn-secondary" {...sectionLink(copy.programId)}>
-                  {copy.viewProgram}
-                </a>
+            {!dual && (
+              <div className="s7-sales-offer-decision">
+                <div className="s7-sales-offer-actions">
+                  {offerAction}
+                  <a className="s7-sales-btn s7-sales-btn-secondary" {...sectionLink(copy.programId)}>
+                    {copy.viewProgram}
+                  </a>
+                </div>
+                <div className="s7-sales-offer-decision-copy">
+                  <p className="s7-sales-offer-guarantee">
+                    <ShieldCheck size={18} aria-hidden="true" />
+                    {guaranteeNote}
+                  </p>
+                  <p className="s7-sales-offer-note">{copy.offerNote}</p>
+                </div>
               </div>
-              <div className="s7-sales-offer-decision-copy">
-                <p className="s7-sales-offer-guarantee">
-                  <ShieldCheck size={18} aria-hidden="true" />
-                  {guaranteeNote}
-                </p>
-                <p className="s7-sales-offer-note">{copy.offerNote}</p>
-              </div>
-            </div>
+            )}
 
             <p className="s7-sales-offer-anchor">
               <TriangleAlert size={18} aria-hidden="true" />

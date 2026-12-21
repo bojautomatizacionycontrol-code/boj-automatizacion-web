@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { configure } from "../api/tia.js";
+import { arsPerUsd, prices, s7Level, s7Name, s7Usd } from "../shared/tia-prices.js";
 import { createDemo } from "../scripts/demo-tia.mjs";
 import { createGateway,mac,signedId,paymentState,checkoutOrder,buyerFinanced } from "../server/tia/mercadopago.js";
 import { createService } from "../server/tia/service.js";
@@ -86,7 +87,7 @@ test("TIA · sin acceso por pago parcial, vendedor distinto, entorno, divisa o o
 });
 test("TIA · checkout y recuperación verifican origen, método y campos",async()=>{
   const d=createDemo(origin,{});
-  for (const level of [0,4,null,"1",{},[]]) assert.equal((await d.service(checkout(level))).code,400);
+  for (const level of [0,4,5,6,null,"1",{},[]]) assert.equal((await d.service(checkout(level))).code,400);
   const r=checkout(1);
   r.headers.origin="https://example.org";
   assert.equal((await d.service(r)).code,403);
@@ -376,4 +377,66 @@ test("TIA · los datos de entrega permiten al relay reconstruir cada correo sin 
   assert.equal(messages.length,7);
   assert.ok(messages[6].key.startsWith("tia-recover-"));
   assert.deepEqual(messages[6].orders.map(o=>o.level),[1,2,3]);
+});
+
+test("S7 · la oferta se habilita por separado y usa 49 USD al tipo de cambio del sitio",async()=>{
+  assert.equal(s7Level,5);
+  assert.equal(s7Usd,49);
+  assert.equal(prices[s7Level],49*arsPerUsd);
+  const files = { [s7Level]: { zip:"curso.zip" } };
+  for (const demo of [createDemo(origin,{}), createDemo(origin,{4:{}}), createDemo(origin,files,"solidworks")]) {
+    assert.equal((await demo.service(call("config"))).data.s7,undefined);
+    assert.equal((await demo.service(checkout(s7Level))).code,400);
+    assert.equal(demo.prefs.size,0);
+  }
+  const demo=createDemo(origin,files);
+  assert.deepEqual((await demo.service(call("config"))).data,{mode:"demo",s7:true});
+  for (const level of [4,6,"5",null]) assert.equal((await demo.service(checkout(level))).code,400);
+  for (const [language,path] of [["es","/cursos/"],["en","/en/courses/"],["pt","/pt/cursos/"]]) {
+    const request=checkout(s7Level);
+    request.body.language=language;
+    const response=await demo.service(request);
+    const payment=demo.prefs.get(response.data.url.split("/").pop());
+    const id=payment.external_reference;
+    assert.equal(payment.total_amount,(49*arsPerUsd).toFixed(2));
+    assert.equal((await demo.store.get(id)).amount,prices[s7Level]);
+    assert.deepEqual(payment.items,[{title:"BOJ · "+s7Name,quantity:1,unit_price:payment.total_amount}]);
+    assert.match(payment.description,/STEP 7 Classic.*26 lecciones/);
+    assert.doesNotMatch(payment.description,/PRO|TIA Portal/);
+    for (const key of ["success_url","pending_url","failure_url"]) {
+      assert.equal(payment.config.online[key],origin+path+"s7-300-400?pedido="+id);
+    }
+  }
+});
+
+test("S7 · el cobro confirmado habilita solo el ZIP y el reembolso revoca el acceso",async()=>{
+  const demo=createDemo(origin,{[s7Level]:{zip:"curso.zip"}});
+  const { d,pref,id }=await fixture(s7Level,demo);
+  const partial=d.setPayment(pref,"approved");
+  d.payments.get(pref).total_paid_amount="1.00";
+  await d.service(partial);
+  assert.equal(d.outbox.size,0);
+  const approved=d.setPayment(pref,"approved");
+  await Promise.all([d.service(approved),d.service(approved)]);
+  assert.equal(d.outbox.size,2);
+  const row=await d.store.get(id);
+  assert.equal(row.status,"approved");
+  assert.throws(()=>ticket(row,"pdf",Date.now()+60000,d.config),/Material inválido/);
+  assert.throws(()=>ticket(row,"zip",Date.now()+60000,{...d.config,product:"solidworks"}));
+  const tokens=downloads(d);
+  assert.equal(tokens.length,1);
+  const [t]=tokens;
+  assert.match(t,/\.zip\./);
+  assert.equal((await d.service(call("download",null,{t:t.replace(".zip.",".pdf.")}))).code,410);
+  assert.equal((await d.service(call("download",null,{t}))).code,302);
+  // Al pausar nuevas ventas, el acceso ya pagado debe seguir vigente.
+  d.config.s7=false;
+  assert.equal((await d.service(checkout(s7Level))).code,400);
+  assert.equal((await d.service(call("recover",{email:row.email}))).code,200);
+  assert.equal(downloads(d).length,2);
+  const renewed=downloads(d)[1];
+  assert.equal((await d.service(call("download",null,{t:renewed}))).code,302);
+  d.setPayment(pref,"refunded");
+  for (const token of [t,renewed]) assert.equal((await d.service(call("download",null,{t:token}))).code,410);
+  assert.equal((await d.store.get(id)).status,"refunded");
 });

@@ -3,14 +3,14 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { assetSpec, createFiles, maxAssetBytes } from "../server/tia/kv.js";
-import { diagnosisLevel } from "../shared/tia-prices.js";
+import { diagnosisLevel, s7Level } from "../shared/tia-prices.js";
 
 const manifest = JSON.parse(readFileSync(new URL("../server/tia/assets.json", import.meta.url)));
 const levels = [1, 2, 3, diagnosisLevel];
 const kinds = ["zip", "pdf"];
 
-test("TIA KV · el manifiesto contiene ocho huellas distintas y tamaños válidos", () => {
-  assert.deepEqual(Object.keys(manifest), levels.map(String));
+test("TIA KV · el manifiesto contiene nueve huellas distintas y tamaños válidos", () => {
+  assert.deepEqual(Object.keys(manifest), [...levels, s7Level].map(String));
   const hashes = new Set();
   for (const level of levels) {
     assert.deepEqual(Object.keys(manifest[level]).sort(), ["pdf", "zip"]);
@@ -25,7 +25,12 @@ test("TIA KV · el manifiesto contiene ocho huellas distintas y tamaños válido
       });
     }
   }
-  assert.equal(hashes.size, 8);
+  const sha256 = "1ae9e2f26db6f325c9bb97adfb823a8410d5949e2d1d65623ae4d6ece4424dfd";
+  const metadata = { sha256, bytes: 14016926 };
+  assert.deepEqual(manifest[s7Level], { zip: metadata });
+  assert.deepEqual(assetSpec(s7Level, "zip", manifest), { key: "tia/s7-300-400/" + sha256 + ".zip", metadata });
+  hashes.add(sha256);
+  assert.equal(hashes.size, 9);
 });
 
 test("TIA KV · antes de cobrar se cancelan los flujos sin consumir el material", async () => {
@@ -115,7 +120,7 @@ test("TIA KV · descarta niveles, extensiones y metadatos inválidos antes de co
   const namespace = { async getWithMetadata() { calls++; } };
   const files = createFiles(namespace, manifest);
   for (const method of ["check", "response"]) {
-    for (const args of [[5, "zip"], ["1", "zip"], [1, "__proto__"], [1, "zip/../pdf"], [1, ["pdf"]]]) {
+    for (const args of [[5, "pdf"], [6, "zip"], ["1", "zip"], [1, "__proto__"], [1, "zip/../pdf"], [1, ["pdf"]]]) {
       await assert.rejects(files[method](...args), TypeError);
     }
     const item = manifest[1].pdf;
@@ -125,4 +130,22 @@ test("TIA KV · descarta niveles, extensiones y metadatos inválidos antes de co
     }
   }
   assert.equal(calls, 0);
+});
+
+test("S7 · solo entrega el ZIP bilingüe con el nombre original y su versión aprobada", async () => {
+  let metadata = manifest[s7Level].zip;
+  const files = createFiles({ async getWithMetadata(key, type) {
+    assert.equal(key, assetSpec(s7Level, "zip", manifest).key);
+    assert.equal(type, "stream");
+    return { metadata, value: new ReadableStream() };
+  } }, manifest);
+  assert.equal(await files.check(s7Level, "zip"), true);
+  const res = await files.response(s7Level, "zip");
+  assert.equal(res.headers.get("content-disposition"), 'attachment; filename="BOJ-S7-300-400-STEP7-Classic-ES-PT-BR.zip"');
+  assert.equal(res.headers.get("content-type"), "application/zip");
+  assert.equal(res.headers.get("cache-control"), "private, no-store");
+  await res.body.cancel();
+  metadata = manifest[diagnosisLevel].zip;
+  await assert.rejects(files.check(s7Level, "zip"), /no disponible/);
+  await assert.rejects(files.response(s7Level, "zip"), /no disponible/);
 });

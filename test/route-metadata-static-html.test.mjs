@@ -147,7 +147,7 @@ test("limita Course y Offer a las fichas de diagnóstico y valida sus precios y 
     assert.ok(jsonLd["@graph"].some((node) => node["@type"] === "WebPage"));
     if (courseRoutes.has(route)) {
       const course = jsonLd["@graph"].find((node) => node["@type"] === "Course");
-      assert.equal(course.offers.price, diagnosisRoutes.has(route) ? "49" : "65");
+      assert.equal(course.offers.price, "49");
       assert.equal(course.offers.priceCurrency, "USD");
       assert.deepEqual(course.inLanguage, diagnosisRoutes.has(route) ? "es" : ["es", "pt-BR"]);
       assert.equal(course.offers.url, diagnosisRoutes.has(route)

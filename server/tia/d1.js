@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { createRecoveries } from "../solidworks/recoveries.js";
-import { diagnosisLevel } from "../../shared/tia-prices.js";
+import { diagnosisLevel, s7Level } from "../../shared/tia-prices.js";
 
 const editable = new Set(["status", "mp_order_id", "payment_id", "paid_at", "sent_at", "notified_at"]);
 const columns = `id, level, amount, name, email, status, mp_order_id, payment_id,
@@ -49,7 +49,7 @@ async function safe(run) {
     return await run();
   } catch (cause) {
     const error = new Error("Almacenamiento D1 no disponible");
-    if (/UNIQUE constraint failed: (?:tia|tia_diagnosis|sw)_orders\.(mp_order_id|payment_id)/i.test(cause?.message)) {
+    if (/UNIQUE constraint failed: (?:tia|tia_diagnosis|s7|sw)_orders\.(mp_order_id|payment_id)/i.test(cause?.message)) {
       error.code = "payment_conflict";
     }
     throw error;
@@ -58,9 +58,10 @@ async function safe(run) {
 
 function createOrderStore(binding, product) {
   // Fixed SQL identifiers as a second boundary if the wrong D1 binding is supplied.
-  const diagnosis = product === "diagnosis";
-  const db = diagnosis ? {
-    prepare: sql => binding.prepare(sql.replaceAll("tia_orders","tia_diagnosis_orders")),
+  const courseLevel = product === "s7" ? s7Level : product === "diagnosis" ? diagnosisLevel : null;
+  const table = product === "s7" ? "s7_orders" : "tia_diagnosis_orders";
+  const db = courseLevel ? {
+    prepare: sql => binding.prepare(sql.replaceAll("tia_orders",table)),
     batch: statements => binding.batch(statements),
   } : product === "solidworks" ? {
     prepare: sql => binding.prepare(sql.replaceAll("tia_orders","sw_orders").replaceAll("tia_limits","sw_limits")),
@@ -102,7 +103,7 @@ function createOrderStore(binding, product) {
 
     async byEmail(email) {
       // One indexed lookup per course keeps distinct purchases recoverable.
-      const levels = diagnosis ? `(${diagnosisLevel})` : "(1), (2), (3)";
+      const levels = courseLevel ? `(${courseLevel})` : "(1), (2), (3)";
       return safe(async () => (await db.prepare(`
         WITH levels(n) AS (VALUES ${levels})
         SELECT ${columns} FROM tia_orders WHERE id IN (
@@ -148,28 +149,45 @@ function createOrderStore(binding, product) {
   };
 }
 
-export function createD1Store(binding, product="tia", includeDiagnosis=false) {
+export function createD1Store(binding, product="tia", includeDiagnosis=false, includeS7=false) {
   const primary = createOrderStore(binding,product);
-  if (product !== "tia" || !includeDiagnosis) return primary;
+  if (product !== "tia" || (!includeDiagnosis && !includeS7)) return primary;
 
-  // Separate table so an older Worker can still process the original courses
-  // without mistaking a purchase of the new course for a programming level.
-  const diagnosis = createOrderStore(binding,"diagnosis");
+  // Separate tables leave the original course constraints and purchases intact.
+  const extra = new Map();
+  if (includeDiagnosis) extra.set(diagnosisLevel, createOrderStore(binding,"diagnosis"));
+  if (includeS7) extra.set(s7Level, createOrderStore(binding,"s7"));
+  const stores = [primary, ...extra.values()];
   return {
     ...primary,
-    create: order => (order.level === diagnosisLevel ? diagnosis : primary).create(order),
-    get: async id => await primary.get(id) ?? diagnosis.get(id),
-    update: async (id, version, changes) => await primary.update(id,version,changes)
-      ?? diagnosis.update(id,version,changes),
+    create: order => (extra.get(order.level) ?? primary).create(order),
+    async get(id) {
+      for (const store of stores) {
+        const row = await store.get(id);
+        if (row) return row;
+      }
+      return null;
+    },
+    async update(id, version, changes) {
+      for (const store of stores) {
+        const row = await store.update(id,version,changes);
+        if (row) return row;
+      }
+      return null;
+    },
     async byEmail(email) {
-      const orders = await Promise.all([primary.byEmail(email),diagnosis.byEmail(email)]);
-      return orders.flat();
+      return (await Promise.all(stores.map(store => store.byEmail(email)))).flat();
     },
     async due(size = 20) {
       if (!Number.isInteger(size) || size < 1 || size > 20) throw new RangeError("Lote inválido");
-      const extra = await diagnosis.due(Math.max(1, Math.floor(size / 2)));
-      if (extra.length === size) return extra;
-      return [...await primary.due(size - extra.length), ...extra];
+      // Reserve a share for each extra course, then use the balance for TIA.
+      const rows = [];
+      const share = Math.max(1, Math.floor(size / stores.length));
+      for (const store of extra.values()) {
+        rows.push(...await store.due(share));
+        if (rows.length === size) return rows;
+      }
+      return [...await primary.due(size - rows.length), ...rows];
     },
   };
 }

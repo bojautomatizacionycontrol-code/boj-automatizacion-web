@@ -65,7 +65,7 @@ const protectedFileHashes = {
   "../src/AccessibleDialog.jsx": "4F33B593BA85D5F45E38E994F361B911C776E8F97039654E45A3362FF042505A",
   "../src/accessibility.js": "47C765D79B712EDDF03D4DEB5AE87C9719C3A9E1A99ECBF4FB9E6178E8A578F4",
   // Rutas localizadas y navegación de Turbine Assistant, cursos y diagnóstico de PLC.
-  "../src/i18n.js": "3CD9F886871F3E47A544BDC9A49683E7B70907C8860DB88312F9990514AFB452",
+  "../src/i18n.js": "5EDE8446297097E0BB89A943036ACA833E053675B2F799B0085DEA4B101A9F7D",
   "../src/m1-accessibility.css": "90D00A42DD1EBFE3E734BA572F11890A33685FFB45B9140E4A39C36A5AB4C4FB",
   "../src/app/preserved-analytics-inventory.js": "1EC89D5816FB33278F5A9724CF9AB909687845763DBE05581753086ACE781149",
   "../scripts/csp-policy.mjs": "CCA764C9B1F9F7813EC67CEE235D943B9E1991DA0E7E1B2A6C026BC2FEFD1D86",
@@ -74,12 +74,12 @@ const protectedFileHashes = {
   "../public/robots.txt": "928DAC7480C646B5F7E1285CF8DC5E8A529EF5AD728F724FFB110AA6E3AB8FAB",
   "../package-lock.json": "9B6B206FDF31963376A261C207D9F11D7319DC2A00DC82582583A7F91897FCC5",
   "./contact-decision-paths.test.mjs": "6DD54BF4C24AC800DF1ADAF66F1B9F046E5D754A2A62DDEB3D7182C6F083F157",
-  "./site-language-navigation.test.mjs": "71DB213E644DA4CEB784626FC8D498EFC25766C009450284A668A243A3C6E5AA",
+  "./site-language-navigation.test.mjs": "979AF63E033B11CCB7F50F10DFC86F8C361AFE81EB38EE34AEAF99DEF885236F",
   "./web-m1-accessibility-behavior.test.mjs": "DA4F6F57CF72D2973F89525947DC415822B8DE7A51341291927FA922082D36CB",
   "./web-m1-accessible-dialog.test.mjs": "13FC99A086AF10C6CA389B2230BC8E987826D9AF18B7AD2DBF6A0D52ADAE6D30",
   "./web-m1-accessible-navigation.test.mjs": "22B28DD4A72E694E9F7450F336B0510FD7628486B8791DC15CB7B5002A6166C0",
   "./web-m1-contact-accessibility.test.mjs": "B275449C88F3E67E5F1B21EA612F56A3B130D877A6478B958690B2000BB954BF",
-  "./web-m1-protected-invariants.test.mjs": "42834D06DA6A2A6C1C1AE2AA876A67CF15A8AC9AE0310E5ADC9C4F31C5E86F97",
+  "./web-m1-protected-invariants.test.mjs": "A94256E10716BF850C55CD0761C86263D1CC870E58FF6175C2D009EDBBBAF15D",
   "./web-m1-tia-future-state.test.mjs": "3563EADBA84C01ADBAC23BFDCF304495AC73F80898CA7A279116C7C6E54647A6",
   "./web-m1-visual-accessibility.test.mjs": "8CDBD268BD6D224858AAA7A748B8902E6425B872E102C210D2EA75B5FD6DF977",
 };
@@ -106,7 +106,7 @@ test("contenido comercial fiscal legal y de App conserva los bloques aprobados",
     ["export const contact = {", "export const commercialIdentity", "799AA773EBB44DD89921CA0BCB1FE6A3211E4CB694CB6BB40580707C45C38FF6"],
     ["export const commercialIdentity = Object.freeze({", "export const navItems", "85639AAA691B12DB282DED24C6073E8198BEDD6DE07FA68B50338CE0D9965E5F"],
     ["export const appHero = {", "export const technicalResources", "2E7158704F2630FDCD67924C8F6667563C4A044147182E71C2C854E2B979E8E3"],
-    ["export const offer = {", "", "2B12A8A604F8AE35AA41C237853C2957C3BE75C6F9877CA9912AC32DA788771D"],
+    ["export const offer = {", "", "D8D9D074B0374591839E44E89160F89D93240DAF28FAD828D1FFB2793FAFE77C"],
   ]) {
     assert.equal(sha256(sourceBlock(contentSource, startMarker, endMarker)), expectedHash, startMarker);
   }
@@ -119,7 +119,7 @@ test("contenido comercial fiscal legal y de App conserva los bloques aprobados",
     commercialIdentity.invoicing,
     "Comprobante emitido por Walter Adrián Boj según la operación y la normativa aplicable"
   );
-  assert.equal(offer.course.price, "65 USD");
+  assert.equal(offer.course.price, "49 USD");
   assert.equal(offer.course.checkout.guaranteeDays, 7);
   assert.equal(offer.course.checkout.checkoutUrl, "https://pay.hotmart.com/P106348963R?off=srrm5ewf");
   assert.deepEqual(offer.app.proPlans.map(({ price, url }) => [price, url]), [
@@ -159,7 +159,7 @@ test("Analytics, contacto, encabezado y legales conservan sus bloques", () => {
     [complianceSource, "function EnglishContactForm(", "function EnglishContactPage(", "CABCB6F2F35FF726CF62A926E635BC7115B10E1EEF1A6C41578C514D92C8DA23"],
     [complianceSource, "function PortugueseContactForm(", "function PortugueseContactPage(", "9B67B0870537D8BFB8E74B7C4CC33FFA247D87D796187A616CB90AF6C60C7520"],
     [complianceSource, "function ContactForm(", "const legalContent", "9AB9786DD87D8A620E53D72AF96E0EA5EE82710DE36B39439E53271C1E28BBE1"],
-    [complianceSource, "const legalContent = {", "function ContactLine(", "18B69B4827E5C012466D2F63C175E0336DC71FB8416AFB9E0521A07DFA2F76A7"],
+    [complianceSource, "const legalContent = {", "function ContactLine(", "599558058B57F429B2B964668E3E42A3F76D7715821A170325CD1106BF018717"],
   ]) {
     assert.equal(sha256(sourceBlock(source, startMarker, endMarker)), expectedHash, startMarker);
   }

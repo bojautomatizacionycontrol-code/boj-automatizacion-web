@@ -55,13 +55,13 @@ test("mantiene cuatro licencias de la app y un checkout independiente para el cu
   assert.equal(new Set([...urls, offer.course.checkout.checkoutUrl]).size, 5);
 });
 
-test("conserva el ajuste de licencias y fija el curso completo en 65 USD", () => {
+test("conserva el ajuste de licencias y fija el curso completo en 49 USD", () => {
   const licensePlans = offer.app.proPlans;
   const before = [49, 59, 249, 549];
   const expected = before.map((price) => Math.floor(price * 0.9));
   assert.deepEqual(licensePlans.map(({ price }) => price), expected.map((price) => `${price} USD`));
-  assert.equal(offer.course.price, "65 USD");
-  assert.equal(offer.course.priceValue, 65);
+  assert.equal(offer.course.price, "49 USD");
+  assert.equal(offer.course.priceValue, 49);
 });
 
 test("mantiene las prestaciones indicadas para cada opción", () => {
@@ -142,9 +142,9 @@ test("el listado renderiza exclusivamente la URL propia de cada plan", () => {
   assert.doesNotMatch(planListSource, /href=\{appProductUrl\}/);
 });
 
-test("actualiza el curso a 65 USD, pago único y su oferta exacta", () => {
-  assert.equal(offer.course.price, "65 USD");
-  assert.equal(offer.course.priceValue, 65);
+test("actualiza el curso a 49 USD, pago único y su oferta exacta", () => {
+  assert.equal(offer.course.price, "49 USD");
+  assert.equal(offer.course.priceValue, 49);
   assert.equal(offer.course.checkout.checkoutUrl, "https://pay.hotmart.com/P106348963R?off=srrm5ewf");
   assert.equal("appMonths" in offer.course.checkout, false);
   assert.equal("devices" in offer.course.checkout, false);
@@ -158,7 +158,7 @@ test("actualiza el curso a 65 USD, pago único y su oferta exacta", () => {
   assert.doesNotMatch(appSource, /Precio de lanzamiento/);
   const courseSchema = getRouteMetadata("/cursos/s7-300-400").jsonLd["@graph"]
     .find((node) => node["@type"] === "Course");
-  assert.equal(courseSchema.offers.price, "65");
+  assert.equal(courseSchema.offers.price, "49");
   assert.equal(courseSchema.offers.url, "https://pay.hotmart.com/P106348963R?off=srrm5ewf");
   assert.equal("priceValidUntil" in courseSchema.offers, false);
   assert.equal(appSource.match(/<PurchaseCTA\b/g)?.length, 2);

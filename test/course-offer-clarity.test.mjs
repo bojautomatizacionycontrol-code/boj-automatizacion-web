@@ -38,7 +38,8 @@ test("la oferta agrupa todo el contenido vigente sin duplicarlo ni eliminarlo", 
   assert.equal(s7Course.includes.length, 4);
   const benefits = s7Course.includes.join(" ");
   for (const item of ["26 lecciones", "140 misiones", "186 páginas", "188 páginas", "83 ejercicios", "130 preguntas", "S7-PLCSIM"]) assert.ok(benefits.includes(item), item);
-  assert.equal(offerSource.match(/<PurchaseCTA action=\{purchaseAction\("offer"\)/g)?.length, 1);
+  assert.equal(offerSource.match(/\{offerAction\}/g)?.length, 2);
+  assert.equal(appSource.match(/<PurchaseCTA action=\{purchaseAction\("offer"\)/g)?.length, 1);
   assert.match(offerSource, /sectionLink\(copy\.programId\)/);
   assert.doesNotMatch(benefits + offerSource, /app pro|S7-PLC PRO|probar app|\/app\b/i);
 });

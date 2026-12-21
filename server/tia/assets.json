@@ -38,5 +38,11 @@
       "sha256": "df2eaf08f41af6ab276d948e390b05920309587cdd918b770e231d093a29618f",
       "bytes": 11846716
     }
+  },
+  "5": {
+    "zip": {
+      "sha256": "1ae9e2f26db6f325c9bb97adfb823a8410d5949e2d1d65623ae4d6ece4424dfd",
+      "bytes": 14016926
+    }
   }
 }

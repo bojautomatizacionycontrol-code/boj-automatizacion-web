@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { solidworksPrice } from "../../shared/solidworks.js";
-import { diagnosisLevel, prices } from "../../shared/tia-prices.js";
+import { materialKinds } from "./materials.js";
+import { diagnosisLevel, s7Level, prices } from "../../shared/tia-prices.js";
 import { mac, same, signedId, checkoutOrder, matchesOrder, paymentState, validId } from "./mercadopago.js";
 import { studentMessage, ownerMessage, download } from "./mail.js";
 import { readSampleOpen } from "./funnel.js";
@@ -203,7 +204,9 @@ export function createService({store, gateway, mail, config, inbox, defer, funne
   return async function handle({method,query,headers,body,ip}) {
     const action = query.get("action");
     if (query.getAll("action").length !== 1) return error(400);
-    if (method === "GET" && action === "config") return ok({mode:config.mode, ...(config.diagnosis ? {diagnosis:true} : {})});
+    if (method === "GET" && action === "config") return ok({
+      mode:config.mode, ...(config.diagnosis ? {diagnosis:true} : {}), ...(config.s7 ? {s7:true} : {}),
+    });
     if ((method === "GET" || method === "POST") && action === "status") {
       const post = method === "POST";
       if (post && (headers.origin !== config.origin || !/^application\/json(?:\s*;|$)/i.test(headers["content-type"] || ""))) return error(403);
@@ -281,10 +284,11 @@ export function createService({store, gateway, mail, config, inbox, defer, funne
     }
     const {level, language} = body;
     const name = typeof body.name === "string" ? body.name.trim() : "";
-    const saleAllowed = sw ? level === 1 : [1, 2, 3].includes(level) || (config.diagnosis && level === diagnosisLevel);
+    const saleAllowed = sw ? level === 1 : [1, 2, 3].includes(level) ||
+      (config.diagnosis && level === diagnosisLevel) || (config.s7 && level === s7Level);
     if (!saleAllowed || name.length<2 || name.length>80 || /[<>\x00-\x1f\x7f]/.test(name)) return error(400);
-    // Fail before opening Checkout if either private object is missing.
-    if (!demo) await Promise.all(["zip","pdf"].map(kind=>store.check ? store.check(level,kind) : store.sign(level,kind)));
+    // Fail before opening Checkout if any required private object is missing.
+    if (!demo) await Promise.all(materialKinds(level).map(kind=>store.check ? store.check(level,kind) : store.sign(level,kind)));
     const order = {id:randomUUID(), name, email, level, amount:sw ? solidworksPrice : prices[level], created_at:iso(), version:0,
       status:"pending",mp_order_id:null,payment_id:null,paid_at:null,sent_at:null,notified_at:null};
     await store.create(order);
