@@ -5,7 +5,7 @@ function timestamp(seconds) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 }
 
-export default function CourseWorkshop({ prefix, copy, media, duration, chapterStarts, children }) {
+export default function CourseWorkshop({ prefix, copy, media, duration, chapterStarts, playerId, tracks, children }) {
   const titleId = `${prefix}-workshop-title`;
   const videoId = `${prefix}-demo-title`;
   const [player, setPlayer] = useState(null);
@@ -25,9 +25,9 @@ export default function CourseWorkshop({ prefix, copy, media, duration, chapterS
         <span className="tia-kicker">{copy.label}</span>
         <h2 id={titleId}>{copy.title}</h2>
         <p>{copy.intro}</p>
-        <p>{copy.instructions}</p>
+        {copy.instructions && <p>{copy.instructions}</p>}
       </div>
-      <figure>
+      <figure id={playerId}>
         <div>
           <video
             ref={setPlayer}
@@ -38,9 +38,11 @@ export default function CourseWorkshop({ prefix, copy, media, duration, chapterS
             poster={`${media}.webp`}
             src={`${media}.mp4`}
             aria-labelledby={videoId}
-            aria-description={copy.description}
+            aria-description={copy.description || copy.intro}
             tabIndex={showCover ? -1 : undefined}
-          />
+          >
+            {tracks}
+          </video>
           {showCover && (
             <button className="workshop-play" type="button" aria-label={copy.play} aria-describedby={videoId} onClick={() => playDemo()}>
               <Play size={29} fill="currentColor" aria-hidden="true" />
