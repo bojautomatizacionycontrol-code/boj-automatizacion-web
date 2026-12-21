@@ -9,7 +9,7 @@ export const appOfferCopy = {
       { icon: "Settings", title: "Cases and technical library", text: "Consult cases and reference material on CPUs, networks, modules and signals." },
     ],
     trialFaq: { question: "What can I use during the trial?", answer: "For 14 days after activation, you can try the guided workflow online with limited features. A PRO license is required to prepare and export technical reports." },
-    offlineFaq: { question: "How does offline access work?", answer: "The free trial runs online. Monthly, course-bundle and Professional licenses support up to 2 days offline from the last successful online check. Business supports up to 7 days. Validate your license online to renew that period." },
+    offlineFaq: { question: "How does offline access work?", answer: "The free trial runs online. Monthly and Professional licenses support up to 2 days offline from the last successful online check. Business supports up to 7 days. Validate your license online to renew that period." },
   },
   pt: {
     includes: [
@@ -21,7 +21,7 @@ export const appOfferCopy = {
       { icon: "Settings", title: "Casos e biblioteca técnica", text: "Consulte casos e referências sobre CPUs, redes, módulos e sinais." },
     ],
     trialFaq: { question: "O que posso usar durante o teste?", answer: "Durante 14 dias a partir da ativação, você pode testar o diagnóstico guiado online com recursos limitados. A preparação e a exportação do relatório técnico exigem uma licença PRO." },
-    offlineFaq: { question: "Como funciona o acesso offline?", answer: "O teste gratuito funciona online. Licenças mensais, pacote com curso e Profissional permitem até 2 dias offline desde a última validação online bem-sucedida. Empresarial permite até 7 dias. Valide a licença online para renovar esse período." },
+    offlineFaq: { question: "Como funciona o acesso offline?", answer: "O teste gratuito funciona online. Os planos mensais e o Profissional permitem até 2 dias offline desde a última validação online bem-sucedida. Empresarial permite até 7 dias. Valide a licença online para renovar esse período." },
   },
 };
 

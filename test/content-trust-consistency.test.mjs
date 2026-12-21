@@ -59,8 +59,10 @@ test("el curso se describe sin limitar el material a dos PDF", () => {
     assert.doesNotMatch(source, /Dos manuales técnicos descargables/);
   }
 
-  assert.match(appSource, /material técnico descargable, guías prácticas/);
-  assert.match(contentSource, /Material técnico descargable en PDF con acceso permanente/);
+  assert.match(appSource, /acceso permanente al simulador, los manuales y el proyecto de práctica/);
+  assert.match(contentSource, /Simulador sin conexión con 26 lecciones en 7 módulos y 140 misiones/);
+  assert.match(contentSource, /Manuales en PDF en español \(186 páginas\) y portugués de Brasil \(188 páginas\)/);
+  assert.match(contentSource, /Proyecto para STEP 7 Classic con fuentes AWL/);
   assert.doesNotMatch(indexSource, /"@type": "Course"|"@type": "Offer"/);
   const courseJsonLd = getRouteMetadata("/cursos/s7-300-400").jsonLd;
   assert.ok(courseJsonLd["@graph"].some((node) => node["@type"] === "Course"));

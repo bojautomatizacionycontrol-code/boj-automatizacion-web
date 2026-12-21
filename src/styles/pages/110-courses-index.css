@@ -203,13 +203,6 @@
   color: #233f52;
 }
 
-.course-available-companion a {
-  color: #00618a;
-  font-weight: 630;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 .course-available-bullets {
   display: grid;
   list-style: none;

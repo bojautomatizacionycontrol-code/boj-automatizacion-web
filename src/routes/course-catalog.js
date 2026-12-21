@@ -111,12 +111,13 @@ export const catalogCopy = {
     classic: {
       title: "Diagnóstico y resolución de fallas en PLC Siemens S7-300/400",
       subtitle: "STEP 7 Classic y SIMATIC Manager",
-      summary: "PDF · 1 mes de S7-PLC PRO",
+      summary: "26 lecciones · 7 módulos",
       path: "/cursos/s7-300-400", actionLabel: "Ver curso S7-300/400",
-      data: [["Nivel", "Intermedio"], ["Material", "Guías y casos PDF"], ["Idiomas", "Español y portugués de Brasil"], ["Precio en USD", s7Price]],
+      data: [["Lecciones", "26"], ["Módulos", "7"], ["Misiones", "140"], ["Material", "Simulador y PDF"], ["Idiomas", "Español y portugués de Brasil"], ["Precio en USD", s7Price]],
       bullets: [
-        "Interpreta los estados STOP, SF y BF y consulta el búfer de diagnóstico.",
-        "Distingue fallas de programa, red y hardware a partir de señales de campo y datos en línea.",
+        "Investiga por qué la CPU está en STOP e interpreta los LED SF y BF y el búfer de diagnóstico.",
+        "Practica sin conexión en el navegador, sin instalar STEP 7 ni conectar un PLC.",
+        "Incluye un proyecto para STEP 7 Classic con fuentes AWL para practicar en S7-PLCSIM.",
       ],
     },
     solidworks: {
@@ -134,7 +135,7 @@ export const catalogCopy = {
   },
   en: {
     heading: "Siemens PLC and SolidWorks courses",
-    intro: "Choose a course to match your goal. Try two free lessons in each TIA Portal course. Course materials are in Spanish.",
+    intro: "Choose a course to match your goal. Try two free lessons in each TIA Portal course. All courses are in Spanish. S7-300/400 is also available in Brazilian Portuguese.",
     navLabel: "Choose a course", compare: "Compare courses", anchor: "en-courses-available",
     program: "Program in TIA Portal", diagnose: "Troubleshoot PLCs", design: "Design in SolidWorks",
     priceNote: "USD prices are for Hotmart. In Argentina, you can also pay in pesos with Mercado Pago for TIA Portal and SolidWorks courses.",
@@ -144,13 +145,13 @@ export const catalogCopy = {
     classic: {
       title: "Industrial diagnostics for Siemens S7-300/400",
       subtitle: "STEP 7 Classic and SIMATIC Manager",
-      summary: "PDF · 1 month of S7-PLC PRO",
+      summary: "26 lessons · 7 modules",
       path: "/en/courses/s7-300-400", actionLabel: "View S7-300/400 course",
-      data: [["Level", "Intermediate"], ["Materials", "PDF case studies and guides"], ["Languages", "Spanish and Brazilian Portuguese"], ["Price in USD", s7Price]],
+      data: [["Lessons", "26"], ["Modules", "7"], ["Missions", "140"], ["Materials", "Simulator and PDFs"], ["Languages", "Spanish and Brazilian Portuguese"], ["Price in USD", s7Price]],
       bullets: [
-        "Interpret STOP, SF and BF indicators and use the diagnostic buffer.",
-        "Trace program, network and hardware faults using field signals and online data.",
-        "Includes one month of access to BOJ S7-PLC PRO.",
+        "Find out why the CPU is in STOP and interpret the SF and BF LEDs and the diagnostic buffer.",
+        "Practice offline in your browser without installing STEP 7 or connecting a PLC.",
+        "Includes a STEP 7 Classic project with AWL source files for practice in S7-PLCSIM.",
       ],
     },
     solidworks: {
@@ -168,7 +169,7 @@ export const catalogCopy = {
   },
   pt: {
     heading: "Cursos de CLP Siemens e SolidWorks",
-    intro: "Escolha um curso de acordo com seu objetivo. Experimente duas aulas gratuitas em cada curso de TIA Portal. As aulas são em espanhol.",
+    intro: "Escolha um curso de acordo com seu objetivo. Experimente duas aulas gratuitas em cada curso de TIA Portal. Todos os cursos estão disponíveis em espanhol. O de S7-300/400 também está em português do Brasil.",
     navLabel: "Escolher um curso", compare: "Comparar cursos", anchor: "pt-cursos-disponiveis",
     program: "Programar no TIA Portal", diagnose: "Diagnosticar falhas", design: "Projetar no SolidWorks",
     priceNote: "Os preços em USD são da Hotmart. Na Argentina, os cursos de TIA Portal e SolidWorks também podem ser pagos em pesos pelo Mercado Pago.",
@@ -178,13 +179,13 @@ export const catalogCopy = {
     classic: {
       title: "Diagnóstico industrial para Siemens S7-300/400",
       subtitle: "STEP 7 Classic e SIMATIC Manager",
-      summary: "PDF · 1 mês de S7-PLC PRO",
+      summary: "26 aulas · 7 módulos",
       path: "/pt/cursos/s7-300-400", actionLabel: "Ver curso S7-300/400",
-      data: [["Nível", "Intermediário"], ["Material", "Guias e casos em PDF"], ["Idiomas", "Espanhol e português do Brasil"], ["Preço em USD", s7Price]],
+      data: [["Aulas", "26"], ["Módulos", "7"], ["Missões", "140"], ["Material", "Simulador e PDFs"], ["Idiomas", "Espanhol e português do Brasil"], ["Preço em USD", s7Price]],
       bullets: [
-        "Interprete os estados STOP, SF e BF e consulte o buffer de diagnóstico.",
-        "Diferencie falhas de programa, rede e hardware com sinais de campo e dados online.",
-        "Inclui um mês de acesso ao BOJ S7-PLC PRO.",
+        "Descubra por que a CPU está em STOP e interprete os LEDs SF e BF e o buffer de diagnóstico.",
+        "Pratique offline no navegador, sem instalar o STEP 7 nem conectar um CLP.",
+        "Inclui um projeto para STEP 7 Classic com arquivos-fonte AWL para praticar no S7-PLCSIM.",
       ],
     },
     solidworks: {

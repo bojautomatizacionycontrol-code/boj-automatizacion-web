@@ -201,15 +201,15 @@ const appFaqItems = [
   },
   {
     question: "¿La app funciona sin conexión?",
-    answer: "La prueba gratuita funciona en línea. Suscripción mensual, Mensual de pago único, Curso + licencia y Profesional permiten trabajar sin conexión hasta 2 días desde la última validación en línea correcta. Empresarial permite hasta 7 días. Para volver a habilitar ese período, valida tu licencia en línea.",
+    answer: "La prueba gratuita funciona en línea. Los planes mensuales y el plan Profesional permiten trabajar sin conexión hasta 2 días desde la última validación en línea correcta. Empresarial permite hasta 7 días. Para volver a habilitar ese período, valida tu licencia en línea.",
   },
   {
     question: "¿Cuántos dispositivos puedo usar?",
-    answer: "Depende del plan. Suscripción mensual, Mensual de pago único y Curso + licencia incluyen 1 dispositivo; Profesional incluye 2 dispositivos y Empresarial incluye 10 dispositivos.",
+    answer: "Cada plan mensual incluye 1 dispositivo. Profesional incluye 2 dispositivos y Empresarial incluye 10.",
   },
   {
     question: "¿Qué planes incluyen curso?",
-    answer: "Curso + licencia, Profesional y Empresarial incluyen el curso con acceso permanente. Suscripción mensual y Mensual de pago único incluyen solo la app PRO.",
+    answer: "Profesional y Empresarial incluyen acceso permanente al curso de diagnóstico S7-300/400. Suscripción mensual y Mensual de pago único incluyen solo la app PRO.",
   },
   {
     question: "¿Necesito conectar la app directamente al PLC?",
@@ -451,7 +451,7 @@ function LocalizedAppPlanGuide({ language }) {
 const appObjectionCopy = {
   en: {
     title: "Is it only a fault table?",
-    text: "The self-paced PDF course teaches the diagnostic method; BOJ S7-PLC helps apply it to a particular case. Unlike a fixed checklist, the app keeps the symptom context and organizes hypotheses according to the evidence you enter: LEDs, Diagnostic Buffer, network state, modules and signals. It helps you decide what to verify first and what to rule out, including safety criteria for each step.",
+    text: "BOJ S7-PLC keeps track of the symptom you report. It organizes possible causes using the evidence you enter about LEDs, the diagnostic buffer, network status, modules and signals. It helps you decide what to verify first and what to rule out, including safety criteria for each step.",
     badTitle: "A fixed checklist",
     bad: ["Fixed list of faults", "Does not follow your symptom", "Does not prioritize evidence", "Relies on memory"],
     goodTitle: "BOJ S7-PLC",
@@ -459,7 +459,7 @@ const appObjectionCopy = {
   },
   pt: {
     title: "É apenas uma tabela de falhas?",
-    text: "O curso autoguiado em PDF ensina o método de diagnóstico; o BOJ S7-PLC ajuda a aplicá-lo a um caso específico. Diferentemente de uma lista fixa, o app mantém o contexto do sintoma e organiza as hipóteses de acordo com as evidências informadas: LEDs, Diagnostic Buffer, estado da rede, módulos e sinais. Ele ajuda a decidir o que verificar primeiro e o que descartar, com critérios de segurança em cada etapa.",
+    text: "O BOJ S7-PLC mantém o contexto do sintoma e organiza as hipóteses com base nas informações que você fornece sobre os LEDs, o buffer de diagnóstico, a rede, os módulos e os sinais. Ele ajuda a decidir o que verificar primeiro e o que descartar, com critérios de segurança em cada etapa.",
     badTitle: "Uma lista fixa",
     bad: ["Lista fixa de falhas", "Não acompanha o sintoma", "Não prioriza evidências", "Depende da memória"],
     goodTitle: "BOJ S7-PLC",
@@ -786,8 +786,8 @@ function AppPage() {
           </div>
           <aside className="app-pro-training-strip" aria-labelledby="app-pro-training-title">
             <div className="app-pro-training-copy">
-              <h3 id="app-pro-training-title">¿También necesitas formación?</h3>
-              <p>Curso autoguiado en PDF con acceso permanente + 1 mes de BOJ S7-PLC PRO para 1 dispositivo. Aprendes el método y lo aplicas con la app. Los PDF están disponibles en español y portugués de Brasil.</p>
+              <h3 id="app-pro-training-title">¿Solo necesitas el curso S7-300/400?</h3>
+              <p>Puedes comprar el curso por separado, sin licencia de la app. Incluye 26 lecciones con simulador y manuales en español y portugués de Brasil, con acceso permanente.</p>
             </div>
             <div className="app-pro-training-action">
               <strong>{offer.course.price} · Pago único</strong>
@@ -867,10 +867,9 @@ function AppPage() {
           <div className="app-pro-objection-copy">
             <h2>¿Qué aporta la app además del material técnico?</h2>
             <p>
-              El curso en PDF te enseña el método de diagnóstico. BOJ S7-PLC PRO te ayuda a aplicarlo a un caso:
-              conserva el contexto del síntoma y organiza hipótesis según los LEDs, eventos, estado de red, módulos
-              y señales que ingresas. Propone <strong>qué verificar primero y qué descartar</strong>; la conclusión se
-              confirma con mediciones y criterio técnico.
+              BOJ S7-PLC PRO conserva el contexto del síntoma y organiza las hipótesis según los datos que ingresas
+              sobre los LED, el búfer de diagnóstico, la red, los módulos y las señales. Propone <strong>qué verificar
+              primero y qué descartar</strong>. La conclusión se confirma con mediciones y criterio técnico.
             </p>
           </div>
           <div className="app-pro-objection-compare">
@@ -1127,7 +1126,7 @@ function EnglishAppPage() {
             <p className="app-pro-plans-crosslink"><strong>Professional</strong> and <strong>Business</strong> include the <a href="/en/courses/s7-300-400">S7-300/400 diagnostics course</a>.</p>
           </div>
           <aside className="app-pro-training-strip">
-            <div className="app-pro-training-copy"><h3>Learn the method, then apply it in the app</h3><p>Self-paced S7-300/400 diagnostics course with permanent access to PDFs in Spanish and Brazilian Portuguese, plus one month of BOJ S7-PLC PRO for one device.</p></div>
+            <div className="app-pro-training-copy"><h3>Looking for the S7-300/400 course on its own?</h3><p>You can buy the course separately, without an app license. Get permanent access to 26 lessons with a simulator and PDF manuals in Spanish and Brazilian Portuguese.</p></div>
             <div className="app-pro-training-action"><strong>{offer.course.price} · One-time payment</strong><a className="mock-btn mock-btn-outline" href="/en/courses/s7-300-400">View course content <ArrowRight size={17} /></a></div>
           </aside>
           <LocalizedAppPlanGuide language="en" />
@@ -1224,7 +1223,7 @@ function PortugueseAppPage() {
 
       <AccessibleDialog open={Boolean(activeScreenshot)} onClose={() => setActiveScreenshot(null)} labelledBy="pt-app-lightbox-title" className="app-pro-lightbox" panelClassName="app-pro-lightbox-panel"><button className="app-pro-lightbox-close" type="button" onClick={() => setActiveScreenshot(null)} aria-label="Fechar captura ampliada" data-dialog-initial-focus><X size={20} /></button><img src={activeScreenshot?.image} alt={activeScreenshot?.title || ""} width={activeScreenshot?.width || 1474} height={activeScreenshot?.height || 588} decoding="async" /><div className="app-pro-lightbox-copy"><div><h2 id="pt-app-lightbox-title">{activeScreenshot?.title}</h2><p>{activeScreenshot?.text}</p></div><AppRealViewDialogNavigation views={portugueseAppRealViews} activeView={activeScreenshot} onChange={setActiveScreenshot} previousLabel="Captura anterior" nextLabel="Próxima captura" ofLabel="de" /></div></AccessibleDialog>
 
-      <section className="app-pro-plans-section" id="pt-planos-pro"><div className="mock-home-container"><div className="app-pro-section-heading"><h2>Escolha sua licença PRO</h2><p>Compare renovação, duração, dispositivos e disponibilidade offline antes de escolher.</p><p className="app-pro-plans-crosslink"><strong>Profissional</strong> e <strong>Empresarial</strong> incluem o <a href="/pt/cursos/s7-300-400">curso de diagnóstico S7-300/400</a>.</p></div><aside className="app-pro-training-strip"><div className="app-pro-training-copy"><h3>Aprenda o método e aplique-o no app</h3><p>Curso autoguiado de diagnóstico S7-300/400 com acesso permanente aos PDFs em espanhol e português do Brasil, mais um mês de BOJ S7-PLC PRO para um dispositivo.</p></div><div className="app-pro-training-action"><strong>{offer.course.price} · Pagamento único</strong><a className="mock-btn mock-btn-outline" href="/pt/cursos/s7-300-400">Ver conteúdo do curso <ArrowRight size={17} /></a></div></aside><LocalizedAppPlanGuide language="pt" /><div className="app-pro-plan-grid">{pricingCards.map((plan) => <article className={`app-pro-plan-card${plan.badge ? " featured" : ""}${plan.sourceTitle === "Prueba gratuita" ? " trial" : ""}`} id={`pt-plano-${plan.sourceTitle.toLowerCase().replaceAll(" ", "-")}`} key={plan.sourceTitle}><h3>{plan.title}</h3><strong>{plan.price}</strong><span className="app-pro-plan-meta">{plan.meta}</span><ul>{plan.bullets.map((item) => <li key={item}><CheckCircle2 size={15} />{item}</li>)}</ul><a className="mock-btn mock-btn-primary" href={plan.url} target="_blank" rel="noreferrer" onClick={() => track("plan_click", { plan: plan.sourceTitle, language: "pt" })}>{plan.button} <ExternalLink size={17} /></a></article>)}</div>
+      <section className="app-pro-plans-section" id="pt-planos-pro"><div className="mock-home-container"><div className="app-pro-section-heading"><h2>Escolha sua licença PRO</h2><p>Compare renovação, duração, dispositivos e disponibilidade offline antes de escolher.</p><p className="app-pro-plans-crosslink"><strong>Profissional</strong> e <strong>Empresarial</strong> incluem o <a href="/pt/cursos/s7-300-400">curso de diagnóstico S7-300/400</a>.</p></div><aside className="app-pro-training-strip"><div className="app-pro-training-copy"><h3>Precisa apenas do curso S7-300/400?</h3><p>Você pode comprar o curso separadamente, sem licença do aplicativo. Tenha acesso permanente a 26 aulas com simulador e manuais em português do Brasil e espanhol.</p></div><div className="app-pro-training-action"><strong>{offer.course.price} · Pagamento único</strong><a className="mock-btn mock-btn-outline" href="/pt/cursos/s7-300-400">Ver conteúdo do curso <ArrowRight size={17} /></a></div></aside><LocalizedAppPlanGuide language="pt" /><div className="app-pro-plan-grid">{pricingCards.map((plan) => <article className={`app-pro-plan-card${plan.badge ? " featured" : ""}${plan.sourceTitle === "Prueba gratuita" ? " trial" : ""}`} id={`pt-plano-${plan.sourceTitle.toLowerCase().replaceAll(" ", "-")}`} key={plan.sourceTitle}><h3>{plan.title}</h3><strong>{plan.price}</strong><span className="app-pro-plan-meta">{plan.meta}</span><ul>{plan.bullets.map((item) => <li key={item}><CheckCircle2 size={15} />{item}</li>)}</ul><a className="mock-btn mock-btn-primary" href={plan.url} target="_blank" rel="noreferrer" onClick={() => track("plan_click", { plan: plan.sourceTitle, language: "pt" })}>{plan.button} <ExternalLink size={17} /></a></article>)}</div>
           <AppPurchaseAccess language="pt" appUrl={appProductUrl} />
           <article className="app-pro-institutional"><Icon name="Landmark" size={34} /><div><h3>Empresas e centros de formação: condições personalizadas</h3><p>Condições especiais para organizações, programas de capacitação técnica e equipes com vários usuários.</p></div><a className="mock-btn mock-btn-outline" href="/pt/contato">Solicitar informações <ArrowRight size={17} /></a></article></div></section>
 

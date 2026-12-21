@@ -28,19 +28,23 @@ test("identidad precios garantía y URLs conservan la fuente aprobada", () => {
   assert.deepEqual(offer.app.proPlans.map(({ price, url }) => [price, url]), [
     ["44 USD", "https://pay.hotmart.com/C107081619V?off=yzyw7mys"],
     ["53 USD", "https://pay.hotmart.com/B107066308U?off=l23qsbj9"],
-    ["65 USD", "https://pay.hotmart.com/P106348963R?off=srrm5ewf"],
     ["224 USD", "https://pay.hotmart.com/B107069067M?off=hea8bgc1"],
     ["494 USD", "https://pay.hotmart.com/Q107075095G?off=kbs1xzpq"],
   ]);
 });
 
-test("el inventario de eventos Analytics conserva nombres y multiplicidad", () => {
+test("el inventario de Analytics refleja el checkout común y reserva las pruebas gratuitas para la app", async () => {
   const activeEvents = [...appSource.matchAll(/\btrack\("([^"]+)"/g)].map((match) => match[1]);
-  assert.equal(activeEvents.length, 18);
+  assert.equal(activeEvents.length, 14);
+  const course = await readFile(new URL("../src/routes/course-s7.jsx", import.meta.url), "utf8");
+  assert.doesNotMatch(course, /app_trial_click/);
+  assert.match(course, /track\("begin_checkout", purchaseTarget\.trackPayload\(source\)\)/);
+  assert.match(course, /track\("course_checkout_click", \{ source, language \}\)/);
+  assert.deepEqual([...course.matchAll(/purchaseAction\("([a-z]+)"\)/g)].map((match) => match[1]), ["hero", "offer", "final"]);
   const events = [...activeEvents, ...preservedNonRuntimeAnalyticsEvents].sort();
   assert.deepEqual(events, [
-    "app_trial_click", "app_trial_click", "app_trial_click", "app_trial_click", "app_trial_click", "app_trial_click", "app_trial_click",
-    "begin_checkout", "begin_checkout", "contact_form_submit", "contact_form_submit", "contact_form_submit", "contact_form_submit",
+    "app_trial_click", "app_trial_click", "app_trial_click", "app_trial_click",
+    "begin_checkout", "contact_form_submit", "contact_form_submit", "contact_form_submit", "contact_form_submit",
     "course_checkout_click", "page_view", "plan_click", "plan_click", "plan_click", "thank_you_page_view",
   ].sort());
 });

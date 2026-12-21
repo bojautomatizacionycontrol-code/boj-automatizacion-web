@@ -1,12 +1,13 @@
 import { readRuntimeAppSource, readRuntimeStylesSource } from "./helpers/runtime-app-source.mjs";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { courseS7Copy } from "../src/routes/course-s7-copy.js";
+import { s7Course } from "../src/content.js";
 import test from "node:test";
 
 const appSource = await readRuntimeAppSource();
 const stylesSource = await readRuntimeStylesSource();
 const offerStart = appSource.indexOf('<section className="s7-sales-section s7-sales-offer"');
-const offerEnd = appSource.indexOf("<S7MethodStrip />", offerStart);
+const offerEnd = appSource.indexOf("<S7MethodStrip copy={copy} />", offerStart);
 const offerSource = appSource.slice(offerStart, offerEnd);
 
 test("la oferta separa resumen, contenido, proceso y decisión comercial", () => {
@@ -18,24 +19,28 @@ test("la oferta separa resumen, contenido, proceso y decisión comercial", () =>
   const decisionIndex = offerSource.indexOf('className="s7-sales-offer-decision"', processIndex);
   const anchorIndex = offerSource.indexOf('className="s7-sales-offer-anchor"', decisionIndex);
 
-  assert.ok(summaryIndex < productIndex);
+  assert.ok(summaryIndex >= 0 && summaryIndex < productIndex);
   assert.ok(productIndex < priceIndex);
   assert.ok(priceIndex < contentIndex);
   assert.ok(contentIndex < processIndex);
   assert.ok(processIndex < decisionIndex);
   assert.ok(decisionIndex < anchorIndex);
-  assert.match(offerSource, /Todo lo que recibes/);
-  assert.match(offerSource, /Cómo funciona/);
+  assert.match(offerSource, /copy\.offerContent/);
+  assert.equal(courseS7Copy.es.offerContent, "Todo lo que recibes");
+  assert.match(offerSource, /copy\.processTitle/);
+  assert.match(courseS7Copy.es.processTitle, /Cómo funciona/);
   assert.doesNotMatch(offerSource, /className="s7-sales-kicker"/);
 });
 
 test("la oferta agrupa todo el contenido vigente sin duplicarlo ni eliminarlo", () => {
-  assert.match(offerSource, /<h4>Formación técnica<\/h4>[\s\S]*offerIncludes\.slice\(0, 5\)/);
-  assert.match(offerSource, /<h4>App PRO incluida<\/h4>[\s\S]*offerIncludes\.slice\(5\)/);
-  assert.equal(offerSource.match(/offerIncludes\.slice/g)?.length, 2);
-  assert.equal(offerSource.match(/<PurchaseCTA source="offer"/g)?.length, 1);
-  assert.match(offerSource, /Comprar curso \+ APP PRO/);
-  assert.match(offerSource, /Probar APP durante 14 días/);
+  assert.equal(offerSource.match(/course\.includes\.map/g)?.length, 1);
+  assert.equal(new Set(s7Course.includes).size, 4);
+  assert.equal(s7Course.includes.length, 4);
+  const benefits = s7Course.includes.join(" ");
+  for (const item of ["26 lecciones", "140 misiones", "186 páginas", "188 páginas", "83 ejercicios", "130 preguntas", "S7-PLCSIM"]) assert.ok(benefits.includes(item), item);
+  assert.equal(offerSource.match(/<PurchaseCTA action=\{purchaseAction\("offer"\)/g)?.length, 1);
+  assert.match(offerSource, /sectionLink\(copy\.programId\)/);
+  assert.doesNotMatch(benefits + offerSource, /app pro|S7-PLC PRO|probar app|\/app\b/i);
 });
 
 test("el panel alinea resumen, contenido, proceso y decisión con lectura móvil lineal", () => {

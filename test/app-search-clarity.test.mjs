@@ -22,7 +22,8 @@ test("el caso simulado de PROFIBUS distingue el aviso de la verificación en el 
   assert.match(app, /href="\/recursos-tecnicos\/bf-profibus-dp"/);
 });
 
-test("curso y biblioteca ofrecen enlaces contextuales a la app sin confundirla con STEP 7", () => {
-  assert.match(courses, /course\.path === "\/cursos\/s7-300-400"[\s\S]*?<a href="\/app">app de diagnóstico guiado para S7-300\/400<\/a>/);
+test("el catálogo separa el curso de la app y la biblioteca conserva su enlace de diagnóstico", () => {
+  assert.doesNotMatch(courses, /course-available-companion|href="\/app"|S7-PLC PRO/);
+  assert.match(app, /sin licencia de la app[\s\S]*?href="\/cursos\/s7-300-400"/);
   assert.match(resources, /Guías de diagnóstico[\s\S]*?<a href="\/app">app de diagnóstico guiado BOJ S7-PLC PRO<\/a>/);
 });

@@ -3,6 +3,7 @@ import { readCssBundle } from "./helpers/css-source.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { courseS7Copy } from "../src/routes/course-s7-copy.js";
 
 const appSource = await readRuntimeAppSource();
 const baseCss = await readCssBundle();
@@ -68,8 +69,8 @@ test("movimiento reducido, H1 y grilla de cinco planes quedan normalizados", () 
 });
 
 test("corrige saltos evitables de encabezado sin cambiar sus textos", () => {
-  assert.match(appSource, /<h2 className="s7-sales-kicker">Qué vas a aprender<\/h2>/);
-  assert.match(appSource, /<h2 className="s7-sales-kicker">\{copy\.learningKicker\}<\/h2>/);
+  assert.match(appSource, /<h2 className="s7-sales-kicker">\{copy\.learningTitle\}<\/h2>/);
+  assert.equal(courseS7Copy.es.learningTitle, "Qué vas a aprender");
   assert.match(appSource, /<section className="article-section"[\s\S]*?<h2>\{section\.title\}<\/h2>/);
   assert.match(appSource, /<h2>Documentación, soporte técnico y referencias del fabricante<\/h2>/);
   assert.equal((appSource.match(/<article className="gracias-step">\s*<h2>/g) || []).length, 3);

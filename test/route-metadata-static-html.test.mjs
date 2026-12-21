@@ -149,6 +149,7 @@ test("limita Course y Offer a las fichas de diagnóstico y valida sus precios y 
       const course = jsonLd["@graph"].find((node) => node["@type"] === "Course");
       assert.equal(course.offers.price, diagnosisRoutes.has(route) ? "49" : "65");
       assert.equal(course.offers.priceCurrency, "USD");
+      assert.deepEqual(course.inLanguage, diagnosisRoutes.has(route) ? "es" : ["es", "pt-BR"]);
       assert.equal(course.offers.url, diagnosisRoutes.has(route)
         ? "https://pay.hotmart.com/V108983801S"
         : "https://pay.hotmart.com/P106348963R?off=srrm5ewf");

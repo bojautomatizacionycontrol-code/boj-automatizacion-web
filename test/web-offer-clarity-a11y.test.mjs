@@ -2,23 +2,25 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-const [appSource, appPageSource, courseSource, i18nSource, flipbookSource] = await Promise.all([
+import { s7Course } from "../src/content.js";
+
+const [appSource, appPageSource, i18nSource, flipbookSource] = await Promise.all([
   readFile(new URL("../src/App.jsx", import.meta.url), "utf8"),
   readFile(new URL("../src/routes/app.jsx", import.meta.url), "utf8"),
-  readFile(new URL("../src/routes/course-s7.jsx", import.meta.url), "utf8"),
   readFile(new URL("../src/i18n.js", import.meta.url), "utf8"),
   readFile(new URL("../src/components/DeferredManualFlipbook.jsx", import.meta.url), "utf8"),
 ]);
 
-test("la FAQ distingue el acceso permanente al curso del mes incluido de APP PRO", () => {
-  assert.match(courseSource, /El curso conserva su acceso permanente/);
-  assert.match(courseSource, /La licencia de APP PRO incluida finaliza al cumplirse el mes/);
-  assert.doesNotMatch(courseSource, /permanece disponible según las condiciones de entrega definidas/);
+test("la FAQ explica la descarga y el acceso permanente al curso independiente", () => {
+  const faq = s7Course.faq.map(({ answer }) => answer).join(" ");
+  assert.match(faq, /Hotmart[\s\S]*descarga el ZIP[\s\S]*El acceso al curso es permanente/);
+  assert.doesNotMatch(faq, /app pro|S7-PLC PRO|un mes|1 mes/i);
 });
 
-test("las FAQ inglesa y portuguesa incluyen las tres opciones con curso", () => {
-  assert.match(i18nSource, /The Course \+ 1-month PRO App bundle, Professional and Business include permanent access/);
-  assert.match(i18nSource, /O pacote Curso \+ App PRO por 1 mês, Profissional e Empresarial incluem acesso permanente/);
+test("las FAQ inglesa y portuguesa distinguen los dos planes que incluyen formación", () => {
+  assert.match(i18nSource, /Professional and Business include permanent access/);
+  assert.match(i18nSource, /Profissional e Empresarial incluem acesso permanente/);
+  assert.doesNotMatch(i18nSource, /Course \+ 1-month PRO App|Curso \+ App PRO por 1 mês/i);
   assert.match(i18nSource, /Monthly subscription and One-time monthly license include the PRO App only/);
   assert.match(i18nSource, /Assinatura Mensal e a licença mensal avulsa incluem somente o App PRO/);
 });

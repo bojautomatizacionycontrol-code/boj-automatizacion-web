@@ -21,6 +21,7 @@ const runtimeSourceFiles = Object.freeze([
   "routes/course-catalog.js",
   "routes/courses-index.jsx",
   "routes/course-s7.jsx",
+  "routes/course-s7-copy.js",
   "routes/course-tia.jsx",
   "routes/app.jsx",
   "routes/resources.jsx",

@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { commercialIdentity, contact, contactChecklist, copilotCommercialIdentity } from "../content.js";
 import heroContacto from "../assets/hero-contacto.jpg";
 import { track, whatsappUrl } from "../app/shared-eager.jsx";
-import { CheckItem, Icon, NotFound, PageShell, PrimaryLink, SecondaryLink, appLicensePlans, appProductUrl } from "./shared.jsx";
+import { CheckItem, Icon, NotFound, PageShell, PrimaryLink, SecondaryLink, appLicensePlans } from "./shared.jsx";
 import { contactAddresses } from "../contact-addresses.js";
 import { hotmartLinks } from "../hotmart-links.js";
 import { tiaDiagnosisPaths, tiaLevelThreePaths, tiaLevelTwoPaths } from "./route-families.js";
@@ -444,7 +444,7 @@ function GraciasPage() {
     // Métrica de la página de retorno. La conversión "purchase" real se define
     // en el bloque 3B (con fuente única y dedupe); aquí no se registra purchase
     // ni begin_checkout.
-    track("thank_you_page_view", { item: "curso_s7_app_pro" });
+    track("thank_you_page_view", { item: "curso_s7_300_400" });
   }, []);
 
   return (
@@ -461,16 +461,16 @@ function GraciasPage() {
           </p>
         </article>
         <article className="gracias-step">
-          <h2>2 · Activa tu mes de BOJ S7-PLC PRO</h2>
+          <h2>2 · Descarga el curso en Hotmart</h2>
           <p>
-            Conserva el mismo correo electrónico utilizado en la compra. Cuando tu acceso esté disponible, recibirás las
-            instrucciones para activar tu mes de BOJ S7-PLC PRO.
+            Cuando se confirme el pago, ingresa en Hotmart y abre el curso S7-300/400 en <strong>Mis compras</strong>.
+            Descarga el ZIP, extrae el contenido en una carpeta y abre el simulador en tu navegador.
           </p>
         </article>
         <article className="gracias-step">
           <h2>3 · ¿Problemas con el acceso?</h2>
           <p>
-            Escríbenos y lo resolveremos: <a href={`mailto:${contact.email}`}>{contact.email}</a> o WhatsApp{" "}
+            Escríbenos a <a href={`mailto:${contact.email}`}>{contact.email}</a> o por WhatsApp{" "}
             <a href={whatsappUrl("Hola, acabo de comprar el curso S7-300/400 y tengo un problema con el acceso.")}>
               {contact.whatsappDisplay}
             </a>
@@ -479,8 +479,8 @@ function GraciasPage() {
         </article>
       </div>
       <div className="gracias-actions">
-        <a className="btn primary" href={appProductUrl} target="_blank" rel="noreferrer">
-          Abrir la app
+        <a className="btn primary" href={hotmartLinks.subscriptionManagementUrl} target="_blank" rel="noreferrer">
+          Ver mis compras en Hotmart
         </a>
         <SecondaryLink href="/">Volver al inicio</SecondaryLink>
       </div>
@@ -701,7 +701,7 @@ const legalContent = {
           <a href="/reembolsos#mercado-pago">Mercado Pago</a> o <a href="/reembolsos#hotmart">Hotmart</a>.
         </>,
       ],
-      ["Compra, activación y Hotmart", `${commercialIdentity.seller} vende y factura los productos digitales BOJ S7-PLC PRO y el curso de diagnóstico S7-300/400. Hotmart procesa los pagos de estos productos. BOJ proporciona la licencia, el contenido incluido y el soporte de acceso. La activación se vincula al correo informado durante la compra. Si necesita ayuda, escriba a ${contact.email} desde ese mismo correo.`],
+      ["Compra, activación y Hotmart", `${commercialIdentity.seller} vende y factura los productos digitales BOJ S7-PLC PRO y el curso de diagnóstico S7-300/400. Hotmart procesa los pagos de estos productos. BOJ proporciona soporte de acceso y, según el producto adquirido, los materiales del curso o la licencia de la app con los contenidos de su plan. El acceso se vincula al correo informado durante la compra. Si necesita ayuda, escriba a ${contact.email} desde ese mismo correo.`],
       [
         "Suscripción, cancelación y vigencia",
         <>
@@ -711,7 +711,7 @@ const legalContent = {
         </>,
       ],
       ["Licencia mensual de pago único", "Su vigencia es de un mes calendario. En una licencia nueva o vencida, comienza cuando BOJ procesa la confirmación de pago de Hotmart y activa la licencia; si ya existe una licencia vigente, el mes se suma a su vencimiento actual. Finaliza en la fecha y hora UTC equivalente del mes siguiente; si ese día no existe, finaliza el último día de ese mes a la misma hora UTC. La activación posterior en un dispositivo no reinicia ni extiende el plazo. Es un pago único, no se renueva automáticamente y una nueva vigencia requiere una nueva compra."],
-      ["Curso incluido", "Las licencias Profesional y Empresarial incluyen acceso permanente al curso Diagnóstico S7-300/400, con material técnico descargable, guías prácticas y contenidos de apoyo. La suscripción mensual y la licencia mensual de pago único no incluyen el curso."],
+      ["Curso de diagnóstico S7-300/400", "La compra independiente del curso incluye acceso permanente al simulador, los manuales y el proyecto de práctica, sin licencia de la app. Las licencias Profesional y Empresarial también incluyen acceso permanente al curso. La suscripción mensual y la licencia mensual de pago único no incluyen el curso. Para las compras anteriores se conservan las condiciones de la oferta contratada."],
       [
         "Garantía y reembolsos",
         <>
@@ -778,7 +778,7 @@ const legalContent = {
       ],
       ["Suscripción y Mensual", "Si Hotmart aprueba el reembolso, se revoca la licencia BOJ S7-PLC PRO vinculada a esa compra. Estas dos ofertas no incluyen curso ni materiales; la licencia mensual de pago único tampoco incluye acceso permanente."],
       ["Profesional y Empresarial", "Si Hotmart aprueba el reembolso, se revocan la licencia BOJ S7-PLC PRO y el acceso permanente al curso y sus materiales vinculados a esa compra."],
-      ["Curso S7-300/400", "La oferta independiente del curso también se procesa en Hotmart y muestra una garantía de 7 días. Si el reembolso es aprobado, se revocan el curso, su material y la licencia PRO incluida."],
+      ["Curso S7-300/400", "La compra independiente del curso se procesa en Hotmart y tiene una garantía de 7 días. Si se aprueba el reembolso, se revoca el acceso al curso y a sus materiales. Para las compras anteriores se aplican las condiciones de la oferta contratada."],
       ["Servicios técnicos", "Los servicios profesionales se rigen por la propuesta aceptada y por el trabajo coordinado o realizado."],
       ["Ayuda con el acceso en Hotmart", <>Escriba a <a href={`mailto:${contact.email}`}>{contact.email}</a> desde el correo utilizado en Hotmart.</>],
     ],
