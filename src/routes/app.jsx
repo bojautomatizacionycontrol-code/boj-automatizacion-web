@@ -1,6 +1,6 @@
 import { useState } from "react";
 import AccessibleDialog from "../AccessibleDialog.jsx";
-import AppDemoVideo from "./AppDemoVideo.jsx";
+import AppDemoVideo, { AppDemoLink } from "./AppDemoVideo.jsx";
 import AppPurchaseAccess from "./AppPurchaseAccess.jsx";
 import { appOfferCopy, appOfferFaq } from "./app-offer-copy.js";
 import { focusHashTarget } from "../accessibility.js";
@@ -87,7 +87,7 @@ const appRealViews = [
   {
     id: "cpu-led",
     title: "La CPU sigue en RUN",
-    text: "El técnico selecciona la CPU 315-2 DP y registra SF encendido y BF intermitente. La app inicia la guía con esos datos.",
+    text: "El técnico selecciona la CPU 315-2 DP y registra SF encendido y BF intermitente.",
     image: appPanel,
     width: 1192,
     height: 603,
@@ -103,7 +103,7 @@ const appRealViews = [
   {
     id: "branch-fuse",
     title: "El fusible del ramal está abierto",
-    text: "La fuente entrega 24 V. El técnico comprueba que el fusible está abierto y registra el hallazgo. La app identifica la causa de la pérdida de alimentación.",
+    text: "La fuente entrega 24 V. El técnico comprueba que el fusible está abierto y registra el hallazgo.",
     image: appCause,
     width: 1050,
     height: 494,
@@ -112,14 +112,14 @@ const appRealViews = [
 
 const appRealViewCopyByLanguage = {
   en: {
-    "cpu-led": { title: "The CPU stays in RUN", text: "The technician selects the CPU 315-2 DP and records a steady SF light and a flashing BF light. The app uses these observations to start the guide." },
-    "station-power": { title: "The ET 200 has lost its 24 V supply", text: "HW Config shows one station in red. The technician measures 0 V at the interface and selects the missing 24 V supply option in the app." },
-    "branch-fuse": { title: "The branch fuse is open", text: "The supply delivers 24 V. The technician verifies and records the open fuse. The app identifies the cause of the power loss." },
+    "cpu-led": { title: "The CPU stays in RUN", text: "The technician selects the CPU 315-2 DP and records steady SF and flashing BF." },
+    "station-power": { title: "The ET 200 has lost its 24 V supply", text: "HW Config flags one station. The technician measures 0 V at its interface and reports the missing 24 V." },
+    "branch-fuse": { title: "The branch fuse is open", text: "The supply delivers 24 V. The technician verifies and records the open fuse." },
   },
   pt: {
-    "cpu-led": { title: "A CPU continua em RUN", text: "O técnico seleciona a CPU 315-2 DP e registra SF aceso e BF piscando. O app inicia o diagnóstico com essas informações." },
-    "station-power": { title: "Faltam os 24 V na ET 200", text: "O HW Config mostra uma única estação em vermelho. O técnico mede 0 V na alimentação da interface e seleciona a opção de ausência de 24 V no app." },
-    "branch-fuse": { title: "O fusível do ramal está aberto", text: "A fonte fornece 24 V. O técnico verifica e registra a abertura do fusível. O app identifica a causa da perda de alimentação." },
+    "cpu-led": { title: "A CPU continua em RUN", text: "O técnico seleciona a CPU 315-2 DP e registra SF aceso e BF piscando." },
+    "station-power": { title: "Faltam os 24 V na ET 200", text: "O HW Config indica uma estação em vermelho. O técnico mede 0 V na interface e informa a falta dos 24 V." },
+    "branch-fuse": { title: "O fusível do ramal está aberto", text: "A fonte fornece 24 V. O técnico verifica e registra a abertura do fusível." },
   },
 };
 
@@ -294,7 +294,7 @@ function AppHeroDiagnosticPreview({ language = "es" }) {
           </div>
         </div>
       </figure>
-      <AppDemoVideo language={language} />
+      <AppDemoLink language={language} />
     </aside>
   );
 }
@@ -606,6 +606,8 @@ function AppPage() {
 
       <AppQuickCommercialAccess />
 
+      <AppDemoVideo language="es" />
+
       <section className="app-pro-positioning-section" aria-labelledby="app-pro-positioning-title">
         <div className="mock-home-container">
           <div className="app-pro-positioning-heading">
@@ -719,8 +721,7 @@ function AppPage() {
           <div className="app-pro-real-gallery-shell">
             <div className="app-pro-real-gallery-heading">
               <h2>Del LED de la CPU a la causa de la falla</h2>
-              <p>Una estación ET 200 deja de responder en PROFIBUS. Sigue el caso simulado en tres capturas reales de la versión web.</p>
-              <AppDemoVideo language="es" />
+              <p>Una ET 200 deja de responder. Revisa el caso simulado en tres capturas reales de la versión web.</p>
             </div>
             <AppRealViewGallery
               views={appRealViews}
@@ -730,7 +731,7 @@ function AppPage() {
               selectorLabel="Seleccionar vista real de la herramienta"
             />
             <div className="app-pro-case-note">
-              <p>El aviso BF orienta la búsqueda. La comprobación del técnico permite identificar el fusible abierto. Todavía queda por investigar por qué se abrió.</p>
+              <p>El fusible interrumpió la alimentación de la ET 200. Aún queda por investigar por qué se abrió.</p>
               <a href="/recursos-tecnicos/bf-profibus-dp">Leer la guía BF en PROFIBUS <ArrowRight size={16} aria-hidden="true" /></a>
             </div>
           </div>
@@ -1043,6 +1044,8 @@ function EnglishAppPage() {
 
       <AppQuickCommercialAccess language="en" />
 
+      <AppDemoVideo language="en" />
+
       <section className="app-pro-positioning-section">
         <div className="mock-home-container">
           <div className="app-pro-positioning-heading">
@@ -1092,8 +1095,7 @@ function EnglishAppPage() {
           <div className="app-pro-real-gallery-shell">
             <div className="app-pro-real-gallery-heading">
               <h2>From CPU LEDs to the cause of the fault</h2>
-              <p>An ET 200 station stops responding on PROFIBUS. Follow this simulated case in three screenshots from the web app in Spanish.</p>
-              <AppDemoVideo language="en" />
+              <p>An ET 200 stops responding. Explore the simulated case in three web app screenshots in Spanish.</p>
             </div>
             <AppRealViewGallery
               views={englishAppRealViews}
@@ -1102,7 +1104,7 @@ function EnglishAppPage() {
               expandLabel="Enlarge screenshot"
               selectorLabel="Select a real view of the tool"
             />
-            <p className="app-pro-case-note">The BF light guides the search. The technician confirms the open fuse. The reason it opened still needs investigation.</p>
+            <p className="app-pro-case-note">The open fuse cut power to the ET 200. Why it opened still needs investigation.</p>
           </div>
           <div className="app-pro-language-card app-pro-language-card--compact"><h2>Available in 6 languages</h2><div className="app-pro-language-list">{["Spanish", "English", "Portuguese", "German", "French", "Italian"].map((item) => <span key={item}>{item}</span>)}</div><p className="app-pro-language-disclosure">Interface available in six languages. Specialized technical content and legal documents are currently provided in Spanish.</p></div>
         </div>
@@ -1192,6 +1194,8 @@ function PortugueseAppPage() {
 
       <AppQuickCommercialAccess language="pt" />
 
+      <AppDemoVideo language="pt" />
+
       <section className="app-pro-positioning-section"><div className="mock-home-container"><div className="app-pro-positioning-heading"><h2>Oriente a primeira resposta. Aprofunde somente quando as evidências exigirem.</h2><p>O BOJ S7-PLC ajuda o técnico de campo a chegar ao diagnóstico online com uma busca mais delimitada e útil.</p></div><div className="app-pro-positioning-route" role="group" aria-label="Fluxo de diagnóstico"><div className="app-pro-positioning-route-step"><span className="app-pro-positioning-route-number">01</span><Icon name="Smartphone" size={27} /><div><h3>Orientação com BOJ S7-PLC</h3><p>Registre sintomas, LEDs e condições de campo por um celular ou tablet, ou pelo navegador.</p></div></div><ArrowRight className="app-pro-positioning-route-arrow" size={24} /><div className="app-pro-positioning-route-step"><span className="app-pro-positioning-route-number">02</span><Icon name="MonitorCog" size={27} /><div><h3>Diagnóstico com STEP 7</h3><p>Revise hardware, eventos, blocos ou registros com uma hipótese mais focada.</p></div></div><ArrowRight className="app-pro-positioning-route-arrow" size={24} /><div className="app-pro-positioning-route-decision"><Icon name="ShieldCheck" size={27} /><div><strong>O técnico avalia as evidências antes de intervir.</strong></div></div></div><p className="app-pro-positioning-summary"><strong>O BOJ S7-PLC orienta.</strong><span>O STEP 7 fornece evidências online.</span><span>O técnico verifica e decide.</span></p></div></section>
 
       <section className="app-pro-problems-how-section"><div className="mock-home-container app-pro-problems-how-grid"><div className="app-pro-problems-panel"><div className="app-pro-panel-heading"><h2>Problemas que ajuda a organizar</h2><p>Identifique a categoria da falha antes de trocar hardware ou intervir no processo.</p></div><div className="app-pro-problem-grid">{portugueseApp.problems.map((item) => <article className="app-pro-problem-item" key={item.title}><Icon name={item.icon} size={26} /><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></div><div className="app-pro-how-panel"><div className="app-pro-panel-heading"><h2>Como funciona</h2><p>De um sintoma a hipóteses priorizadas e verificações práticas em campo.</p></div><div className="app-pro-how-steps">{portugueseApp.steps.map((item, index) => <div className="app-pro-how-step-wrap" key={item.title}><article className="app-pro-how-step"><span className="app-pro-step-number">{index + 1}</span><div className="app-pro-step-icon-circle"><Icon name={item.icon} size={28} /></div><h3>{item.title}</h3><p>{item.text}</p></article>{index < portugueseApp.steps.length - 1 ? <span className="app-pro-step-arrow"><ArrowRight size={24} /></span> : null}</div>)}</div></div></div></section>
@@ -1203,8 +1207,7 @@ function PortugueseAppPage() {
           <div className="app-pro-real-gallery-shell">
             <div className="app-pro-real-gallery-heading">
               <h2>Dos LEDs da CPU à causa da falha</h2>
-              <p>Uma estação ET 200 para de responder na rede PROFIBUS. Acompanhe este caso simulado em três capturas reais da versão web em espanhol.</p>
-              <AppDemoVideo language="pt" />
+              <p>Uma ET 200 deixa de responder. Veja o caso simulado em três capturas da versão web em espanhol.</p>
             </div>
             <AppRealViewGallery
               views={portugueseAppRealViews}
@@ -1213,7 +1216,7 @@ function PortugueseAppPage() {
               expandLabel="Ampliar captura"
               selectorLabel="Selecionar uma vista real da ferramenta"
             />
-            <p className="app-pro-case-note">O LED BF orienta a busca. O técnico confirma que o fusível está aberto. Ainda é preciso investigar o motivo da abertura.</p>
+            <p className="app-pro-case-note">O fusível interrompeu a alimentação da ET 200. Ainda é preciso investigar por que ele abriu.</p>
           </div>
           <div className="app-pro-language-card app-pro-language-card--compact"><h2>Disponível em 6 idiomas</h2><div className="app-pro-language-list">{["Espanhol", "Inglês", "Português", "Alemão", "Francês", "Italiano"].map((item) => <span key={item}>{item}</span>)}</div><p className="app-pro-language-disclosure">Interface disponível em seis idiomas. O conteúdo técnico especializado e os documentos legais são fornecidos atualmente em espanhol.</p></div>
         </div>
