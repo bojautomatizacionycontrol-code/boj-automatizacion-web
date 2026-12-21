@@ -707,6 +707,11 @@ html:has(.tia-mp-dialog[open]) { overflow: hidden; }
   object-position: center top;
 }
 
+.tia-hero-slide[data-fit="contain"] img {
+  object-fit: contain;
+  object-position: center;
+}
+
 .tia-hero-zoom {
   position: absolute;
   inset: 0;
@@ -814,6 +819,83 @@ html:has(.tia-mp-dialog[open]) { overflow: hidden; }
   color: #095677;
   border-color: #aacbd9;
   background: #f5fbfe;
+}
+
+.tia-workshop {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-content: center;
+  gap: 20px clamp(24px, 4vw, 52px);
+  padding: clamp(18px, 3vw, 34px);
+  border-radius: 16px;
+  border: 1px solid #174969;
+  color: #fff;
+  background: radial-gradient(ellipse at top right, #105475, transparent 62%), #071f32;
+}
+
+.tia-workshop .tia-section-heading { align-self: end; margin: 0; }
+.tia-workshop .tia-kicker {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #85e3ff;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.tia-workshop .tia-kicker::before { content: ""; width: 24px; height: 2px; background: currentColor; }
+.tia-workshop .tia-section-heading p { color: #e0eff8; text-wrap: pretty; }
+.tia-workshop .mock-btn { align-self: start; justify-self: start; text-align: center; }
+.tia-workshop figure { grid-area: 1 / 2 / 3 / 3; align-self: center; }
+.tia-workshop figure > div {
+  position: relative;
+  border: 1px solid #518199;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #051722;
+  box-shadow: 0 12px 30px #00111f47;
+}
+.tia-workshop video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.tia-workshop button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: #00152725;
+  color: #06263b;
+  cursor: pointer;
+}
+.tia-workshop button svg {
+  box-sizing: content-box;
+  padding: clamp(13px, 1.7vw, 21px);
+  border-radius: 50%;
+  background: #70ddff;
+  box-shadow: 0 0 0 7px #041d32aa, 0 6px 24px #00152370;
+}
+.tia-workshop button:hover svg { background: #fff; }
+.tia-workshop figure > div:focus-within { outline: 3px solid #70ddff; outline-offset: 4px; }
+.tia-workshop .mock-btn::after { content: "↗"; }
+.tia-workshop figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  color: #e1f4ff;
+  text-wrap: balance;
+  font-weight: 650;
+  font-size: .95rem;
+}
+.tia-workshop time { font-variant-numeric: tabular-nums; color: #85e3ff; }
+
+@media (max-width: 900px) {
+  .tia-workshop { grid-template-columns: minmax(0, 1fr); }
+  .tia-workshop figure { grid-area: auto; }
+}
+
+@media (max-width: 560px) {
+  .tia-workshop .mock-btn { width: 100%; justify-content: center; padding-block: 10px; }
 }
 
 .tia-course-support {

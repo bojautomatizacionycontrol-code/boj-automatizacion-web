@@ -3,7 +3,7 @@ import { tiaV20Resources } from "./course-tia-links.js";
 const es = {
   eyebrow: "TIA PORTAL V20 · S7-1200 Y S7-1500",
   title: "Diagnóstico y mantenimiento de PLC",
-  subtitle: "La cinta se detiene y la CPU sigue en RUN. ¿Qué impide el arranque? Sigue la señal desde el sensor hasta el programa, comprueba la causa en el simulador y prepara el informe de guardia.",
+  subtitle: "La cinta se detiene y la CPU sigue en RUN. Aprende a leer el búfer, seguir señales en LAD y localizar fallas de PROFINET con capturas de TIA Portal V20. Ponlo en práctica en el simulador.",
   heroSample: "Probar dos lecciones gratis",
   heroProgram: "Ver temario",
   heroSlides: [
@@ -16,8 +16,8 @@ const es = {
   buyAction: "Comprar en Hotmart",
   payment: "Pago único",
   paymentOptions: "Descarga el curso y practica sin conexión en tu computadora.",
-  companionPdf: "Incluye el simulador interactivo y la guía práctica en PDF.",
-  pdfLink: "Hojear la guía",
+  companionPdf: "Recibes el taller interactivo de 20 lecciones y la guía PDF de 47 páginas.",
+  pdfLink: "Ver la guía y el taller",
   facts: [["20", "lecciones en 7 módulos"], ["98", "misiones en el simulador"], ["3", "guardias con informe"], ["47", "páginas en la guía PDF"]],
   openLesson: "Iniciar la práctica",
   openNewTab: "se abre en otra pestaña",
@@ -54,13 +54,27 @@ const es = {
     ["Reemplazo y recuperación", ["Sustitución de módulos, CPU y tarjeta de memoria", "Copias de seguridad y restauración de valores", "Proyecto final de tres guardias con informe"]],
   ],
   pdfTitle: "Guía práctica de diagnóstico",
-  pdfIntro: "Hojea cinco de las 47 páginas. Encontrarás fotografías de una CPU 1212C y capturas de TIA Portal V20 para comparar el simulador con el equipo real.",
-  pdfSamplePages: ["Portada", "Método de diagnóstico", "LED de la CPU", "Localizar la CPU", "Seguimiento de señales en LAD"],
+  pdfIntro: "Hojea 10 de las 47 páginas. Encontrarás fotografías de una CPU 1212C, capturas de TIA Portal V20, casos de diagnóstico y una planilla de guardia.",
+  pdfSamplePages: [
+    "Portada", "Método de diagnóstico", "LED de la CPU", "Localizar la CPU",
+    "Cambios de estado de la CPU", "Seguimiento de señales en LAD", "Entrada analógica y escalado",
+    "Falla de PROFINET y reemplazo", "Casos de diagnóstico", "Parte de guardia",
+  ],
   pdfContents: [
     ["Referencia de consulta", "Repasa los once pasos del diagnóstico y consulta los LED, el búfer de eventos y las señales analógicas."],
     ["12 prácticas de banco", "Ubica las herramientas de TIA Portal V20 con capturas paso a paso para trabajar con un S7-1200."],
     ["8 casos con soluciones", "Analiza las mediciones de cada guardia, compara tu diagnóstico con la solución y completa las planillas imprimibles."],
   ],
+  workshop: {
+    label: "Incluido con la guía PDF",
+    title: "Taller interactivo",
+    intro: "Investiga fallas y comprueba tus soluciones en el simulador. Tienes 20 lecciones y 98 misiones.",
+    instructions: "Descomprime el ZIP y abre el archivo HTML en el navegador de tu computadora. El taller funciona sin conexión y guarda tu avance.",
+    video: "Lección 3 · ¿Por qué se detuvo la CPU?",
+    play: "Reproducir demostración de 24 segundos",
+    description: "Al pasar la S7-1500 a STOP, el LED cambia a amarillo. De vuelta en RUN, el búfer confirma que la parada se debió al selector. Dos misiones cumplidas.",
+    action: "Probar la lección 3 gratis",
+  },
   scope: [
     ["¿Para quién es?", "Para técnicos de mantenimiento, electricistas y estudiantes de automatización que necesitan localizar fallas en equipos con PLC Siemens."],
     ["¿Qué necesitas para practicar?", "Una computadora y un navegador actualizado. El simulador funciona sin instalar TIA Portal. Para repetir las prácticas de banco de la guía necesitas el software y el equipo indicados."],
@@ -70,7 +84,7 @@ const es = {
   faq: [
     ["¿Tengo que completar los tres niveles de programación?", "Puedes empezar directamente con Diagnóstico. Aprenderás a leer la lógica LAD para localizar una falla sin tener que programar la máquina desde cero."],
     ["¿Qué diferencia hay con el curso de S7-300/400?", "Este curso trabaja con los S7-1200 y S7-1500 en TIA Portal. El curso de S7-300/400 aborda otra familia de PLC y se vende por separado."],
-    ["¿Qué recibo al comprar en Hotmart?", "Dos archivos en español. Descarga y descomprime el ZIP, abre el archivo HTML en el navegador y descarga la guía PDF por separado. Ambos están incluidos en el pago único."],
+    ["¿Qué incluye el pago único?", "El taller interactivo en ZIP y la guía en PDF, ambos en español. Si compras en Hotmart, descarga los dos archivos desde tu cuenta."],
     ["¿Necesito un PLC físico o una licencia de Siemens?", "Las 20 lecciones se realizan en el simulador del navegador. Las prácticas con un S7-1200 real son opcionales. El curso no incluye hardware, TIA Portal ni licencias de Siemens."],
     ["¿Cómo guardo mi progreso?", "El avance se guarda en el navegador. Si cambias de equipo, usa «Exportar progreso» y luego «Importar progreso» en la otra computadora."],
     ["¿En qué consiste el proyecto final?", "Recibes tres avisos de falla. En cada guardia reúnes evidencias, compruebas la causa, validas la recuperación de la cinta y cierras el informe para el siguiente turno."],
@@ -83,7 +97,7 @@ const es = {
 const en = {
   eyebrow: "TIA PORTAL V20 · S7-1200 AND S7-1500",
   title: "PLC diagnostics and maintenance",
-  subtitle: "The conveyor stops, but the CPU is still in RUN. What is blocking the start command? Trace a sensor signal through the program, test your diagnosis in the simulator and write a shift report.",
+  subtitle: "The conveyor stops and the CPU is still in RUN. Learn to read the diagnostic buffer, trace LAD signals and locate PROFINET faults with screenshots from TIA Portal V20. Then try it in the simulator.",
   heroSample: "Try two free lessons",
   heroProgram: "View syllabus",
   heroSlides: [
@@ -95,9 +109,9 @@ const en = {
   ],
   buyAction: "Buy on Hotmart",
   payment: "One-time payment",
-  companionPdf: "Download the interactive simulator and PDF guide in Spanish.",
+  companionPdf: "You get a 20-lesson interactive workshop and a 47-page PDF guide, both in Spanish.",
   paymentOptions: "Practice offline on your computer.",
-  pdfLink: "Preview the guide",
+  pdfLink: "Preview the guide and workshop",
   facts: [["20", "lessons in 7 modules"], ["98", "simulator missions"], ["3", "shifts with reports"], ["47", "pages in the PDF guide"]],
   openLesson: "Start lesson in Spanish",
   openNewTab: "opens in a new tab",
@@ -134,13 +148,27 @@ const en = {
     ["Replacement and recovery", ["Modules, CPU and memory card", "Backups and restoring values", "Final project with three shift reports"]],
   ],
   pdfTitle: "Practical diagnostics guide",
-  pdfIntro: "Browse five of the 47 pages. Photos of a CPU 1212C and screenshots from TIA Portal V20 connect the simulated bench to physical equipment.",
-  pdfSamplePages: ["Cover", "Diagnostic method", "CPU LEDs", "Locating the CPU", "Tracing LAD signals"],
+  pdfIntro: "Browse 10 of the 47 pages. See CPU 1212C photos, TIA Portal V20 screenshots, diagnostic cases and a shift report template.",
+  pdfSamplePages: [
+    "Cover", "Diagnostic method", "CPU LEDs", "Locating the CPU",
+    "CPU state changes", "Tracing LAD signals", "Analog input and scaling",
+    "PROFINET faults and replacement", "Diagnostic cases", "Shift report",
+  ],
   pdfContents: [
     ["Quick reference", "Review the eleven diagnostic steps, LED indications, event buffer and analog signals."],
     ["12 bench exercises", "Use step-by-step screenshots to locate the tools in TIA Portal V20 for an S7-1200."],
     ["8 cases with solutions", "Assess the measurements, compare your findings with the solutions and fill out the printable reports."],
   ],
+  workshop: {
+    label: "Included with the PDF guide",
+    title: "Interactive workshop",
+    intro: "Investigate faults and check your fixes in the simulator across 20 lessons and 98 missions.",
+    instructions: "Extract the ZIP file and open the HTML file in your computer’s browser. Work offline and pick up where you left off.",
+    video: "Lesson 3 · Why did the CPU stop?",
+    play: "Play the 24-second demo in Spanish",
+    description: "Switching the S7-1500 to STOP turns the LED yellow. Back in RUN, the buffer confirms the selector caused the stop. Two missions complete.",
+    action: "Try lesson 3 free in Spanish",
+  },
   scope: [
     ["Who is it for?", "Maintenance technicians, electricians and automation students who need to diagnose faults on equipment controlled by Siemens PLCs."],
     ["What do I need?", "A computer with an up-to-date browser. The simulator runs without TIA Portal. The optional bench exercises require the hardware and software listed in the guide."],
@@ -150,7 +178,7 @@ const en = {
   faq: [
     ["Do I need the three programming levels?", "You can start here. You will learn to read LAD to find faults without having to program the machine from scratch."],
     ["How does this differ from the S7-300/400 course?", "This course covers the S7-1200 and S7-1500 in TIA Portal. The S7-300/400 course covers a different PLC family and is sold separately."],
-    ["What do I get on Hotmart?", "Two downloads in Spanish. Unzip the course and open the HTML file in your browser. Download the PDF guide separately. A single payment covers both files."],
+    ["What does the one-time payment cover?", "The interactive workshop (ZIP) and the PDF guide, both in Spanish. If you buy on Hotmart, download both from your account."],
     ["Do I need a PLC or a Siemens license?", "All 20 lessons run in the browser simulator. Physical S7-1200 bench exercises are optional. Hardware, TIA Portal and Siemens licenses are sold separately."],
     ["How do I keep my progress?", "Your browser saves your progress. To switch computers, choose «Exportar progreso» and then «Importar progreso» on the other computer."],
     ["What is the final project?", "Investigate three fault reports. On each shift, collect evidence, confirm the cause, check that the conveyor is running again and complete the handover report."],
@@ -163,7 +191,7 @@ const en = {
 const pt = {
   eyebrow: "TIA PORTAL V20 · S7-1200 E S7-1500",
   title: "Diagnóstico e manutenção de CLPs",
-  subtitle: "A esteira parou, mas a CPU continua em RUN. O que impede a partida? Acompanhe o sinal do sensor até o programa, confirme a causa no simulador e prepare o relatório de turno.",
+  subtitle: "A esteira para e a CPU continua em RUN. Aprenda a ler o buffer de diagnóstico, seguir sinais em LAD e localizar falhas de PROFINET com capturas do TIA Portal V20. Coloque o que aprendeu em prática no simulador.",
   heroSample: "Testar duas aulas grátis",
   heroProgram: "Ver programa",
   heroSlides: [
@@ -176,8 +204,8 @@ const pt = {
   buyAction: "Comprar na Hotmart",
   payment: "Pagamento único",
   paymentOptions: "Baixe o curso e pratique offline no computador.",
-  companionPdf: "Inclui o simulador interativo e o guia prático em PDF, ambos em espanhol.",
-  pdfLink: "Folhear o guia",
+  companionPdf: "Você recebe a oficina interativa de 20 aulas e o guia em PDF de 47 páginas, ambos em espanhol.",
+  pdfLink: "Ver o guia e a oficina",
   facts: [["20", "aulas em 7 módulos"], ["98", "missões no simulador"], ["3", "turnos com relatório"], ["47", "páginas no guia em PDF"]],
   openLesson: "Iniciar aula em espanhol",
   openNewTab: "abre em outra aba",
@@ -214,13 +242,27 @@ const pt = {
     ["Substituição e recuperação", ["Troca de módulos, CPU e cartão de memória", "Backup e restauração de valores", "Projeto final com três relatórios de turno"]],
   ],
   pdfTitle: "Guia prático de diagnóstico",
-  pdfIntro: "Folheie cinco das 47 páginas. Compare o simulador com o equipamento real usando fotos de uma CPU 1212C e capturas do TIA Portal V20.",
-  pdfSamplePages: ["Capa", "Método de diagnóstico", "LEDs da CPU", "Localização da CPU", "Rastreamento de sinais em LAD"],
+  pdfIntro: "Folheie 10 das 47 páginas. Veja fotos de uma CPU 1212C, capturas do TIA Portal V20, casos de diagnóstico e um modelo de relatório de turno.",
+  pdfSamplePages: [
+    "Capa", "Método de diagnóstico", "LEDs da CPU", "Localização da CPU",
+    "Mudanças de estado da CPU", "Rastreamento de sinais em LAD", "Entrada analógica e escalonamento",
+    "Falha de PROFINET e substituição", "Casos de diagnóstico", "Relatório de turno",
+  ],
   pdfContents: [
     ["Referência rápida", "Consulte as onze etapas do diagnóstico, os LEDs, o buffer de eventos e os sinais analógicos."],
     ["12 práticas de bancada", "Localize as ferramentas do TIA Portal V20 com capturas de tela para trabalhar com um S7-1200."],
     ["8 casos com soluções", "Analise as medições de cada turno, compare seu diagnóstico com a solução e preencha as fichas para impressão."],
   ],
+  workshop: {
+    label: "Incluída com o guia em PDF",
+    title: "Oficina interativa",
+    intro: "Investigue falhas e teste suas soluções no simulador em 20 aulas e 98 missões.",
+    instructions: "Extraia o ZIP e abra o arquivo HTML no navegador do computador. Você pode praticar sem internet e retomar de onde parou.",
+    video: "Aula 3 · Por que a CPU parou?",
+    play: "Reproduzir demonstração de 24 segundos em espanhol",
+    description: "Ao passar a S7-1500 para STOP, o LED fica amarelo. De volta a RUN, o buffer confirma que o seletor causou a parada. Duas missões concluídas.",
+    action: "Testar a aula 3 grátis em espanhol",
+  },
   scope: [
     ["Para quem é?", "Técnicos de manutenção, eletricistas e estudantes de automação que precisam localizar falhas em equipamentos com CLPs Siemens."],
     ["O que é necessário para praticar?", "Um computador com navegador atualizado. O simulador funciona sem instalar o TIA Portal. Para as práticas opcionais de bancada, use o software e o equipamento indicados no guia."],
@@ -230,7 +272,7 @@ const pt = {
   faq: [
     ["Preciso fazer os três níveis de programação?", "Você pode começar pelo diagnóstico. Aprenda a ler a lógica LAD para localizar falhas sem precisar programar a máquina do zero."],
     ["Qual é a diferença em relação ao curso de S7-300/400?", "Este curso usa o S7-1200 e o S7-1500 no TIA Portal. O curso de S7-300/400 aborda outra família de CLPs e é vendido separadamente."],
-    ["O que recebo na Hotmart?", "Dois arquivos em espanhol. Extraia o ZIP e abra o arquivo HTML no navegador. Baixe o guia em PDF separadamente. O pagamento único inclui os dois arquivos."],
+    ["O que o pagamento único inclui?", "A oficina interativa em ZIP e o guia em PDF, ambos em espanhol. Se comprar pela Hotmart, baixe os dois arquivos na sua conta."],
     ["Preciso de um CLP físico ou de uma licença Siemens?", "As 20 aulas usam o simulador no navegador. As práticas com um S7-1200 real são opcionais. O curso não inclui hardware, TIA Portal nem licenças da Siemens."],
     ["Como salvo meu progresso?", "O navegador guarda o progresso. Antes de trocar de computador, use «Exportar progreso» e depois «Importar progreso» no outro computador."],
     ["Como funciona o projeto final?", "Investigue três ocorrências. Em cada turno, reúna evidências, confirme a causa, verifique o funcionamento da esteira e preencha o relatório de passagem de turno."],
@@ -240,4 +282,18 @@ const pt = {
   supportAction: "Falar com a BOJ",
 };
 
-export const tiaDiagnosis = { es, en, pt };
+function withTiaCaptures(copy) {
+  return {
+    ...copy,
+    heroSlides: [
+      ...copy.captures.map(({ title, alt }) => ({ caption: `TIA Portal V20 · ${title}`, alt })),
+      ...copy.heroSlides,
+    ],
+  };
+}
+
+export const tiaDiagnosis = {
+  es: withTiaCaptures(es),
+  en: withTiaCaptures(en),
+  pt: withTiaCaptures(pt),
+};
