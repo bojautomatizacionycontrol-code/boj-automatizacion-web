@@ -354,8 +354,8 @@ function CourseHeroPreview({ course, copy, language }) {
         onFocus={(event) => { if (event.target.matches(":focus-visible")) setPaused(true); }}
       >
         <div className="tia-hero-media">
-          {slides.map(({ src, alt, width, height }, index) => (
-            <div key={src} className="tia-hero-slide" aria-hidden={index !== activeIndex}>
+          {slides.map(({ src, alt, width, height, fit }, index) => (
+            <div key={src} className="tia-hero-slide" data-fit={fit} aria-hidden={index !== activeIndex}>
               <img src={src} alt={alt} width={width} height={height} loading={index === 0 ? "eager" : "lazy"} decoding="async" />
             </div>
           ))}
@@ -401,7 +401,7 @@ function CourseHeroPreview({ course, copy, language }) {
   );
 }
 
-export function CourseTiaPage({ course, copy, language, continuation }) {
+export function CourseTiaPage({ course, copy, language, afterGuide, continuation }) {
   return (
     <div className="tia-course-page" data-course={course.id}>
       <PageShell
@@ -422,6 +422,7 @@ export function CourseTiaPage({ course, copy, language, continuation }) {
           <CourseCaptures copy={copy} language={language} images={course.captures} />
           <CourseProgram copy={copy} />
           <CoursePdf copy={copy} images={course.guidePreview} language={language} />
+          {afterGuide}
           <CourseScope scope={copy.scope} language={language} resources={copy.resources} />
           <CourseFaq copy={copy} />
           {continuation}
