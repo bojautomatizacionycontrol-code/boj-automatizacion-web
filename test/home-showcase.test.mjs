@@ -14,13 +14,14 @@ const server = await createServer({ logLevel: "silent", server: { middlewareMode
 test.after(async () => { await server.close(); await closeWorksSsrRuntime(); });
 const { default: Home } = await server.ssrLoadModule("/src/routes/home.jsx");
 const { default: Catalog } = await server.ssrLoadModule("/src/routes/courses-index.jsx");
+const { default: AppPlans } = await server.ssrLoadModule("/src/routes/app.jsx");
 const { default: CourseS7 } = await server.ssrLoadModule("/src/routes/course-s7.jsx");
 const { offer } = await server.ssrLoadModule("/src/content.js");
 const { homeProjects } = await server.ssrLoadModule("/src/routes/home-projects.js");
 const render = (Component, route) => renderToStaticMarkup(createElement(Component, { route }));
 
 test("la portada S7 conserva el fondo original y muestra solo la imagen del catálogo en el cuadro lateral", () => {
-  for (const [, , courses] of languages) {
+  for (const [language, , courses] of languages) {
     const catalog = render(Catalog, courses);
     const page = render(CourseS7, courses + "/s7-300-400");
     const hero = page.split("</section>")[0];
@@ -30,8 +31,37 @@ test("la portada S7 conserva el fondo original y muestra solo la imagen del cat�
     const aside = hero.match(/<div class="boj-hero-aside">(<img [^>]*alt="[^"]+"[^>]*>)<\/div>/)?.[1];
     assert.ok(aside?.includes(`src="${photo}"`));
     assert.ok(!hero.includes(offer.course.price));
+    assert.ok(page.includes('data-language="' + language + '"'));
+    const checkoutLinks = [...page.matchAll(/<a [^>]*href="(https:\/\/pay\.hotmart\.com\/[^"]+)"[^>]*>/g)].map(([, url]) => url);
+    assert.deepEqual(checkoutLinks, Array(3).fill(offer.course.checkout.checkoutUrl));
+    assert.doesNotMatch(page, /S7-PLC PRO|app\.bojautomatizacion\.com|app-tour-|s7-testimonials|1 (?:mes|mês|month)\b/i);
+    assert.equal(page.match(/class="s7-sales-program-item"/g)?.length, 7);
+    assert.equal(page.match(/class="s7-method-step"/g)?.length, 5);
+    assert.equal(page.match(/class="s7-sales-faq-item"/g)?.length, 6);
+    assert.ok(page.includes("course-s7-simulator-" + (language === "pt" ? "pt" : "es") + ".webp"));
+    assert.match(page, /class="s7-sales-include-card s7-sales-include-simulator"[^]*?aria-haspopup="dialog"/);
     assert.match(page, /class="s7-sales-include-card s7-sales-include-course"[^]*?data-deferred-manual-flipbook/);
     assert.equal(page.match(/class="s7-sales-offer-price">[^]*?<strong>([^<]+)<\/strong>/)?.[1], offer.course.price);
+  }
+});
+
+test("las tres páginas de la app distinguen el curso independiente de las cuatro licencias", () => {
+  const standalone = {
+    es: /por separado, sin licencia de la app/,
+    en: /separately, without an app license/,
+    pt: /separadamente, sem licença do aplicativo/,
+  };
+  for (const [language, , courses] of languages) {
+    const page = render(AppPlans, language === "es" ? "/app" : "/" + language + "/app");
+    const strips = page.match(/<aside class="app-pro-training-strip"[^]*?<\/aside>/g);
+    assert.equal(strips?.length, 1);
+    const [strip] = strips;
+    assert.match(strip, standalone[language]);
+    assert.ok(strip.includes(offer.course.price));
+    assert.ok(strip.includes('href="' + courses + '/s7-300-400"'));
+    assert.doesNotMatch(strip, /S7-PLC PRO|pay\.hotmart\.com/i);
+    assert.ok(!page.includes(offer.course.checkout.checkoutUrl));
+    for (const plan of offer.app.proPlans) assert.ok(page.includes('href="' + plan.url + '"'));
   }
 });
 
@@ -81,10 +111,13 @@ test("después de In Company aparecen los seis cursos con precios y enlaces idé
     }
     const summaries = [...cards.matchAll(/<small>([^<]+)<\/small>/g)].map(([, text]) => text);
     assert.equal(summaries.length, 6);
-    for (const [index, lessons, modules] of [[0, 23, 6], [1, 22, 7], [2, 22, 8], [4, 20, 7]]) {
+    for (const [index, lessons, modules] of [[0, 23, 6], [1, 22, 7], [2, 22, 8], [3, 26, 7], [4, 20, 7]]) {
       assert.match(summaries[index], new RegExp(`^${lessons} .+ · ${modules} .+$`));
     }
-    assert.match(summaries[3], /1 .+S7-PLC PRO/);
+    const s7Card = catalogCards.find((card) => card.includes(courses + "/s7-300-400"));
+    assert.doesNotMatch(summaries[3] + s7Card, /S7-PLC PRO|app\.bojautomatizacion\.com/i);
+    assert.match(s7Card, /26[^]*?140[^]*?PDF[^]*?USD 65/);
+    assert.match(s7Card, /S7-PLCSIM/);
     assert.match(summaries[5], /^6 .*222/);
     assert.doesNotMatch(cards, /<ul|<dl|pay\.hotmart\.com/);
   }

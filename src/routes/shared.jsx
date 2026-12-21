@@ -91,9 +91,7 @@ const projectVisuals = [
 
 const appProductUrl = offer.app.productUrl;
 
-const appProPlans = offer.app.proPlans;
-
-const appLicensePlans = appProPlans.filter(({ title }) => title !== "Curso + licencia");
+const appLicensePlans = offer.app.proPlans;
 
 function Icon({ name, size = 22, className = "" }) {
   const Component = icons[name] || Wrench;
@@ -345,4 +343,4 @@ function RouteCTA({ title, text, primaryLabel, primaryHref, secondaryLabel, seco
   );
 }
 
-export { CheckItem, Hero, HeroAction, HeroTitle, Icon, NotFound, PageShell, PrimaryLink, RouteCTA, S7ProofStrip, S7Testimonials, SecondaryLink, appLicensePlans, appProPlans, appProductUrl, icons, projectVisuals, s7ProofCopy, s7TestimonialsCopy };
+export { CheckItem, Hero, HeroAction, HeroTitle, Icon, NotFound, PageShell, PrimaryLink, RouteCTA, S7ProofStrip, S7Testimonials, SecondaryLink, appLicensePlans, appProductUrl, icons, projectVisuals, s7ProofCopy, s7TestimonialsCopy };

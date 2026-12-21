@@ -3,12 +3,15 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-import { offer } from "../src/content.js";
+import { offer, s7Course } from "../src/content.js";
+import { courseS7Copy } from "../src/routes/course-s7-copy.js";
 import {
   englishApp,
+  englishS7Course,
   englishNavItems,
   languageRoutePairs,
   portugueseApp,
+  portugueseS7Course,
   portugueseNavItems,
 } from "../src/i18n.js";
 import { getRouteMetadata } from "../src/route-metadata.js";
@@ -137,7 +140,7 @@ test("actualiza idioma, metadatos, canonical y hreflang por ruta", () => {
 test("la versión inglesa toma precios y href de la fuente comercial vigente", () => {
   const sourcePlans = [
     offer.app.trialPlan,
-    ...offer.app.proPlans.filter(({ title }) => title !== "Curso + licencia"),
+    ...offer.app.proPlans,
   ];
   const matrix = sourcePlans.map((plan) => ({
     sourceTitle: plan.title,
@@ -162,35 +165,10 @@ test("la versión inglesa toma precios y href de la fuente comercial vigente", (
   assert.doesNotMatch(i18nSource, /pay\.hotmart\.com/);
 });
 
-test("la landing inglesa del curso conserva precio, oferta y tres CTA al checkout único", () => {
-  const pageStart = appSource.indexOf("function EnglishS7CoursePage()");
-  const pageEnd = appSource.indexOf("function PortugueseS7CoursePage()", pageStart);
-  const pageSource = appSource.slice(pageStart, pageEnd);
-  const landingStart = appSource.indexOf("function LocalizedS7SalesLanding(");
-  const landingEnd = appSource.indexOf("function EnglishS7CoursePage()", landingStart);
-  const landingSource = appSource.slice(landingStart, landingEnd);
-  const copyStart = appSource.indexOf("const localizedS7SalesCopy = {");
-  const copyEnd = appSource.indexOf("function LocalizedS7MethodStrip", copyStart);
-  const copySource = appSource.slice(copyStart, copyEnd);
-
-  assert.equal(offer.course.price, "65 USD");
-  assert.equal(offer.course.checkout.checkoutUrl, "https://pay.hotmart.com/P106348963R?off=srrm5ewf");
-  assert.match(pageSource, /LocalizedS7SalesLanding language="en" courseCopy=\{englishS7Course\}/);
-  assert.match(landingSource, /const checkoutUrl = offer\.course\.checkout\.checkoutUrl/);
-  assert.equal(landingSource.match(/href=\{checkoutUrl\}/g)?.length, 2);
-  assert.equal(landingSource.match(/href: checkoutUrl/g)?.length, 1);
-  assert.match(copySource, /One-time payment/);
-  assert.match(copySource, /Permanent course access/);
-  assert.match(copySource, /1 month of BOJ S7-PLC PRO/i);
-  assert.match(copySource, /PDF materials are available in Spanish and Brazilian Portuguese/);
-  assert.match(copySource, /One-time payment · Permanent course access/);
-  assert.doesNotMatch(`${pageSource}${landingSource}${copySource}`, /priceValidUntil|promotion/i);
-});
-
 test("la versión portuguesa toma precios y href de la fuente comercial vigente", () => {
   const sourcePlans = [
     offer.app.trialPlan,
-    ...offer.app.proPlans.filter(({ title }) => title !== "Curso + licencia"),
+    ...offer.app.proPlans,
   ];
   const matrix = sourcePlans.map((plan) => ({
     sourceTitle: plan.title,
@@ -216,26 +194,32 @@ test("la versión portuguesa toma precios y href de la fuente comercial vigente"
   assert.doesNotMatch(i18nSource, /pay\.hotmart\.com/);
 });
 
-test("la landing portuguesa conserva la oferta y los tres CTA del curso, con aviso de idioma", () => {
-  const pageStart = appSource.indexOf("function PortugueseS7CoursePage()");
-  const pageEnd = appSource.indexOf("function CourseS7Routes", pageStart);
-  const pageSource = appSource.slice(pageStart, pageEnd);
-  const landingStart = appSource.indexOf("function LocalizedS7SalesLanding(");
-  const landingEnd = appSource.indexOf("function EnglishS7CoursePage()", landingStart);
-  const landingSource = appSource.slice(landingStart, landingEnd);
-  const copyStart = appSource.indexOf("const localizedS7SalesCopy = {");
-  const copyEnd = appSource.indexOf("function LocalizedS7MethodStrip", copyStart);
-  const copySource = appSource.slice(copyStart, copyEnd);
-
-  assert.equal(offer.course.price, "65 USD");
-  assert.equal(offer.course.checkout.checkoutUrl, "https://pay.hotmart.com/P106348963R?off=srrm5ewf");
-  assert.match(pageSource, /LocalizedS7SalesLanding language="pt" courseCopy=\{portugueseS7Course\}/);
-  assert.match(landingSource, /const checkoutUrl = offer\.course\.checkout\.checkoutUrl/);
-  assert.equal(landingSource.match(/href=\{checkoutUrl\}/g)?.length, 2);
-  assert.equal(landingSource.match(/href: checkoutUrl/g)?.length, 1);
-  assert.match(copySource, /Pagamento único/);
-  assert.match(copySource, /Acesso permanente/);
-  assert.match(copySource, /materiais em PDF estão disponíveis em espanhol e português do Brasil/i);
-  assert.match(copySource, /Pagamento único · Acesso permanente/);
-  assert.doesNotMatch(`${pageSource}${landingSource}${copySource}`, /priceValidUntil|promoção vencida/i);
-});
+for (const [language, course, payment, permanent, languages] of [
+  ["es", s7Course, "Pago único", /Acceso permanente/, /español y portugués de Brasil/],
+  ["en", englishS7Course, "One-time payment", /Permanent access/, /Spanish and Brazilian Portuguese/],
+  ["pt", portugueseS7Course, "Pagamento único", /Acesso permanente/, /português do Brasil e espanhol/],
+]) {
+  test("el curso S7 conserva la oferta independiente y los materiales bilingües en " + language, () => {
+    const copy = courseS7Copy[language];
+    assert.equal(offer.course.price, "65 USD");
+    assert.equal(offer.course.checkout.checkoutUrl, "https://pay.hotmart.com/P106348963R?off=srrm5ewf");
+    assert.equal(copy.oneTime, payment);
+    assert.match(copy.offerAccess, permanent);
+    assert.match(copy.subtitle, languages);
+    assert.equal(course.modules.length, 7);
+    assert.equal(course.audience.length, 6);
+    assert.equal(course.faq.length, 6);
+    assert.equal(copy.method.length, 5);
+    assert.equal(copy.learning.length, 8);
+    assert.match(copy.tagline, /7 .+26 .+140/);
+    const materials = course.includes.join(" ");
+    for (const text of ["26", "140", "PDF", "186", "188", "83", "130", "STEP 7 Classic", "AWL", "S7-PLCSIM"]) {
+      assert.ok(materials.includes(text), language + " " + text);
+    }
+    const answers = course.faq.map(({ answer }) => answer).join(" ");
+    assert.match(answers, /Chrome.+Edge.+Firefox/);
+    assert.match(answers, /V5\.5.*S7-PLCSIM/);
+    assert.match(answers, /Hotmart.*ZIP/);
+    assert.doesNotMatch(JSON.stringify([course, copy]), /S7-PLC PRO|app PRO|priceValidUntil|promo(?:tion|ção vencida)/i);
+  });
+}

@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
+import { courseS7Copy } from "../src/routes/course-s7-copy.js";
+
 const appSource = await readRuntimeAppSource();
 const stylesSource = await readRuntimeStylesSource();
 
@@ -110,14 +112,15 @@ test("la consulta final de inicio usa el formulario interno", () => {
 });
 
 test("la portada S7 muestra la foto de planta con texto alternativo y sin enlaces de compra adicionales", () => {
-  const photoSource = sourceBetween("function CourseHeroPhoto(", "function S7CoursePage()");
-  const salesSource = sourceBetween("function S7SalesLanding", "const localizedS7SalesCopy =");
-  const localizedSales = sourceBetween("function LocalizedS7SalesLanding(", "function EnglishS7CoursePage()");
+  const photoSource = sourceBetween("function CourseHeroPhoto(", "function SimulatorPreview(");
+  const salesSource = sourceBetween("function S7SalesLanding", "function CourseS7Routes(");
 
   assert.match(photoSource, /<img\b[^>]*src=\{courseS7Photo\}[^>]*alt=\{alt\}/);
   assert.doesNotMatch(photoSource, /manualPreviewImages|offer\.course\.price|href=|pay\.hotmart\.com/);
-  assert.match(salesSource, /<CourseHeroPhoto\s+alt="[^"]*S7-400[^"]*"/);
-  assert.match(localizedSales, /<CourseHeroPhoto\s+alt=\{copy\.photoAlt\}/);
+  assert.match(salesSource, /<CourseHeroPhoto\s+alt=\{copy\.photoAlt\}/);
+  for (const language of ["es", "en", "pt"]) {
+    assert.match(courseS7Copy[language].photoAlt, /S7-400.*STEP 7 Classic/);
+  }
   assert.match(salesSource, /primary=\{heroPurchaseAction\}/);
 });
 

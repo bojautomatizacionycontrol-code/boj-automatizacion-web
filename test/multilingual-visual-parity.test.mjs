@@ -142,8 +142,8 @@ test("cada nivel de TIA Portal conserva su programa y dos muestras en los tres i
   }
 });
 
-test("el curso S7 comparte las catorce secciones y tres CTA de compra en EN y PT", () => {
-  const landing = sourceBetween("function LocalizedS7SalesLanding(", "function EnglishS7CoursePage()");
+test("el curso S7 comparte las secciones y los tres CTA de compra en ES, EN y PT", () => {
+  const landing = sourceBetween("function S7SalesLanding(", "function CourseS7Routes(");
   assertOrdered(landing, [
     "<Hero",
     "S7ProofStrip",
@@ -153,21 +153,23 @@ test("el curso S7 comparte las catorce secciones y tres CTA de compra en EN y PT
     "s7-sales-audience",
     "s7-sales-instructor",
     "s7-sales-offer",
-    "LocalizedS7MethodStrip",
+    "S7MethodStrip",
     "s7-sales-problem",
     "s7-sales-mistakes-light",
-    "S7Testimonials",
+    "{copy.finalLesson}",
     "s7-sales-faq",
     "s7-sales-final-cta",
   ]);
-  assert.equal(landing.match(/href=\{checkoutUrl\}/g)?.length, 2);
-  assert.equal(landing.match(/href: checkoutUrl/g)?.length, 1);
+  assert.equal(landing.match(/<PurchaseCTA\b/g)?.length, 2);
+  assert.deepEqual([...landing.matchAll(/purchaseAction\("([a-z]+)"\)/g)].map((match) => match[1]), ["hero", "offer", "final"]);
   assert.match(landing, /data-language=\{language\}/);
   assert.match(landing, /data-surface="dark"/);
   assert.match(landing, /data-surface="light"/);
-
-  assert.match(appSource, /LocalizedS7SalesLanding language="en" courseCopy=\{englishS7Course\}/);
-  assert.match(appSource, /LocalizedS7SalesLanding language="pt" courseCopy=\{portugueseS7Course\}/);
+  assert.match(landing, /language === "pt" \? portuguesePreviewImages : manualPreviewImages/);
+  assert.doesNotMatch(landing, /S7Testimonials|AppTourPreview|appProductUrl/);
+  assert.match(appSource, /S7SalesLanding course=\{s7Course\} language="es"/);
+  assert.match(appSource, /S7SalesLanding course=\{englishS7Course\} language="en"/);
+  assert.match(appSource, /S7SalesLanding course=\{portugueseS7Course\} language="pt"/);
 });
 
 test("Contacto agrega los mismos caminos de decisión y cierre útil en EN y PT", () => {

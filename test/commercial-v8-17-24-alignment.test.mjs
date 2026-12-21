@@ -122,8 +122,8 @@ test("deja fuera del build las capturas históricas con porcentajes o causas pro
     assert.ok(!appSource.includes(visual), `La captura histórica sigue activa: ${visual}`);
   }
 
-  assert.match(appSource, /import AppTourPreview from "\.\.\/components\/AppTourPreview\.jsx"/);
-  assert.match(appSource, /<AppTourPreview language=/);
+  assert.doesNotMatch(appSource, /import AppTourPreview|<AppTourPreview/);
+  assert.match(appSource, /<SimulatorPreview copy=\{copy\} language=\{language\}/);
   assert.match(appSource, /"!\.\.\/assets\/services-works\/panel app\.png"/);
   assert.match(appSource, /"!\.\.\/assets\/services-works\/panel app 2\.png"/);
   for (const activeVisual of [
@@ -164,7 +164,6 @@ test("muestra la divulgación lingüística exacta antes de cada grilla de compr
 
 test("centraliza las cuatro ofertas verificadas sin alterar precios ni checkouts", () => {
   const actualOffers = offer.app.proPlans
-    .filter(({ title }) => title !== "Curso + licencia")
     .map(({ title, price, url, contract }) => ({ title, price, url, contract }));
 
   assert.deepEqual(actualOffers, expectedOffers);
@@ -255,7 +254,13 @@ test("distingue el efecto del reembolso según el contenido real de cada oferta"
   assert.match(appSource, /\["Profesional y Empresarial", "Si Hotmart aprueba el reembolso, se revocan la licencia BOJ S7-PLC PRO y el acceso permanente al curso y sus materiales vinculados a esa compra\."\]/);
   assert.doesNotMatch(appSource, /Una vez aprobado, se revoca el acceso al curso, al material técnico y a la licencia PRO incluida/);
 
-  const appOffers = offer.app.proPlans.filter(({ title }) => title !== "Curso + licencia");
+  assert.match(appSource, /La compra independiente del curso incluye acceso permanente al simulador, los manuales y el proyecto de práctica, sin licencia de la app\./);
+  assert.match(appSource, /Las licencias Profesional y Empresarial también incluyen acceso permanente al curso\./);
+  assert.match(appSource, /La compra independiente del curso se procesa en Hotmart y tiene una garantía de 7 días\./);
+  assert.match(appSource, /Si se aprueba el reembolso, se revoca el acceso al curso y a sus materiales\./);
+  assert.match(appSource, /Para las compras anteriores se aplican las condiciones de la oferta contratada\./);
+  assert.doesNotMatch(appSource, /su material y la licencia PRO incluida/);
+  const appOffers = offer.app.proPlans;
   assert.deepEqual(appOffers.map(({ contract }) => contract.course), [
     "No incluido",
     "No incluido",

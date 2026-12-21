@@ -84,7 +84,7 @@ const es = {
   faqTitle: "Preguntas frecuentes",
   faq: [
     ["¿Tengo que completar los tres niveles de programación?", "Puedes empezar directamente con Diagnóstico. Aprenderás a leer la lógica LAD para localizar una falla sin tener que programar la máquina desde cero."],
-    ["¿Qué diferencia hay con el curso de S7-300/400?", "Este curso trabaja con los S7-1200 y S7-1500 en TIA Portal. El curso de S7-300/400 aborda otra familia de PLC y se vende por separado."],
+    ["¿Qué diferencia hay con el curso de S7-300/400?", "Este curso trabaja con los S7-1200 y S7-1500 en TIA Portal. El curso de S7-300/400 se centra en STEP 7 Classic, tiene su propio simulador en español y portugués de Brasil y se vende por separado."],
     ["¿Qué incluye el pago único?", "El taller interactivo en ZIP y la guía en PDF, ambos en español. Si compras en Hotmart, descarga los dos archivos desde tu cuenta."],
     ["¿Necesito un PLC físico o una licencia de Siemens?", "Las 20 lecciones se realizan en el simulador del navegador. Las prácticas con un S7-1200 real son opcionales. El curso no incluye hardware, TIA Portal ni licencias de Siemens."],
     ["¿Cómo guardo mi progreso?", "El avance se guarda en el navegador. Si cambias de equipo, usa «Exportar progreso» y luego «Importar progreso» en la otra computadora."],
@@ -178,7 +178,7 @@ const en = {
   faqTitle: "Frequently asked questions",
   faq: [
     ["Do I need the three programming levels?", "You can start here. You will learn to read LAD to find faults without having to program the machine from scratch."],
-    ["How does this differ from the S7-300/400 course?", "This course covers the S7-1200 and S7-1500 in TIA Portal. The S7-300/400 course covers a different PLC family and is sold separately."],
+    ["How does this differ from the S7-300/400 course?", "This course covers the S7-1200 and S7-1500 in TIA Portal. The S7-300/400 course focuses on STEP 7 Classic, has its own simulator in Spanish and Brazilian Portuguese and is sold separately."],
     ["What does the one-time payment cover?", "The interactive workshop (ZIP) and the PDF guide, both in Spanish. If you buy on Hotmart, download both from your account."],
     ["Do I need a PLC or a Siemens license?", "All 20 lessons run in the browser simulator. Physical S7-1200 bench exercises are optional. Hardware, TIA Portal and Siemens licenses are sold separately."],
     ["How do I keep my progress?", "Your browser saves your progress. To switch computers, choose «Exportar progreso» and then «Importar progreso» on the other computer."],
@@ -272,7 +272,7 @@ const pt = {
   faqTitle: "Perguntas frequentes",
   faq: [
     ["Preciso fazer os três níveis de programação?", "Você pode começar pelo diagnóstico. Aprenda a ler a lógica LAD para localizar falhas sem precisar programar a máquina do zero."],
-    ["Qual é a diferença em relação ao curso de S7-300/400?", "Este curso usa o S7-1200 e o S7-1500 no TIA Portal. O curso de S7-300/400 aborda outra família de CLPs e é vendido separadamente."],
+    ["Qual é a diferença em relação ao curso de S7-300/400?", "Este curso usa o S7-1200 e o S7-1500 no TIA Portal. O curso de S7-300/400 aborda o STEP 7 Classic, tem seu próprio simulador em português do Brasil e espanhol e é vendido separadamente."],
     ["O que o pagamento único inclui?", "A oficina interativa em ZIP e o guia em PDF, ambos em espanhol. Se comprar pela Hotmart, baixe os dois arquivos na sua conta."],
     ["Preciso de um CLP físico ou de uma licença Siemens?", "As 20 aulas usam o simulador no navegador. As práticas com um S7-1200 real são opcionais. O curso não inclui hardware, TIA Portal nem licenças da Siemens."],
     ["Como salvo meu progresso?", "O navegador guarda o progresso. Antes de trocar de computador, use «Exportar progreso» e depois «Importar progreso» no outro computador."],

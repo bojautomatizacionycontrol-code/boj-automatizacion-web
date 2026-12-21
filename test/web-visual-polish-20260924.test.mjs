@@ -4,7 +4,7 @@ import test from "node:test";
 
 const source = async (path) => readFile(new URL(path, import.meta.url), "utf8");
 
-test("el recorrido del curso usa solo capturas vigentes y ofrece controles accesibles", async () => {
+test("el recorrido de la app conserva sus controles y el curso muestra su propio simulador", async () => {
   const [tour, course] = await Promise.all([
     source("../src/components/AppTourPreview.jsx"),
     source("../src/routes/course-s7.jsx"),
@@ -26,7 +26,12 @@ test("el recorrido del curso usa solo capturas vigentes y ofrece controles acces
   assert.match(tour, /prefers-reduced-motion: reduce/);
   assert.match(tour, /IntersectionObserver/);
   assert.match(tour, /setPlaying\(false\);\s*setActive/);
-  assert.match(course, /<AppTourPreview language=/);
+  assert.doesNotMatch(course, /AppTourPreview|S7Testimonials/);
+  assert.match(course, /course-s7-simulator-es\.webp/);
+  assert.match(course, /course-s7-simulator-pt\.webp/);
+  assert.match(course, /language === "pt" \? simulatorPt : simulatorEs/);
+  assert.match(course, /aria-haspopup="dialog"\s+aria-label=\{copy\.simulatorPreview\}/);
+  assert.match(course, /<ProjectPhotoDialog[\s\S]*?onClose=\{\(\) => setOpen\(false\)\}/);
 });
 
 test("los testimonios muestran una sola tarjeta y el método no repite números", async () => {

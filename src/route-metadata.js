@@ -101,7 +101,7 @@ export const routeMetadata = Object.freeze({
   "/cursos/s7-300-400": {
     title: "Curso diagnóstico industrial PLC Siemens S7-300/400 | BOJ",
     description:
-      "Curso de diagnóstico Siemens S7-300/400 con STEP 7 Classic, PROFIBUS y casos reales de planta. PDF en español y portugués de Brasil.",
+      "Diagnóstico de PLC Siemens S7-300/400 con STEP 7 Classic y PROFIBUS. 26 lecciones con simulador y manuales en español y portugués de Brasil.",
   },
   "/cursos/tia-portal": {
     title: "Programación LAD en TIA Portal · Nivel 1 | BOJ",
@@ -196,7 +196,7 @@ export const routeMetadata = Object.freeze({
   },
   "/licencias": {
     title: "Condiciones de licencia | BOJ S7-PLC PRO",
-    description: "Condiciones de acceso y uso de BOJ S7-PLC PRO y de las licencias incluidas con cursos y planes.",
+    description: "Condiciones de acceso y uso de BOJ S7-PLC PRO según el plan de licencia contratado.",
   },
   "/reembolsos": {
     title: "Gestiones de compra y reembolsos | BOJ Automatización y Control",
@@ -204,7 +204,7 @@ export const routeMetadata = Object.freeze({
   },
   "/gracias": {
     title: "Procesando tu operación | BOJ Automatización y Control",
-    description: "Estado de tu operación: acceso al material y activación de BOJ S7-PLC PRO.",
+    description: "Consulta cómo acceder al curso de diagnóstico S7-300/400 en Hotmart y abrir el simulador cuando se confirme el pago.",
   },
   "/en": {
     title: "BOJ Automation and Control | Siemens PLC diagnostics",
@@ -229,7 +229,7 @@ export const routeMetadata = Object.freeze({
   "/en/courses/s7-300-400": {
     title: "Siemens S7-300/400 industrial diagnostics course | BOJ",
     description:
-      "Applied Siemens S7-300/400 diagnostics course with STEP 7 Classic, PROFIBUS and field cases. PDFs in Spanish and Brazilian Portuguese.",
+      "Siemens S7-300/400 diagnostics with STEP 7 Classic and PROFIBUS. 26 lessons with a simulator and PDF manuals in Spanish and Brazilian Portuguese.",
   },
   "/en/courses/tia-portal": {
     title: "LAD programming in TIA Portal · Level 1 | BOJ",
@@ -292,7 +292,7 @@ export const routeMetadata = Object.freeze({
   "/pt/cursos/s7-300-400": {
     title: "Curso de diagnóstico industrial Siemens S7-300/400 | BOJ",
     description:
-      "Curso de diagnóstico Siemens S7-300/400 com STEP 7 Classic, PROFIBUS e casos de campo. PDFs em espanhol e português do Brasil.",
+      "Diagnóstico de CLPs Siemens S7-300/400 com STEP 7 Classic e PROFIBUS. 26 aulas com simulador e manuais em português do Brasil e espanhol.",
   },
   "/pt/cursos/tia-portal": {
     title: "Programação LAD no TIA Portal · Nível 1 | BOJ",
@@ -450,7 +450,7 @@ export function getRouteJsonLd(route, metadata) {
       name: metadata.title,
       url: metadata.canonical,
       description: metadata.description,
-      inLanguage: "es",
+      inLanguage: isDiagnosis ? "es" : ["es", "pt-BR"],
       provider: { "@id": `${SITE_ORIGIN}/#owner` },
       hasCourseInstance: {
         "@type": "CourseInstance",

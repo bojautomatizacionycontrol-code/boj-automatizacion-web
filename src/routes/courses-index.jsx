@@ -45,12 +45,6 @@ function CourseAvailableCard({ course, cover }) {
             <li key={item}><CheckCircle2 size={16} aria-hidden="true" />{item}</li>
           ))}
         </ul>
-        {course.path === "/cursos/s7-300-400" && (
-          <p className="course-available-companion">
-            Incluye un mes de acceso a BOJ S7-PLC PRO, la{" "}
-            <a href="/app">app de diagnóstico guiado para S7-300/400</a>.
-          </p>
-        )}
         <a className="mock-btn mock-btn-primary" href={course.path}>
           {course.actionLabel} <ArrowRight size={18} aria-hidden="true" />
         </a>

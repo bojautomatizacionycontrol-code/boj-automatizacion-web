@@ -407,7 +407,7 @@ export const courses = [
     title: "Diagnóstico y resolución de fallas en PLC Siemens S7-300/400",
     shortTitle: "Diagnóstico S7-300/400",
     level: "Intermedio técnico",
-    mode: "Material técnico en PDF, guías y casos reales",
+    mode: "Simulador interactivo, manuales en PDF y proyecto de práctica para STEP 7 Classic",
     audience:
       "Mantenimiento industrial, instrumentistas, automatistas, ingeniería de planta, operación técnica y programadores PLC.",
     learn:
@@ -441,96 +441,36 @@ export const courses = [
 ];
 
 export const s7Course = {
-  title:
-    "Curso técnico autoguiado de diagnóstico en PLC Siemens S7-300/400 + BOJ S7-PLC PRO",
-  subtitle:
-    "Curso aplicado para mantenimiento e ingeniería que necesitan diagnosticar fallas reales en planta: CPU, LEDs, Diagnostic Buffer, HW Config Online, PROFIBUS, módulos, señales de campo y decisiones bajo presión operativa.",
-  positioning: [
-    "No es un curso de programación PLC. Es una formación de diagnóstico industrial para intervenir fallas reales con método.",
-    "Diagnosticar no es probar: el objetivo es construir evidencia antes de modificar lógica, reemplazar hardware o reiniciar equipos.",
-    "El PLC no siempre es la causa; muchas veces solo está leyendo una señal que no representa correctamente la realidad del proceso.",
-    "El método permite trabajar con sistemas desconocidos, documentación incompleta y presión de producción sin perder criterio técnico.",
-  ],
   audience: [
     "Técnicos de mantenimiento industrial",
-    "Instrumentistas",
-    "Automatistas",
-    "Electricistas industriales",
+    "Electricistas e instrumentistas",
+    "Especialistas en automatización",
+    "Programadores de PLC",
     "Ingenieros de planta",
-    "Programadores PLC",
-    "Personal de operación con responsabilidad técnica",
-    "Estudiantes técnicos avanzados con base en PLC",
+    "Estudiantes técnicos con conocimientos básicos de PLC",
   ],
   includes: [
-    "Material técnico descargable en PDF con acceso permanente",
-    "Curso autoguiado, a su propio ritmo y sin duración fija",
-    "Base conceptual sobre sistemas de control industrial",
-    "Casos reales de planta y mantenimiento",
-    "BOJ S7-PLC PRO incluida durante 1 mes",
-    "Actualizaciones futuras del material técnico incluidas sin costo",
-    "PDF disponibles en español y portugués de Brasil con el mismo acceso",
-    "Ejemplos con tablero didáctico real",
-    "Lectura de LEDs, CPU, Diagnostic Buffer y HW Config Online",
-    "Procedimiento estructurado de búsqueda de causa probable",
-  ],
-  learnItems: [
-    "Interpretar estados RUN/STOP, SF/BF y eventos del Diagnostic Buffer con criterio de mantenimiento.",
-    "Conectarse online con STEP 7 Classic y leer hardware sin perder la secuencia de diagnóstico.",
-    "Relacionar síntomas de PROFIBUS, módulos I/O, señales de campo, alimentación, lógica y proceso.",
-    "Aplicar la jerarquía real de fallas: campo, señales/interlocks, redes y PLC/lógica.",
-    "Construir una hipótesis técnica defendible antes de intervenir el sistema.",
+    "Simulador sin conexión con 26 lecciones en 7 módulos y 140 misiones.",
+    "Manuales en PDF en español (186 páginas) y portugués de Brasil (188 páginas).",
+    "83 ejercicios y prácticas, 130 preguntas con respuestas y planillas de guardia en cada manual.",
+    "Proyecto para STEP 7 Classic con fuentes AWL para practicar en S7-PLCSIM.",
   ],
   modules: [
-    "Mentalidad y método profesional de diagnóstico industrial",
-    "Realidad de una falla en planta: presión, poca información y síntoma incompleto",
-    "Arquitectura de sistemas de control: PLC, HMI, SCADA, redes, campo y proceso",
-    "Jerarquía de fallas: campo, señales/interlocks, redes y PLC/lógica",
-    "Arquitectura Siemens S7-300/400 y comportamiento de CPU",
-    "Estados RUN/STOP y lectura técnica de LEDs SF/BF/FRCE",
-    "Conexión online con STEP 7 Classic y lectura de hardware",
-    "Diagnostic Buffer: eventos, OBs y criterio de interpretación",
-    "HW Config Online: módulos, estaciones, mismatch y diagnóstico de hardware",
-    "PROFIBUS DP: BF fijo/intermitente, esclavos caídos, ET200 y conectores",
-    "Señales digitales, analógicas, alimentación, sensores y actuadores",
-    "Fallas sistémicas, intermitentes y diagnósticos engañosos",
-    "Casos reales de planta y errores típicos de intervención",
-    "Método BOJ y uso de BOJ S7-PLC PRO",
+    "Los primeros cinco minutos, el método BOJ y el bloqueo de energías",
+    "S7-300 y S7-400, ciclo de la CPU, memoria y batería",
+    "Conexión con STEP 7 Classic, respaldo y comparación de bloques",
+    "CPU en STOP, indicadores SF y BF, búfer de diagnóstico y OB de error",
+    "Señales digitales, lazos de 4–20 mA y escalado de valores analógicos",
+    "Redes PROFIBUS y PROFINET, estaciones ET 200M y variadores",
+    "Lectura de programas, cinco guardias de diagnóstico, repuestos y migración",
   ],
-  benefits: [
-    "Reducir tiempos de diagnóstico durante paradas al ordenar la búsqueda de causa probable.",
-    "Trabajar con método antes de cambiar hardware, modificar lógica o reiniciar equipos.",
-    "Interpretar síntomas de CPU, módulos, PROFIBUS, señales, alimentación y proceso.",
-    "Separar evidencia física, evidencia online y suposiciones de campo.",
-    "Documentar qué se verificó, qué evidencia apareció y cuál es el siguiente paso técnico.",
-  ],
-  outcomes: [
-    "Intervenir una falla real siguiendo una secuencia: observación, síntoma, señales, evidencia online, causa probable y acción.",
-    "Usar Diagnostic Buffer y HW Config Online para orientar la búsqueda sin perder contexto de planta.",
-    "Relacionar LEDs SF/BF/RUN/STOP con red, módulos, señales, alimentación y eventos de CPU.",
-    "Diferenciar falla de campo, señal, red, hardware, lógica o condición de proceso.",
-    "Trabajar sobre sistemas con poca documentación con mayor seguridad técnica.",
-  ],
-  avoidMistakes: [
-    "Cambiar módulos sin evidencia online.",
-    "Confundir falla de campo con falla de programa.",
-    "Ignorar eventos del Diagnostic Buffer.",
-    "Reiniciar equipos sin registrar síntomas previos.",
-    "Diagnosticar desde SCADA una falla que primero debe verificarse eléctrica o físicamente.",
-    "Perder tiempo revisando zonas del sistema que no están relacionadas con el síntoma.",
-  ],
-  difference: [
-    "Está desarrollado desde situaciones de parada de planta, no desde una demostración ideal de software.",
-    "Combina base conceptual de sistemas de control con lectura online y verificación de campo.",
-    "Trabaja con síntomas reales: CPU en STOP, SF/BF, módulos con error, PROFIBUS, señales dudosas y fallas intermitentes.",
-    "Enseña a decidir qué mirar primero, qué descartar y cómo justificar el próximo paso frente a mantenimiento y producción.",
-    "Integra BOJ S7-PLC PRO para llevar el método al tablero como apoyo técnico de campo.",
-  ],
-  appValue: [
-    "BOJ S7-PLC PRO está incluida durante 1 mes desde la fecha de compra para ordenar síntomas, LEDs, PROFIBUS, señales y observaciones de campo.",
-    "La licencia se activa con el mismo correo utilizado en Hotmart y vence sin cobro automático.",
-    "Funciona como guía rápida cuando hay presión operativa y no resulta conveniente depender de memoria o prueba y error.",
-    "Permite aplicar el método del curso sobre estados de CPU y fallas PROFIBUS frecuentes.",
-    "La versión PRO amplía el motor de diagnóstico, ramas avanzadas y biblioteca extendida de casos reales.",
+  faq: [
+    { question: "¿Necesito un PLC o STEP 7 para hacer el curso?", answer: "Puedes completar las 26 lecciones con el simulador y el manual. Abre el archivo HTML en Chrome, Edge o Firefox. Funciona sin conexión y sin instalar software adicional. Para ver todo el tablero, te recomendamos usar una computadora." },
+    { question: "¿Qué necesito para abrir el proyecto de práctica?", answer: "El proyecto es opcional. Requiere STEP 7 Classic V5.5 o posterior de la serie V5.x y S7-PLCSIM. En SIMATIC Manager, usa Archivo > Desarchivar para abrir BOJ_S7C.zip. El proyecto genera fallas de forma intencional. Practica en PLCSIM y nunca lo cargues en una máquina." },
+    { question: "¿En qué idiomas está disponible el curso?", answer: "Recibes los dos manuales y puedes cambiar el idioma del simulador entre español y portugués de Brasil. Las capturas de STEP 7 están en español." },
+    { question: "¿Cómo descargo el curso?", answer: "Cuando se confirme el pago, ingresa en Hotmart con el correo de la compra. Abre el curso en Mis compras, descarga el ZIP y extrae su contenido en una carpeta. Lee el archivo LÉEME y abre el simulador. El acceso al curso es permanente." },
+    { question: "¿Puedo continuar en otra computadora?", answer: "Sí. El simulador guarda el avance en tu navegador. Antes de cambiar de equipo o de navegador, selecciona «Exportar progreso». En el nuevo equipo, elige «Importar progreso» y abre el archivo guardado." },
+    { question: "¿Cuál es el plazo de garantía?", answer: "La compra tiene una garantía de 7 días. Puedes solicitar el reembolso a través de Hotmart dentro de ese plazo, según las condiciones de la plataforma." },
   ],
 };
 
@@ -1204,44 +1144,16 @@ export const s7ProofClients = [
   "Pluspetrol",
 ];
 
-// Método BOJ — 4 pasos para el visual de la landing del curso.
-export const metodoBojSteps = [
-  {
-    num: "01",
-    icon: "FileSearch",
-    title: "Relevar el síntoma",
-    text: "Estado de CPU, LEDs, condición de línea, módulos afectados y red involucrada. Antes de tocar nada.",
-  },
-  {
-    num: "02",
-    icon: "ClipboardCheck",
-    title: "Confirmar evidencia",
-    text: "Diagnostic Buffer, HW Config online, monitoreo de variables, estado de nodos y medición en campo.",
-  },
-  {
-    num: "03",
-    icon: "CircuitBoard",
-    title: "Separar la causa",
-    text: "Distinguir falla de lógica, módulo, red, instrumento, cableado, alimentación o condición de proceso.",
-  },
-  {
-    num: "04",
-    icon: "ShieldCheck",
-    title: "Actuar con criterio",
-    text: "Intervenir con una hipótesis defendible, resolver y dejar la falla documentada para la próxima.",
-  },
-];
-
 // Vista previa del manual: primeras 8 páginas (extraídas del PDF real).
 export const s7ManualPages = [
-  { label: "Portada — Manual técnico profesional" },
-  { label: "Introducción — Diagnosticar no es adivinar" },
-  { label: "Perfil del participante y objetivos" },
-  { label: "Resultado esperado y sobre el autor" },
-  { label: "Módulos del curso" },
-  { label: "Índice de módulos (cont.)" },
-  { label: "Módulo I — Realidad del diagnóstico en planta" },
-  { label: "Escenario real de diagnóstico" },
+  { label: "Portada", enLabel: "Cover", ptLabel: "Capa" },
+  { label: "Presentación y recorridos", enLabel: "Overview and learning paths", ptLabel: "Apresentação e percursos" },
+  { label: "Direcciones de entradas y salidas", enLabel: "Input and output addresses", ptLabel: "Telas do STEP 7 em espanhol" },
+  { label: "Contenido", enLabel: "Contents", ptLabel: "O que você precisa para praticar" },
+  { label: "Los primeros cinco minutos", enLabel: "The first five minutes", ptLabel: "Sumário" },
+  { label: "Cómo localizar la falla", enLabel: "Locating the fault", ptLabel: "Os primeiros cinco minutos" },
+  { label: "Rutina de diagnóstico", enLabel: "Diagnostic routine", ptLabel: "Como localizar a falha" },
+  { label: "Casos y pruebas de campo", enLabel: "Cases and field checks", ptLabel: "Rotina de diagnóstico" },
 ];
 
 // Testimonios reales de técnicos e ingenieros.
@@ -1278,13 +1190,13 @@ export const s7Testimonials = [
 // comercial). SINCRONIZAR el precio del curso con el JSON-LD de index.html
 // (schema.org Course → Offer) ante cualquier cambio de precio.
 export const offer = {
-  // Curso Diagnóstico S7-300/400 + App PRO
+  // Curso Diagnóstico S7-300/400 con STEP 7 Classic
   course: {
     // Precio vigente. Alimenta hero, total, CTA final y tracking.
     price: "65 USD",
     priceValue: 65,
     priceCurrency: "USD",
-    purchaseMessage: "Quiero comprar el curso Diagnóstico S7-300/400 + APP PRO por 65 USD.",
+    purchaseMessage: "Quiero comprar el curso de diagnóstico S7-300/400 con STEP 7 Classic por 65 USD.",
     // Slot del video demo de la landing: con "" la sección no se renderiza.
     demoVideoUrl: "",
     // Estado del checkout definitivo (Hotmart). El corte del bloque 3B consiste
@@ -1295,7 +1207,7 @@ export const offer = {
     checkout: {
       provider: "hotmart",
       status: "live", // "pending" | "preview" | "live"
-      // true SOLO tras validar E2E el flujo Hotmart→entrega→licencia (3B).
+      // true SOLO tras validar E2E el flujo Hotmart→entrega del curso.
       // Con live sin validar, el checkout funciona pero los claims finales
       // ("Pago seguro · Acceso inmediato", bloque "Cómo funciona la compra")
       // siguen ocultos.
@@ -1304,10 +1216,8 @@ export const offer = {
       productId: "",
       offerId: "",
       thankYouPath: "/gracias",
-      ctaLabel: "Comprar curso + APP PRO",
+      ctaLabel: "Comprar curso",
       guaranteeDays: 7,
-      appMonths: 1,
-      devices: 1,
     },
   },
   // App BOJ S7-PLC PRO
@@ -1377,21 +1287,6 @@ export const offer = {
         ],
         button: "Elegir pago único",
         url: "https://pay.hotmart.com/B107066308U?off=l23qsbj9",
-      },
-      {
-        title: "Curso + licencia",
-        price: "65 USD",
-        meta: "Pago único · Curso permanente · App PRO por 1 mes · 1 dispositivo",
-        text: "Curso Diagnóstico S7-300/400 con acceso permanente y licencia BOJ S7-PLC PRO por 1 mes.",
-        bullets: [
-          "Curso con acceso permanente",
-          "App PRO por 1 mes",
-          "1 dispositivo",
-          "Funciona sin conexión hasta 2 días",
-          "Acceso completo a diagnósticos PRO",
-        ],
-        button: "Elegir curso + licencia",
-        url: "https://pay.hotmart.com/P106348963R?off=srrm5ewf",
       },
       {
         title: "Profesional",

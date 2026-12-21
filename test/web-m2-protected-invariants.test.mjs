@@ -65,7 +65,7 @@ const protectedFileHashes = {
   "../src/AccessibleDialog.jsx": "4F33B593BA85D5F45E38E994F361B911C776E8F97039654E45A3362FF042505A",
   "../src/accessibility.js": "47C765D79B712EDDF03D4DEB5AE87C9719C3A9E1A99ECBF4FB9E6178E8A578F4",
   // Rutas localizadas y navegación de Turbine Assistant, cursos y diagnóstico de PLC.
-  "../src/i18n.js": "4AF9CB6B6AAB4EEEABD0FA7B9B6E3F43652FAB04C0491D383EE247E642F110D5",
+  "../src/i18n.js": "3CD9F886871F3E47A544BDC9A49683E7B70907C8860DB88312F9990514AFB452",
   "../src/m1-accessibility.css": "90D00A42DD1EBFE3E734BA572F11890A33685FFB45B9140E4A39C36A5AB4C4FB",
   "../src/app/preserved-analytics-inventory.js": "1EC89D5816FB33278F5A9724CF9AB909687845763DBE05581753086ACE781149",
   "../scripts/csp-policy.mjs": "CCA764C9B1F9F7813EC67CEE235D943B9E1991DA0E7E1B2A6C026BC2FEFD1D86",
@@ -74,14 +74,14 @@ const protectedFileHashes = {
   "../public/robots.txt": "928DAC7480C646B5F7E1285CF8DC5E8A529EF5AD728F724FFB110AA6E3AB8FAB",
   "../package-lock.json": "9B6B206FDF31963376A261C207D9F11D7319DC2A00DC82582583A7F91897FCC5",
   "./contact-decision-paths.test.mjs": "6DD54BF4C24AC800DF1ADAF66F1B9F046E5D754A2A62DDEB3D7182C6F083F157",
-  "./site-language-navigation.test.mjs": "775857E3E939D00B998E35B02E5A8AA676B6FC22EE68E3453F3F30BBA3FBC5C2",
+  "./site-language-navigation.test.mjs": "71DB213E644DA4CEB784626FC8D498EFC25766C009450284A668A243A3C6E5AA",
   "./web-m1-accessibility-behavior.test.mjs": "DA4F6F57CF72D2973F89525947DC415822B8DE7A51341291927FA922082D36CB",
   "./web-m1-accessible-dialog.test.mjs": "13FC99A086AF10C6CA389B2230BC8E987826D9AF18B7AD2DBF6A0D52ADAE6D30",
   "./web-m1-accessible-navigation.test.mjs": "22B28DD4A72E694E9F7450F336B0510FD7628486B8791DC15CB7B5002A6166C0",
   "./web-m1-contact-accessibility.test.mjs": "B275449C88F3E67E5F1B21EA612F56A3B130D877A6478B958690B2000BB954BF",
-  "./web-m1-protected-invariants.test.mjs": "97D08D377792923AC16023A77321B72C441D68D28D89C082A001B571F99B25D6",
+  "./web-m1-protected-invariants.test.mjs": "42834D06DA6A2A6C1C1AE2AA876A67CF15A8AC9AE0310E5ADC9C4F31C5E86F97",
   "./web-m1-tia-future-state.test.mjs": "3563EADBA84C01ADBAC23BFDCF304495AC73F80898CA7A279116C7C6E54647A6",
-  "./web-m1-visual-accessibility.test.mjs": "1772545D1BC68F4E9D0015B40D47D8657AFBF22079FCFFB1E18F8896FAD68CA3",
+  "./web-m1-visual-accessibility.test.mjs": "8CDBD268BD6D224858AAA7A748B8902E6425B872E102C210D2EA75B5FD6DF977",
 };
 
 test("archivos de backend seguridad rutas base y WEB-M1 permanecen exactos", async () => {
@@ -106,7 +106,7 @@ test("contenido comercial fiscal legal y de App conserva los bloques aprobados",
     ["export const contact = {", "export const commercialIdentity", "799AA773EBB44DD89921CA0BCB1FE6A3211E4CB694CB6BB40580707C45C38FF6"],
     ["export const commercialIdentity = Object.freeze({", "export const navItems", "85639AAA691B12DB282DED24C6073E8198BEDD6DE07FA68B50338CE0D9965E5F"],
     ["export const appHero = {", "export const technicalResources", "2E7158704F2630FDCD67924C8F6667563C4A044147182E71C2C854E2B979E8E3"],
-    ["export const offer = {", "", "9375963E73A68A78BEE91252A07D11865CDB452BAE1D65113BDAAC5EB3B10B8E"],
+    ["export const offer = {", "", "2B12A8A604F8AE35AA41C237853C2957C3BE75C6F9877CA9912AC32DA788771D"],
   ]) {
     assert.equal(sha256(sourceBlock(contentSource, startMarker, endMarker)), expectedHash, startMarker);
   }
@@ -125,7 +125,6 @@ test("contenido comercial fiscal legal y de App conserva los bloques aprobados",
   assert.deepEqual(offer.app.proPlans.map(({ price, url }) => [price, url]), [
     ["44 USD", "https://pay.hotmart.com/C107081619V?off=yzyw7mys"],
     ["53 USD", "https://pay.hotmart.com/B107066308U?off=l23qsbj9"],
-    ["65 USD", "https://pay.hotmart.com/P106348963R?off=srrm5ewf"],
     ["224 USD", "https://pay.hotmart.com/B107069067M?off=hea8bgc1"],
     ["494 USD", "https://pay.hotmart.com/Q107075095G?off=kbs1xzpq"],
   ]);
@@ -160,7 +159,7 @@ test("Analytics, contacto, encabezado y legales conservan sus bloques", () => {
     [complianceSource, "function EnglishContactForm(", "function EnglishContactPage(", "CABCB6F2F35FF726CF62A926E635BC7115B10E1EEF1A6C41578C514D92C8DA23"],
     [complianceSource, "function PortugueseContactForm(", "function PortugueseContactPage(", "9B67B0870537D8BFB8E74B7C4CC33FFA247D87D796187A616CB90AF6C60C7520"],
     [complianceSource, "function ContactForm(", "const legalContent", "9AB9786DD87D8A620E53D72AF96E0EA5EE82710DE36B39439E53271C1E28BBE1"],
-    [complianceSource, "const legalContent = {", "function ContactLine(", "C37CCD50A5A9FB1BFB3B53873DB999CD32CB1B21825F5FAEBC44A105AB57C801"],
+    [complianceSource, "const legalContent = {", "function ContactLine(", "18B69B4827E5C012466D2F63C175E0336DC71FB8416AFB9E0521A07DFA2F76A7"],
   ]) {
     assert.equal(sha256(sourceBlock(source, startMarker, endMarker)), expectedHash, startMarker);
   }
@@ -175,11 +174,11 @@ test("Analytics, contacto, encabezado y legales conservan sus bloques", () => {
   );
 
   const activeEvents = [...normalizedAppSource.matchAll(/\btrack\("([^"]+)"/g)].map((match) => match[1]).sort();
-  assert.equal(activeEvents.length, 18);
-  assert.equal(sha256(activeEvents.join("\n")), "45ED069A8354DDE0EA38C9E85EFCE8B5A7B76E90817AEE5A0A6C01339C2ADEE6");
+  assert.equal(activeEvents.length, 14);
+  assert.equal(sha256(activeEvents.join("\n")), "35175541978880FDE2316FA5F04BF2E22B1E882E215DDDEA23612A60B49EFB97");
   const events = [...activeEvents, ...preservedNonRuntimeAnalyticsEvents].sort();
-  assert.equal(events.length, 19);
-  assert.equal(sha256(events.join("\n")), "06FB5CC516F2ED1E3A8D1F7EA92977B90DD3B674BA95BC17FE36277C71C28E25");
+  assert.equal(events.length, 15);
+  assert.equal(sha256(events.join("\n")), "3E7FF8875B919FD7728ECEDD88338908ACA3440DEB6A75429784DF9B39AF6B34");
 });
 
 test("rutas schema CSP y redirects permanecen dentro del contrato vigente", () => {
@@ -194,7 +193,7 @@ test("rutas schema CSP y redirects permanecen dentro del contrato vigente", () =
   );
   assert.equal(
     sha256(sourceBlock(routeSource, "const appRouteSet = new Set(", "function getNotFoundMetadata(")),
-    "95E6A7CB05B1BEAB88A1F3DA405B8BD87965C3655180FDD5443CCD83E9E28B2A"
+    "0B46F41E6453616A1C64B5BFF8F21E086B11BE33E2D21CCB25A5930FE60FE36C"
   );
   assert.equal(publicRoutePaths.length, 53);
   assert.equal(indexableRoutePaths.length, 52);
