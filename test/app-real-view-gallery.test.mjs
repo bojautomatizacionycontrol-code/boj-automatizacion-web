@@ -46,25 +46,25 @@ const jpegDimensions = (buffer) => {
 
 const galleryAssets = [
   {
-    name: "app-seleccion-sintoma-v8-17-24.jpg",
-    width: 1000,
-    height: 455,
-    bytes: 78842,
-    hash: "429002eec633daf39ad6021ae20e2557513ed9a8b30c51ef14b95978ee8832e3",
+    name: "app-et200-led-r80.jpg",
+    width: 1192,
+    height: 603,
+    bytes: 52319,
+    hash: "6b224b1e907b757925fde2ef1fbd79171e329805144195af77d41ee24c969873",
   },
   {
-    name: "app-verificacion-guiada-v8-17-24.jpg",
-    width: 1460,
-    height: 675,
-    bytes: 91007,
-    hash: "52257773d6f5b37f3205c56d33d5f1be8b55e46ba99c4d840dbf1e605933fa96",
+    name: "app-et200-alimentacion-r80.jpg",
+    width: 1050,
+    height: 692,
+    bytes: 79057,
+    hash: "a0b6e92f6e7b15b8e17c18c05e6922867ea54b8cd634be39acfa2212e470119f",
   },
   {
-    name: "app-registro-intervencion-v8-17-24.jpg",
-    width: 1000,
-    height: 390,
-    bytes: 24489,
-    hash: "35902d16f510a5b8a33e4eae2f8cf72837ee5ee4b6dee066b59d4e3a0b8cb669",
+    name: "app-et200-resultado-r80.jpg",
+    width: 1050,
+    height: 494,
+    bytes: 46730,
+    hash: "10faec62878176e02866ee768817c868d85098b33d22cf3111936069ba9785d9",
   },
 ];
 
@@ -90,7 +90,7 @@ test("la galería usa ids estables y localiza el copy sin depender de índices",
   const dataSource = sourceBetween("const appRealViews = [", "const appTrialPlan =");
   const ids = [...dataSource.matchAll(/id: "([^"]+)"/g)].map((match) => match[1]);
 
-  assert.deepEqual(ids.slice(0, 3), ["symptom-entry", "guided-verification", "intervention-record"]);
+  assert.deepEqual(ids.slice(0, 3), ["cpu-led", "station-power", "branch-fuse"]);
   assert.equal(new Set(ids.slice(0, 3)).size, 3);
   assert.match(dataSource, /appRealViewCopyByLanguage\[language\]\[item\.id\]/);
   assert.match(dataSource, /localizeAppRealViews\("en"\)/);

@@ -7,8 +7,8 @@ import {
   englishHome,
   portugueseHome,
 } from "../i18n.js";
-import appEstadoCpuDesktop from "../assets/app-estado-cpu-desktop-316-2dp-20260929.png";
-import appEstadoCpuMobile from "../assets/app-estado-cpu-mobile-313c-20260928.png";
+import appEstadoCpuDesktop from "../assets/app-estado-cpu-desktop-web-r80.png";
+import appEstadoCpuMobile from "../assets/app-estado-cpu-mobile-web-r80.png";
 import heroInicio from "../assets/hero-inicio.jpg";
 import { HomeProjects, HomeCourses } from "./home-showcase.jsx";
 import papeleraTrainingPhoto from "../assets/in-company/papelera-tucuman-capacitacion-plc-s7-grupo.jpg";
@@ -25,18 +25,18 @@ registerM2Images(import.meta.glob([
 
 // Variantes AVIF/WebP de las capturas de la app usadas en la composición de dispositivos.
 m2ImageSpecs.set(appEstadoCpuDesktop, {
-  stem: "app-estado-cpu-desktop-316-2dp-20260929",
-  width: 1920,
-  height: 888,
+  stem: "app-estado-cpu-desktop-web-r80",
+  width: 2048,
+  height: 1036,
   widths: [640, 960, 1672],
   formats: ["avif", "webp"],
   sizes: "(max-width: 760px) 92vw, 693px",
 });
 m2ImageSpecs.set(appEstadoCpuMobile, {
-  stem: "app-estado-cpu-mobile-313c-20260928",
-  width: 365,
-  height: 902,
-  widths: [320, 365],
+  stem: "app-estado-cpu-mobile-web-r80",
+  width: 730,
+  height: 1560,
+  widths: [320, 480],
   formats: ["avif", "webp"],
   sizes: "200px",
 });
@@ -386,22 +386,22 @@ function AppDiagnosticMockup({ language = "es" }) {
   const visualCopy = language === "en"
     ? {
         figure: "Illustrative BOJ S7-PLC interface screenshots in desktop and phone frames, without account details",
-        desktop: "Real BOJ S7-PLC CPU 316-2 DP status screen with PLC and LED state buttons",
+        desktop: "BOJ S7-PLC showing the CPU 315-2 DP with RUN and SF on and BF flashing",
         mobileFrame: "BOJ S7-PLC CPU status diagnostic shown in a phone frame",
-        mobile: "BOJ S7-PLC CPU 313C and its front-panel indicators on a phone",
+        mobile: "BOJ S7-PLC CPU 315-2 DP and its front-panel indicators on a phone",
       }
     : language === "pt"
       ? {
           figure: "Capturas ilustrativas da interface do BOJ S7-PLC em computador e telefone, sem dados da conta",
-          desktop: "Captura real do estado da CPU 316-2 DP no BOJ S7-PLC com PLC e botões dos LEDs",
+          desktop: "Estado da CPU 315-2 DP no BOJ S7-PLC com RUN e SF acesos e BF piscando",
           mobileFrame: "Diagnóstico por estado da CPU do BOJ S7-PLC apresentado em um quadro de telefone",
-          mobile: "CPU 313C e indicadores frontais do BOJ S7-PLC em um telefone",
+          mobile: "CPU 315-2 DP e indicadores frontais do BOJ S7-PLC em um telefone",
         }
       : {
           figure: "Capturas ilustrativas de la interfaz de BOJ S7-PLC en computadora y teléfono, sin datos de la cuenta",
-          desktop: "Captura real del estado de CPU 316-2 DP en BOJ S7-PLC con PLC y botones de LED",
+          desktop: "Estado de la CPU 315-2 DP en BOJ S7-PLC con RUN y SF encendidos y BF intermitente",
           mobileFrame: "Diagnóstico por estado de CPU de BOJ S7-PLC presentado en un marco de teléfono",
-          mobile: "CPU 313C e indicadores del frontal de BOJ S7-PLC en un teléfono",
+          mobile: "CPU 315-2 DP e indicadores del frontal de BOJ S7-PLC en un teléfono",
         };
   return (
     <figure className="mock-app-visual real-app-capture app-product-composition" aria-label={visualCopy.figure}>
@@ -416,8 +416,8 @@ function AppDiagnosticMockup({ language = "es" }) {
             <M2Picture
               src={appEstadoCpuDesktop}
               alt={visualCopy.desktop}
-              width="1920"
-              height="888"
+              width="2048"
+              height="1036"
               loading="lazy"
               decoding="async"
             />
@@ -430,8 +430,8 @@ function AppDiagnosticMockup({ language = "es" }) {
             <M2Picture
               src={appEstadoCpuMobile}
               alt={visualCopy.mobile}
-              width="365"
-              height="902"
+              width="730"
+              height="1560"
               loading="lazy"
               decoding="async"
             />

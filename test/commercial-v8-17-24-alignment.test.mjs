@@ -127,9 +127,9 @@ test("deja fuera del build las capturas históricas con porcentajes o causas pro
   assert.match(appSource, /"!\.\.\/assets\/services-works\/panel app\.png"/);
   assert.match(appSource, /"!\.\.\/assets\/services-works\/panel app 2\.png"/);
   for (const activeVisual of [
-    "app-seleccion-sintoma-v8-17-24.jpg",
-    "app-verificacion-guiada-v8-17-24.jpg",
-    "app-registro-intervencion-v8-17-24.jpg",
+    "app-et200-led-r80.jpg",
+    "app-et200-alimentacion-r80.jpg",
+    "app-et200-resultado-r80.jpg",
   ]) {
     assert.ok(appSource.includes(activeVisual), `Falta la captura vigente: ${activeVisual}`);
   }
