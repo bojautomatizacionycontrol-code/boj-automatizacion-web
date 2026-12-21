@@ -90,8 +90,8 @@ test("preserva los originales y entrega el inventario responsive AVIF/WebP compl
     }
   }
   for (const [stem, widths] of [
-    ["app-estado-cpu-desktop-316-2dp-20260929", [640, 960, 1672]],
-    ["app-estado-cpu-mobile-313c-20260928", [320, 365]],
+    ["app-estado-cpu-desktop-web-r80", [640, 960, 1672]],
+    ["app-estado-cpu-mobile-web-r80", [320, 480]],
     ["in-company-papelera-tucuman", [640, 960, 1280]],
     ["in-company-zingaras", [640, 960, 1280]],
   ]) {
@@ -115,7 +115,7 @@ test("reserva aspecto, prioriza sólo el hero y difiere fondos fuera del viewpor
   assert.doesNotMatch(appSource, /src=\{plantVisual\} alt="" aria-hidden="true" \/>/);
   assert.ok((appSource.match(/src=\{plantVisual\} alt="" aria-hidden="true" width="800" height="531" loading="lazy" decoding="async"/g) || []).length >= 6);
   assert.match(appSource, /src=\{courseS7Photo\}[^>]*width="1152"\s+height="648"\s+loading="eager"\s+decoding="async"/);
-  assert.match(appSource, /src=\{appEstadoCpuDesktop\}[\s\S]{0,140}width="1920"[\s\S]{0,80}height="888"[\s\S]{0,80}loading="eager"[\s\S]{0,40}decoding="async"/);
+  assert.match(appSource, /src=\{appEstadoCpuDesktop\}[\s\S]{0,140}width="2048"[\s\S]{0,80}height="1036"[\s\S]{0,80}loading="eager"[\s\S]{0,40}decoding="async"/);
 });
 
 test("reduce el favicon más de 80 por ciento y mantiene cada variante por debajo de 50 KB", async () => {

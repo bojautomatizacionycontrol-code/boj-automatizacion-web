@@ -1,5 +1,6 @@
 import { useState } from "react";
 import AccessibleDialog from "../AccessibleDialog.jsx";
+import AppDemoVideo from "./AppDemoVideo.jsx";
 import AppPurchaseAccess from "./AppPurchaseAccess.jsx";
 import { appOfferCopy, appOfferFaq } from "./app-offer-copy.js";
 import { focusHashTarget } from "../accessibility.js";
@@ -16,11 +17,11 @@ import {
 import { contact, offer } from "../content.js";
 import { englishApp, portugueseApp } from "../i18n.js";
 import appProHeroLaptopVisual from "../assets/hero-app.jpg";
-import appEstadoCpuDesktop from "../assets/app-estado-cpu-desktop-316-2dp-20260929.png";
-import appEstadoCpuMobile from "../assets/app-estado-cpu-mobile-313c-20260928.png";
-import appSeleccionSintoma from "../assets/app-seleccion-sintoma-v8-17-24.jpg";
-import appVerificacionGuiada from "../assets/app-verificacion-guiada-v8-17-24.jpg";
-import appRegistroIntervencion from "../assets/app-registro-intervencion-v8-17-24.jpg";
+import appEstadoCpuDesktop from "../assets/app-estado-cpu-desktop-web-r80.png";
+import appEstadoCpuMobile from "../assets/app-estado-cpu-mobile-web-r80.png";
+import appPanel from "../assets/app-et200-led-r80.jpg";
+import appPower from "../assets/app-et200-alimentacion-r80.jpg";
+import appCause from "../assets/app-et200-resultado-r80.jpg";
 import walterBojAvatar from "../assets/walter-boj-avatar-field.jpeg";
 import { M2Picture, m2ImageSpecs, registerM2Images, track } from "../app/shared-eager.jsx";
 import { Hero, Icon, S7ProofStrip, S7Testimonials, appLicensePlans, appProductUrl } from "./shared.jsx";
@@ -28,18 +29,18 @@ import { Hero, Icon, S7ProofStrip, S7Testimonials, appLicensePlans, appProductUr
 // Variantes AVIF/WebP de las capturas vigentes usadas en la composición del hero (las mismas que Inicio).
 registerM2Images(import.meta.glob("../assets/m2/app-estado-cpu-*.{avif,webp}", { eager: true, import: "default" }));
 m2ImageSpecs.set(appEstadoCpuDesktop, {
-  stem: "app-estado-cpu-desktop-316-2dp-20260929",
-  width: 1920,
-  height: 888,
+  stem: "app-estado-cpu-desktop-web-r80",
+  width: 2048,
+  height: 1036,
   widths: [640, 960, 1672],
   formats: ["avif", "webp"],
   sizes: "(max-width: 760px) 92vw, 640px",
 });
 m2ImageSpecs.set(appEstadoCpuMobile, {
-  stem: "app-estado-cpu-mobile-313c-20260928",
-  width: 365,
-  height: 902,
-  widths: [320, 365],
+  stem: "app-estado-cpu-mobile-web-r80",
+  width: 730,
+  height: 1560,
+  widths: [320, 480],
   formats: ["avif", "webp"],
   sizes: "200px",
 });
@@ -84,41 +85,41 @@ const appLanguages = ["Español", "English", "Português", "Deutsch", "Français
 
 const appRealViews = [
   {
-    id: "symptom-entry",
-    title: "Elige el síntoma observado",
-    text: "Filtra por CPU, redes, señales o actuadores y comienza desde la condición real de planta.",
-    image: appSeleccionSintoma,
-    width: 1000,
-    height: 455,
+    id: "cpu-led",
+    title: "La CPU sigue en RUN",
+    text: "El técnico selecciona la CPU 315-2 DP y registra SF encendido y BF intermitente. La app inicia la guía con esos datos.",
+    image: appPanel,
+    width: 1192,
+    height: 603,
   },
   {
-    id: "guided-verification",
-    title: "BF en PROFIBUS: verifica antes de concluir",
-    text: "Con evidencia insuficiente, la app pregunta si puedes conectarte a la CPU desde SIMATIC Manager antes de atribuir la falla al cable.",
-    image: appVerificacionGuiada,
-    width: 1460,
-    height: 675,
+    id: "station-power",
+    title: "Faltan los 24 V en la ET 200",
+    text: "HW Config muestra una sola estación en rojo. El técnico mide 0 V en la alimentación de su interfaz y selecciona «Ausencia de 24VDC» en la app.",
+    image: appPower,
+    width: 1050,
+    height: 692,
   },
   {
-    id: "intervention-record",
-    title: "Completa los datos del informe técnico",
-    text: "Registra el equipo, el área y el responsable. Puedes incorporar la evidencia reunida y exportar el informe con PRO.",
-    image: appRegistroIntervencion,
-    width: 1000,
-    height: 390,
+    id: "branch-fuse",
+    title: "El fusible del ramal está abierto",
+    text: "La fuente entrega 24 V. El técnico comprueba que el fusible está abierto y registra el hallazgo. La app identifica la causa de la pérdida de alimentación.",
+    image: appCause,
+    width: 1050,
+    height: 494,
   },
 ];
 
 const appRealViewCopyByLanguage = {
   en: {
-    "symptom-entry": { title: "Start from the observed symptom", text: "Filter by CPU, networks, signals or actuators and begin with the actual field condition." },
-    "guided-verification": { title: "PROFIBUS BF: verify before concluding", text: "With insufficient evidence, the app asks whether you can connect to the CPU from SIMATIC Manager before blaming the cable." },
-    "intervention-record": { title: "Complete the technical report details", text: "Enter the equipment, area and technician. With PRO, you can include your evidence and export the report." },
+    "cpu-led": { title: "The CPU stays in RUN", text: "The technician selects the CPU 315-2 DP and records a steady SF light and a flashing BF light. The app uses these observations to start the guide." },
+    "station-power": { title: "The ET 200 has lost its 24 V supply", text: "HW Config shows one station in red. The technician measures 0 V at the interface and selects the missing 24 V supply option in the app." },
+    "branch-fuse": { title: "The branch fuse is open", text: "The supply delivers 24 V. The technician verifies and records the open fuse. The app identifies the cause of the power loss." },
   },
   pt: {
-    "symptom-entry": { title: "Comece pelo sintoma observado", text: "Filtre por CPU, redes, sinais ou atuadores e parta da condição real encontrada em campo." },
-    "guided-verification": { title: "BF no PROFIBUS: verifique antes de concluir", text: "Com evidências insuficientes, o app pergunta se é possível conectar à CPU pelo SIMATIC Manager antes de atribuir a falha ao cabo." },
-    "intervention-record": { title: "Preencha os dados do relatório técnico", text: "Informe o equipamento, a área e o responsável. Com o PRO, você pode incluir as evidências e exportar o relatório." },
+    "cpu-led": { title: "A CPU continua em RUN", text: "O técnico seleciona a CPU 315-2 DP e registra SF aceso e BF piscando. O app inicia o diagnóstico com essas informações." },
+    "station-power": { title: "Faltam os 24 V na ET 200", text: "O HW Config mostra uma única estação em vermelho. O técnico mede 0 V na alimentação da interface e seleciona a opção de ausência de 24 V no app." },
+    "branch-fuse": { title: "O fusível do ramal está aberto", text: "A fonte fornece 24 V. O técnico verifica e registra a abertura do fusível. O app identifica a causa da perda de alimentação." },
   },
 };
 
@@ -235,18 +236,18 @@ const appFaqItems = [
 const appHeroPreviewCopy = {
   es: {
     ariaLabel: "Capturas ilustrativas de BOJ S7-PLC PRO en computadora y teléfono, sin datos de la cuenta",
-    desktop: "Captura real del estado de CPU 316-2 DP en BOJ S7-PLC PRO con PLC y botones de LED",
-    mobile: "CPU 313C e indicadores del frontal de BOJ S7-PLC PRO en un teléfono",
+    desktop: "Estado de la CPU 315-2 DP en BOJ S7-PLC con RUN y SF encendidos y BF intermitente",
+    mobile: "CPU 315-2 DP e indicadores del frontal de BOJ S7-PLC PRO en un teléfono",
   },
   en: {
     ariaLabel: "Illustrative BOJ S7-PLC PRO screenshots on desktop and phone, without account details",
-    desktop: "Real BOJ S7-PLC PRO CPU 316-2 DP status screen with PLC and LED state buttons",
-    mobile: "BOJ S7-PLC PRO CPU 313C and its front-panel indicators on a phone",
+    desktop: "BOJ S7-PLC showing the CPU 315-2 DP with RUN and SF on and BF flashing",
+    mobile: "BOJ S7-PLC PRO CPU 315-2 DP and its front-panel indicators on a phone",
   },
   pt: {
     ariaLabel: "Capturas ilustrativas do BOJ S7-PLC PRO em computador e telefone, sem dados da conta",
-    desktop: "Captura real do estado da CPU 316-2 DP no BOJ S7-PLC PRO com PLC e botões dos LEDs",
-    mobile: "CPU 313C e indicadores frontais do BOJ S7-PLC PRO em um telefone",
+    desktop: "Estado da CPU 315-2 DP no BOJ S7-PLC com RUN e SF acesos e BF piscando",
+    mobile: "CPU 315-2 DP e indicadores frontais do BOJ S7-PLC PRO em um telefone",
   },
 };
 
@@ -270,8 +271,8 @@ function AppHeroDiagnosticPreview({ language = "es" }) {
               <M2Picture
                 src={appEstadoCpuDesktop}
                 alt={copy.desktop}
-                width="1920"
-                height="888"
+                width="2048"
+                height="1036"
                 loading="eager"
                 decoding="async"
               />
@@ -284,8 +285,8 @@ function AppHeroDiagnosticPreview({ language = "es" }) {
               <M2Picture
                 src={appEstadoCpuMobile}
                 alt={copy.mobile}
-                width="365"
-                height="902"
+                width="730"
+                height="1560"
                 loading="eager"
                 decoding="async"
               />
@@ -293,6 +294,7 @@ function AppHeroDiagnosticPreview({ language = "es" }) {
           </div>
         </div>
       </figure>
+      <AppDemoVideo language={language} />
     </aside>
   );
 }
@@ -716,8 +718,9 @@ function AppPage() {
         <div className="mock-home-container app-pro-real-language-grid app-pro-real-language-grid--guided">
           <div className="app-pro-real-gallery-shell">
             <div className="app-pro-real-gallery-heading">
-              <h2>Tres vistas reales del flujo profesional</h2>
-              <p>Observa cómo la herramienta recibe el síntoma, guía una comprobación concreta y prepara el registro técnico.</p>
+              <h2>Del LED de la CPU a la causa de la falla</h2>
+              <p>Una estación ET 200 deja de responder en PROFIBUS. Sigue el caso simulado en tres capturas reales de la versión web.</p>
+              <AppDemoVideo language="es" />
             </div>
             <AppRealViewGallery
               views={appRealViews}
@@ -726,20 +729,10 @@ function AppPage() {
               expandLabel="Ampliar captura"
               selectorLabel="Seleccionar vista real de la herramienta"
             />
-            <aside className="app-pro-guided-example" aria-labelledby="app-pro-guided-example-title">
-              <div className="app-pro-guided-example-heading">
-                <span>EJEMPLO DEL FLUJO PROFIBUS</span>
-                <h3 id="app-pro-guided-example-title">BF activo: una sospecha aún no es una causa</h3>
-                <p>La segunda captura muestra una etapa real de la app: el resultado indica evidencia insuficiente y plantea una comprobación antes de concluir que el cable está dañado.</p>
-              </div>
-              <ol>
-                <li><strong>Observación</strong><span>El técnico registra BF y los síntomas de comunicación que ve en planta.</span></li>
-                <li><strong>Hipótesis</strong><span>Un problema de cableado es posible, pero también pueden intervenir la configuración, la estación remota o su alimentación.</span></li>
-                <li><strong>Verificación</strong><span>Se comprueba la conectividad desde SIMATIC Manager y se contrasta HW Config; cualquier inspección o medición en campo sigue el procedimiento de seguridad de planta.</span></li>
-              </ol>
-              <p className="app-pro-guided-example-note">La app no detecta ni confirma por sí sola el componente averiado. Las hipótesis cambian con la evidencia que aporta el técnico.</p>
+            <div className="app-pro-case-note">
+              <p>El aviso BF orienta la búsqueda. La comprobación del técnico permite identificar el fusible abierto. Todavía queda por investigar por qué se abrió.</p>
               <a href="/recursos-tecnicos/bf-profibus-dp">Leer la guía BF en PROFIBUS <ArrowRight size={16} aria-hidden="true" /></a>
-            </aside>
+            </div>
           </div>
           <div className="app-pro-language-card app-pro-language-card--compact">
             <h2>Disponible en 6 idiomas</h2>
@@ -1098,8 +1091,9 @@ function EnglishAppPage() {
         <div className="mock-home-container app-pro-real-language-grid app-pro-real-language-grid--guided">
           <div className="app-pro-real-gallery-shell">
             <div className="app-pro-real-gallery-heading">
-              <h2>Three real views of the professional workflow</h2>
-              <p>See how the tool receives the symptom, guides one concrete check and prepares the technical record.</p>
+              <h2>From CPU LEDs to the cause of the fault</h2>
+              <p>An ET 200 station stops responding on PROFIBUS. Follow this simulated case in three screenshots from the web app in Spanish.</p>
+              <AppDemoVideo language="en" />
             </div>
             <AppRealViewGallery
               views={englishAppRealViews}
@@ -1108,6 +1102,7 @@ function EnglishAppPage() {
               expandLabel="Enlarge screenshot"
               selectorLabel="Select a real view of the tool"
             />
+            <p className="app-pro-case-note">The BF light guides the search. The technician confirms the open fuse. The reason it opened still needs investigation.</p>
           </div>
           <div className="app-pro-language-card app-pro-language-card--compact"><h2>Available in 6 languages</h2><div className="app-pro-language-list">{["Spanish", "English", "Portuguese", "German", "French", "Italian"].map((item) => <span key={item}>{item}</span>)}</div><p className="app-pro-language-disclosure">Interface available in six languages. Specialized technical content and legal documents are currently provided in Spanish.</p></div>
         </div>
@@ -1207,8 +1202,9 @@ function PortugueseAppPage() {
         <div className="mock-home-container app-pro-real-language-grid app-pro-real-language-grid--guided">
           <div className="app-pro-real-gallery-shell">
             <div className="app-pro-real-gallery-heading">
-              <h2>Três vistas reais do fluxo profissional</h2>
-              <p>Veja como a ferramenta recebe o sintoma, orienta uma verificação concreta e prepara o registro técnico.</p>
+              <h2>Dos LEDs da CPU à causa da falha</h2>
+              <p>Uma estação ET 200 para de responder na rede PROFIBUS. Acompanhe este caso simulado em três capturas reais da versão web em espanhol.</p>
+              <AppDemoVideo language="pt" />
             </div>
             <AppRealViewGallery
               views={portugueseAppRealViews}
@@ -1217,6 +1213,7 @@ function PortugueseAppPage() {
               expandLabel="Ampliar captura"
               selectorLabel="Selecionar uma vista real da ferramenta"
             />
+            <p className="app-pro-case-note">O LED BF orienta a busca. O técnico confirma que o fusível está aberto. Ainda é preciso investigar o motivo da abertura.</p>
           </div>
           <div className="app-pro-language-card app-pro-language-card--compact"><h2>Disponível em 6 idiomas</h2><div className="app-pro-language-list">{["Espanhol", "Inglês", "Português", "Alemão", "Francês", "Italiano"].map((item) => <span key={item}>{item}</span>)}</div><p className="app-pro-language-disclosure">Interface disponível em seis idiomas. O conteúdo técnico especializado e os documentos legais são fornecidos atualmente em espanhol.</p></div>
         </div>

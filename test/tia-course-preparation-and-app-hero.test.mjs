@@ -220,11 +220,11 @@ test("las fichas enlazan ocho lecciones completas con sus recursos y conservan p
 test("el hero español de App usa la composición de dispositivos con capturas vigentes sin porcentajes probabilísticos", async () => {
   const previewSource = sourceBetween('const appHeroPreviewCopy = {', 'const appQuickAccessCopy = {');
 
-  await access(new URL("../src/assets/app-estado-cpu-desktop-316-2dp-20260929.png", import.meta.url));
-  await access(new URL("../src/assets/app-estado-cpu-mobile-313c-20260928.png", import.meta.url));
-  assert.match(appSource, /import appEstadoCpuDesktop from "\.\.\/assets\/app-estado-cpu-desktop-316-2dp-20260929\.png"/);
-  assert.match(previewSource, /src=\{appEstadoCpuDesktop\}[\s\S]*?width="1920"[\s\S]*?height="888"[\s\S]*?loading="eager"/);
-  assert.match(previewSource, /className="app-mobile-screen"[\s\S]*?src=\{appEstadoCpuMobile\}[\s\S]*?width="365"[\s\S]*?height="902"/);
+  await access(new URL("../src/assets/app-estado-cpu-desktop-web-r80.png", import.meta.url));
+  await access(new URL("../src/assets/app-estado-cpu-mobile-web-r80.png", import.meta.url));
+  assert.match(appSource, /import appEstadoCpuDesktop from "\.\.\/assets\/app-estado-cpu-desktop-web-r80\.png"/);
+  assert.match(previewSource, /src=\{appEstadoCpuDesktop\}[\s\S]*?width="2048"[\s\S]*?height="1036"[\s\S]*?loading="eager"/);
+  assert.match(previewSource, /className="app-mobile-screen"[\s\S]*?src=\{appEstadoCpuMobile\}[\s\S]*?width="730"[\s\S]*?height="1560"/);
   assert.doesNotMatch(previewSource, /appSadDevicePreview|app-hero-diagnostic-preview-screen--device-composite|appDiagnosticoGuiado/);
   assert.doesNotMatch(previewSource, /app-hero-diagnostic-preview-focus|fetchPriority|%/);
   assert.match(stylesSource, /\.app-hero-devices \.app-product-stage\s*\{[^}]*width:\s*min\(100%, 720px\);[^}]*margin-inline:\s*auto;/);

@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.800
+A remote station has stopped responding. Match the CPU model and LEDs.
+
+00:00:04.800 --> 00:00:09.700
+RUN and SF are on. BF is flashing at an undetermined rate.
+
+00:00:09.700 --> 00:00:13.000
+The LED pattern guides the first questions.
+
+00:00:13.000 --> 00:00:17.300
+The technician has a programming device connected to the PLC.
+
+00:00:17.300 --> 00:00:21.800
+SIMATIC Manager reaches the CPU. The technician reports the result in the app.
+
+00:00:21.800 --> 00:00:27.100
+STEP 7 flags a DP station. The app asks how many stations are affected.
+
+00:00:27.100 --> 00:00:31.400
+Only one station is affected. The others respond.
+
+00:00:31.400 --> 00:00:35.500
+The technician identifies the remote I/O station as an ET 200.
+
+00:00:35.500 --> 00:00:42.100
+The ET 200 interface supply reads 0 V. The technician records the missing 24 V.
+
+00:00:42.100 --> 00:00:47.200
+The supply delivers 24 V. Only this ET 200 branch has lost power.
+
+00:00:47.200 --> 00:00:53.400
+With the circuit isolated and de-energized, the technician confirms an open branch fuse.
+
+00:00:53.400 --> 00:01:01.000
+An open fuse cut power to the ET 200. Why the fuse opened still needs investigation.

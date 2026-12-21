@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.800
+Uma estação parou de responder. Confira o modelo da CPU e os LEDs.
+
+00:00:04.800 --> 00:00:09.700
+RUN e SF estão acesos. BF pisca com frequência indeterminada.
+
+00:00:09.700 --> 00:00:13.000
+A combinação dos LEDs orienta as primeiras perguntas.
+
+00:00:13.000 --> 00:00:17.300
+O técnico tem um computador de programação conectado ao PLC.
+
+00:00:17.300 --> 00:00:21.800
+O SIMATIC Manager acessa a CPU. O técnico informa o resultado no app.
+
+00:00:21.800 --> 00:00:27.100
+O STEP 7 indica uma falha em uma estação DP. O app pergunta quantas foram afetadas.
+
+00:00:27.100 --> 00:00:31.400
+Apenas uma estação foi afetada. As demais respondem.
+
+00:00:31.400 --> 00:00:35.500
+O técnico identifica a estação remota de entradas e saídas ET 200.
+
+00:00:35.500 --> 00:00:42.100
+A alimentação da interface da ET 200 indica 0 V. O técnico registra a falta dos 24 V.
+
+00:00:42.100 --> 00:00:47.200
+A fonte fornece 24 V. Somente o ramal desta ET 200 ficou sem alimentação.
+
+00:00:47.200 --> 00:00:53.400
+Com o circuito isolado e desenergizado, o técnico confirma que o fusível do ramal está aberto.
+
+00:00:53.400 --> 00:01:01.000
+O fusível aberto interrompeu a alimentação da ET 200. Ainda é preciso investigar por que ele abriu.

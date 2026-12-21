@@ -591,7 +591,7 @@
   }
 }
 
-/* En el hero de /app la captura de computadora va sin marco ni barra de botones y algo más grande. */
+/* El teléfono deja visible la selección de los LED en la captura de escritorio. */
 .app-hero-devices .app-desktop-toolbar,
 .app-hero-devices .app-laptop-base {
   display: none;
@@ -599,7 +599,7 @@
 
 .app-hero-devices .app-desktop-frame {
   top: 4%;
-  width: 92%;
+  width: 88%;
   padding: 0;
   border: 0;
   border-radius: 14px;
@@ -611,4 +611,10 @@
 
 .app-hero-devices .app-desktop-screen {
   border-radius: 14px;
+}
+
+.app-hero-devices .app-mobile-frame {
+  top: 16%;
+  right: 0;
+  width: 23%;
 }
