@@ -1,6 +1,8 @@
 import { readCampaign } from "./marketing-attribution.js";
 import { getRouteFamily } from "./routes/route-families.js";
 
+export const s7PurchaseIds = Object.freeze({ es: "curso-s7-compra", en: "en-course-purchase", pt: "pt-compra-curso" });
+
 let pending;
 
 export function orderFromSearch(search) {
@@ -14,11 +16,14 @@ export function prepareTiaReturn({ location, history }) {
   const path = location.pathname.replace(/\/$/, "");
   const family = getRouteFamily(path);
   const solidworks = family === "courseSolidworks";
-  if (!solidworks && !["courseTia", "courseTiaLevelTwo", "courseTiaLevelThree", "courseTiaDiagnosis"].includes(family)) return;
+  const s7 = family === "courseS7";
+  if (!solidworks && !s7 && !["courseTia", "courseTiaLevelTwo", "courseTiaLevelThree", "courseTiaDiagnosis"].includes(family)) return;
   const params = new URLSearchParams(location.search);
   if (!["pedido", "payment_id", "order_id", "external_reference", "collection_id"].some(key => params.has(key))) return;
   const campaign = readCampaign(location.search);
-  history.replaceState(history.state, "", path + (campaign ? "?" + campaign : "") + (solidworks ? "#sw-compra" : "#tia-compra"));
+  const language = path.startsWith("/en/") ? "en" : path.startsWith("/pt/") ? "pt" : "es";
+  const anchor = s7 ? "#" + s7PurchaseIds[language] : solidworks ? "#sw-compra" : "#tia-compra";
+  history.replaceState(history.state, "", path + (campaign ? "?" + campaign : "") + anchor);
   pending = { path, order: orderFromSearch(params) };
 }
 

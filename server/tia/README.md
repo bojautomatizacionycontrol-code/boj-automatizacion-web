@@ -1,6 +1,15 @@
-# BOJ · Venta y entrega de TIA Portal
+# BOJ · Venta y entrega de TIA Portal y S7-300/400
 
 El checkout argentino y Hotmart son independientes. Sin variables privadas válidas, el sitio solo ofrece el enlace de Hotmart de cada nivel. Las URLs de Hotmart se mantienen en VITE_TIA_LEVEL_ONE_CHECKOUT_URL, VITE_TIA_LEVEL_TWO_CHECKOUT_URL y VITE_TIA_LEVEL_THREE_CHECKOUT_URL.
+
+## Diagnóstico S7-300/400 con STEP 7 Classic
+
+El curso comparte la cuenta de Mercado Pago y el Worker de BOJ. El identificador interno `5` distingue esta compra de las ofertas de TIA Portal. El precio en pesos se calcula en `shared/tia-prices.js` a partir de USD 49 y del tipo de cambio del sitio.
+
+1. Aplicar `server/tia/s7.sql` en la base D1 del entorno que ya tiene `server/tia/d1.sql`. La tabla independiente `s7_orders` conserva las compras de este curso.
+2. El único archivo es el ZIP bilingüe completo con simulador, manuales y proyecto de práctica. Verificar el tamaño y la huella del ZIP contra `server/tia/assets.json` en `5.zip`. Guardar el archivo original con la clave `tia/s7-300-400/<sha256>.zip` y los metadatos `{sha256, bytes}` en el KV privado del Worker. Verificar la lectura y la huella. Para la prueba local, incluir en `.local-tia/manifest.json` la entrada `"5": {"zip": "<ruta absoluta al ZIP>"}`.
+3. Actualizar el sitio y el servicio de correo `/api/tia-delivery` antes de activar la venta con `TIA_S7_ENABLED=1` en el Worker. Con la función activa, `GET /api/tia?action=config` incluye `"s7":true`. La simulación local en `/cursos/s7-300-400` se habilita por la presencia del ZIP en el manifiesto local.
+4. Para pausar nuevas ventas y conservar entregas, reintentos y recuperación, usar `TIA_S7_ENABLED=delivery`. El valor `0` o la ausencia de la variable excluyen la tabla S7. Mantener el modo de entrega si ya existen compras.
 
 ## Vista previa en la PC de BOJ
 

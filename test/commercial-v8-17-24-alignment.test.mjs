@@ -221,9 +221,9 @@ test("distingue al vendedor personal de BOJ S7-PLC del proveedor SAS de Turbine 
   const privacyStart = appSource.indexOf("  privacy: {");
   const privacyEnd = appSource.indexOf("  terms: {", privacyStart);
   const privacySource = appSource.slice(privacyStart, privacyEnd);
-  assert.match(privacySource, /updated: "15 de diciembre de 2026"/);
+  assert.match(privacySource, /updated: "21 de diciembre de 2026"/);
   assert.match(privacySource, /Medición de las muestras de TIA Portal Nivel 1.*código de recorrido válido durante siete días.*resultados agrupados por campaña/);
-  assert.match(privacySource, /Cursos de TIA Portal y SolidWorks en Argentina/);
+  assert.match(privacySource, /Cursos de TIA Portal, S7-300\/400 y SolidWorks en Argentina/);
   assert.match(privacySource, /En SolidWorks, la cuenta de cobro corresponde a Sabrina Daniela Chaile/);
   assert.match(privacySource, /aviso de venta con el correo de entrega, el importe y los identificadores de la operación/);
   assert.match(privacySource, /Mercado Pago recibe el correo, los datos del curso, el importe y la referencia del pedido/);
@@ -256,7 +256,7 @@ test("distingue el efecto del reembolso según el contenido real de cada oferta"
 
   assert.match(appSource, /La compra independiente del curso incluye acceso permanente al simulador, los manuales y el proyecto de práctica, sin licencia de la app\./);
   assert.match(appSource, /Las licencias Profesional y Empresarial también incluyen acceso permanente al curso\./);
-  assert.match(appSource, /La compra independiente del curso se procesa en Hotmart y tiene una garantía de 7 días\./);
+  assert.match(appSource, /La compra independiente del curso en Hotmart tiene una garantía de 7 días\. Para las compras con Mercado Pago, consulte las instrucciones de esa sección\./);
   assert.match(appSource, /Si se aprueba el reembolso, se revoca el acceso al curso y a sus materiales\./);
   assert.match(appSource, /Para las compras anteriores se aplican las condiciones de la oferta contratada\./);
   assert.doesNotMatch(appSource, /su material y la licencia PRO incluida/);
@@ -283,7 +283,7 @@ test("actualiza los tres documentos comerciales y conserva el contrato técnico"
   assert.match(appSource, /La activación posterior en un dispositivo no reinicia ni extiende el plazo/);
   assert.equal(appSource.match(/updated: "30 de agosto de 2026"/g), null);
   assert.equal(appSource.match(/updated: "27 de septiembre de 2026"/g)?.length, 1);
-  assert.equal(appSource.match(/updated: "15 de diciembre de 2026"/g)?.length, 3);
+  assert.equal(appSource.match(/updated: "21 de diciembre de 2026"/g)?.length, 3);
   assert.match(legalStylesSource, /\.legal-offer-grid\s*\{[\s\S]*?grid-template-columns:\s*repeat\(2,/);
   assert.match(legalStylesSource, /@media \(max-width: 760px\)[\s\S]*?\.legal-offer-grid\s*\{[\s\S]*?grid-template-columns:\s*minmax\(0, 1fr\);/);
 });

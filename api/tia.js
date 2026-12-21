@@ -25,7 +25,9 @@ const error = code => ({ code, data: { error: "No fue posible completar la solic
 // redirect the proxy or expose the private download or test inbox through this route.
 function publicData(action, data, mode) {
   if (!data || typeof data !== "object" || Array.isArray(data)) return null;
-  if (action === "config") return data.mode === mode ? { mode, ...(data.diagnosis === true ? { diagnosis: true } : {}) } : null;
+  if (action === "config") return data.mode === mode ? {
+    mode, ...(data.diagnosis === true ? { diagnosis: true } : {}), ...(data.s7 === true ? { s7: true } : {}),
+  } : null;
   if (action === "recover" || action === "sample-open") return data.ok === true ? { ok: true } : null;
   if (action === "status") {
     const { level, status, delivery } = data;

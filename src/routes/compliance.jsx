@@ -669,13 +669,13 @@ const legalContent = {
   privacy: {
     title: "Política de privacidad",
     intro: "Explica qué datos recopilamos en este sitio, para qué se utilizan, con qué proveedores se comparten y cómo puede ejercer sus derechos.",
-    updated: "15 de diciembre de 2026",
+    updated: "21 de diciembre de 2026",
     sections: [
       ["Responsable del tratamiento", `${commercialIdentity.owner}, CUIT ${commercialIdentity.taxId}, titular de ${commercialIdentity.ownedBrands}, administra los datos de usuarios de BOJ S7-PLC PRO, compras, licencias y soporte, así como las consultas recibidas en este sitio. Domicilio: ${commercialIdentity.address}. Contacto: ${commercialIdentity.supportEmail}.`],
       ["Marco legal", "El tratamiento de datos personales se rige por la Ley 25.326 de Protección de los Datos Personales de la República Argentina y sus normas complementarias. El órgano de control es la Agencia de Acceso a la Información Pública."],
       ["Datos que recopilamos", "El formulario puede solicitar nombre, empresa, correo, teléfono, servicio de interés y mensaje. La lista de espera de cursos solicita nombre, correo y nivel. También podemos registrar métricas anónimas o seudónimas de navegación y conversiones mediante Vercel Web Analytics, que no utiliza cookies de seguimiento."],
       ["Finalidad y base legal", "Usamos los datos para responder consultas, coordinar servicios, avisar sobre cursos solicitados, facilitar acceso a productos adquiridos y mejorar el funcionamiento del sitio. La base es el consentimiento que otorga al enviar cada formulario y la ejecución de la relación contractual o precontractual. No vendemos datos personales ni enviamos publicidad sin pedido previo."],
-      ["Cursos de TIA Portal y SolidWorks en Argentina", "Si elige Mercado Pago, BOJ solicita su nombre y correo antes de iniciar el pago. El sitio en Vercel transmite la solicitud a Cloudflare, donde BOJ registra el pedido con esos datos, el nivel elegido, el importe, los identificadores y el estado del pago y las fechas de compra y envío. Usamos la dirección IP y el correo para limitar solicitudes repetidas."],
+      ["Cursos de TIA Portal, S7-300/400 y SolidWorks en Argentina", "Si elige Mercado Pago, BOJ solicita su nombre y correo antes de iniciar el pago. El sitio en Vercel transmite la solicitud a Cloudflare, donde BOJ registra el pedido con esos datos, el curso elegido, el importe, los identificadores y el estado del pago y las fechas de compra y envío. Usamos la dirección IP y el correo para limitar solicitudes repetidas."],
       ["Medición de las muestras de TIA Portal Nivel 1", "Cuando abre una muestra de este nivel, BOJ guarda en el navegador un código de recorrido válido durante siete días. Registramos la lección abierta y los códigos de campaña del enlace, cuando están presentes. Si inicia un pago del Nivel 1 con Mercado Pago desde ese navegador, usamos el código para vincular la muestra con el pedido. El informe muestra resultados agrupados por campaña."],
       ["Pago y acceso al curso", "Mercado Pago recibe el correo, los datos del curso, el importe y la referencia del pedido para procesar el pago. Los datos de la tarjeta se ingresan en Mercado Pago. En SolidWorks, la cuenta de cobro corresponde a Sabrina Daniela Chaile, autora del curso. Ella recibe el aviso de venta con el correo de entrega, el importe y los identificadores de la operación. BOJ verifica el estado de la operación y utiliza Resend para enviar los enlaces personales de descarga. Para solicitar enlaces nuevos, indique el correo registrado en BOJ al comprar. Si compró en Hotmart, acceda a su cuenta en esa plataforma con el correo de la compra."],
       ["Proveedores y transferencias internacionales", "El sitio se aloja en Vercel. Los mensajes del formulario de contacto se envían mediante Resend. Hotmart procesa las compras que se realizan en su plataforma y la activación de la app puede vincular el correo de compra con Supabase. Los proveedores mencionados pueden tratar datos en servidores ubicados fuera de Argentina. Cada proveedor aplica sus propias condiciones de privacidad."],
@@ -686,7 +686,7 @@ const legalContent = {
   terms: {
     title: "Términos y condiciones",
     intro: "Condiciones generales para utilizar el sitio y contratar servicios o productos digitales de BOJ.",
-    updated: "15 de diciembre de 2026",
+    updated: "21 de diciembre de 2026",
     showCommercialIdentity: true,
     showAppOffers: true,
     offerIntro: "Estas son las cuatro ofertas de BOJ S7-PLC PRO publicadas para compra. Los precios se expresan en dólares estadounidenses y el checkout muestra la modalidad antes de confirmar el pago.",
@@ -695,13 +695,13 @@ const legalContent = {
       ["Servicios técnicos", `Alcance, agenda, entregables, costos y condiciones se confirman por propuesta. La propuesta identifica al prestador y a quien emitirá el comprobante. Los servicios que correspondan a la actividad personal podrán contratarse con ${commercialIdentity.owner}; Turbine Assistant se ofrece por ${copilotCommercialIdentity.seller}. La atención urgente es coordinada y está sujeta a disponibilidad.`],
       ["Prueba y alcance de BOJ S7-PLC PRO", "Las nuevas pruebas gratuitas duran 14 días desde su activación, funcionan en línea y tienen funciones limitadas. Las pruebas activadas anteriormente conservan el vencimiento indicado en Mi licencia. El alcance técnico de BOJ S7-PLC PRO se limita a sistemas Siemens S7-300/400 compatibles. La app organiza síntomas, evidencias, hipótesis priorizadas y verificaciones; no se conecta al PLC, no controla equipos y no reemplaza STEP 7, los procedimientos de seguridad ni el criterio de personal autorizado."],
       [
-        "Cursos de TIA Portal y SolidWorks",
+        "Cursos de TIA Portal, S7-300/400 y SolidWorks",
         <>
           En Argentina, cuando Mercado Pago aprueba la operación, BOJ envía los enlaces de descarga al correo indicado en este sitio antes de pagar. En SolidWorks, la cuenta de cobro corresponde a Sabrina Daniela Chaile, autora del curso. Si compró en Hotmart, acceda con el correo que utilizó en esa plataforma. Para recuperar el acceso o consultar sobre un reembolso, siga las instrucciones de su medio de compra en{" "}
           <a href="/reembolsos#mercado-pago">Mercado Pago</a> o <a href="/reembolsos#hotmart">Hotmart</a>.
         </>,
       ],
-      ["Compra, activación y Hotmart", `${commercialIdentity.seller} vende y factura los productos digitales BOJ S7-PLC PRO y el curso de diagnóstico S7-300/400. Hotmart procesa los pagos de estos productos. BOJ proporciona soporte de acceso y, según el producto adquirido, los materiales del curso o la licencia de la app con los contenidos de su plan. El acceso se vincula al correo informado durante la compra. Si necesita ayuda, escriba a ${contact.email} desde ese mismo correo.`],
+      ["Compra, activación y Hotmart", `${commercialIdentity.seller} vende y factura los productos digitales BOJ S7-PLC PRO y el curso de diagnóstico S7-300/400. Hotmart procesa las compras realizadas en su plataforma. En Argentina, el curso también se puede pagar en pesos cuando está disponible la opción de Mercado Pago. BOJ proporciona soporte de acceso y, según el producto adquirido, los materiales del curso o la licencia de la app con los contenidos de su plan. El acceso se vincula al correo informado durante la compra. Si necesita ayuda, escriba a ${contact.email} desde ese mismo correo.`],
       [
         "Suscripción, cancelación y vigencia",
         <>
@@ -754,7 +754,7 @@ const legalContent = {
     intro: "Elige dónde pagaste para recuperar tu curso, solicitar un reembolso o gestionar tu suscripción.",
     heroPrimary: { label: "Pagué con Mercado Pago", href: "#mercado-pago" },
     heroSecondary: { label: "Compré en Hotmart", href: "#hotmart" },
-    updated: "15 de diciembre de 2026",
+    updated: "21 de diciembre de 2026",
     showCommercialIdentity: true,
     showAppOffers: true,
     offerIntro: "Las cuatro ofertas de BOJ S7-PLC PRO en Hotmart tienen una garantía comercial de 7 días, sin limitar los derechos que correspondan por ley.",
@@ -778,7 +778,7 @@ const legalContent = {
       ],
       ["Suscripción y Mensual", "Si Hotmart aprueba el reembolso, se revoca la licencia BOJ S7-PLC PRO vinculada a esa compra. Estas dos ofertas no incluyen curso ni materiales; la licencia mensual de pago único tampoco incluye acceso permanente."],
       ["Profesional y Empresarial", "Si Hotmart aprueba el reembolso, se revocan la licencia BOJ S7-PLC PRO y el acceso permanente al curso y sus materiales vinculados a esa compra."],
-      ["Curso S7-300/400", "La compra independiente del curso se procesa en Hotmart y tiene una garantía de 7 días. Si se aprueba el reembolso, se revoca el acceso al curso y a sus materiales. Para las compras anteriores se aplican las condiciones de la oferta contratada."],
+      ["Curso S7-300/400", "La compra independiente del curso en Hotmart tiene una garantía de 7 días. Para las compras con Mercado Pago, consulte las instrucciones de esa sección. Si se aprueba el reembolso, se revoca el acceso al curso y a sus materiales. Para las compras anteriores se aplican las condiciones de la oferta contratada."],
       ["Servicios técnicos", "Los servicios profesionales se rigen por la propuesta aceptada y por el trabajo coordinado o realizado."],
       ["Ayuda con el acceso en Hotmart", <>Escriba a <a href={`mailto:${contact.email}`}>{contact.email}</a> desde el correo utilizado en Hotmart.</>],
     ],
@@ -866,6 +866,7 @@ const courseRecoveryLinks = [
   ["TIA Portal · Nivel 2", `${tiaLevelTwoPaths.es}#tia-comprar`],
   ["TIA Portal · Nivel 3", `${tiaLevelThreePaths.es}#tia-comprar`],
   ["Diagnóstico en TIA Portal", `${tiaDiagnosisPaths.es}#tia-comprar`],
+  ["Diagnóstico S7-300/400", "/cursos/s7-300-400#curso-s7-compra"],
   ["SolidWorks · Nivel 1", "/cursos/solidworks#sw-compra"],
 ];
 

@@ -201,7 +201,7 @@ for (const [language, course, payment, permanent, languages] of [
 ]) {
   test("el curso S7 conserva la oferta independiente y los materiales bilingües en " + language, () => {
     const copy = courseS7Copy[language];
-    assert.equal(offer.course.price, "65 USD");
+    assert.equal(offer.course.price, "49 USD");
     assert.equal(offer.course.checkout.checkoutUrl, "https://pay.hotmart.com/P106348963R?off=srrm5ewf");
     assert.equal(copy.oneTime, payment);
     assert.match(copy.offerAccess, permanent);

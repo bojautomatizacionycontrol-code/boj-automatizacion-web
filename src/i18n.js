@@ -299,9 +299,9 @@ export const englishS7Course = {
     { question: "Do I need a PLC or STEP 7 to take the course?", answer: "You can complete all 26 lessons with the simulator and manual. Open the HTML file in Chrome, Edge or Firefox. It runs offline without additional software. A computer gives you the best view of the panel." },
     { question: "What do I need to open the practice project?", answer: "The optional project requires STEP 7 Classic V5.x (V5.5 or later) and S7-PLCSIM. Use File > Retrieve in SIMATIC Manager to open BOJ_S7C.zip. The project deliberately generates faults. Practice in PLCSIM and never load it onto a machine." },
     { question: "Which languages are available?", answer: "You get both PDF manuals and can switch the simulator between Spanish and Brazilian Portuguese. The STEP 7 screenshots are in Spanish. The course materials are not available in English." },
-    { question: "How do I download the course?", answer: "Once payment is confirmed, sign in to Hotmart with the email address you used at checkout. Open the course under My purchases, download the ZIP file and extract it into a folder. Read the instructions and open the simulator. You have permanent access to the course." },
+    { question: "How do I download the course on Hotmart?", answer: "Once payment is confirmed, sign in to Hotmart with the email address you used at checkout. Open the course under My purchases, download the ZIP file and extract it into a folder. Read the instructions and open the simulator. You have permanent access to the course." },
     { question: "Can I continue on another computer?", answer: "Yes. The simulator saves your progress in your browser. Export your progress before changing computers or browsers, then import the saved file on the new device." },
-    { question: "How long is the refund period?", answer: "Your purchase includes a 7-day guarantee. You can request a refund through Hotmart within that period under its terms and conditions." },
+    { question: "How long is the refund period on Hotmart?", answer: "Your Hotmart purchase includes a 7-day guarantee. You can request a refund through Hotmart within that period under its terms and conditions." },
   ],
 };
 
@@ -569,9 +569,9 @@ export const portugueseS7Course = {
     { question: "Preciso de um CLP ou do STEP 7 para fazer o curso?", answer: "Você pode concluir as 26 aulas com o simulador e o manual. Abra o arquivo HTML no Chrome, Edge ou Firefox. Ele funciona offline, sem instalar outros programas. Recomendamos usar um computador para visualizar todo o painel." },
     { question: "O que preciso para abrir o projeto de prática?", answer: "O projeto é opcional. Requer STEP 7 Classic V5.x (V5.5 ou superior) e S7-PLCSIM. No SIMATIC Manager, use a opção de desarquivar para abrir BOJ_S7C.zip. O projeto gera falhas de propósito. Pratique no PLCSIM e nunca carregue o projeto em uma máquina." },
     { question: "Em quais idiomas o curso está disponível?", answer: "Você recebe os dois manuais e pode alternar o idioma do simulador entre português do Brasil e espanhol. As capturas de tela do STEP 7 estão em espanhol." },
-    { question: "Como faço para baixar o curso?", answer: "Após a confirmação do pagamento, entre na Hotmart com o e-mail usado na compra. Abra o curso em Minhas compras, baixe o arquivo ZIP e extraia o conteúdo em uma pasta. Leia o arquivo LEIA-ME e abra o simulador. O acesso ao curso é permanente." },
+    { question: "Como faço para baixar o curso na Hotmart?", answer: "Após a confirmação do pagamento, entre na Hotmart com o e-mail usado na compra. Abra o curso em Minhas compras, baixe o arquivo ZIP e extraia o conteúdo em uma pasta. Leia o arquivo LEIA-ME e abra o simulador. O acesso ao curso é permanente." },
     { question: "Posso continuar em outro computador?", answer: "Sim. O simulador salva seu progresso no navegador. Antes de trocar de computador ou navegador, escolha a opção de exportar o progresso. Depois, importe o arquivo salvo no novo dispositivo." },
-    { question: "Qual é o prazo de garantia?", answer: "A compra tem garantia de 7 dias. Você pode solicitar o reembolso pela Hotmart dentro desse prazo, conforme as condições da plataforma." },
+    { question: "Qual é o prazo de garantia na Hotmart?", answer: "A compra na Hotmart tem garantia de 7 dias. Você pode solicitar o reembolso pela Hotmart dentro desse prazo, conforme as condições da plataforma." },
   ],
 };
 

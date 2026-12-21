@@ -4,4 +4,11 @@ export const arsPerUsd = 1655;
 export const diagnosisLevel = 4;
 export const diagnosisUsd = 49;
 export const diagnosisName = "Diagnóstico y mantenimiento en TIA Portal";
-export const prices = Object.freeze({ 1: 29 * arsPerUsd, 2: 29 * arsPerUsd, 3: 49 * arsPerUsd, [diagnosisLevel]: diagnosisUsd * arsPerUsd });
+export const s7Level = 5;
+export const s7Usd = 49;
+export const s7Name = "Diagnóstico S7-300/400 con STEP 7 Classic";
+export const prices = Object.freeze({
+  1: 29 * arsPerUsd, 2: 29 * arsPerUsd, 3: 49 * arsPerUsd,
+  [diagnosisLevel]: diagnosisUsd * arsPerUsd,
+  [s7Level]: s7Usd * arsPerUsd,
+});

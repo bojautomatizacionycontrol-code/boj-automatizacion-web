@@ -1,9 +1,28 @@
+import { s7PurchaseIds } from "../tia-return.js";
+
 export const courseS7Copy = {
   es: {
     pageClass: "",
     includesId: "curso-s7-incluye",
     programId: "curso-s7-programa",
-    purchaseId: "curso-s7-compra",
+    purchaseId: s7PurchaseIds.es,
+    buyHotmart: "Comprar en Hotmart",
+    dualNote: "Pago único · Acceso permanente · Material en español y portugués",
+    companionPdf: "Descarga en un solo ZIP el simulador, los dos manuales y el proyecto de práctica.",
+    pdfLink: "Ver el material",
+    checkout: {
+      intro: "Cuando Mercado Pago confirme el pago, recibirás en este correo un enlace para descargar el ZIP del curso completo. Usa el mismo correo para recuperar el acceso.",
+      directMaterial: "Enlace de descarga por correo",
+      hotmartMaterial: "Descarga en Hotmart · Garantía de 7 días",
+    },
+    dualProcess: [
+      ["Elige cómo pagar", "En Argentina puedes pagar en pesos con Mercado Pago. Para compras internacionales, elige Hotmart."],
+      ["Descarga el ZIP", "Con Mercado Pago recibirás el enlace por correo. En Hotmart, abre el curso en Mis compras y descarga el archivo de la primera clase."],
+    ],
+    directFaq: {
+      question: "¿Cómo recupero mi descarga si pagué con Mercado Pago?",
+      answer: "Selecciona «Recuperar mi acceso» en las opciones de compra e ingresa el correo que usaste en BOJ antes de pagar. Si necesitas ayuda con la compra o un reembolso, contacta con BOJ e indica el número de operación.",
+    },
     eyebrow: "Curso de diagnóstico industrial · STEP 7 Classic",
     title: "Diagnóstico de fallas en PLC Siemens S7-300/400",
     subtitle: "Una cinta no arranca. ¿Qué revisarías primero? Practica con 26 lecciones interactivas, compara las señales de campo con el programa y comprueba tu diagnóstico. Simulador y manuales en español y portugués de Brasil.",
@@ -103,7 +122,24 @@ export const courseS7Copy = {
     pageClass: "english-page",
     includesId: "en-course-includes",
     programId: "en-course-program",
-    purchaseId: "en-course-purchase",
+    purchaseId: s7PurchaseIds.en,
+    buyHotmart: "Buy on Hotmart",
+    dualNote: "One-time payment · Permanent access · Spanish and Portuguese materials",
+    companionPdf: "Download the simulator, both manuals and the practice project in a single ZIP file.",
+    pdfLink: "View course materials",
+    checkout: {
+      intro: "Once Mercado Pago confirms your payment, we’ll email you a link to download the complete course as a ZIP file. Use the same email address to recover access.",
+      directMaterial: "Download link by email",
+      hotmartMaterial: "Download on Hotmart · 7-day guarantee",
+    },
+    dualProcess: [
+      ["Choose how to pay", "In Argentina, pay in pesos with Mercado Pago. For international purchases, choose Hotmart."],
+      ["Download the ZIP file", "Mercado Pago buyers receive a link by email. On Hotmart, open the course under My purchases and download the file from the first lesson."],
+    ],
+    directFaq: {
+      question: "How do I recover my download if I paid with Mercado Pago?",
+      answer: "Choose “Recover my access” under purchase options and enter the email address you provided on BOJ before paying. For purchase or refund assistance, contact BOJ with your transaction number.",
+    },
     eyebrow: "Industrial troubleshooting course · STEP 7 Classic",
     title: "Troubleshooting Siemens S7-300/400 PLCs",
     subtitle: "A conveyor won’t start. What would you check first? Work through 26 interactive lessons, compare field signals with PLC logic and test your diagnosis. The simulator and manuals are available in Spanish and Brazilian Portuguese.",
@@ -204,7 +240,24 @@ export const courseS7Copy = {
     pageClass: "portuguese-page",
     includesId: "pt-curso-inclui",
     programId: "pt-curso-programa",
-    purchaseId: "pt-compra-curso",
+    purchaseId: s7PurchaseIds.pt,
+    buyHotmart: "Comprar na Hotmart",
+    dualNote: "Pagamento único · Acesso permanente · Material em português e espanhol",
+    companionPdf: "Baixe o simulador, os dois manuais e o projeto de prática em um único arquivo ZIP.",
+    pdfLink: "Ver o material",
+    checkout: {
+      intro: "Assim que o Mercado Pago confirmar o pagamento, enviaremos para este e-mail um link para baixar o curso completo em ZIP. Use o mesmo e-mail para recuperar o acesso.",
+      directMaterial: "Link de download por e-mail",
+      hotmartMaterial: "Download na Hotmart · Garantia de 7 dias",
+    },
+    dualProcess: [
+      ["Escolha como pagar", "Na Argentina, pague em pesos pelo Mercado Pago. Para compras internacionais, escolha a Hotmart."],
+      ["Baixe o ZIP", "Com o Mercado Pago, você recebe o link por e-mail. Na Hotmart, abra o curso em Minhas compras e baixe o arquivo da primeira aula."],
+    ],
+    directFaq: {
+      question: "Como recupero o download se paguei pelo Mercado Pago?",
+      answer: "Selecione “Recuperar meu acesso” nas opções de compra e digite o e-mail informado na BOJ antes de pagar. Para obter ajuda com a compra ou um reembolso, entre em contato com a BOJ e informe o número da transação.",
+    },
     eyebrow: "Curso de diagnóstico industrial · STEP 7 Classic",
     title: "Diagnóstico de falhas em CLPs Siemens S7-300/400",
     subtitle: "Uma esteira não parte. O que você verificaria primeiro? Pratique em 26 aulas interativas, compare os sinais de campo com o programa e confirme o diagnóstico. Simulador e manuais em português do Brasil e espanhol.",

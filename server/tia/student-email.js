@@ -18,7 +18,7 @@ function downloads(item, course, multiple) {
     ${multiple ? `<h2 style="margin:22px 0 12px;font-size:18px;line-height:24px;">${escape(item.title)}</h2>` : ""}
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:14px;">
       <tr><td style="padding-bottom:8px;">${downloadButton("Descargar " + course.zip + " · ZIP", item.zip, true)}</td></tr>
-      <tr><td>${downloadButton("Descargar " + course.pdf + " · PDF", item.pdf, false)}</td></tr>
+      ${item.pdf ? `<tr><td>${downloadButton("Descargar " + course.pdf + " · PDF", item.pdf, false)}</td></tr>` : ""}
     </table>`;
 }
 

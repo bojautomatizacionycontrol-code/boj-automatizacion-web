@@ -116,7 +116,7 @@ test("después de In Company aparecen los seis cursos con precios y enlaces idé
     }
     const s7Card = catalogCards.find((card) => card.includes(courses + "/s7-300-400"));
     assert.doesNotMatch(summaries[3] + s7Card, /S7-PLC PRO|app\.bojautomatizacion\.com/i);
-    assert.match(s7Card, /26[^]*?140[^]*?PDF[^]*?USD 65/);
+    assert.match(s7Card, /26[^]*?140[^]*?PDF[^]*?USD 49/);
     assert.match(s7Card, /S7-PLCSIM/);
     assert.match(summaries[5], /^6 .*222/);
     assert.doesNotMatch(cards, /<ul|<dl|pay\.hotmart\.com/);

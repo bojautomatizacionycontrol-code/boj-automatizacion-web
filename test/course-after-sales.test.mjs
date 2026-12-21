@@ -26,6 +26,7 @@ test("las gestiones de compra separan la recuperación y los reembolsos por plat
     "/cursos/tia-portal-nivel-2#tia-comprar",
     "/cursos/tia-portal-nivel-3#tia-comprar",
     "/cursos/diagnostico-tia-portal#tia-comprar",
+    "/cursos/s7-300-400#curso-s7-compra",
     "/cursos/solidworks#sw-compra",
   ]);
   assert.match(mp, /Recuperar mi acceso/);
@@ -45,7 +46,7 @@ test("las gestiones de compra separan la recuperación y los reembolsos por plat
   ]) {
     assert.ok(hotmart.includes(`href="${url}" target="_blank" rel="noopener noreferrer"`), url);
   }
-  assert.doesNotMatch(hotmart, /#tia-comprar|#sw-compra|7 días/);
+  assert.doesNotMatch(hotmart, /#tia-comprar|#curso-s7-compra|#sw-compra|7 días/);
   assert.doesNotMatch(terms, /Hotmart procesa los pagos de las ofertas publicadas/);
   assert.ok(page.indexOf('id="mercado-pago"') < page.indexOf('id="refunds-business-title"'));
 });

@@ -16,10 +16,14 @@ const order = (changes = {}) => ({
 const paid = changes => order({ status: "approved", paid_at: minutesAgo(1), payment_id: randomUUID(), ...changes });
 
 // Use the actual schema and SQL on Node 22.13+ without requiring a D1 account or any dependency.
-function fixture(t) {
+function fixture(t, withS7 = false) {
   const db = new sqlite.DatabaseSync(":memory:");
   t.after(() => db.close());
   db.exec(schema);
+  if (withS7) {
+    db.exec(readFileSync(new URL("../server/tia/diagnosis.sql", import.meta.url), "utf8"));
+    db.exec(readFileSync(new URL("../server/tia/s7.sql", import.meta.url), "utf8"));
+  }
   const store = createD1Store({
     prepare(sql) {
       const stmt = db.prepare(sql);
@@ -41,7 +45,7 @@ function fixture(t) {
         throw error;
       }
     },
-  });
+  }, "tia", withS7, withS7);
   return { db, store };
 }
 
@@ -75,6 +79,7 @@ local("una orden y un pago no pueden autorizar dos compras", async ({ store }) =
   await assert.rejects(store.update(b.id, 0, { status: "approved" }));
   await assert.rejects(store.create(paid({ mp_order_id: null })));
   await assert.rejects(store.create(order({ level: 4 })));
+  await assert.rejects(store.create(order({ level: 5 })));
   await assert.rejects(store.create(order({ amount: 0 })));
   assert.equal((await store.get(b.id)).version, 0);
 });
@@ -218,4 +223,23 @@ local("ante una caída de correo se libera la reserva para el primer reintento",
   assert.deepEqual(attempts[0], attempts[1]);
   assert.equal(attempts.length, 3);
   assert.ok((await store.get(row.id)).notified_at);
+});
+
+test("S7 · D1 · tabla independiente, recuperación conjunta y turnos de reintento", { skip: !sqlite }, async t => {
+  const { db, store } = fixture(t, true);
+  const s7 = await store.create(paid({ level: 5, amount: 81095 }));
+  const diagnosis = await store.create(paid({ level: 4, amount: 81095 }));
+  for (let i = 0; i < 7; i++) await store.create(paid());
+  assert.equal(db.prepare("SELECT id FROM s7_orders").get().id, s7.id);
+  assert.equal(db.prepare("SELECT id FROM tia_diagnosis_orders").get().id, diagnosis.id);
+  assert.equal(db.prepare("SELECT count(*) AS n FROM tia_orders").get().n, 7);
+  assert.deepEqual((await store.byEmail(" PRUEBA@EXAMPLE.INVALID ")).map(r => r.level), [1,4,5]);
+  assert.deepEqual((await store.due(4)).map(r => r.level), [1,1,4,5]);
+  await assert.rejects(store.create(paid({ level: 5, payment_id: s7.payment_id })), { code: "payment_conflict" });
+  await assert.rejects(store.create(paid({ level: 5, mp_order_id: s7.mp_order_id })), { code: "payment_conflict" });
+  await assert.rejects(store.create(paid({ level: 6 })));
+  await store.update(s7.id, 0, { status: "refunded" });
+  assert.equal((await store.get(s7.id)).status, "refunded");
+  assert.equal((await store.get(diagnosis.id)).status, "approved");
+  assert.deepEqual((await store.byEmail(s7.email)).map(r => r.level), [1,4]);
 });

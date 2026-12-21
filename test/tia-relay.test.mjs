@@ -5,6 +5,7 @@ import { makeHandler } from "../api/tia-delivery.js";
 import { createRelayMailer } from "../server/tia/relay.js";
 import { ownerMessage, studentMessage, ticket } from "../server/tia/mail.js";
 import { mac } from "../server/tia/mercadopago.js";
+import { prices, s7Name } from "../shared/tia-prices.js";
 
 // Both HTTP boundaries run in memory. Block accidental network calls in this test process.
 before(() => mock.method(globalThis, "fetch", () => assert.fail("No se permite la red en esta prueba")));
@@ -19,7 +20,7 @@ const day = 86400000;
 function purchase(level, mode, time) {
   const ref = randomUUID().replaceAll("-", "").toUpperCase().slice(0, 26);
   return {
-    id: randomUUID(), status: "approved", level, amount: level === 3 ? 81095 : 47995,
+    id: randomUUID(), status: "approved", level, amount: prices[level],
     email: student, name: "Ana Núñez", paid_at: new Date(time).toISOString(),
     mp_order_id: (mode === "test" ? "ORDTST" : "ORD") + ref,
     payment_id: (mode === "test" ? "PAYTST" : "PAY") + ref,
@@ -99,10 +100,10 @@ test("TIA · relay · ante una redirección de Vercel deja el correo pendiente s
 function checkLinks(payload, delivery, config) {
   const links = [...payload.text.matchAll(/https:\/\/[^\s]+/g)].map(m => m[0]);
   const htmlLinks = [...payload.html.matchAll(/href="(https:\/\/[^"]+)"/g)].map(m => m[1].replaceAll("&amp;", "&"));
-  assert.equal(links.length, 2 * delivery.orders.length);
+  assert.equal(links.length, 2 * delivery.orders.length - Number(delivery.orders.some(o => o.level === 5)));
   assert.equal(new Set(links).size, links.length);
   assert.deepEqual(htmlLinks, links);
-  const expected = delivery.orders.flatMap(order => ["zip", "pdf"].map(kind =>
+  const expected = delivery.orders.flatMap(order => (order.level === 5 ? ["zip"] : ["zip", "pdf"]).map(kind =>
     config.downloadOrigin + "/api/tia?action=download&token=" + ticket(order, kind, delivery.time + 7 * day, config)
   ));
   assert.deepEqual(links, expected);
@@ -279,4 +280,51 @@ test("TIA · relay · el contenido libre del Worker no controla los enlaces, el 
   assert.ok(!f.posts[0].body.includes("otro@example.invalid"));
   assert.ok(!f.posts[0].body.includes("Asunto inyectado"));
   checkLinks(f.sent[0].payload, delivery, f.config);
+});
+
+test("S7 · el correo y el aviso de venta identifican el curso y solo hay una descarga", async () => {
+  const f = fixture();
+  for (const kind of ["student", "recover", "owner"]) {
+    const delivery = f.delivery([5], kind);
+    await delivery.run();
+    const { payload } = f.sent.at(-1);
+    assert.ok(payload.subject.endsWith(s7Name));
+    assert.doesNotMatch(JSON.stringify(payload), /TIA Portal|Nivel 5|App PRO|\.pdf\.|undefined/);
+    if (kind === "owner") {
+      assert.equal(payload.to, owner);
+      assert.doesNotMatch(payload.text, /token=/);
+    } else {
+      assert.equal(payload.to, student);
+      checkLinks(payload, delivery, f.config);
+      assert.match(payload.text, /dos manuales en PDF/);
+      assert.match(payload.html, /simulador HTML/);
+      const body = JSON.parse(JSON.parse(f.posts.at(-1).body).payload);
+      assert.deepEqual(Object.keys(body.items[0]).sort(), ["id", "level", "zip"]);
+    }
+  }
+  const all = f.delivery([1, 2, 3, 4, 5], "recover");
+  await all.run();
+  const { payload } = f.sent.at(-1);
+  assert.equal(payload.subject, "Recuperación de acceso · BOJ");
+  assert.ok(payload.html.includes(s7Name));
+  assert.match(payload.html, /TIA Portal · Nivel 3/);
+  checkLinks(payload, all, f.config);
+});
+
+test("S7 · el relay rechaza un PDF separado, un ZIP ausente y un ZIP de otro pedido", async () => {
+  for (const change of [
+    item => { item.pdf = item.zip.replace(".zip.", ".pdf."); },
+    item => { delete item.zip; },
+    item => { item.zip = item.zip.replace(item.id, randomUUID()); },
+  ]) {
+    const f = fixture({ tamper(req, key) {
+      const payload = JSON.parse(req.body.payload);
+      change(payload.items[0]);
+      req.body.payload = JSON.stringify(payload);
+      req.headers["x-boj-signature"] = mac(key, req.headers["x-boj-time"] + "." + req.body.payload);
+    } });
+    await assert.rejects(f.delivery([5]).run());
+    assert.equal(f.posts[0].status, 400);
+    assert.equal(f.sent.length, 0);
+  }
 });

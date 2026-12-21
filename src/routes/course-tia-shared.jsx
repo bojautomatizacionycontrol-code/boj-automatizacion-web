@@ -47,7 +47,7 @@ function CoursePurchaseControls({ checkoutUrl, copy }) {
 }
 
 function CoursePurchaseStrip({ copy, price, checkoutUrl, language, level }) {
-  const { checkout, unavailable } = useCourseCheckout("tia", level === diagnosisLevel);
+  const { checkout, unavailable } = useCourseCheckout("tia", level === diagnosisLevel ? "diagnosis" : null);
 
   if (checkout) {
     return (

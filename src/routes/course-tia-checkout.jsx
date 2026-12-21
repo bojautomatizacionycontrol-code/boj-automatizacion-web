@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, BookOpen, CheckCircle2, Clock, CreditCard, Globe, Mail, RefreshCcw, ShieldCheck, TriangleAlert, X } from "lucide-react";
-import { diagnosisLevel, prices } from "../../shared/tia-prices.js";
+import { diagnosisLevel, prices, s7Level } from "../../shared/tia-prices.js";
 import { solidworksPrice } from "../../shared/solidworks.js";
 import { focusHashTarget } from "../accessibility.js";
 import { hotmartLinks } from "../hotmart-links.js";
@@ -221,22 +221,25 @@ export function CheckoutDialog({ mode, labels, course, close, children }) {
 
 export default function CourseCheckout({ mode, copy, price, language, level, children, payment, product = "tia" }) {
   const solidworks = product === "solidworks";
-  const labels = solidworks ? { ...checkoutCopy[language], ...copy.checkout } : checkoutCopy[language];
+  const s7 = !solidworks && level === s7Level;
+  const labels = solidworks || s7 ? { ...checkoutCopy[language], ...copy.checkout } : checkoutCopy[language];
   const amount = "ARS " + (solidworks ? solidworksPrice : prices[level]).toLocaleString(language === "en" ? "en-US" : "es-AR");
-  const course = level === diagnosisLevel ? copy.title : (solidworks ? "SolidWorks" : "TIA Portal") + " · " + labels.level + " " + level;
+  const course = level === diagnosisLevel || s7 ? copy.title : (solidworks ? "SolidWorks" : "TIA Portal") + " · " + labels.level + " " + level;
   const [flow, navigate] = useState(payment ? "status" : null);
   const opener = useRef(null);
-  const purchaseId = solidworks ? "sw-compra" : anchors.purchase;
+  const purchaseId = s7 ? copy.purchaseId : solidworks ? "sw-compra" : anchors.purchase;
+  const alias = solidworks || s7 ? undefined : "tia-compra";
+  const materialId = s7 ? copy.includesId : solidworks ? "material" : anchors.pdf;
 
   useEffect(() => {
     // The checkout replaces the static offer after its configuration loads.
     // Preserve an incoming fragment without stealing focus from another control.
     const { hash } = window.location;
     if (!payment && document.activeElement === document.body &&
-        (hash === "#" + purchaseId || (!solidworks && hash === "#tia-compra"))) {
+        (hash === "#" + purchaseId || (alias && hash === "#" + alias))) {
       focusHashTarget(hash);
     }
-  }, [payment, purchaseId, solidworks]);
+  }, [payment, purchaseId, alias]);
 
   function openDialog(event, next) {
     opener.current = event.currentTarget;
@@ -251,13 +254,13 @@ export default function CourseCheckout({ mode, copy, price, language, level, chi
   }, [flow]);
 
   return (
-    <section id={purchaseId} className="tia-purchase" aria-label={labels.methods}>
-      <div id={solidworks ? undefined : "tia-compra"} className="section-container">
+    <section id={s7 ? undefined : purchaseId} className="tia-purchase" aria-label={labels.methods}>
+      <div id={alias} className="section-container">
         <div className="tia-purchase-inner tia-dual">
           <div className="tia-dual-intro">
             <h2>{course}</h2>
             <p>{copy.companionPdf}</p>
-            <a className="tia-purchase-guide" href={solidworks ? "#material" : "#" + anchors.pdf}><BookOpen size={16} aria-hidden="true" /> {copy.pdfLink}</a>
+            <a className="tia-purchase-guide" href={"#" + materialId}><BookOpen size={16} aria-hidden="true" /> {copy.pdfLink}</a>
           </div>
           <section className="tia-channel">
             <h3><CreditCard size={17} aria-hidden="true" /> Argentina</h3>
