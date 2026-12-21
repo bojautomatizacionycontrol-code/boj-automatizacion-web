@@ -1,4 +1,6 @@
-export const tiaLevelTwo = {
+import { levelWorkshop, withTiaCaptures } from "./course-tia-previews.js";
+
+const levelTwoCopy = {
   es: {
     heroSlides: [
       { caption: "Estación de llenado", alt: "Simulador de la estación con una botella bajo la boquilla de llenado." },
@@ -9,15 +11,22 @@ export const tiaLevelTwo = {
     ],
     eyebrow: "CURSO BOJ · NIVEL 2",
     title: "Programación LAD aplicada en TIA Portal",
-    subtitle: "Programá señales analógicas, organizá tu código en bloques reutilizables y armá secuencias de máquina. Practicá con simuladores en el navegador y seguí los ejemplos para Siemens S7-1200 en TIA Portal V18.",
+    subtitle: "Aprende a interpretar señales analógicas, organizar tu código en bloques reutilizables y programar secuencias de máquina. Practica en el navegador y sigue los ejemplos para Siemens S7-1200 en TIA Portal V18.",
     heroSample: "Ver lecciones de muestra",
     buyAction: "Comprar Nivel 2 en Hotmart",
     payment: "Al contado",
     companionPdf: "Incluye el curso interactivo y la guía práctica en PDF.",
     pdfLink: "Ver qué incluye la guía",
     pdfTitle: "Guía práctica y ejercicios",
-    pdfIntro: "Un PDF de 44 páginas para consultar durante las lecciones y seguir practicando en TIA Portal.",
-    pdfSamplePages: ["Portada", "Índice", "Cómo usar el Nivel 2", "Señales analógicas", "Bloques OB, FC y FB", "Ejercicio de contador por turnos"],
+    pdfIntro: "Hojea 10 de las 44 páginas de la guía. Sigue el ejemplo de un tanque desde la señal del transmisor hasta el cálculo del nivel en LAD.",
+    pdfSamplePages: ["Portada", "Índice", "Cómo usar el Nivel 2", "Bloques de datos y UDT", "Señales analógicas", "Bloques OB, FC y FB", "Contador por turnos", "Tanque con transmisor de 4–20 mA", "Escalado del nivel en LAD", "Pruebas con S7-PLCSIM"],
+    workshop: levelWorkshop("es", 22, 8, {
+      intro: "¿Cómo convierte el PLC una señal de 5 V en una lectura de 2,50 m? Ajusta la señal del transmisor, observa el nivel del tanque y comprueba cuándo se encienden las alarmas.",
+      video: "Lección 8 · De voltios a metros",
+      play: "Reproducir el ejemplo de la entrada analógica",
+      description: "El nivel baja hasta activar la alarma. Con 13 824 en la entrada, el tanque marca 2,50 m. Al subir a 10 V, el nivel llega a 5 m y se enciende la alarma de nivel alto.",
+      chapters: ["Nivel bajo", "Media escala", "Nivel alto"],
+    }),
     pdfContents: [
       ["Referencia rápida", "Tipos de datos, DB, operaciones con palabras, señales analógicas, bloques de programa y herramientas de diagnóstico."],
       ["Seis ejercicios con soluciones LAD", "Desde un contador por turnos hasta un tanque con transmisor de 4–20 mA y una prensa por pasos. Incluye tablas de variables, pistas y soluciones explicadas segmento por segmento."],
@@ -32,8 +41,8 @@ export const tiaLevelTwo = {
     openLesson: "Abrir la lección completa",
     openNewTab: "abre en otra pestaña",
     samples: [
-      { module: "Módulo 3 · Señales analógicas", title: "Entradas analógicas de 0–10 V", summary: "Abrí la primera lección del Módulo 3. Usá NORM_X y SCALE_X para convertir la lectura del PLC en el nivel de un tanque. La lección incluye el simulador, cinco misiones, cuatro preguntas y capturas de TIA Portal V18.", alt: "Captura de la lección de entradas analógicas con NORM_X y SCALE_X en TIA Portal V18." },
-      { module: "Módulo 4 · Programación estructurada", title: "Bloques FB y DB de instancia", summary: "Probá dos llamadas al mismo FB Motor y observá cómo cada instancia conserva sus propios datos. La lección incluye cuatro misiones y cuatro preguntas.", alt: "Interfaz del FB Motor y sus variables estáticas en TIA Portal V18." },
+      { module: "Módulo 3 · Señales analógicas", title: "Entradas analógicas de 0–10 V", summary: "Abre la primera lección del Módulo 3. Usa NORM_X y SCALE_X para convertir la lectura del PLC en el nivel de un tanque. La lección incluye el simulador, cinco misiones, cuatro preguntas y capturas de TIA Portal V18.", alt: "Captura de la lección de entradas analógicas con NORM_X y SCALE_X en TIA Portal V18." },
+      { module: "Módulo 4 · Programación estructurada", title: "Bloques FB y DB de instancia", summary: "Prueba dos llamadas al mismo FB Motor y observa cómo cada instancia conserva sus propios datos. La lección incluye cuatro misiones y cuatro preguntas.", alt: "Interfaz del FB Motor y sus variables estáticas en TIA Portal V18." },
     ],
     galleryTitle: "Capturas de TIA Portal V18",
     openImage: "Ampliar captura",
@@ -84,18 +93,18 @@ export const tiaLevelTwo = {
     ],
     scope: [
       ["¿Para quién es?", "Para quienes completaron el Nivel 1 o ya manejan contactos, bobinas, enclavamientos, flancos, temporizadores, contadores, comparadores y operaciones básicas como MOVE, ADD y SUB."],
-      ["¿Qué necesito para practicar?", "Un navegador en computadora para abrir el HTML descargado. Para recrear los ejemplos, usá STEP 7 en TIA Portal y una versión compatible de S7-PLCSIM. Los ejemplos del curso usan TIA Portal V18 y una CPU Siemens S7-1200."],
+      ["¿Qué necesito para practicar?", "Una computadora con navegador para abrir el HTML descargado. Para recrear los ejemplos, usa STEP 7 en TIA Portal y una versión compatible de S7-PLCSIM. Los ejemplos del curso usan TIA Portal V18 y una CPU Siemens S7-1200."],
     ],
     faqTitle: "Preguntas frecuentes",
     faq: [
-      ["¿Puedo hacer el Nivel 2 sin comprar el Nivel 1?", "Sí. Podés comprar el Nivel 2 por separado. Para seguir las prácticas, conviene que ya puedas leer y programar lógica LAD básica."],
+      ["¿Puedo hacer el Nivel 2 sin comprar el Nivel 1?", "Sí. Puedes comprar el Nivel 2 por separado. Para seguir las prácticas, conviene que ya puedas leer y programar lógica LAD básica."],
       ["¿Qué recibo al comprar el curso?", "Un ZIP con el curso interactivo en HTML, la guía de 44 páginas en PDF e instrucciones para empezar. Los materiales están en español."],
-      ["¿Puedo practicar sin internet y sin PLC físico?", "Sí. Una vez descargado y descomprimido el ZIP, abrí el HTML en tu navegador. El simulador y las lecciones funcionan sin conexión, y el avance se guarda en ese navegador."],
-      ["¿Puedo usar una versión de TIA Portal distinta de V18?", "Las capturas y los ejemplos del curso se hicieron en V18. Podés recrear la lógica LAD en otra versión si tu CPU y las instrucciones están disponibles. Para simular en TIA Portal necesitás una versión compatible de S7-PLCSIM."],
+      ["¿Puedo practicar sin internet y sin PLC físico?", "Sí. Una vez descargado y descomprimido el ZIP, abre el HTML en tu navegador. El simulador y las lecciones funcionan sin conexión, y el avance se guarda en ese navegador."],
+      ["¿Puedo usar una versión de TIA Portal distinta de V18?", "Las capturas y los ejemplos del curso se hicieron en V18. Puedes recrear la lógica LAD en otra versión si tu CPU y las instrucciones están disponibles. Para simular en TIA Portal necesitas una versión compatible de S7-PLCSIM."],
     ],
     buyPending: "El enlace de compra del Nivel 2 aún no está disponible.",
-    supportTitle: "¿Tenés dudas sobre el Nivel 2?",
-    support: "Si querés saber si el contenido se ajusta a tu experiencia o al equipo con el que practicás, escribinos.",
+    supportTitle: "¿Tienes dudas sobre el Nivel 2?",
+    support: "Escríbenos para saber si el contenido se ajusta a tu experiencia o al equipo con el que practicas.",
     supportAction: "Consultar a BOJ",
   },
   en: {
@@ -115,8 +124,15 @@ export const tiaLevelTwo = {
     companionPdf: "Includes the interactive course and a practical guide in PDF.",
     pdfLink: "See what’s in the guide",
     pdfTitle: "Practical guide and exercises",
-    pdfIntro: "A 44-page PDF in Spanish to keep handy during the lessons and use for further practice in TIA Portal.",
-    pdfSamplePages: ["Cover", "Contents", "How to use Level 2", "Analog signals", "OB, FC and FB blocks", "Shift counter exercise"],
+    pdfIntro: "Preview 10 of the 44 pages in the Spanish guide. Follow the signal from the tank transmitter to the level calculation in LAD.",
+    pdfSamplePages: ["Cover", "Contents", "How to use Level 2", "Data blocks and UDTs", "Analog signals", "OB, FC and FB blocks", "Shift counter", "Tank with a 4–20 mA transmitter", "Scaling the level in LAD", "Testing with S7-PLCSIM"],
+    workshop: levelWorkshop("en", 22, 8, {
+      intro: "How does the PLC turn a 5 V signal into a reading of 2.50 m? Adjust the transmitter signal, watch the tank level change and see when the alarms turn on.",
+      video: "Lesson 8 · From volts to meters (Spanish)",
+      play: "Play the analog input example",
+      description: "The level drops until the low alarm turns on. An input of 13,824 gives a reading of 2.50 m. At 10 V, the tank reaches 5 m and the high alarm turns on.",
+      chapters: ["Low level", "Half scale", "High level"],
+    }),
     pdfContents: [
       ["Quick reference", "Data types, DBs, word operations, analog signals, program blocks and diagnostic tools."],
       ["Six exercises with LAD solutions", "From a shift production counter to a tank with a 4–20 mA transmitter and a step-controlled press. Includes tag tables, hints and network-by-network explanations."],
@@ -214,8 +230,15 @@ export const tiaLevelTwo = {
     companionPdf: "Inclui o curso interativo e o guia prático em PDF.",
     pdfLink: "Ver o conteúdo do guia",
     pdfTitle: "Guia prático e exercícios",
-    pdfIntro: "Um PDF de 44 páginas em espanhol para consultar durante as lições e seguir praticando no TIA Portal.",
-    pdfSamplePages: ["Capa", "Índice", "Como usar o Nível 2", "Sinais analógicos", "Blocos OB, FC e FB", "Exercício de contador por turnos"],
+    pdfIntro: "Folheie 10 das 44 páginas do guia em espanhol. Acompanhe o sinal do transmissor do tanque até o cálculo do nível em LAD.",
+    pdfSamplePages: ["Capa", "Índice", "Como usar o Nível 2", "Blocos de dados e UDTs", "Sinais analógicos", "Blocos OB, FC e FB", "Contador por turno", "Tanque com transmissor de 4–20 mA", "Escalonamento do nível em LAD", "Testes com S7-PLCSIM"],
+    workshop: levelWorkshop("pt", 22, 8, {
+      intro: "Como o CLP converte um sinal de 5 V em uma leitura de 2,50 m? Ajuste o sinal do transmissor, acompanhe o nível do tanque e veja quando os alarmes são acionados.",
+      video: "Lição 8 · De volts a metros (em espanhol)",
+      play: "Reproduzir o exemplo de entrada analógica",
+      description: "O nível cai até acionar o alarme. Com 13 824 na entrada, o tanque indica 2,50 m. A 10 V, o nível chega a 5 m e o alarme de nível alto é acionado.",
+      chapters: ["Nível baixo", "Meia escala", "Nível alto"],
+    }),
     pdfContents: [
       ["Referência rápida", "Tipos de dados, DB, operações com palavras, sinais analógicos, blocos de programa e ferramentas de diagnóstico."],
       ["Seis exercícios com soluções em LAD", "De um contador de produção por turnos a um tanque com transmissor de 4–20 mA e uma prensa por etapas. Inclui tabelas de variáveis, dicas e soluções explicadas rede por rede."],
@@ -297,3 +320,5 @@ export const tiaLevelTwo = {
     supportAction: "Falar com a BOJ",
   },
 };
+
+export const tiaLevelTwo = withTiaCaptures(levelTwoCopy, ["V18", "V18", "V18"]);

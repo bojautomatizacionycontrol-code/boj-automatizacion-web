@@ -1,7 +1,15 @@
+import { levelWorkshop, withTiaCaptures } from "./course-tia-previews.js";
 export { getTiaCheckoutUrl, tiaPreviewAnchors } from "./course-tia-links.js";
 
-export const tiaLevelOne = {
+const levelOneCopy = {
   es: {
+    workshop: levelWorkshop("es", 23, 14, {
+      intro: "¿Por qué el ventilador arranca en el primer intento y en el segundo no? Observa el temporizador TON en el video y prueba la misma lección en el simulador.",
+      video: "Lección 14 · Arranque con retardo",
+      play: "Reproducir la demostración del temporizador TON",
+      description: "Al mantener S1 activo durante tres segundos, el ventilador arranca. Si cortas la señal antes, el tiempo vuelve a cero y el ventilador sigue detenido. El diagrama compara los dos intentos.",
+      chapters: ["Arranque", "Corte de señal", "Diagrama"],
+    }),
     heroSlides: [
       { caption: "Temporizador TON", alt: "El ventilador de extracción arranca tras tres segundos. La red LAD y el diagrama de tiempos muestran el retardo del TON." },
       { caption: "Semáforo con cruce peatonal", alt: "Simulador del semáforo peatonal con su programa LAD e indicadores." },
@@ -17,8 +25,8 @@ export const tiaLevelOne = {
     companionPdf: "Incluye el curso interactivo y la guía práctica en PDF.",
     pdfLink: "Ver qué incluye la guía",
     pdfTitle: "Guía práctica y ejercicios",
-    pdfIntro: "La guía de 46 páginas incluye una ruta para las 23 lecciones e indica cuándo resolver cada ejercicio.",
-    pdfSamplePages: ["Portada", "Índice", "Cómo usar el curso", "Direcciones y tipos de datos", "Temporizadores IEC", "Ejercicio de conteo de lotes"],
+    pdfIntro: "Hojea 10 de las 46 páginas de la guía. Sigue la ruta de las 23 lecciones y descubre cuándo resolver cada ejercicio.",
+    pdfSamplePages: ["Portada", "Índice", "Cómo usar el curso", "Direcciones y tipos de datos", "Contactos y bobinas", "Temporizadores IEC", "Ejercicio de conteo de lotes", "Cisterna con dos bombas", "Alternancia de bombas en LAD", "Primera prueba con S7-PLCSIM"],
     pdfContents: [
       ["Referencia rápida de LAD", "Direcciones y tipos de datos, contactos, bobinas, temporizadores, contadores, comparadores, marcas de sistema y atajos de TIA Portal."],
       ["Ocho ejercicios con soluciones comentadas", "Practica el cableado de sensores, el control de dos bombas alternadas y la puesta en marcha de un motor. Compara tu solución con las redes LAD explicadas paso a paso."],
@@ -65,6 +73,13 @@ export const tiaLevelOne = {
     supportAction: "Consultar a BOJ",
   },
   en: {
+    workshop: levelWorkshop("en", 23, 14, {
+      intro: "Why does the fan start on the first attempt but not on the second? Watch the TON timer in the video, then try the same lesson in the simulator.",
+      video: "Lesson 14 · Delayed start (Spanish)",
+      play: "Play the TON timer demonstration",
+      description: "Keeping S1 on for three seconds starts the fan. Switching it off sooner resets the timer and the fan stays off. The timing diagram compares both attempts.",
+      chapters: ["Start", "Signal off", "Timing diagram"],
+    }),
     heroSlides: [
       { caption: "TON timer", alt: "The exhaust fan starts after three seconds. The LAD rung and timing diagram show the TON delay." },
       { caption: "Pedestrian traffic light", alt: "Simulator of the pedestrian crossing with its LAD program and indicators." },
@@ -80,8 +95,8 @@ export const tiaLevelOne = {
     companionPdf: "Includes the interactive course and a practical guide in PDF.",
     pdfLink: "See what’s in the guide",
     pdfTitle: "Practical guide and exercises",
-    pdfIntro: "The 46-page guide in Spanish maps out all 23 lessons and shows when to tackle each exercise.",
-    pdfSamplePages: ["Cover", "Contents", "How to use the course", "Addresses and data types", "IEC timers", "Batch counting exercise"],
+    pdfIntro: "Preview 10 of the guide’s 46 pages in Spanish. Follow the roadmap for all 23 lessons and see when to try each exercise.",
+    pdfSamplePages: ["Cover", "Contents", "How to use the course", "Addresses and data types", "Contacts and coils", "IEC timers", "Batch counting exercise", "Two-pump tank", "Alternating pumps in LAD", "First test with S7-PLCSIM"],
     pdfContents: [
       ["Quick LAD reference", "Addresses and data types, contacts, coils, timers, counters, comparators, system memory bits and TIA Portal shortcuts."],
       ["Eight exercises with worked solutions", "Practice wiring sensors, alternating two pumps and commissioning a motor. Compare your work with the LAD solutions, one network at a time."],
@@ -128,6 +143,13 @@ export const tiaLevelOne = {
     supportAction: "Ask BOJ",
   },
   pt: {
+    workshop: levelWorkshop("pt", 23, 14, {
+      intro: "Por que o exaustor parte na primeira tentativa e na segunda não? Observe o temporizador TON no vídeo e experimente a mesma lição no simulador.",
+      video: "Lição 14 · Partida com atraso (em espanhol)",
+      play: "Reproduzir a demonstração do temporizador TON",
+      description: "Ao manter S1 ativo por três segundos, o exaustor parte. Se o sinal for interrompido antes, o tempo volta a zero e o exaustor continua parado. O diagrama compara as duas tentativas.",
+      chapters: ["Partida", "Corte do sinal", "Diagrama"],
+    }),
     heroSlides: [
       { caption: "Temporizador TON", alt: "O exaustor parte após três segundos. A rede LAD e o diagrama de tempos mostram o atraso do TON." },
       { caption: "Semáforo com travessia de pedestres", alt: "Simulador do semáforo de pedestres com o programa LAD e os indicadores." },
@@ -143,8 +165,8 @@ export const tiaLevelOne = {
     companionPdf: "Inclui o curso interativo e o guia prático em PDF.",
     pdfLink: "Ver o conteúdo do guia",
     pdfTitle: "Guia prático e exercícios",
-    pdfIntro: "O guia de 46 páginas em espanhol traz um roteiro para as 23 lições e indica quando resolver cada exercício.",
-    pdfSamplePages: ["Capa", "Índice", "Como usar o curso", "Endereços e tipos de dados", "Temporizadores IEC", "Exercício de contagem de lotes"],
+    pdfIntro: "Folheie 10 das 46 páginas do guia em espanhol. Acompanhe o roteiro das 23 lições e veja quando fazer cada exercício.",
+    pdfSamplePages: ["Capa", "Índice", "Como usar o curso", "Endereços e tipos de dados", "Contatos e bobinas", "Temporizadores IEC", "Exercício de contagem de lotes", "Cisterna com duas bombas", "Alternância de bombas em LAD", "Primeiro teste com o S7-PLCSIM"],
     pdfContents: [
       ["Referência rápida de LAD", "Endereços e tipos de dados, contatos, bobinas, temporizadores, contadores, comparadores, bits de sistema e atalhos do TIA Portal."],
       ["Oito exercícios com soluções comentadas", "Pratique a ligação de sensores, o revezamento de duas bombas e o comissionamento de um motor. Compare sua solução com as redes LAD explicadas passo a passo."],
@@ -191,3 +213,5 @@ export const tiaLevelOne = {
     supportAction: "Consultar a BOJ",
   },
 };
+
+export const tiaLevelOne = withTiaCaptures(levelOneCopy, ["V18", "V20", "V18"]);

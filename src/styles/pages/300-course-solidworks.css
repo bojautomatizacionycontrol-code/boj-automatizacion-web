@@ -199,11 +199,12 @@
 #sw-compra { scroll-margin-top: 94px; }
 
 .solidworks-course-page .tia-purchase {
-  background: linear-gradient(#061b2b, #09293c);
-  border-color: #20445a;
+  background: #f7fbfd;
+  border: 0;
+  padding: 0 0 clamp(32px, 4vw, 56px);
 }
 
-.solidworks-price-card h3 {
+.solidworks-purchase-help h3 {
   margin: 0 0 10px;
   font-size: 1.45rem;
   color: white;
@@ -217,7 +218,7 @@
   color: #d9f4fb;
 }
 
-.solidworks-price-card .solidworks-purchase-link + .solidworks-support-link { margin-top: 18px; }
+.solidworks-purchase-help .solidworks-purchase-link + .solidworks-support-link { margin-top: 18px; }
 
 .solidworks-status {
   padding: 24px 0;
@@ -382,6 +383,18 @@
   line-height: 1.35;
 }
 
+.solidworks-demo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 16px;
+  color: #03668b;
+  font-weight: 750;
+}
+
+.solidworks-demo-link:hover { text-decoration: underline; }
+
 .solidworks-preview-viewer {
   min-width: 0;
   padding: 26px;
@@ -412,14 +425,89 @@
   color: #d9ebf3;
 }
 
+.solidworks-preview-viewer .s7-flip-bar {
+  min-height: 44px;
+  margin-top: 10px;
+}
+
+.solidworks-preview-viewer .s7-flip-thumbs {
+  position: relative;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #4a9dbc transparent;
+  padding: 4px 3px 9px;
+  margin-top: 8px;
+}
+
+.solidworks-preview-viewer .s7-flip-thumb {
+  flex: none;
+}
+
 .solidworks-preview-viewer .s7-flip-thumb img {
-  width: 48px;
+  width: 44px;
+}
+
+/* Keep the full manual page free of controls, including on narrow screens. */
+.s7-flip-lightbox.s7-flip-lightbox-full { padding: 8px; }
+.s7-flip-lightbox.s7-flip-lightbox-full .s7-flip-lightbox-inner {
+  width: min(780px, calc(100vw - 24px));
+  grid-template-columns: 46px minmax(0, 1fr) 46px;
+  gap: 10px;
+  padding: 0;
+}
+.s7-flip-lightbox.s7-flip-lightbox-full .s7-flip-lightbox-inner > img {
+  grid-area: 1 / 2;
+  max-height: calc(100dvh - 5.5rem);
+}
+.s7-flip-lightbox.s7-flip-lightbox-full .s7-flip-nav,
+.s7-flip-lightbox.s7-flip-lightbox-full .s7-flip-nav:hover,
+.s7-flip-lightbox.s7-flip-lightbox-full .s7-flip-lightbox-caption {
+  position: static;
+  transform: none;
+}
+.s7-flip-lightbox.s7-flip-lightbox-full .s7-flip-prev { grid-area: 1 / 1; }
+.s7-flip-lightbox.s7-flip-lightbox-full .s7-flip-next { grid-area: 1 / 3; }
+.s7-flip-lightbox.s7-flip-lightbox-full .s7-flip-lightbox-caption { grid-area: 2 / 1 / 3 / -1; }
+.s7-flip-lightbox.s7-flip-lightbox-full .s7-flip-lightbox-close { top: 0; right: 0; }
+
+@media (max-width: 760px) and (orientation: portrait) {
+  .s7-flip-lightbox.s7-flip-lightbox-full .s7-flip-lightbox-inner { padding-top: 52px; }
+  .s7-flip-lightbox.s7-flip-lightbox-full .s7-flip-lightbox-inner > img {
+    grid-area: 1 / 1 / 2 / -1;
+    max-height: calc(100dvh - 10rem);
+  }
+  .s7-flip-lightbox.s7-flip-lightbox-full .s7-flip-prev { grid-area: 2 / 1; }
+  .s7-flip-lightbox.s7-flip-lightbox-full .s7-flip-next { grid-area: 2 / 3; }
+  .s7-flip-lightbox.s7-flip-lightbox-full .s7-flip-lightbox-caption { grid-area: 2 / 2; }
+}
+
+.solidworks-workshop {
+  padding-bottom: clamp(54px, 6vw, 90px);
+  background: #f5f9fc;
+}
+
+.solidworks-workshop figure,
+.solidworks-workshop h2,
+.solidworks-workshop p {
+  margin: 0;
+}
+
+.solidworks-workshop p {
+  line-height: 1.65;
+}
+
+.solidworks-workshop .tia-kicker { text-wrap: balance; }
+
+.solidworks-preview-viewer [data-deferred-manual-flipbook] {
+  padding-bottom: 87px;
 }
 
 .solidworks-preview-viewer .s7-flip-deferred > .s7-flip .s7-flip-page[data-intrinsic-width] {
   width: min(350px, 50vw);
   aspect-ratio: 1101 / 1556;
-  background: center / contain no-repeat url("../../assets/solidworks-manual-preview/objectives.webp");
+  background: center / contain no-repeat url("../../assets/solidworks-manual-preview/cover.webp");
 }
 
 .solidworks-offer {
@@ -481,7 +569,7 @@
   line-height: 1.55;
 }
 
-.solidworks-price-card {
+.solidworks-purchase-help {
   position: sticky;
   top: 98px;
   display: grid;
@@ -495,37 +583,8 @@
   box-shadow: 0 24px 56px rgba(5, 34, 51, 0.22);
 }
 
-.solidworks-price-label {
-  color: #8fc7d8;
-  font-size: 0.74rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.solidworks-price {
-  margin-top: 7px;
-  font-size: clamp(2.8rem, 5vw, 4.25rem);
-  letter-spacing: -0.065em;
-  line-height: 0.95;
-}
-
-.solidworks-price-meta {
-  margin: 9px 0 22px;
-  color: #b7d2de;
-  font-size: 0.88rem;
-}
-
-.solidworks-price-card .solidworks-purchase-link {
+.solidworks-purchase-help .solidworks-purchase-link {
   width: 100%;
-}
-
-.solidworks-purchase-note {
-  margin: 11px 0 19px;
-  color: #9ebcca;
-  font-size: 0.76rem;
-  line-height: 1.45;
-  text-align: center;
 }
 
 .solidworks-support-link {
@@ -992,7 +1051,7 @@
     width: min(330px, 62vw);
   }
 
-  .solidworks-price-card {
+  .solidworks-purchase-help {
     position: static;
   }
 
@@ -1048,14 +1107,14 @@
 
   .solidworks-preview-viewer .s7-flip-page img,
   .solidworks-preview-viewer .s7-flip-deferred > .s7-flip .s7-flip-page[data-intrinsic-width] {
-    width: min(280px, 66vw);
+    width: min(280px, 66vw, calc(100vw - 148px));
   }
 
   .solidworks-includes-list {
     grid-template-columns: 1fr;
   }
 
-  .solidworks-price-card {
+  .solidworks-purchase-help {
     padding: 24px 20px;
   }
 

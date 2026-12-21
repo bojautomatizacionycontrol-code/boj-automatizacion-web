@@ -15,7 +15,9 @@ const course = {
   heroImages: [1, 2, 3, 4, 5].map((number) => ({
     src: `${root}/sim-${number}.webp`, width: 1600, height: 900,
   })),
-  guidePreview: [1, 2, 3, 4, 5].map((number) => `${root}/guia-${number}.webp`),
+  workshop: { media: "/videos/tia-portal/taller-nivel-3", duration: 25, chapterStarts: [0, 8, 16], sampleIndex: 1 },
+  // PDF pages 1, 3, 6, 9, 10, 11, 18, 19, 24 and 33. Preserve existing image URLs.
+  guidePreview: [1, 2, 3, 6, 4, 7, 5, 8, 9, 10].map((number) => `${root}/guia-${number}.webp`),
   captures: [1, 2, 3].map(editor),
   samples: tiaLevelThreeSamples.map(({ path }, index) => ({ path: path + ".html", image: editor(index + 4) })),
 };
