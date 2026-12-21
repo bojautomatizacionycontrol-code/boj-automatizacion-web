@@ -1,3 +1,4 @@
+import { levelWorkshop, withTiaCaptures } from "./course-tia-previews.js";
 import { tiaLevelTwoPaths } from "./route-families.js";
 import { tiaV20Resources } from "./course-tia-links.js";
 
@@ -61,8 +62,15 @@ const es = {
     ["Proyecto final", ["Especificación de la estación de bombeo", "Prueba de entradas y salidas, señal por señal", "Matriz de nueve pruebas y verificación de cambios", "Entrega técnica y acta de aceptación"]],
   ],
   pdfTitle: "Guía práctica y ejercicios",
-  pdfIntro: "Hojea cinco de las 35 páginas de la guía. Revisa la ruta de estudio, consulta las acciones de GRAPH y prueba el ejercicio de la lavadora de piezas.",
-  pdfSamplePages: ["Portada", "Índice", "Ruta de estudio", "Referencia de GRAPH", "Lavadora de piezas"],
+  pdfIntro: "Hojea 10 de las 35 páginas de la guía. Explora una secuencia de lavado en GRAPH, el control de un horno y la programación de una válvula en SCL.",
+  pdfSamplePages: ["Portada", "Índice", "Ruta de estudio", "CASE y FOR en SCL", "Referencia de GRAPH", "PID_Compact", "Lavadora de piezas", "Horno con PID y PWM", "FB de válvula en SCL", "Pruebas sin máquina"],
+  workshop: levelWorkshop("es", 22, 6, {
+    intro: "¿Qué señal hace que suba el cabezal del taladro? Pausa la secuencia en el paso S3, identifica el sensor en GRAPH y sigue el ciclo hasta que el contador marque una pieza.",
+    video: "Lección 6 · Taladro automático en GRAPH",
+    play: "Reproducir la secuencia del taladro en GRAPH",
+    description: "La secuencia se pausa en S3. Al reanudarla, el cabezal llega a 100 mm, se activa el sensor Abajo y comienza el ascenso. El contador registra una pieza al terminar el ciclo.",
+    chapters: ["Arranque", "Paso S3", "Retorno y conteo"],
+  }),
   pdfContents: [
     ["Referencia rápida", "Consulta la sintaxis de SCL, las acciones de GRAPH y los parámetros de PID_Compact. Repasa las comunicaciones, los avisos y la relación entre el PLC y la HMI."],
     ["Cinco ejercicios resueltos", "Programa una envasadora, tres válvulas, una lavadora de piezas, un horno y dos extractores. Cada ejercicio tiene una solución para comparar con tu propuesta."],
@@ -135,8 +143,15 @@ const en = {
     ["Final project", ["Pumping station specification", "Checking each input and output", "Nine tests and regression checks", "Technical handover and acceptance report"]],
   ],
   pdfTitle: "Practical guide and exercises",
-  pdfIntro: "Preview five pages of the 35-page Spanish guide, including a GRAPH exercise.",
-  pdfSamplePages: ["Cover", "Contents", "Study plan", "GRAPH reference", "Parts washer"],
+  pdfIntro: "Preview 10 of the 35 pages in the Spanish guide. Explore a parts washer sequence in GRAPH, oven control and valve programming in SCL.",
+  pdfSamplePages: ["Cover", "Contents", "Study plan", "CASE and FOR in SCL", "GRAPH reference", "PID_Compact", "Parts washer", "Oven with PID and PWM", "Valve FB in SCL", "Testing without a machine"],
+  workshop: levelWorkshop("en", 22, 6, {
+    intro: "Which signal tells the drill to rise? Follow the cycle in GRAPH, pause at step S3 and identify the condition that lets the drill finish the part.",
+    video: "Lesson 6 · Automatic drill in GRAPH (Spanish)",
+    play: "Play the drill sequence in GRAPH",
+    description: "The drill starts its cycle. The demo pauses at S3 to identify the condition for raising the head. The sequence resumes, the head returns and the counter records one part.",
+    chapters: ["Start", "Step S3", "Return and count"],
+  }),
   pdfContents: [
     ["Quick reference", "Check SCL syntax, GRAPH actions and PID_Compact parameters. Review communications, alarms and how the PLC exchanges data with the HMI."],
     ["Five worked exercises", "Program a packaging machine, three valves, a parts washer, an oven and two exhaust fans. Compare your work with the provided solutions."],
@@ -206,8 +221,15 @@ const pt = {
     ["Projeto final", ["Especificação da estação de bombeamento", "Teste de entradas e saídas, sinal por sinal", "Matriz de nove testes e verificação de alterações", "Entrega técnica e termo de aceitação"]],
   ],
   pdfTitle: "Guia prático e exercícios",
-  pdfIntro: "Folheie cinco das 35 páginas do guia em espanhol e experimente o exercício de GRAPH.",
-  pdfSamplePages: ["Capa", "Sumário", "Plano de estudo", "Referência de GRAPH", "Lavadora de peças"],
+  pdfIntro: "Folheie 10 das 35 páginas do guia em espanhol. Explore uma sequência de lavagem em GRAPH, o controle de um forno e a programação de uma válvula em SCL.",
+  pdfSamplePages: ["Capa", "Sumário", "Plano de estudo", "CASE e FOR em SCL", "Referência de GRAPH", "PID_Compact", "Lavadora de peças", "Forno com PID e PWM", "FB de válvula em SCL", "Testes sem a máquina"],
+  workshop: levelWorkshop("pt", 22, 6, {
+    intro: "Qual sinal faz a furadeira subir? Acompanhe o ciclo em GRAPH, pare na etapa S3 e identifique a condição que permite concluir a peça.",
+    video: "Lição 6 · Furadeira automática em GRAPH (em espanhol)",
+    play: "Reproduzir a sequência da furadeira em GRAPH",
+    description: "A furadeira inicia o ciclo. A demonstração para em S3 para identificar a condição de subida. Ao retomar a sequência, o cabeçote retorna e o contador registra uma peça.",
+    chapters: ["Partida", "Etapa S3", "Retorno e contagem"],
+  }),
   pdfContents: [
     ["Referência rápida", "Consulte a sintaxe de SCL, as ações de GRAPH e os parâmetros do PID_Compact. Revise as comunicações, os alarmes e a relação entre CLP e IHM."],
     ["Cinco exercícios resolvidos", "Programe uma embaladora, três válvulas, uma lavadora de peças, um forno e dois exaustores. Compare suas propostas com as soluções do guia."],
@@ -232,4 +254,4 @@ const pt = {
   supportAction: "Falar com a BOJ",
 };
 
-export const tiaLevelThree = { es, en, pt };
+export const tiaLevelThree = withTiaCaptures({ es, en, pt }, ["V20", "V20", "V20"]);

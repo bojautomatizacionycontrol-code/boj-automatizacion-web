@@ -1,3 +1,4 @@
+import { withTiaCaptures } from "./course-tia-previews.js";
 import { tiaV20Resources } from "./course-tia-links.js";
 
 const es = {
@@ -282,18 +283,4 @@ const pt = {
   supportAction: "Falar com a BOJ",
 };
 
-function withTiaCaptures(copy) {
-  return {
-    ...copy,
-    heroSlides: [
-      ...copy.captures.map(({ title, alt }) => ({ caption: `TIA Portal V20 · ${title}`, alt })),
-      ...copy.heroSlides,
-    ],
-  };
-}
-
-export const tiaDiagnosis = {
-  es: withTiaCaptures(es),
-  en: withTiaCaptures(en),
-  pt: withTiaCaptures(pt),
-};
+export const tiaDiagnosis = withTiaCaptures({ es, en, pt }, ["V20", "V20", "V20"]);

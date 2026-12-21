@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { ArrowRight, BookOpen, ChevronDown, ExternalLink, MonitorPlay, ShoppingCart, ZoomIn } from "lucide-react";
+import { ArrowRight, BookOpen, ExternalLink, ShoppingCart } from "lucide-react";
+import CourseWorkshop from "../components/CourseWorkshop.jsx";
 import DeferredManualFlipbook from "../components/DeferredManualFlipbook.jsx";
 import "../ProjectPhotoGallery.css";
 import { diagnosisLevel } from "../../shared/tia-prices.js";
@@ -87,7 +88,7 @@ function CourseFacts({ facts }) {
   );
 }
 
-function CourseSamples({ copy, language, samples, level }) {
+function useTiaCampaignSearch(level, language) {
   const [campaignSearch, setCampaignSearch] = useState("");
   useEffect(() => {
     if (level !== 1) return;
@@ -96,7 +97,10 @@ function CourseSamples({ copy, language, samples, level }) {
     window.addEventListener("popstate", syncCampaign);
     return () => window.removeEventListener("popstate", syncCampaign);
   }, [level, language]);
+  return campaignSearch;
+}
 
+function CourseSamples({ copy, language, samples, campaignSearch }) {
   return (
     <section id={anchors.sample} className="tia-section" aria-labelledby="tia-preview-title">
       <div className="tia-section-heading">
@@ -138,6 +142,15 @@ function navigateImagesByKey(event, move) {
   move(event.key === "ArrowLeft" ? -1 : 1);
 }
 
+function ZoomIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="10" cy="10" r="7.5" />
+      <path d="M16 16l6 6M7 10h6M10 7v6" />
+    </svg>
+  );
+}
+
 function CourseCaptures({ copy, language, images }) {
   const [activeIndex, setActiveIndex] = useState(null);
   const captures = copy.captures;
@@ -163,7 +176,7 @@ function CourseCaptures({ copy, language, images }) {
               aria-label={`${copy.openImage} · ${capture.title}`}
             >
               <img src={images[index].src} alt={capture.alt} width={images[index].width} height={images[index].height} loading="lazy" decoding="async" />
-              <span className="tia-capture-zoom"><ZoomIn size={17} aria-hidden="true" /> {copy.openImage}</span>
+              <span className="tia-capture-zoom"><ZoomIcon /> {copy.openImage}</span>
             </button>
             <figcaption>
               <h3>{capture.title}</h3>
@@ -288,7 +301,6 @@ function CourseFaq({ copy }) {
           <details key={question}>
             <summary>
               <span>{question}</span>
-              <ChevronDown size={18} aria-hidden="true" />
             </summary>
             <p>{answer}</p>
           </details>
@@ -310,7 +322,10 @@ function CourseHeroPreview({ course, copy, language }) {
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [expanded, setExpanded] = useState(false);
-  const slides = course.heroImages.map((image, index) => ({ ...image, ...copy.heroSlides[index] }));
+  const slides = [
+    ...course.captures.map((capture) => ({ ...capture, fit: "contain" })),
+    ...course.heroImages,
+  ].map((image, index) => ({ ...image, ...copy.heroSlides[index] }));
   const slideCount = slides.length;
   const slide = slides[activeIndex];
 
@@ -356,16 +371,16 @@ function CourseHeroPreview({ course, copy, language }) {
         <div className="tia-hero-media">
           {slides.map(({ src, alt, width, height, fit }, index) => (
             <div key={src} className="tia-hero-slide" data-fit={fit} aria-hidden={index !== activeIndex}>
-              <img src={src} alt={alt} width={width} height={height} loading={index === 0 ? "eager" : "lazy"} decoding="async" />
+              <img src={src} alt={index === activeIndex ? alt : ""} width={width} height={height} loading={index === 0 ? "eager" : "lazy"} decoding="async" />
             </div>
           ))}
           <button type="button" className="tia-hero-zoom" aria-haspopup="dialog" aria-label={`${copy.openImage} · ${slide.caption}`} onClick={expand}>
-            <ZoomIn size={19} aria-hidden="true" />
+            <ZoomIcon />
           </button>
         </div>
         <figcaption>
           <span className="tia-hero-caption" aria-live={paused ? "polite" : "off"}>
-            <MonitorPlay size={17} aria-hidden="true" />
+            <span className="tia-slide-number">{activeIndex + 1}/{slideCount}</span>
             {slide.caption}
           </span>
           <span className="tia-hero-controls">
@@ -401,7 +416,9 @@ function CourseHeroPreview({ course, copy, language }) {
   );
 }
 
-export function CourseTiaPage({ course, copy, language, afterGuide, continuation }) {
+export function CourseTiaPage({ course, copy, language, continuation }) {
+  const campaignSearch = useTiaCampaignSearch(course.level, language);
+  const { sampleIndex, media, duration, chapterStarts } = course.workshop;
   return (
     <div className="tia-course-page" data-course={course.id}>
       <PageShell
@@ -414,16 +431,27 @@ export function CourseTiaPage({ course, copy, language, afterGuide, continuation
         heroPrimary={{ href: `#${anchors.sample}`, label: copy.heroSample }}
         heroSecondary={{ href: `#${anchors.purchase}`, label: coursePriceAction[language] }}
         heroAside={<CourseHeroPreview course={course} copy={copy} language={language} />}
-        afterHero={<CoursePurchaseStrip copy={copy} price={course.price} checkoutUrl={course.checkoutUrl} language={language} level={course.level} />}
       >
         <div className="tia-course">
           <CourseFacts facts={copy.facts} />
-          <CourseSamples copy={copy} language={language} samples={course.samples} level={course.level} />
+          <CourseSamples copy={copy} language={language} samples={course.samples} campaignSearch={campaignSearch} />
           <CourseCaptures copy={copy} language={language} images={course.captures} />
           <CourseProgram copy={copy} />
           <CoursePdf copy={copy} images={course.guidePreview} language={language} />
-          {afterGuide}
+          <CourseWorkshop prefix="tia" copy={copy.workshop} media={media} duration={duration} chapterStarts={chapterStarts}>
+            <a
+              className="mock-btn mock-btn-primary"
+              href={keepCampaignOnSite(course.samples[sampleIndex].path, campaignSearch)}
+              hrefLang="es"
+              target="_blank"
+              rel="noopener"
+              aria-label={`${copy.workshop.action} (${copy.openNewTab})`}
+            >
+              {copy.workshop.action}
+            </a>
+          </CourseWorkshop>
           <CourseScope scope={copy.scope} language={language} resources={copy.resources} />
+          <CoursePurchaseStrip copy={copy} price={course.price} checkoutUrl={course.checkoutUrl} language={language} level={course.level} />
           <CourseFaq copy={copy} />
           {continuation}
           <section className="tia-course-support" aria-labelledby="tia-support-title">

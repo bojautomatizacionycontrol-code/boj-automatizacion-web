@@ -261,14 +261,17 @@ test("cada nivel de TIA abre sus tres capturas en el diálogo de fotografías", 
   assert.match(tiaSharedSource, /<CoursePdf copy=\{copy\} images=\{course\.guidePreview\} language=\{language\}/);
   assert.match(tiaSharedSource, /<DeferredManualFlipbook[\s\S]*?images=\{images\}[\s\S]*?variant="card"/);
   for (const [level, source, copies, expected] of [
-    [1, tiaSource, tiaLevelOne, ["03", "04", "08", "10", "16"]],
-    [2, tiaLevelTwoSource, tiaLevelTwo, ["03", "04", "11", "12", "16"]],
+    [1, tiaSource, tiaLevelOne, ["03", "04", "08", "09", "10", "16", "19", "28", "44"]],
+    [2, tiaLevelTwoSource, tiaLevelTwo, ["03", "04", "09", "11", "12", "16", "18", "27", "42"]],
   ]) {
     const folder = new URL(`../src/assets/tia-guide-preview/level-${level}/`, import.meta.url);
     assert.deepEqual((await readdir(folder)).sort(), expected.map((page) => `page-${page}.jpg`));
     for (const page of expected) assert.ok(source.includes(`tia-guide-preview/level-${level}/page-${page}.jpg`));
     for (const copy of Object.values(copies)) assert.equal(copy.pdfSamplePages.length, expected.length + 1);
   }
+  const thirdGuide = new URL("../public/images/tia-nivel-3/", import.meta.url);
+  const thirdFiles = (await readdir(thirdGuide)).filter((file) => file.startsWith("guia-"));
+  assert.deepEqual(thirdFiles.sort(), Array.from({ length: 10 }, (_, i) => `guia-${i + 1}.webp`).sort());
   assert.match(tiaSharedSource, /aria-haspopup="dialog"/);
   assert.match(tiaSharedSource, /<ProjectPhotoDialog/);
   assert.doesNotMatch(tiaSharedSource, /href=\{images/);

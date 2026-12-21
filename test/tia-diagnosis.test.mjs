@@ -54,7 +54,11 @@ test("Diagnóstico publica una única oferta de Hotmart y dos prácticas en los 
     assert.ok(html.includes(copy.companionPdf));
     const workshop = html.match(/<section id="tia-taller"[^>]*>([\s\S]*?)<\/section>/)?.[1];
     assert.ok(workshop && html.indexOf('id="tia-pdf"') < html.indexOf(workshop));
-    assert.ok(html.indexOf(workshop) < html.indexOf('class="tia-scope"'));
+    const purchase = html.indexOf('id="tia-comprar"');
+    assert.ok(html.indexOf(workshop) + workshop.length < purchase);
+    assert.ok(html.indexOf('class="tia-scope"') < purchase);
+    assert.match(html, /<\/section><section id="tia-preguntas"/);
+    assert.ok(purchase < html.indexOf('id="tia-preguntas"'));
     assert.ok(workshop.includes(copy.workshop.title) && workshop.includes(copy.workshop.description));
     assert.match(workshop, /ZIP.*HTML/);
     assert.ok(workshop.includes(`href="${led}"`) && workshop.includes(copy.workshop.action));

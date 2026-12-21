@@ -20,6 +20,14 @@
   padding-block: clamp(17px, 3vw, 32px);
 }
 
+.tia-course > .tia-purchase {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+.tia-course > .tia-purchase > .section-container { width: 100%; }
+
 .tia-purchase-inner {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -585,8 +593,17 @@ html:has(.tia-mp-dialog[open]) { overflow: hidden; }
   outline-offset: -4px;
 }
 
-.tia-faq summary svg { flex: none; color: var(--tia-accent); }
-.tia-faq details[open] summary svg { transform: rotate(180deg); }
+.tia-faq summary::after {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin: 0 5px;
+  border: solid var(--tia-accent);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.tia-faq details[open] summary::after { transform: translateY(2px) rotate(225deg); }
 .tia-faq details p {
   max-width: 80ch;
   padding: 0 var(--tia-faq-padding) 18px;
@@ -725,7 +742,18 @@ html:has(.tia-mp-dialog[open]) { overflow: hidden; }
   cursor: zoom-in;
 }
 
+.tia-capture-zoom svg,
 .tia-hero-zoom svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.tia-hero-zoom svg {
+  width: 19px;
+  height: 19px;
   box-sizing: content-box;
   padding: 7px;
   border: 1px solid #496e83;
@@ -757,7 +785,7 @@ html:has(.tia-mp-dialog[open]) { overflow: hidden; }
 }
 
 .tia-hero-caption { gap: 8px; }
-.tia-hero-caption svg { flex: none; color: #67ddff; }
+.tia-slide-number { flex: none; color: #67ddff; font-variant-numeric: tabular-nums; }
 .tia-hero-controls { flex: none; gap: 5px; }
 
 .tia-hero-controls button {
@@ -855,7 +883,7 @@ html:has(.tia-mp-dialog[open]) { overflow: hidden; }
   box-shadow: 0 12px 30px #00111f47;
 }
 .tia-workshop video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
-.tia-workshop button {
+.tia-workshop .workshop-play {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -866,16 +894,16 @@ html:has(.tia-mp-dialog[open]) { overflow: hidden; }
   color: #06263b;
   cursor: pointer;
 }
-.tia-workshop button svg {
+.tia-workshop .workshop-play svg {
   box-sizing: content-box;
   padding: clamp(13px, 1.7vw, 21px);
   border-radius: 50%;
   background: #70ddff;
   box-shadow: 0 0 0 7px #041d32aa, 0 6px 24px #00152370;
 }
-.tia-workshop button:hover svg { background: #fff; }
+.tia-workshop .workshop-play:hover svg { background: #fff; }
 .tia-workshop figure > div:focus-within { outline: 3px solid #70ddff; outline-offset: 4px; }
-.tia-workshop .mock-btn::after { content: "↗"; }
+.tia-workshop .mock-btn[target="_blank"]::after { content: "↗"; }
 .tia-workshop figcaption {
   display: flex;
   align-items: baseline;
@@ -888,6 +916,40 @@ html:has(.tia-mp-dialog[open]) { overflow: hidden; }
   font-size: .95rem;
 }
 .tia-workshop time { font-variant-numeric: tabular-nums; color: #85e3ff; }
+.workshop-chapters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+.workshop-chapters button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 9px;
+  padding: 9px 4px;
+  min-height: 44px;
+  background: #072036;
+  color: #fff;
+  font: inherit;
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+  border: 1px solid #427491;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.workshop-chapters button:hover,
+.workshop-chapters button:focus-visible {
+  background: #0d405c;
+  border-color: #85e3ff;
+}
+@media (max-width: 560px) {
+  .workshop-chapters { gap: 5px; }
+  .workshop-chapters button { flex-direction: column; font-size: .8rem; }
+}
 
 @media (max-width: 900px) {
   .tia-workshop { grid-template-columns: minmax(0, 1fr); }
@@ -952,5 +1014,5 @@ html:has(.tia-mp-dialog[open]) { overflow: hidden; }
 }
 
 @media (max-width: 360px) {
-  .tia-hero-caption svg { display: none; }
+  .tia-slide-number { display: none; }
 }

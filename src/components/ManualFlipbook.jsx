@@ -13,6 +13,7 @@ function ManualFlipbook({ images, pages, variant = "full", orientation = "portra
   const total = images.length;
   const [index, setIndex] = useState(0);
   const [zoom, setZoom] = useState(initialZoom);
+  const selectedThumbRef = useRef(null);
   const pageButtonRef = useRef(null);
   const returnFocusAfterZoomRef = useRef(false);
   const copy = manualFlipbookCopy[language] || manualFlipbookCopy.es;
@@ -33,6 +34,17 @@ function ManualFlipbook({ images, pages, variant = "full", orientation = "portra
     });
     return () => window.cancelAnimationFrame(animationFrame);
   }, [zoom]);
+
+  useEffect(() => {
+    const thumb = selectedThumbRef.current;
+    const strip = thumb?.parentElement;
+    if (!strip || strip.scrollWidth <= strip.clientWidth) return;
+    // Move only the thumbnail strip, keeping the page and the enlarged view still.
+    const left = thumb.offsetLeft - strip.scrollLeft;
+    if (left < 0 || left + thumb.offsetWidth > strip.clientWidth) {
+      strip.scrollLeft = thumb.offsetLeft - (strip.clientWidth - thumb.offsetWidth) / 2;
+    }
+  }, [index]);
 
   if (!total) return null;
   const caption = pages[index]?.label || `${copy.page} ${index + 1}`;
@@ -82,11 +94,20 @@ function ManualFlipbook({ images, pages, variant = "full", orientation = "portra
           {images.map((image, i) => (
             <button
               key={image}
+              ref={i === index ? selectedThumbRef : null}
               type="button"
               className={`s7-flip-thumb${i === index ? " active" : ""}`}
               onClick={() => setIndex(i)}
-              aria-label={`${copy.goTo} ${i + 1}`}
+              aria-label={`${copy.goTo} ${i + 1} · ${pages[i]?.label || altPrefix}`}
               aria-selected={i === index}
+              tabIndex={i === index ? 0 : -1}
+              onKeyDown={(event) => {
+                const target = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: total - 1 }[event.key];
+                if (typeof target !== "number") return;
+                event.preventDefault();
+                go(target);
+                event.currentTarget.parentElement.children[(target + total) % total].focus({ preventScroll: true });
+              }}
               role="tab"
             >
               <img
@@ -106,7 +127,7 @@ function ManualFlipbook({ images, pages, variant = "full", orientation = "portra
         open={zoom}
         onClose={closeZoom}
         ariaLabel={`${copy.enlarge}: ${caption}`}
-        className={`s7-flip-lightbox s7-flip-${orientation}`}
+        className={`s7-flip-lightbox s7-flip-${orientation} s7-flip-lightbox-${variant}`}
         panelClassName="s7-flip-lightbox-inner"
         onDialogKeyDown={handleDialogKeyDown}
       >

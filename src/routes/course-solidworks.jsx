@@ -1,5 +1,7 @@
+import { useEffect } from "react";
 import {
   ArrowRight,
+  CirclePlay,
   BookOpenText,
   CheckCircle2,
   CircleHelp,
@@ -20,15 +22,45 @@ import {
 
 import { returnUnavailable, useCourseCheckout } from "./use-course-checkout.js";
 import { coursePriceAction } from "./course-tia-links.js";
+import CourseWorkshop from "../components/CourseWorkshop.jsx";
 import DeferredManualFlipbook from "../components/DeferredManualFlipbook.jsx";
 import { contact } from "../content.js";
+import { focusHashTarget } from "../accessibility.js";
 import courseCover from "../assets/solidworks-cad-flange.webp";
-import manualAssemblies from "../assets/solidworks-manual-preview/assemblies.webp";
-import manualGuidedPractice from "../assets/solidworks-manual-preview/guided-practice.webp";
+import manualCover from "../assets/solidworks-manual-preview/cover.webp";
 import manualObjectives from "../assets/solidworks-manual-preview/objectives.webp";
+import manualInterface from "../assets/solidworks-manual-preview/interface.webp";
+import manualSketchRelations from "../assets/solidworks-manual-preview/sketch-relations.webp";
+import manualSketchDefinition from "../assets/solidworks-manual-preview/sketch-definition.webp";
+import manualGuidedPractice from "../assets/solidworks-manual-preview/guided-practice.webp";
+import manualRevolution from "../assets/solidworks-manual-preview/revolution.webp";
+import manualCircularPattern from "../assets/solidworks-manual-preview/circular-pattern.webp";
+import manualFeatureTree from "../assets/solidworks-manual-preview/feature-tree.webp";
+import manualRebuildErrors from "../assets/solidworks-manual-preview/rebuild-errors.webp";
+import manualAssemblies from "../assets/solidworks-manual-preview/assemblies.webp";
+import manualExplodedView from "../assets/solidworks-manual-preview/exploded-view.webp";
+import manualDetailView from "../assets/solidworks-manual-preview/detail-view.webp";
 import manualTechnicalDrawings from "../assets/solidworks-manual-preview/technical-drawings.webp";
+import manualBalloons from "../assets/solidworks-manual-preview/balloons.webp";
 
-const manualPreviewImages = [manualObjectives, manualGuidedPractice, manualAssemblies, manualTechnicalDrawings];
+const manualSelection = [
+  { page: 1, image: manualCover, es: "Portada", en: "Cover", pt: "Capa" },
+  { page: 3, image: manualObjectives, es: "Objetivos del nivel", en: "Learning goals", pt: "Objetivos do nível" },
+  { page: 15, image: manualInterface, es: "Interfaz de SolidWorks", en: "SolidWorks interface", pt: "Interface do SolidWorks" },
+  { page: 46, image: manualSketchRelations, es: "Relaciones de croquis", en: "Sketch relations", pt: "Relações de esboço" },
+  { page: 52, image: manualSketchDefinition, es: "Definición del croquis", en: "Sketch definition", pt: "Definição do esboço" },
+  { page: 75, image: manualGuidedPractice, es: "Agujero pasante", en: "Through hole", pt: "Furo passante" },
+  { page: 81, image: manualRevolution, es: "Corte de revolución", en: "Revolved cut", pt: "Corte por revolução" },
+  { page: 101, image: manualCircularPattern, es: "Matriz circular", en: "Circular pattern", pt: "Padrão circular" },
+  { page: 117, image: manualFeatureTree, es: "Árbol de operaciones", en: "Feature tree", pt: "Árvore de recursos" },
+  { page: 125, image: manualRebuildErrors, es: "Errores de reconstrucción", en: "Rebuild errors", pt: "Erros de reconstrução" },
+  { page: 143, image: manualAssemblies, es: "Relaciones de posición", en: "Assembly mates", pt: "Relações de posição" },
+  { page: 160, image: manualExplodedView, es: "Vista explosionada", en: "Exploded view", pt: "Vista explodida" },
+  { page: 181, image: manualDetailView, es: "Vista de detalle", en: "Detail view", pt: "Vista de detalhe" },
+  { page: 204, image: manualTechnicalDrawings, es: "Plano de ensamblaje", en: "Assembly drawing", pt: "Desenho de montagem" },
+  { page: 208, image: manualBalloons, es: "Globos y materiales", en: "Balloons and parts list", pt: "Balões e materiais" },
+];
+const manualPreviewImages = manualSelection.map(({ image }) => image);
 const solidworksCheckoutUrl = "https://pay.hotmart.com/P108131947K";
 
 const modulesByLanguage = {
@@ -97,9 +129,8 @@ const copyByLanguage = {
     statusTitle: "SolidWorks · Nivel 1 en Hotmart",
     statusText: "En Hotmart figura como «Nivel Principiante». Incluye el manual de 222 páginas en PDF, ejercicios y cuestionarios en español.",
     previewTitle: "Muestra del manual",
-    previewText: "Explora cuatro páginas del manual. Revisa los objetivos, sigue una práctica guiada y mira cómo se presentan los ensamblajes y los planos.",
+    previewText: "Explora 15 de las 222 páginas del manual. Sigue el proceso desde el primer croquis hasta el plano de ensamblaje y amplía las capturas para ver cada herramienta.",
     previewAlt: "Vista previa real del manual de SolidWorks",
-    previewPages: [{ label: "Objetivos del nivel" }, { label: "Práctica guiada paso a paso" }, { label: "Ensamblajes y relaciones de posición" }, { label: "Planos y documentación técnica" }],
     previewFacts: [
       { icon: "pages", label: "Extensión", value: "222 páginas" },
       { icon: "modules", label: "Recorrido", value: "6 módulos progresivos" },
@@ -114,7 +145,6 @@ const copyByLanguage = {
       { title: "Entrega mediante Hotmart", text: "Acceso digital después de la confirmación de la compra en la plataforma." },
       { title: "Soporte durante 30 días", text: "Consultas por correo electrónico, con respuesta dentro de 2 días hábiles." },
     ],
-    priceLabel: "Precio del paquete",
     price: "USD 29",
     priceMeta: "Pago único · Entrega digital",
     purchaseAction: "Comprar ahora en Hotmart",
@@ -156,9 +186,8 @@ const copyByLanguage = {
     statusTitle: "SolidWorks · Level 1 on Hotmart",
     statusText: "Listed as “Nivel Principiante” on Hotmart. Includes the 222-page PDF manual, exercises and quizzes in Spanish.",
     previewTitle: "Manual preview",
-    previewText: "Explore four pages of the Spanish manual, from the learning goals and a guided exercise to assemblies and drawings.",
+    previewText: "Browse 15 of the 222 pages of the Spanish manual. Follow the process from the first sketch to an assembly drawing and enlarge the screenshots to see each tool.",
     previewAlt: "Real preview of the Spanish SolidWorks manual",
-    previewPages: [{ label: "Level goals" }, { label: "Step-by-step guided practice" }, { label: "Assemblies and mates" }, { label: "Drawings and technical documentation" }],
     previewFacts: [
       { icon: "pages", label: "Length", value: "222 pages" },
       { icon: "modules", label: "Learning path", value: "6 progressive modules" },
@@ -173,7 +202,6 @@ const copyByLanguage = {
       { title: "Delivery through Hotmart", text: "Digital access after payment confirmation on the platform." },
       { title: "30 days of support", text: "Questions by email, with a reply within 2 business days." },
     ],
-    priceLabel: "Package price",
     price: "USD 29",
     priceMeta: "One-time payment · Digital delivery",
     purchaseAction: "Buy now on Hotmart",
@@ -215,9 +243,8 @@ const copyByLanguage = {
     statusTitle: "SolidWorks · Nível 1 na Hotmart",
     statusText: "Na Hotmart, aparece como “Nivel Principiante”. Inclui o manual de 222 páginas em PDF, exercícios e questionários em espanhol.",
     previewTitle: "Prévia do manual",
-    previewText: "Não são mockups nem imagens ilustrativas. São páginas reais do material finalizado em espanhol, mostrando a progressão dos fundamentos à prática, às montagens e aos desenhos.",
+    previewText: "Explore 15 das 222 páginas do manual em espanhol. Acompanhe o processo do primeiro esboço ao desenho de montagem e amplie as imagens para ver cada ferramenta.",
     previewAlt: "Prévia real do manual de SolidWorks em espanhol",
-    previewPages: [{ label: "Objetivos do nível" }, { label: "Prática guiada passo a passo" }, { label: "Montagens e relações de posição" }, { label: "Desenhos e documentação técnica" }],
     previewFacts: [
       { icon: "pages", label: "Extensão", value: "222 páginas" },
       { icon: "modules", label: "Percurso", value: "6 módulos progressivos" },
@@ -232,7 +259,6 @@ const copyByLanguage = {
       { title: "Entrega pela Hotmart", text: "Acesso digital após a confirmação do pagamento na plataforma." },
       { title: "Suporte por 30 dias", text: "Dúvidas por e-mail, com resposta em até 2 dias úteis." },
     ],
-    priceLabel: "Preço do pacote",
     price: "USD 29",
     priceMeta: "Pagamento único · Entrega digital",
     purchaseAction: "Comprar agora na Hotmart",
@@ -271,6 +297,16 @@ const directOffers = {
     offerTitle: "Del primer croquis al plano de conjunto",
     offerIntro: "Con Mercado Pago recibes dos descargas. Consulta el manual en PDF y abre el ZIP para practicar con el taller y los archivos de cada módulo.",
     workshop: { title: "Taller interactivo", text: "30 lecciones con 179 misiones y 126 preguntas de autoevaluación. Incluye una hoja de referencia rápida." },
+    demo: {
+      action: "Ver el taller en acción",
+      label: "30 lecciones incluidas con el curso",
+      title: "Taller interactivo",
+      intro: "¿Cómo pasas de 6 a 8 agujeros sin volver a dibujar la brida? En la lección 20 editas la matriz circular, giras la pieza y compruebas su masa.",
+      instructions: "Para empezar, descomprime el ZIP del taller en tu computadora y abre el archivo HTML en el navegador. Tu avance se guarda en ese navegador.",
+      video: "Lección 20 · Modificar una brida",
+      play: "Reproducir la demostración del taller de SolidWorks",
+      description: "El puntero selecciona MatrizC1, cambia de 6 a 8 instancias y gira la brida. Al consultar las propiedades físicas se completan las seis misiones.",
+    },
     practice: { title: "Guías y solucionarios", text: "Seis guías de práctica y seis solucionarios para comparar tus resultados paso a paso." },
     files: { title: "Archivos de SolidWorks", text: "Piezas, ensamblajes y láminas para trabajar en el programa y preparar tus propios planos." },
     materialNote: "Para usar el taller, extrae todo el ZIP y abre el archivo HTML en una computadora con un navegador actualizado y WebGL 2. El avance se guarda en ese navegador. Para editar los modelos CAD necesitas SolidWorks.",
@@ -299,6 +335,16 @@ const directOffers = {
     offerTitle: "From your first sketch to an assembly drawing",
     offerIntro: "Mercado Pago purchases include two downloads. Read the PDF manual and open the ZIP to work through the interactive lessons and practice files.",
     workshop: { title: "Interactive workshop", text: "30 lessons with 179 missions, 126 self-assessment questions and a quick reference sheet." },
+    demo: {
+      action: "See the workshop in action",
+      label: "30 lessons included with the course",
+      title: "Interactive workshop",
+      intro: "How do you go from 6 to 8 holes without redrawing the flange? In lesson 20, you edit the circular pattern, rotate the part and check its mass.",
+      instructions: "Extract the workshop ZIP on your computer and open the HTML file in your browser. The lessons are in Spanish. Your browser saves your progress.",
+      video: "Lesson 20 · Modifying a flange",
+      play: "Play the SolidWorks workshop demo in Spanish",
+      description: "The pointer selects MatrizC1, changes the instance count from 6 to 8 and rotates the flange. Checking the mass properties completes all six missions.",
+    },
     practice: { title: "Practice guides and solutions", text: "Six practice guides and six sets of worked solutions to check your results step by step." },
     files: { title: "SolidWorks files", text: "Use the parts, assemblies and reference sheets to create your own drawings in SolidWorks." },
     materialNote: "Extract the entire ZIP and open the HTML file on a computer with an up-to-date browser and WebGL 2. Progress is saved in that browser. You need SolidWorks to edit the CAD models.",
@@ -327,6 +373,16 @@ const directOffers = {
     offerTitle: "Do primeiro esboço ao desenho de conjunto",
     offerIntro: "Ao comprar pelo Mercado Pago, você recebe dois arquivos. Consulte o manual em PDF e abra o ZIP para praticar com a oficina e os materiais de cada módulo.",
     workshop: { title: "Oficina interativa", text: "30 aulas com 179 missões e 126 questões de autoavaliação. Inclui uma folha de referência rápida." },
+    demo: {
+      action: "Ver a oficina em ação",
+      label: "30 aulas incluídas no curso",
+      title: "Oficina interativa",
+      intro: "Como passar de 6 para 8 furos sem redesenhar a flange? Na aula 20, você edita o padrão circular, gira a peça e confere a massa.",
+      instructions: "Descompacte o ZIP da oficina no computador e abra o arquivo HTML no navegador. As aulas são em espanhol e o navegador salva seu progresso.",
+      video: "Aula 20 · Como modificar uma flange",
+      play: "Reproduzir a demonstração da oficina de SolidWorks em espanhol",
+      description: "O cursor seleciona MatrizC1, altera o número de instâncias de 6 para 8 e gira a flange. Ao consultar as propriedades de massa, as seis missões são concluídas.",
+    },
     practice: { title: "Guias e soluções", text: "Seis guias de exercícios e seis cadernos de soluções para conferir os resultados passo a passo." },
     files: { title: "Arquivos do SolidWorks", text: "Peças, montagens e pranchas de referência para criar seus próprios desenhos no programa." },
     materialNote: "Extraia todo o ZIP e abra o arquivo HTML em um computador com navegador atualizado e WebGL 2. O progresso fica salvo nesse navegador. Para editar os modelos CAD, você precisa do SolidWorks.",
@@ -369,6 +425,9 @@ export function SolidWorksCourseContent({ route = "/cursos/solidworks", checkout
     : copy.includes;
   const icons = offer ? directIcons : offerIcons;
   const modules = modulesByLanguage[language];
+  const previewPages = manualSelection.map((sample) => ({
+    label: `${language === "en" ? "p." : "pág."} ${sample.page} · ${sample[language]}`,
+  }));
   const inquiryHref = `mailto:${contact.email}?subject=${encodeURIComponent(copy.inquirySubject)}`;
 
   return (
@@ -397,21 +456,6 @@ export function SolidWorksCourseContent({ route = "/cursos/solidworks", checkout
         </div>
       </section>
 
-      {offer ? (
-        <checkout.Component product="solidworks" mode={checkout.mode} payment={checkout.payment}
-          copy={copy} price={copy.price} language={language} level={1}>
-          {hotmartLink}
-        </checkout.Component>
-      ) : (
-        <section className="solidworks-status" id="sw-compra" aria-labelledby="solidworks-status-title">
-          <div className="section-container solidworks-status-inner">
-            <span className="solidworks-status-mark" aria-hidden="true" />
-            <div className="solidworks-status-copy"><h2 id="solidworks-status-title">{copy.statusTitle}</h2><p>{copy.statusText}</p>{unavailable && <p role="alert">{returnUnavailable[language]}</p>}</div>
-            <div className="solidworks-status-price"><span>{copy.priceMeta}</span><strong>{copy.price}</strong>{hotmartLink}</div>
-          </div>
-        </section>
-      )}
-
       <section className="solidworks-preview" id="material">
         <div className="section-container solidworks-preview-grid">
           <div className="solidworks-preview-copy">
@@ -423,12 +467,27 @@ export function SolidWorksCourseContent({ route = "/cursos/solidworks", checkout
                 return <div key={fact.label}><FactIcon size={20} aria-hidden="true" /><dt>{fact.label}</dt><dd>{fact.value}</dd></div>;
               })}
             </dl>
+            {offer && (
+              <a className="solidworks-demo-link" href="#sw-taller">
+                <CirclePlay size={20} aria-hidden="true" />{offer.demo.action}
+              </a>
+            )}
           </div>
           <div className="solidworks-preview-viewer">
-            <DeferredManualFlipbook images={manualPreviewImages} pages={copy.previewPages} variant="full" altPrefix={copy.previewAlt} language={language} />
+            <DeferredManualFlipbook images={manualPreviewImages} pages={previewPages} variant="full" altPrefix={copy.previewAlt} language={language} />
           </div>
         </div>
       </section>
+
+      {offer && (
+        <div className="solidworks-workshop">
+          <div className="section-container">
+            <CourseWorkshop prefix="sw" copy={offer.demo} media="/videos/solidworks/brida" duration={27}>
+              {paymentLink}
+            </CourseWorkshop>
+          </div>
+        </div>
+      )}
 
       <section className="solidworks-offer" id="incluye">
         <div className="section-container">
@@ -440,22 +499,10 @@ export function SolidWorksCourseContent({ route = "/cursos/solidworks", checkout
                 return <article className="solidworks-include-card" key={item.title}><span><OfferIcon size={22} aria-hidden="true" /></span><div><h3>{item.title}</h3><p>{item.text}</p></div></article>;
               })}
             </div>
-            <aside className="solidworks-price-card" aria-label={offer ? offer.methods : `${copy.priceLabel}: ${copy.price}`}>
-              {offer ? (
-                <>
-                  <h3>{offer.methods}</h3>
-                  <p className="solidworks-methods-note">{offer.purchaseNote}</p>
-                  {paymentLink}
-                </>
-              ) : (
-                <>
-                  <span className="solidworks-price-label">{copy.priceLabel}</span>
-                  <strong className="solidworks-price">{copy.price}</strong>
-                  <span className="solidworks-price-meta">{copy.priceMeta}</span>
-                  {paymentLink}
-                  <p className="solidworks-purchase-note">{copy.purchaseNote}</p>
-                </>
-              )}
+            <aside className="solidworks-purchase-help" aria-label={offer?.methods || coursePriceAction[language]}>
+              <h3>{offer?.methods || coursePriceAction[language]}</h3>
+              <p className="solidworks-methods-note">{copy.purchaseNote}</p>
+              {paymentLink}
               <a className="solidworks-support-link" href={`mailto:${contact.email}`}><Mail size={17} aria-hidden="true" /><span><strong>{copy.supportLabel}</strong>{contact.email}</span></a>
               <p className="solidworks-refund-note"><ShieldCheck size={17} aria-hidden="true" />{copy.refundNote}</p>
             </aside>
@@ -492,6 +539,21 @@ export function SolidWorksCourseContent({ route = "/cursos/solidworks", checkout
         </div>
       </section>
 
+      {offer ? (
+        <checkout.Component product="solidworks" mode={checkout.mode} payment={checkout.payment}
+          copy={copy} price={copy.price} language={language} level={1}>
+          {hotmartLink}
+        </checkout.Component>
+      ) : (
+        <section className="solidworks-status" id="sw-compra" aria-labelledby="solidworks-status-title">
+          <div className="section-container solidworks-status-inner">
+            <span className="solidworks-status-mark" aria-hidden="true" />
+            <div className="solidworks-status-copy"><h2 id="solidworks-status-title">{copy.statusTitle}</h2><p>{copy.statusText}</p>{unavailable && <p role="alert">{returnUnavailable[language]}</p>}</div>
+            <div className="solidworks-status-price"><span>{copy.priceMeta}</span><strong>{copy.price}</strong>{hotmartLink}</div>
+          </div>
+        </section>
+      )}
+
       <section className="solidworks-outcomes">
         <div className="section-container solidworks-outcomes-grid">
           <div><h2>{copy.outcomesTitle}</h2></div>
@@ -519,5 +581,10 @@ export function SolidWorksCourseContent({ route = "/cursos/solidworks", checkout
 
 export default function SolidWorksCoursePage({ route }) {
   const { checkout, unavailable } = useCourseCheckout("solidworks");
+  useEffect(() => {
+    // The workshop is mounted only after the local offer has loaded.
+    if (checkout && window.location.hash === "#sw-taller") focusHashTarget("#sw-taller");
+  }, [checkout]);
+
   return <SolidWorksCourseContent route={route} checkout={checkout} unavailable={unavailable} />;
 }
