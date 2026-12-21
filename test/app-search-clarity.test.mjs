@@ -16,7 +16,7 @@ test("la página de la app distingue guía, evidencia online y verificación en 
 test("el caso simulado de PROFIBUS distingue el aviso de la verificación en el ramal", () => {
   assert.match(app, /caso simulado en tres capturas reales de la versión web/);
   assert.match(app, /SF encendido y BF intermitente/);
-  assert.match(app, /registra los 0 V medidos/);
+  assert.match(app, /mide 0 V .*selecciona «Ausencia de 24VDC»/);
   assert.match(app, /El técnico comprueba que el fusible está abierto/);
   assert.match(app, /queda por investigar por qué se abrió/);
   assert.match(app, /href="\/recursos-tecnicos\/bf-profibus-dp"/);

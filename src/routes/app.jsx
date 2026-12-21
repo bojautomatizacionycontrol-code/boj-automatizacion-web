@@ -94,8 +94,8 @@ const appRealViews = [
   },
   {
     id: "station-power",
-    title: "La ET 200 recibe 0 V",
-    text: "HW Config muestra una sola estación en rojo. La app pregunta por la alimentación de su interfaz. El técnico registra los 0 V medidos.",
+    title: "Faltan los 24 V en la ET 200",
+    text: "HW Config muestra una sola estación en rojo. El técnico mide 0 V en la alimentación de su interfaz y selecciona «Ausencia de 24VDC» en la app.",
     image: appPower,
     width: 1050,
     height: 692,
@@ -113,12 +113,12 @@ const appRealViews = [
 const appRealViewCopyByLanguage = {
   en: {
     "cpu-led": { title: "The CPU stays in RUN", text: "The technician selects the CPU 315-2 DP and records a steady SF light and a flashing BF light. The app uses these observations to start the guide." },
-    "station-power": { title: "The ET 200 reads 0 V", text: "HW Config shows one station in red. The app asks about its interface power supply. The technician records the measured 0 V." },
+    "station-power": { title: "The ET 200 has lost its 24 V supply", text: "HW Config shows one station in red. The technician measures 0 V at the interface and selects the missing 24 V supply option in the app." },
     "branch-fuse": { title: "The branch fuse is open", text: "The supply delivers 24 V. The technician verifies and records the open fuse. The app identifies the cause of the power loss." },
   },
   pt: {
     "cpu-led": { title: "A CPU continua em RUN", text: "O técnico seleciona a CPU 315-2 DP e registra SF aceso e BF piscando. O app inicia o diagnóstico com essas informações." },
-    "station-power": { title: "A ET 200 recebe 0 V", text: "O HW Config mostra uma única estação em vermelho. O app pergunta sobre a alimentação da interface. O técnico registra os 0 V medidos." },
+    "station-power": { title: "Faltam os 24 V na ET 200", text: "O HW Config mostra uma única estação em vermelho. O técnico mede 0 V na alimentação da interface e seleciona a opção de ausência de 24 V no app." },
     "branch-fuse": { title: "O fusível do ramal está aberto", text: "A fonte fornece 24 V. O técnico verifica e registra a abertura do fusível. O app identifica a causa da perda de alimentação." },
   },
 };

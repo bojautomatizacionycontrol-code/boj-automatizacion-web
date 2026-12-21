@@ -5384,6 +5384,7 @@
 
 .app-pro-page .app-pro-case-note p {
   flex: 1 1 490px;
+  color: inherit;
   margin: 0;
 }
 
