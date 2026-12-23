@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import { useEffect, useState } from "react";
 import { tiaLevelOnePrice } from "../content.js";
 import simulation from "../assets/tia-portal-nivel-1-hero.webp";
 import timerSimulation from "../assets/tia-portal-nivel-1-ton.webp";
@@ -50,12 +51,24 @@ const nextCourse = {
 
 export default function CourseTiaRoutes({ route }) {
   const language = route.startsWith("/en/") ? "en" : route.startsWith("/pt/") ? "pt" : "es";
+  const [practice, setPractice] = useState(null);
+
+  // El HTML incluye las dos lecciones utilizables aun si la red falla.
+  useEffect(() => {
+    if (language !== "es") return;
+    let active = true;
+    import("./tia-motor-sample.jsx").then(module => {
+      if (active) setPractice(() => module.default);
+    }).catch(() => { /* Se mantienen los enlaces a las lecciones. */ });
+    return () => { active = false; };
+  }, [language]);
 
   return (
     <CourseTiaPage
       course={course}
       copy={tiaLevelOne[language]}
       language={language}
+      Practice={language === "es" ? practice : undefined}
       continuation={(
         <p id={anchors.levelTwo} className="tia-course-continuation">
           <a href={tiaLevelTwoPaths[language]}>{nextCourse[language]} <ArrowRight size={17} aria-hidden="true" /></a>

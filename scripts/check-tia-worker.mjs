@@ -173,6 +173,13 @@ try {
 
   const visit = randomUUID();
   const entry = { visit, sample: "enclavamiento", utm_source: "facebook", utm_medium: "organic", utm_campaign: "n1_piloto" };
+  const motor = () => db.prepare(readFileSync("server/tia/motor-report.sql", "utf8")).first();
+  for (const sample of ["motor-view", "motor-start", "motor-complete", "motor-start"]) {
+    assert.deepEqual(await json(await proxy("sample-open", { ...entry, sample }), sample), { ok: true });
+  }
+  const progress = await motor();
+  assert.deepEqual([progress.controles_visibles, progress.arranques, progress.arranque_y_paro], [1, 1, 1]);
+  assert.equal(await report(), null);
   assert.equal((await send(url + "sample-open", entry)).status, 403);
   assert.deepEqual(await json(await proxy("sample-open", entry), "Apertura de muestra"), { ok: true });
   assert.deepEqual(await json(await proxy("sample-open", entry), "Recarga de muestra"), { ok: true });

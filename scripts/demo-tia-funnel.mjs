@@ -39,9 +39,10 @@ export function createDemoFunnel() {
     },
   };
   const report = sqlite.prepare(readFileSync(new URL("../server/tia/funnel-report.sql", import.meta.url), "utf8"));
+  const motor = sqlite.prepare(readFileSync(new URL("../server/tia/motor-report.sql", import.meta.url), "utf8"));
   return {
     storage: createD1Store(db, "tia", true, true),
-    funnel: { ...createFunnelStore(db), report: async () => report.all() },
+    funnel: { ...createFunnelStore(db), report: async () => report.all(), motor: () => motor.all() },
   };
 }
 
@@ -53,7 +54,7 @@ const fields = [
 const sampleLink = "/cursos/tia-portal?utm_source=facebook&utm_medium=organic_social&utm_campaign=tia_n1_enclavamiento#tia-muestra";
 const number = value => Number(value || 0).toLocaleString("es-AR");
 
-export function renderFunnel(rows) {
+export function renderFunnel(rows, activity = []) {
   const cards = fields.map(([key, label]) =>
     `<div><strong>${number(rows.reduce((sum, row) => sum + Number(row[key] || 0), 0))}</strong><span>${label}</span></div>`
   ).join("");
@@ -85,6 +86,13 @@ export function renderFunnel(rows) {
   <header><strong>BOJ · VISTA PREVIA</strong><h1>Piloto de ventas del Nivel 1</h1>
   <p>Comprueba el recorrido desde la primera lección hasta el pago aprobado con datos de prueba. Los resultados pertenecen a esta sesión local.</p></header>
   <div class="cards">${cards}</div>
+  <h2>Práctica del motor</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="Práctica por campaña">
+    <table><thead><tr><th>Campaña</th><th>Visible</th><th>Marcha</th><th>Marcha y paro</th><th>Lección 8</th><th>Lección 14</th></tr></thead>
+    <tbody>${activity.map(r => `<tr><th>${escape(r.origen || "Directo")} · ${escape(r.campana || "Sin campaña")}</th>
+    <td>${r.controles_visibles}</td><td>${r.arranques}</td><td>${r.arranque_y_paro}</td>
+    <td>${r.abren_leccion_8}</td><td>${r.abren_leccion_14}</td></tr>`).join("")}</tbody></table>
+  </div>
   <h2>Resultados por campaña</h2>
   <div class="scroll" tabindex="0" role="region" aria-label="Tabla de resultados por campaña">
     <table><thead><tr><th scope="col">Origen</th><th scope="col">Muestra</th><th scope="col">Inicio de pago</th><th scope="col">Pago aprobado</th><th scope="col">Pedidos vigentes</th><th scope="col">Reversiones</th></tr></thead>

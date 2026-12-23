@@ -70,6 +70,18 @@ Los resultados de la prueba de integración local verifican el contenido descarg
 
 ## Medición del piloto de Nivel 1
 
+En la ficha en español, el enlace de publicidad con `#tia-muestra` abre la práctica de Marcha y Paro. Si el navegador quita el fragmento y conserva una campaña válida con `utm_medium=paid_social`, se usa la misma sección. Un ancla explícita de compra o retorno tiene prioridad.
+
+Para ver el uso, ejecutar [motor-report.sql](motor-report.sql) en la consola privada de D1 de `boj-tia-orders-prod`. Agrupa los últimos 30 días por fecha de primera visualización (Argentina), origen, medio y campaña. Excluye el origen interno `qa_boj`. Las tres columnas principales son:
+
+- `controles_visibles` indica que al menos el 75 % del grupo de pulsadores quedó visible en una pestaña activa, o se usó la práctica.
+- `arranques` cuenta los recorridos en que se encendió el motor. Dividirlo por los controles visibles da el porcentaje que lo probó.
+- `arranque_y_paro` requiere detener con Paro el motor que estaba en marcha. Abrir la página o presionar Paro con el motor detenido no basta.
+
+El servidor deduplica cada etapa por código de recorrido, incluso con mensajes fuera de orden. El navegador conserva hasta ocho campañas durante siete días desde el primer registro de cada una. Volver sin etiquetas mantiene el recorrido vigente. Los códigos miden recorridos de navegador, no personas identificadas. Cambiar de navegador o borrar sus datos puede generar otro recorrido. Si se bloquea el almacenamiento local, se activa GPC o se indica DNT, se puede practicar sin registrar la actividad.
+
+La tabla `tia_n1_motor` está separada de las aperturas de lecciones. Las últimas columnas del informe indican si se abrió cada lección desde que se vio la práctica. El informe de ventas que sigue requiere abrir una lección completa. Ir del motor directo al pago no cuenta como apertura. La vista local `/vista-piloto-n1` solo usa datos de prueba.
+
 El navegador registra la apertura de Enclavamiento o TON mediante `POST /api/tia?action=sample-open`. El proxy sólo permite solicitudes del sitio y el Worker limita los envíos mediante un identificador con hash. El identificador del recorrido también se guarda con hash. Las tablas de medición sólo contienen etiquetas de campaña, marcas de tiempo y la referencia interna al pedido. El informe no expone datos de contacto ni identificadores.
 
 La primera apertura registrada fija la campaña. Cada recorrido admite una apertura por lección y puede asociarse a checkouts de Nivel 1 iniciados en los siete días siguientes. Un checkout se cuenta cuando el servidor guarda la orden emitida por Mercado Pago. Una compra se cuenta cuando el servidor guarda la acreditación verificada con el proveedor. El informe distingue pagos aprobados alguna vez, pagos aprobados vigentes y devoluciones o contracargos. Los importes son el precio de los pedidos vigentes en ARS, previo a cargos del procesador.

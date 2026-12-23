@@ -20,3 +20,19 @@ CREATE TABLE IF NOT EXISTS tia_n1_checkout_visits (
 ) STRICT;
 
 CREATE INDEX IF NOT EXISTS tia_n1_checkout_visits_by_visit ON tia_n1_checkout_visits (visit_hash);
+
+-- La práctica integrada tiene su propia cohorte. Ver los controles no abre una lección.
+CREATE TABLE IF NOT EXISTS tia_n1_motor (
+  visit_hash TEXT PRIMARY KEY NOT NULL CHECK (length(visit_hash) = 64),
+  utm_source TEXT CHECK (length(utm_source) BETWEEN 1 AND 48),
+  utm_medium TEXT CHECK (length(utm_medium) BETWEEN 1 AND 48),
+  utm_campaign TEXT CHECK (length(utm_campaign) BETWEEN 1 AND 48),
+  viewed_at INTEGER NOT NULL,
+  started_at INTEGER,
+  completed_at INTEGER,
+  CHECK ((utm_source IS NULL AND utm_medium IS NULL AND utm_campaign IS NULL)
+      OR (utm_source IS NOT NULL AND utm_medium IS NOT NULL AND utm_campaign IS NOT NULL)),
+  CHECK (completed_at IS NULL OR started_at IS NOT NULL)
+) STRICT;
+
+CREATE INDEX IF NOT EXISTS tia_n1_motor_date ON tia_n1_motor (viewed_at);

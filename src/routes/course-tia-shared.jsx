@@ -102,7 +102,7 @@ function useTiaCampaignSearch(level, language) {
 
 function CourseSamples({ copy, language, samples, campaignSearch }) {
   return (
-    <section id={anchors.sample} className="tia-section" aria-labelledby="tia-preview-title">
+    <>
       <div className="tia-section-heading">
         <h2 id="tia-preview-title">{sampleTitles[language]}</h2>
       </div>
@@ -132,7 +132,7 @@ function CourseSamples({ copy, language, samples, campaignSearch }) {
           );
         })}
       </div>
-    </section>
+    </>
   );
 }
 
@@ -420,7 +420,7 @@ function CourseHeroPreview({ course, copy, language }) {
   );
 }
 
-export function CourseTiaPage({ course, copy, language, continuation }) {
+export function CourseTiaPage({ course, copy, language, continuation, Practice }) {
   const campaignSearch = useTiaCampaignSearch(course.level, language);
   const { sampleIndex, media, duration, chapterStarts } = course.workshop;
   return (
@@ -438,7 +438,13 @@ export function CourseTiaPage({ course, copy, language, continuation }) {
       >
         <div className="tia-course">
           <CourseFacts facts={copy.facts} />
-          <CourseSamples copy={copy} language={language} samples={course.samples} campaignSearch={campaignSearch} />
+          <section id={anchors.sample} className="tia-section" aria-labelledby="tia-preview-title">
+            {Practice ? (
+              <Practice samples={course.samples} campaignSearch={campaignSearch} />
+            ) : (
+              <CourseSamples copy={copy} language={language} samples={course.samples} campaignSearch={campaignSearch} />
+            )}
+          </section>
           <CourseCaptures copy={copy} language={language} images={course.captures} />
           <CourseProgram copy={copy} />
           <CoursePdf copy={copy} images={course.guidePreview} language={language} />
