@@ -20,7 +20,7 @@ const levelOneCopy = {
     eyebrow: "CURSO BOJ · NIVEL 1",
     title: "Programación LAD en TIA Portal",
     subtitle: "Aprende a programar un Siemens S7-1200 desde cero. Practica LAD en el navegador y reproduce los ejemplos en TIA Portal V18 o superior con S7-PLCSIM.",
-    heroSample: "Ver lecciones de muestra",
+    heroSample: "Probar el simulador gratis",
     payment: "Al contado",
     companionPdf: "Incluye el curso interactivo y la guía práctica en PDF.",
     pdfLink: "Ver qué incluye la guía",

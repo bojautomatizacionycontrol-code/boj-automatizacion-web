@@ -119,6 +119,34 @@ test("BOJ · Nivel 1 · muestra, checkout y pago confirmado se atribuyen y dedup
     approved_orders: 0, refunds: 1, approved_ars: 0 });
 });
 
+test("El motor separa visibilidad, arranque y paro por campaña, aunque se repitan o lleguen desordenados", { skip: !sqlite }, async t => {
+  const f = fixture(t), visit = randomUUID();
+  const post = (sample, extra = {}) => f.post("sample-open", { ...campaign, visit, sample, ...extra });
+  const report = () => f.db.prepare(sql("motor-report.sql")).all();
+  assert.equal((await post("motor-reset")).code, 400);
+  assert.equal((await post("motor-view", { email: buyer.email })).code, 400);
+  assert.equal((await post("motor-view")).code, 200);
+  assert.equal(report()[0].arranques, 0);
+  assert.equal((await post("motor-start")).code, 200);
+  assert.equal(report()[0].arranques, 1);
+  assert.equal(report()[0].arranque_y_paro, 0);
+  await post("motor-complete");
+  await post("motor-start", { utm_source: "other" });
+  await post("motor-view", { visit: randomUUID() });
+  await post("motor-complete", { visit: randomUUID(), utm_source: "tiktok" });
+  await post("motor-complete", { visit: randomUUID(), utm_source: "qa_boj" });
+  assert.equal(report().length, 2);
+  assert.deepEqual(f.report(), []);
+  await post("enclavamiento");
+  await post("temporizador-ton");
+  const [fb, tt] = report();
+  assert.deepEqual([fb.origen, fb.controles_visibles, fb.arranques, fb.arranque_y_paro, fb.porcentaje_que_prueba],
+    ["facebook", 2, 1, 1, 50]);
+  assert.deepEqual([fb.abren_leccion_8, fb.abren_leccion_14], [1, 1]);
+  assert.deepEqual([tt.origen, tt.controles_visibles, tt.arranques, tt.arranque_y_paro], ["tiktok", 1, 1, 1]);
+  assert.equal((await f.post("motor-report", {})).code, 404);
+});
+
 test("BOJ · Nivel 1 · sólo admite campañas válidas y conserva checkout sin atribución", { skip: !sqlite }, async t => {
   const f = fixture(t), visit = randomUUID();
   const first = { visit, sample: "enclavamiento" };

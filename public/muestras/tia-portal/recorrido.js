@@ -4,6 +4,7 @@
   if (!samples.includes(sample)) return;
 
   const key = "boj-tia-n1-visit";
+  const maxVisits = 8;
   const ttl = 7 * 24 * 60 * 60 * 1000;
   const campaignKeys = ["utm_source", "utm_medium", "utm_campaign"];
   const campaignCode = /^[a-z][a-z0-9_-]{0,47}$/i;
@@ -22,21 +23,29 @@
   }
 
   const trackingAllowed = navigator.globalPrivacyControl !== true && navigator.doNotTrack !== "1";
-  let previous = null;
-  try {
-    if (trackingAllowed) {
-      const stored = JSON.parse(localStorage.getItem(key));
-      if (stored && typeof stored.visit === "string" && visitCode.test(stored.visit) && Number.isSafeInteger(stored.firstOpened) &&
-          stored.firstOpened <= now && now - stored.firstOpened < ttl &&
-          typeof stored.campaign === "string" && stored.campaign === campaignFrom(stored.campaign)) {
-        previous = stored;
-      }
+  // Mismo formato que src/tia-level-one-visit.js. Sin dependencias de la SPA.
+  function readVisits() {
+    let stored;
+    try {
+      stored = JSON.parse(localStorage.getItem(key));
+    } catch {
+      return [];
     }
-  } catch {
-    // The sample and its links work without browser storage.
+    const others = Array.isArray(stored?.others) ? stored.others.slice(0, maxVisits - 1) : [];
+    return [stored, ...others].filter(item =>
+      typeof item?.visit === "string" && visitCode.test(item.visit) &&
+      Number.isSafeInteger(item.firstOpened) && item.firstOpened <= now && now - item.firstOpened < ttl &&
+      typeof item.campaign === "string" && item.campaign === campaignFrom(item.campaign)
+    ).map(({ visit, firstOpened, campaign }) => ({ visit, firstOpened, campaign }));
   }
 
-  const campaign = campaignFrom(location.search) || previous?.campaign || "";
+  const visits = trackingAllowed ? readVisits() : [];
+  let tabVisit;
+  try {
+    if (trackingAllowed) tabVisit = globalThis.sessionStorage?.getItem(key);
+  } catch { /* La sesión de pestaña es opcional. */ }
+  const active = tabVisit ? visits.find(item => item.visit === tabVisit) : visits[0];
+  const campaign = campaignFrom(location.search) || active?.campaign || "";
   const allowedLinks = new Set(["/cursos/tia-portal", ...samples.map(id => "/muestras/tia-portal/" + id)]);
   globalThis.bojN1CampaignLinks = () => {
     if (!campaign) return;
@@ -50,17 +59,21 @@
   globalThis.bojN1CampaignLinks();
 
   if (!trackingAllowed || typeof globalThis.crypto?.randomUUID !== "function") return;
-  const journey = previous?.campaign === campaign ? previous : {
+  const journey = visits.find(item => item.campaign === campaign) ?? {
     visit: globalThis.crypto.randomUUID(),
     firstOpened: now,
     campaign,
   };
   try {
-    localStorage.setItem(key, JSON.stringify(journey));
+    const others = visits.filter(item => item.campaign !== campaign).slice(0, maxVisits - 1);
+    localStorage.setItem(key, JSON.stringify({ ...journey, others }));
   } catch {
     // Without a stored visit code the checkout cannot join this opening.
     return;
   }
+  try {
+    globalThis.sessionStorage?.setItem(key, journey.visit);
+  } catch { /* La sesión de pestaña es opcional. */ }
 
   const body = JSON.stringify({ visit: journey.visit, sample, ...Object.fromEntries(new URLSearchParams(campaign)) });
   fetch("/api/tia?action=sample-open", {

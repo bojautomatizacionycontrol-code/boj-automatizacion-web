@@ -35,7 +35,7 @@ createServer(async(req,res)=>{
       const rows = await pilot.funnel.report();
       res.setHeader("Content-Type","text/html; charset=utf-8");
       res.setHeader("Content-Security-Policy","default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'");
-      return res.end(pilotModule.renderFunnel(rows));
+      return res.end(pilotModule.renderFunnel(rows, pilot.funnel.motor()));
     }
     if(req.method==="POST") {
       let size=0;const chunks=[];

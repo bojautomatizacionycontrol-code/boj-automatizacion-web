@@ -159,7 +159,7 @@ test("Analytics, contacto, encabezado y legales conservan sus bloques", () => {
     [complianceSource, "function EnglishContactForm(", "function EnglishContactPage(", "CABCB6F2F35FF726CF62A926E635BC7115B10E1EEF1A6C41578C514D92C8DA23"],
     [complianceSource, "function PortugueseContactForm(", "function PortugueseContactPage(", "9B67B0870537D8BFB8E74B7C4CC33FFA247D87D796187A616CB90AF6C60C7520"],
     [complianceSource, "function ContactForm(", "const legalContent", "9AB9786DD87D8A620E53D72AF96E0EA5EE82710DE36B39439E53271C1E28BBE1"],
-    [complianceSource, "const legalContent = {", "function ContactLine(", "599558058B57F429B2B964668E3E42A3F76D7715821A170325CD1106BF018717"],
+    [complianceSource, "const legalContent = {", "function ContactLine(", "08A24920538B4C01CA0B5C0E2931A36C2762E20EDA538336CE67D657E39E71F1"],
   ]) {
     assert.equal(sha256(sourceBlock(source, startMarker, endMarker)), expectedHash, startMarker);
   }

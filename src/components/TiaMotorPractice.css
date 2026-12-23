@@ -1,0 +1,181 @@
+.tia-motor {
+  --motor-signal: #45f0af;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-areas:
+    "monitor heading"
+    "monitor controls"
+    "monitor guide"
+    "monitor next";
+  align-items: center;
+  gap: 14px clamp(18px, 3vw, 40px);
+  background: #fff;
+  border: 1px solid var(--tia-line);
+  border-radius: 18px;
+  padding: clamp(16px, 2.4vw, 30px);
+  box-shadow: 0 10px 30px #0d324711;
+  color: var(--tia-ink);
+  line-height: 1.4;
+}
+
+.tia-motor-heading { grid-area: heading; }
+.tia-motor-heading span {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--tia-accent);
+  font-size: .79rem;
+  font-weight: 750;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.tia-motor-heading h2 {
+  color: var(--tia-ink);
+  font-size: clamp(1.6rem, 3.15vw, 2.55rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+
+.tia-motor-monitor {
+  grid-area: monitor;
+  align-self: stretch;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  place-items: center stretch;
+  background:
+    linear-gradient(#9ddfff0d 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(90deg, #9ddfff0d 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(130deg, #0a314a, #041a2b);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.tia-motor-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 12px 16px;
+  background: #061d2d;
+  border-bottom: 1px solid #315468;
+  color: #b2d7eb;
+  font-size: .81rem;
+  font-weight: 600;
+}
+.tia-motor-readout span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #fff;
+  font-size: .94rem;
+  font-weight: 750;
+}
+.tia-motor-readout span.is-live { color: var(--motor-signal); }
+@media (prefers-reduced-motion: no-preference) {
+  .tia-motor-readout .is-live svg { animation: tia-motor-spin 3s linear infinite; }
+}
+@keyframes tia-motor-spin { to { transform: rotate(1turn); } }
+
+.tia-motor-rung {
+  display: block;
+  width: 100%;
+  max-width: 510px;
+  justify-self: center;
+}
+.tia-motor-rung g:first-child { stroke: #80a6bc; }
+.tia-motor-rung .is-live { stroke: var(--motor-signal); stroke-width: 3.4; }
+.tia-motor-rung text { fill: #f4fbff; font-size: 14px; font-weight: 700; }
+.tia-motor-rung text:nth-child(even) { fill: #9eddf6; font-size: 13px; font-weight: 550; }
+
+.tia-motor-controls {
+  grid-area: controls;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.tia-motor-switch {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 5px;
+  border: 1px solid #061e2833;
+  border-radius: 10px;
+  box-shadow: inset 0 -3px #03162b38;
+  min-height: 54px;
+  color: #fff;
+  font-size: 1.07rem;
+  font-weight: 750;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.tia-motor-switch svg { pointer-events: none; }
+.tia-motor-start { background: #047556; }
+.tia-motor-stop { background: #b32837; }
+.tia-motor-switch[data-down="true"] {
+  box-shadow: inset 0 3px 8px #02152473;
+  transform: translateY(2px);
+  filter: brightness(.88);
+}
+.tia-motor :is(button, a):focus-visible {
+  outline: 3px solid #00769a;
+  outline-offset: 3px;
+}
+.tia-motor-guide {
+  grid-area: guide;
+  color: var(--tia-muted);
+  min-height: 2.8em;
+  font-size: 1rem;
+}
+.tia-motor-guide strong { color: var(--tia-ink); }
+.tia-motor-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.tia-motor-next {
+  grid-area: next;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 8px;
+}
+.tia-motor-next a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--tia-accent);
+  font-size: .9rem;
+  font-weight: 680;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tia-motor-next a:first-child {
+  width: 100%;
+  border-radius: 9px;
+  background: #e9f6fc;
+  border: 1px solid #b3dded;
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+@media (max-width: 760px) {
+  .tia-motor {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "heading" "monitor" "controls" "guide" "next";
+    gap: 12px;
+    padding: clamp(10px, 3.6vw, 18px);
+  }
+  .tia-motor-heading span { font-size: .69rem; }
+  .tia-motor-heading h2 { font-size: clamp(1.38rem, 6.4vw, 1.9rem); }
+  .tia-motor-readout { padding: 9px 11px; font-size: .76rem; }
+  .tia-motor-guide { font-size: .94rem; }
+  .tia-motor-next a { font-size: .84rem; }
+}
