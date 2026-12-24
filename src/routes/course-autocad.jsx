@@ -21,7 +21,7 @@ const materialIcons = [Monitor, BookOpenText, FolderOpen, Download];
 // Hotmart BOJ 9400066. Mercado Pago uses BOJ's shared course service.
 const checkoutUrl = "https://pay.hotmart.com/E109158070C";
 // Enable only after the public checkout shows the approved BOJ product.
-export const autocadHotmartActive = false;
+export const autocadHotmartActive = true;
 const price = "USD " + autocadUsd;
 
 export default function AutoCADCoursePage({ route }) {
