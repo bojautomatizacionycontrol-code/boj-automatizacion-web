@@ -59,6 +59,7 @@ const courseImageNames = Object.freeze({
   courseTiaLevelThree: "tia-nivel-3",
   courseTiaDiagnosis: "diagnostico-tia",
   courseSolidworks: "solidworks",
+  courseAutocad: "autocad",
 });
 
 function getSocialImageMetadata(route, lang) {
@@ -94,9 +95,9 @@ export const routeMetadata = Object.freeze({
       "Explora la turbina en 3D y consulta el P&ID. Busca por TAG el historial de lecturas, calibraciones e intervenciones de cada instrumento.",
   },
   "/cursos": {
-    title: "Cursos de PLC Siemens y SolidWorks Nivel 1 | BOJ",
+    title: "Cursos de PLC Siemens, SolidWorks y AutoCAD | BOJ",
     description:
-      "Tres niveles de TIA Portal, diagnóstico de PLC Siemens S7-300/400 y S7-1200/1500 y diseño en SolidWorks. Prueba las lecciones interactivas de BOJ.",
+      "Compara los tres niveles de TIA Portal, los cursos de diagnóstico de PLC Siemens, el diseño 3D en SolidWorks y el dibujo 2D en AutoCAD.",
   },
   "/cursos/s7-300-400": {
     title: "Curso diagnóstico industrial PLC Siemens S7-300/400 | BOJ",
@@ -125,6 +126,11 @@ export const routeMetadata = Object.freeze({
     title: "Curso de SolidWorks Nivel 1 · USD 29 | BOJ",
     description:
       "Aprende SolidWorks en español con 6 módulos y un manual PDF de 222 páginas. En Argentina, la compra con Mercado Pago incluye un taller interactivo de 30 lecciones.",
+  },
+  "/cursos/autocad": {
+    title: "Curso de AutoCAD Nivel 1 · Dibujo 2D · USD 29 | BOJ",
+    description:
+      "Aprende a dibujar en AutoCAD desde cero y prepara un plano a escala. Incluye 30 lecciones interactivas en español, un manual de 73 páginas y 19 archivos DWG.",
   },
   "/app": {
     title: "BOJ S7-PLC PRO | App de diagnóstico PLC Siemens S7-300/400",
@@ -222,9 +228,9 @@ export const routeMetadata = Object.freeze({
       "Explore the turbine in 3D and view the P&ID. Search by instrument tag for readings, calibration history and maintenance records.",
   },
   "/en/courses": {
-    title: "Siemens PLC and SolidWorks Level 1 courses | BOJ",
+    title: "Siemens PLC, SolidWorks and AutoCAD courses | BOJ",
     description:
-      "Explore three TIA Portal levels, Siemens PLC diagnostics for S7-300/400 and S7-1200/1500, and SolidWorks design. Try free interactive lessons from BOJ.",
+      "Compare three TIA Portal levels, Siemens PLC diagnostics, 3D design in SolidWorks and 2D drafting in AutoCAD. Explore the lessons and course materials.",
   },
   "/en/courses/s7-300-400": {
     title: "Siemens S7-300/400 industrial diagnostics course | BOJ",
@@ -253,6 +259,11 @@ export const routeMetadata = Object.freeze({
     title: "SolidWorks Level 1 course · USD 29 | BOJ",
     description:
       "Learn SolidWorks in Spanish with 6 modules and a 222-page PDF manual. In Argentina, purchases through Mercado Pago include a 30-lesson interactive workshop.",
+  },
+  "/en/courses/autocad": {
+    title: "AutoCAD Level 1 course · 2D drafting · USD 29 | BOJ",
+    description:
+      "Learn AutoCAD from scratch and prepare a drawing to scale. Includes 30 interactive lessons in Spanish, a 73-page manual and 19 DWG files.",
   },
   "/en/app": {
     title: "BOJ S7-PLC PRO | Siemens S7-300/400 diagnostics app",
@@ -285,9 +296,9 @@ export const routeMetadata = Object.freeze({
       "Explore a turbina em 3D e consulte o P&ID. Busque pela TAG o histórico de leituras, calibrações e intervenções de cada instrumento.",
   },
   "/pt/cursos": {
-    title: "Cursos de PLC Siemens e SolidWorks Nível 1 | BOJ",
+    title: "Cursos de CLP Siemens, SolidWorks e AutoCAD | BOJ",
     description:
-      "Três níveis de TIA Portal, diagnóstico de CLPs Siemens S7-300/400 e S7-1200/1500 e projetos em SolidWorks. Experimente as aulas interativas da BOJ.",
+      "Compare os três níveis de TIA Portal, os cursos de diagnóstico de CLPs Siemens, a modelagem 3D no SolidWorks e o desenho 2D no AutoCAD.",
   },
   "/pt/cursos/s7-300-400": {
     title: "Curso de diagnóstico industrial Siemens S7-300/400 | BOJ",
@@ -316,6 +327,11 @@ export const routeMetadata = Object.freeze({
     title: "Curso de SolidWorks Nível 1 · USD 29 | BOJ",
     description:
       "Aprenda SolidWorks em espanhol com 6 módulos e um manual em PDF de 222 páginas. Na Argentina, a compra pelo Mercado Pago inclui uma oficina interativa de 30 aulas.",
+  },
+  "/pt/cursos/autocad": {
+    title: "Curso de AutoCAD Nível 1 · Desenho 2D · USD 29 | BOJ",
+    description:
+      "Aprenda a desenhar no AutoCAD do zero e prepare uma prancha em escala. Inclui 30 aulas interativas em espanhol, um manual de 73 páginas e 19 arquivos DWG.",
   },
   "/pt/app": {
     title: "BOJ S7-PLC PRO | App de diagnóstico Siemens S7-300/400",

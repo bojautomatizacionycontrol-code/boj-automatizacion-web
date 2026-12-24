@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { createRecoveries } from "../solidworks/recoveries.js";
-import { diagnosisLevel, s7Level } from "../../shared/tia-prices.js";
+import { autocadLevel, diagnosisLevel, s7Level } from "../../shared/tia-prices.js";
 
 const editable = new Set(["status", "mp_order_id", "payment_id", "paid_at", "sent_at", "notified_at"]);
 const columns = `id, level, amount, name, email, status, mp_order_id, payment_id,
@@ -49,7 +49,7 @@ async function safe(run) {
     return await run();
   } catch (cause) {
     const error = new Error("Almacenamiento D1 no disponible");
-    if (/UNIQUE constraint failed: (?:tia|tia_diagnosis|s7|sw)_orders\.(mp_order_id|payment_id)/i.test(cause?.message)) {
+    if (/UNIQUE constraint failed: (?:tia|tia_diagnosis|s7|autocad|sw)_orders\.(mp_order_id|payment_id)/i.test(cause?.message)) {
       error.code = "payment_conflict";
     }
     throw error;
@@ -58,8 +58,11 @@ async function safe(run) {
 
 function createOrderStore(binding, product) {
   // Fixed SQL identifiers as a second boundary if the wrong D1 binding is supplied.
-  const courseLevel = product === "s7" ? s7Level : product === "diagnosis" ? diagnosisLevel : null;
-  const table = product === "s7" ? "s7_orders" : "tia_diagnosis_orders";
+  const [courseLevel, table] = {
+    diagnosis: [diagnosisLevel, "tia_diagnosis_orders"],
+    s7: [s7Level, "s7_orders"],
+    autocad: [autocadLevel, "autocad_orders"],
+  }[product] ?? [];
   const db = courseLevel ? {
     prepare: sql => binding.prepare(sql.replaceAll("tia_orders",table)),
     batch: statements => binding.batch(statements),
@@ -149,14 +152,15 @@ function createOrderStore(binding, product) {
   };
 }
 
-export function createD1Store(binding, product="tia", includeDiagnosis=false, includeS7=false) {
+export function createD1Store(binding, product="tia", includeDiagnosis=false, includeS7=false, includeAutocad=false) {
   const primary = createOrderStore(binding,product);
-  if (product !== "tia" || (!includeDiagnosis && !includeS7)) return primary;
+  if (product !== "tia" || (!includeDiagnosis && !includeS7 && !includeAutocad)) return primary;
 
   // Separate tables leave the original course constraints and purchases intact.
   const extra = new Map();
   if (includeDiagnosis) extra.set(diagnosisLevel, createOrderStore(binding,"diagnosis"));
   if (includeS7) extra.set(s7Level, createOrderStore(binding,"s7"));
+  if (includeAutocad) extra.set(autocadLevel, createOrderStore(binding,"autocad"));
   const stores = [primary, ...extra.values()];
   return {
     ...primary,

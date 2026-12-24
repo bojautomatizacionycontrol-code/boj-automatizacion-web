@@ -157,8 +157,8 @@ test("asigna seis familias OG 1200x630 y metadata social completa sin duplicados
     assert.match(fragment, /name="twitter:image:alt"/);
   }
   assert.deepEqual([...families].sort(), ["app", "contact", "course", "institutional", "resources", "services"]);
-  assert.equal(images.size, 12);
-  const courses = ["courseS7", "courseTia", "courseTiaLevelTwo", "courseTiaLevelThree", "courseTiaDiagnosis", "courseSolidworks"];
+  assert.equal(images.size, 13);
+  const courses = ["courseS7", "courseTia", "courseTiaLevelTwo", "courseTiaLevelThree", "courseTiaDiagnosis", "courseSolidworks", "courseAutocad"];
   const covers = new Set();
   for (const family of courses) {
     const variants = routeFamilies[family].map((route) => getRouteMetadata(route).image);

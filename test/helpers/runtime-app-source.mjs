@@ -15,6 +15,7 @@ const runtimeSourceFiles = Object.freeze([
   "json-ld.js",
   "routes/compliance.jsx",
   "routes/shared.jsx",
+  "routes/route-actions.jsx",
   "App.jsx",
   "routes/home.jsx",
   "routes/services.jsx",

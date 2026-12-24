@@ -10,6 +10,7 @@
   "vars": {
     "TIA_MODE": "test",
     "TIA_S7_ENABLED": "0",
+    "TIA_AUTOCAD_ENABLED": "0",
     "TIA_ORIGIN": "https://preview.example.invalid",
     "TIA_WORKER_ORIGIN": "https://boj-tia-test.example.workers.dev"
   },

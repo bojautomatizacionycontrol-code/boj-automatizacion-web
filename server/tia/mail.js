@@ -1,6 +1,6 @@
 import { mac, same, validId } from "./mercadopago.js";
 import { materialKinds } from "./materials.js";
-import { diagnosisLevel, diagnosisName, s7Level, s7Name } from "../../shared/tia-prices.js";
+import { autocadLevel, autocadName, diagnosisLevel, diagnosisName, s7Level, s7Name } from "../../shared/tia-prices.js";
 import { escape, renderStudentEmail } from "./student-email.js";
 
 export { escape } from "./student-email.js";
@@ -8,7 +8,7 @@ const day = 86400000;
 const previousBody = Symbol("previous student email");
 
 const tia = {
-  id:"tia", name:"TIA Portal", levels:[1,2,3,diagnosisLevel,s7Level],
+  id:"tia", name:"TIA Portal", levels:[1,2,3,diagnosisLevel,s7Level,autocadLevel],
   zip:"curso", pdf:"guía", textZip:"Curso ZIP", textPdf:"Guía PDF",
   instructions:"Descomprime el ZIP y abre el archivo HTML en tu navegador.",
 };
@@ -18,15 +18,21 @@ const solidworks = {
   instructions:"Descarga el manual de 222 páginas y extrae todo el ZIP en tu computadora. Abre «Taller SolidWorks - Nivel 1.html» en un navegador actualizado con WebGL 2. Mantén la hoja de referencia junto al taller. En Ejercicios_NivelPrincipiante encontrarás las guías y los solucionarios de los seis módulos.",
 };
 
+const autocad = {
+  zip:"taller y prácticas", pdf:"manual", textZip:"Taller y prácticas (ZIP)", textPdf:"Manual (PDF)",
+  instructions:"Descarga el manual PDF y extrae todo el ZIP de AutoCAD en tu computadora. Abre «Taller AutoCAD - Nivel 1.html» en un navegador actualizado. Encontrarás las guías, los solucionarios y los dibujos DWG en la carpeta Ejercicios_NivelPrincipiante. Trabaja sobre una copia de los dibujos originales.",
+};
+
 const titleFor = (course, level) => {
+  if (level === autocadLevel) return autocadName;
   if (level === s7Level) return s7Name;
   if (level === diagnosisLevel) return diagnosisName;
   return course.name + " · Nivel " + level;
 };
 
 export function recoveryTitle(course, orders) {
-  if (!orders.some(o => o.level === s7Level)) return course.name;
-  return orders.length === 1 ? s7Name : "BOJ";
+  if (!orders.some(o => o.level === s7Level || o.level === autocadLevel)) return course.name;
+  return orders.length === 1 ? titleFor(course, orders[0].level) : "BOJ";
 }
 
 // The original TIA worker has no product field. Reject unknown products.
@@ -69,11 +75,16 @@ function legacyStudentHtml(items, course, intro, help) {
 export function studentMessage(orders,config,sentTime) {
   const baseCourse = mailCourse(config.product);
   const includesS7 = orders.some(o => o.level === s7Level);
-  const course = includesS7 ? {
+  const includesAutocad = orders.some(o => o.level === autocadLevel);
+  const includesTia = orders.some(o => ![s7Level, autocadLevel].includes(o.level));
+  const course = includesS7 || includesAutocad ? {
     ...baseCourse,
     name: "BOJ",
-    instructions: "Extrae todo el ZIP de S7-300/400 en tu computadora. Lee la guía LÉEME y abre el simulador HTML en tu navegador. El ZIP incluye los dos manuales en PDF y el proyecto opcional de STEP 7 Classic para S7-PLCSIM." +
-      (orders.length > 1 ? " Para TIA Portal, descarga también la guía PDF de cada curso." : ""),
+    instructions: [
+      includesS7 && "Extrae todo el ZIP de S7-300/400 en tu computadora. Lee la guía LÉEME y abre el simulador HTML en tu navegador. El ZIP incluye los dos manuales en PDF y el proyecto opcional de STEP 7 Classic para S7-PLCSIM.",
+      includesTia && "Para TIA Portal, descarga también la guía PDF de cada curso.",
+      includesAutocad && autocad.instructions,
+    ].filter(Boolean).join(" "),
   } : baseCourse;
   if (!orders.length || orders.length > course.levels.length || orders.some(o => !course.levels.includes(o.level))) {
     throw Error("Niveles inválidos");
@@ -84,6 +95,7 @@ export function studentMessage(orders,config,sentTime) {
   const link = (order,file) => base + (config.issuedToken ? config.issuedToken(order,file) : ticket(order,file,until,config));
   const items = orders.map(o => ({
     title:titleFor(baseCourse,o.level),
+    labels:o.level === autocadLevel ? autocad : baseCourse,
     ...Object.fromEntries(materialKinds(o.level).map(kind => [kind,link(o,kind)])),
   }));
   const subject = orders.length === 1 ? "Tu curso de " + items[0].title : "Tus cursos de " + course.name;
@@ -92,11 +104,11 @@ export function studentMessage(orders,config,sentTime) {
   const help = course.instructions + " " + linkNotice;
   const html = renderStudentEmail({ items, course, intro, linkNotice });
   const materials = items.map(t => [
-    t.title, course.textZip+": "+t.zip, ...(t.pdf ? [course.textPdf+": "+t.pdf] : []),
+    t.title, t.labels.textZip+": "+t.zip, ...(t.pdf ? [t.labels.textPdf+": "+t.pdf] : []),
   ].join("\n"));
   const message = {to:orders[0].email,subject,html,text:[intro,...materials,help,"contacto@bojautomatizacion.com"].join("\n\n")};
-  // No legacy S7 emails were issued with separate PDF links.
-  if (includesS7) return message;
+  // These courses did not issue messages with the legacy template.
+  if (includesS7 || includesAutocad) return message;
   return Object.defineProperty(message, previousBody, {value: () => legacyStudentHtml(items, course, intro, help)});
 }
 
@@ -104,7 +116,7 @@ export function ownerMessage(order,config) {
   const course = mailCourse(config.product);
   if (!course.levels.includes(order.level)) throw Error("Nivel inválido");
   const title = titleFor(course,order.level);
-  const detail = [diagnosisLevel, s7Level].includes(order.level) ? title : "Nivel " + order.level;
+  const detail = [diagnosisLevel, s7Level, autocadLevel].includes(order.level) ? title : "Nivel " + order.level;
   return {to:config.owner,subject:"Venta confirmada · " + title,
     text:["Cobro aprobado en Mercado Pago.",detail + " · ARS " + order.amount.toLocaleString("es-AR"),
       "Pedido " + order.id, "Pago " + order.payment_id, "Acceso enviado a " + order.email].join("\n")};

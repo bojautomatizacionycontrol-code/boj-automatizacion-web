@@ -15,13 +15,28 @@ import {
 } from "../i18n.js";
 import heroServicios from "../assets/hero-servicios.jpg";
 import heroObras from "../assets/hero-obras.jpg";
+import plcCabinetVisual from "../assets/old-site/07-0852e6d5.jpg";
+import panelDiagnosticVisual from "../assets/old-site/panel-diagnostic-optimized.jpg";
+import step7Visual from "../assets/old-site/25-58d80e46.jpg";
+import engineeringVisual from "../assets/old-site/29-255f90e7.jpg";
 import plantVisual from "../assets/old-site/35-47edf350.jpg";
+import aerialPlantVisual from "../assets/old-site/43-00658318.jpg";
 import { M2Picture, whatsappUrl } from "../app/shared-eager.jsx";
 import { FounderBlock } from "./founder-block.jsx";
-import { Hero, Icon, PageShell, RouteCTA, S7Testimonials, projectVisuals } from "./shared.jsx";
+import { Hero, Icon, PageShell, S7Testimonials } from "./shared.jsx";
+import { RouteCTA } from "./route-actions.jsx";
 import { getServiceWorkImage, projectWorkImageFiles } from "./works-images.jsx";
 import { turbineAssistantPaths } from "./route-families.js";
 import { LedesmaCase } from "./ledesma-case.jsx";
+
+const projectVisuals = [
+  plantVisual,
+  plcCabinetVisual,
+  panelDiagnosticVisual,
+  aerialPlantVisual,
+  engineeringVisual,
+  step7Visual,
+];
 
 const serviceEngagementCopy = {
   es: {

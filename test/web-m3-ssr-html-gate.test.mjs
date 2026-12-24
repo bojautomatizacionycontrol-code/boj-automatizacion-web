@@ -22,6 +22,7 @@ import {
 import { verifyPrerenderedHtmlBuild } from "../scripts/verify-web-m3-build.mjs";
 
 const sampleFixtures = [
+  ["muestras/autocad/taller", "m1-interfaz.png", "taller.css"],
   ["muestras/diagnostico-tia-portal/led-cpu", null, "muestra.css"],
   ["muestras/diagnostico-tia-portal/bufer", null, "muestra.css"],
   ["muestras/tia-portal-nivel-3/scl-intro", "tia-scl-intro.jpg", "muestra.css"],
@@ -234,22 +235,22 @@ test("aplica presupuestos HTML por documento y para la matriz completa", () => {
   assert.throws(() => validateHtmlBudgets(matrix), /matriz \d+\+404 excede presupuesto HTML/);
 });
 
-test("verifica 53 rutas, 404, las ocho muestras TIA y el visor LM2500 con assets, CSP y presupuestos", async () => {
+test("verifica 56 rutas, 404, las ocho muestras TIA, el taller AutoCAD y el visor LM2500 con assets, CSP y presupuestos", async () => {
   const { directory, generated } = await createGeneratedFixture();
   try {
-    assert.equal(generated.length, 54);
+    assert.equal(generated.length, 57);
     const verified = await verifyPrerenderedHtmlBuild(directory);
-    assert.equal(verified.files, 63);
-    assert.equal(verified.fragments, 108);
-    assert.equal(verified.budgets.count, 54);
-    assert.equal(verified.csp.generatedFiles, 54);
-    assert.equal(verified.csp.inlineScripts, 52);
-    assert.equal(verified.csp.hashes, 52);
+    assert.equal(verified.files, 67);
+    assert.equal(verified.fragments, 114);
+    assert.equal(verified.budgets.count, 57);
+    assert.equal(verified.csp.generatedFiles, 57);
+    assert.equal(verified.csp.inlineScripts, 55);
+    assert.equal(verified.csp.hashes, 55);
 
     const contactoPath = outputFileForRoute(directory, "/contacto");
     const contacto = await readFile(contactoPath, "utf8");
     await rm(contactoPath);
-    await assert.rejects(verifyPrerenderedHtmlBuild(directory), /matriz HTML distinta de 53\+404/);
+    await assert.rejects(verifyPrerenderedHtmlBuild(directory), /matriz HTML distinta de 56\+404/);
     await writeFile(contactoPath, contacto, "utf8");
 
     const unexpectedPath = join(directory, "inesperado.html");
@@ -262,7 +263,7 @@ test("verifica 53 rutas, 404, las ocho muestras TIA y el visor LM2500 con assets
       const doc = `${sample}.html`;
       const samplePath = join(directory, doc);
       const sampleHtml = await readFile(samplePath, "utf8");
-      const message = `MUESTRA-TIA /${sample}:`;
+      const message = folder === "muestras/autocad" ? "MUESTRA-AUTOCAD /muestras/autocad/taller:" : `MUESTRA-TIA /${sample}:`;
 
       await rm(samplePath);
       await assert.rejects(verifyPrerenderedHtmlBuild(directory), (error) => error.message.includes(`faltantes=${doc}`));

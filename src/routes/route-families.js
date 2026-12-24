@@ -52,6 +52,11 @@ export const routeFamilies = Object.freeze({
     "/en/courses/solidworks",
     "/pt/cursos/solidworks",
   ]),
+  courseAutocad: Object.freeze([
+    "/cursos/autocad",
+    "/en/courses/autocad",
+    "/pt/cursos/autocad",
+  ]),
   app: Object.freeze(["/app", "/en/app", "/pt/app"]),
   resources: Object.freeze([
     "/recursos-tecnicos",

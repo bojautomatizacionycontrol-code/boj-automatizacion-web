@@ -19,9 +19,13 @@ export const ROOT_SHELL = '<div id="root"></div>';
 // auditado (74.416 B por documento; 1.115.044 B la matriz) y detectan deriva sin
 // convertirlo en el shell mínimo de #41.
 export const SSR_HTML_DOCUMENT_BUDGET = Object.freeze({ raw: 96_000, gzip: 18_000 });
-// Diagnóstico añade tres fichas localizadas (53 rutas + 404). Se conservan los
-// promedios por documento de 37.500 B y 7.916,67 B gzip y el límite individual.
-export const SSR_HTML_MATRIX_BUDGET = Object.freeze({ raw: 2_025_000, gzip: 427_500 });
+// La matriz incluye las rutas localizadas y el 404. Se mantienen los promedios
+// de 37.500 B y 7.916,67 B gzip por documento, además del límite individual.
+const prerenderDocumentCount = publicRoutePaths.length + 1;
+export const SSR_HTML_MATRIX_BUDGET = Object.freeze({
+  raw: 37_500 * prerenderDocumentCount,
+  gzip: Math.floor(23_750 * prerenderDocumentCount / 3),
+});
 
 const NOT_FOUND_ROUTE = "/__boj_not_found__";
 const VOID_ELEMENTS = new Set([
@@ -306,7 +310,7 @@ function validateSameDocumentFragments(markup, route) {
 function internalLinkDestinations(markup, route) {
   const current = documentUrlForRoute(route);
   const publicDestinations = new Set(
-    [...publicRoutePaths, ...tiaSamplePages.map(({ path }) => path), lm2500Path].map(normalizeDocumentPath)
+    [...publicRoutePaths, ...tiaSamplePages.map(({ path }) => path), "/muestras/autocad/taller", lm2500Path].map(normalizeDocumentPath)
   );
   const destinations = new Set();
   for (const href of anchorHrefs(markup)) {

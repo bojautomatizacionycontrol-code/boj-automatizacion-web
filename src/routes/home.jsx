@@ -234,7 +234,7 @@ function HomeLandingRedesign() {
       <Hero
         image={heroInicio}
         title="Diagnóstico de fallas y automatización industrial en PLC Siemens"
-        subtitle="Más de 15 años de experiencia en diagnóstico y puesta en marcha en planta. Servicios de automatización, cursos de PLC y SolidWorks y la app BOJ S7-PLC para mantenimiento industrial."
+        subtitle="Más de 15 años de experiencia en diagnóstico y puesta en marcha en planta. Cursos de PLC, SolidWorks y AutoCAD, servicios de automatización y la app BOJ S7-PLC para mantenimiento industrial."
         primary={{ label: "Solicitar diagnóstico", href: whatsappUrl("Hola, escribo desde la web de BOJ para solicitar un diagnóstico industrial.") }}
         secondary={{ label: "Ver cursos", href: "/cursos" }}
         aside={<HomeHeroNavigator />}

@@ -60,8 +60,8 @@ test("las dimensiones y el foco del flipbook permanecen protegidos", () => {
   assert.match(deferredManualSource, /restoreFocusAfterLoadRef[\s\S]*querySelector\("\.s7-flip-page"\)\?\.focus/);
 });
 
-test("el port conserva trece familias diferidas e hydrateRoot", () => {
-  assert.equal((manifestSource.match(/:\s*\(\) => import\("\.\//g) || []).length, 13);
+test("el port conserva catorce familias diferidas e hydrateRoot", () => {
+  assert.equal((manifestSource.match(/:\s*\(\) => import\("\.\//g) || []).length, 14);
   assert.match(mainSource, /loadRouteComponent\(initialRoute\)/);
   assert.match(mainSource, /hydrateRoot\(rootElement, tree/);
 });

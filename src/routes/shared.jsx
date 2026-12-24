@@ -4,7 +4,6 @@ import {
   Brain,
   Building2,
   Cable,
-  CalendarCheck,
   CheckCircle2,
   CircuitBoard,
   Clock,
@@ -23,25 +22,17 @@ import {
   Network,
   Phone,
   RefreshCcw,
-  Rocket,
   ScanSearch,
   Settings,
   ShieldCheck,
   Smartphone,
   TriangleAlert,
-  Users,
   WifiOff,
   Wrench,
   Zap,
 } from "lucide-react";
 import { offer, s7ProofClients, s7Testimonials } from "../content.js";
 import heroRecursos from "../assets/hero-recursos.jpg";
-import plcCabinetVisual from "../assets/old-site/07-0852e6d5.jpg";
-import panelDiagnosticVisual from "../assets/old-site/panel-diagnostic-optimized.jpg";
-import step7Visual from "../assets/old-site/25-58d80e46.jpg";
-import engineeringVisual from "../assets/old-site/29-255f90e7.jpg";
-import plantVisual from "../assets/old-site/35-47edf350.jpg";
-import aerialPlantVisual from "../assets/old-site/43-00658318.jpg";
 import { M2Picture } from "../app/shared-eager.jsx";
 
 const icons = {
@@ -49,7 +40,6 @@ const icons = {
   Brain,
   Building2,
   Cable,
-  CalendarCheck,
   CheckCircle2,
   CircuitBoard,
   Clock,
@@ -68,26 +58,15 @@ const icons = {
   Network,
   Phone,
   RefreshCcw,
-  Rocket,
   ScanSearch,
   Settings,
   ShieldCheck,
   Smartphone,
   TriangleAlert,
-  Users,
   WifiOff,
   Wrench,
   Zap,
 };
-
-const projectVisuals = [
-  plantVisual,
-  plcCabinetVisual,
-  panelDiagnosticVisual,
-  aerialPlantVisual,
-  engineeringVisual,
-  step7Visual,
-];
 
 const appProductUrl = offer.app.productUrl;
 
@@ -96,21 +75,6 @@ const appLicensePlans = offer.app.proPlans;
 function Icon({ name, size = 22, className = "" }) {
   const Component = icons[name] || Wrench;
   return <Component size={size} className={className} aria-hidden="true" />;
-}
-
-function NotFound() {
-  return (
-    <PageShell
-      eyebrow="Error 404"
-      title="Página no encontrada"
-      subtitle="La página que buscas no existe o cambió de dirección. Vuelve al inicio para continuar navegando."
-      heroPrimary={{ label: "Volver al inicio", href: "/" }}
-    >
-      <p className="notfound-help">
-        ¿Buscabas algo puntual? Ir a <a href="/servicios">Servicios</a>, <a href="/cursos">Cursos</a>, <a href="/app">la App</a> o <a href="/contacto">Contacto</a>.
-      </p>
-    </PageShell>
-  );
 }
 
 function HeroAction({ action, variant }) {
@@ -303,44 +267,4 @@ function PageShell({ eyebrow, title, subtitle, heroImage, heroPrimary, heroSecon
   );
 }
 
-function CheckItem({ children }) {
-  return (
-    <div className="check-item">
-      <CheckCircle2 size={18} />
-      <span>{children}</span>
-    </div>
-  );
-}
-
-function PrimaryLink({ href, children }) {
-  return (
-    <a className="btn primary" href={href}>
-      {children}
-    </a>
-  );
-}
-
-function SecondaryLink({ href, children }) {
-  return (
-    <a className="btn secondary" href={href}>
-      {children}
-    </a>
-  );
-}
-
-function RouteCTA({ title, text, primaryLabel, primaryHref, secondaryLabel, secondaryHref }) {
-  return (
-    <section className="route-cta">
-      <div>
-        <h2>{title}</h2>
-        <p>{text}</p>
-      </div>
-      <div className="button-row">
-        <PrimaryLink href={primaryHref}>{primaryLabel}</PrimaryLink>
-        {secondaryLabel ? <SecondaryLink href={secondaryHref}>{secondaryLabel}</SecondaryLink> : null}
-      </div>
-    </section>
-  );
-}
-
-export { CheckItem, Hero, HeroAction, HeroTitle, Icon, NotFound, PageShell, PrimaryLink, RouteCTA, S7ProofStrip, S7Testimonials, SecondaryLink, appLicensePlans, appProductUrl, icons, projectVisuals, s7ProofCopy, s7TestimonialsCopy };
+export { Hero, HeroAction, HeroTitle, Icon, PageShell, S7ProofStrip, S7Testimonials, appLicensePlans, appProductUrl, icons, s7ProofCopy, s7TestimonialsCopy };

@@ -4,8 +4,8 @@ import { createService, httpAdapter } from "../server/tia/service.js";
 import { escape } from "../server/tia/mail.js";
 import { mac, coursePath } from "../server/tia/mercadopago.js";
 import { createReadStream } from "node:fs";
-import { s7Filename } from "../server/tia/materials.js";
-import { diagnosisLevel, s7Level } from "../shared/tia-prices.js";
+import { autocadFilenames, s7Filename } from "../server/tia/materials.js";
+import { autocadLevel, diagnosisLevel, s7Level } from "../shared/tia-prices.js";
 
 const nonce = () => randomBytes(32).toString("hex");
 const money = n => "$" + n.toLocaleString("es-AR");
@@ -35,7 +35,8 @@ export function createDemo(origin, manifest, product = "tia", { storage, funnel 
   const sw = product === "solidworks";
   const demoPage=(res,title,inner)=>renderDemo(res,title,inner,sw);
   if (new URL(origin).hostname!=="127.0.0.1") throw new Error("La simulación solo permite acceso local");
-  const config = {mode:"demo", product, origin, diagnosis:!sw && !!manifest[diagnosisLevel], s7:!sw && !!manifest[s7Level]?.zip, secret:nonce(), webhook:nonce(), collector:sw ? "9000002" : "9000001", owner:sw ? "ventas-sw@boj.invalid" : "ventas@boj.invalid", cron:nonce()};
+  const config = {mode:"demo", product, origin, diagnosis:!sw && !!manifest[diagnosisLevel], s7:!sw && !!manifest[s7Level]?.zip,
+    autocad:!sw && !!manifest[autocadLevel]?.zip && !!manifest[autocadLevel]?.pdf, secret:nonce(), webhook:nonce(), collector:sw ? "9000002" : "9000001", owner:sw ? "ventas-sw@boj.invalid" : "ventas@boj.invalid", cron:nonce()};
   const rows = new Map(), prefs = new Map(), payments = new Map(), outbox = new Map(), links = new Map(), limits = new Map();
   const memoryStore = {
     async get(id){return rows.get(id) || null;},
@@ -111,7 +112,7 @@ export function createDemo(origin, manifest, product = "tia", { storage, funnel 
         const row=await store.get(p.external_reference);
         if(row.status!=="approved") await service(setPayment(id,choice,n));
         const back=new URL(p.config.online.success_url);
-        if (row.level !== s7Level) back.hash=sw ? "sw-compra" : "tia-compra";
+        if (row.level !== s7Level && row.level !== autocadLevel) back.hash=sw ? "sw-compra" : "tia-compra";
         res.writeHead(303,{Location:back.href}).end();
       } else {
         demoPage(res,"Simulador de pago",'<section><h1>Simular un pago</h1><p>Elige la respuesta que recibiría BOJ desde Mercado Pago.</p><div class="summary"><span>'+escape(item.title)+'</span><b>'+money(Number(item.unit_price))+' ARS</b></div><form method="post">'+plansMarkup(item.unit_price)+'<button name="estado" value="approved">Aprobar y ver la entrega</button><button name="estado" value="pending">Dejar pendiente</button><button name="estado" value="rejected">Rechazar pago</button></form><small>Simulación local de BOJ. No se solicitan datos de tarjeta ni se realizan cobros.</small></section>');
@@ -134,7 +135,7 @@ export function createDemo(origin, manifest, product = "tia", { storage, funnel 
       const file=manifest[level][kind];
       res.setHeader("Content-Type",kind==="zip" ? "application/zip" : "application/pdf");
       const label = level === diagnosisLevel ? "Diagnostico" : "Nivel-" + level;
-      res.setHeader("Content-Disposition",level === s7Level ? `attachment; filename="${s7Filename}"` : 'attachment; filename="BOJ-'+(sw?"SolidWorks":"TIA")+'-'+label+'-'+(sw?(kind==="zip"?"Taller-y-practicas.zip":"Manual.pdf"):(kind==="zip"?"curso.zip":"guia.pdf"))+'"');
+      res.setHeader("Content-Disposition",level === autocadLevel ? `attachment; filename="${autocadFilenames[kind]}"` : level === s7Level ? `attachment; filename="${s7Filename}"` : 'attachment; filename="BOJ-'+(sw?"SolidWorks":"TIA")+'-'+label+'-'+(sw?(kind==="zip"?"Taller-y-practicas.zip":"Manual.pdf"):(kind==="zip"?"curso.zip":"guia.pdf"))+'"');
       createReadStream(file).on("error",()=>res.destroy()).pipe(res);
       return true;
     }

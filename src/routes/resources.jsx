@@ -13,7 +13,8 @@ import microWinResourceVisual from "../assets/MicroWin-1.png";
 import logoSoftComfortResourceVisual from "../assets/Logo comfort - 1.jpg";
 import winccResourceVisual from "../assets/WinCC-1.jfif";
 import { M2Picture, m2ImageSpecs, registerM2Images, whatsappUrl } from "../app/shared-eager.jsx";
-import { CheckItem, NotFound, PageShell, PrimaryLink, RouteCTA } from "./shared.jsx";
+import { PageShell } from "./shared.jsx";
+import { CheckItem, NotFound, PrimaryLink, RouteCTA } from "./route-actions.jsx";
 import { tiaPortalResourcePath, tiaV18DownloadAnchor, tiaV18OfficialUrl, tiaV20DownloadAnchor, tiaV20OfficialUrl } from "./tia-portal-links.js";
 import { tiaHeroBackdrop } from "./tia-portal-visuals.js";
 

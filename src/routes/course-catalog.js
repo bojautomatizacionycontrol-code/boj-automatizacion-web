@@ -1,3 +1,4 @@
+import autocadCourseCover from "../assets/autocad-hero.webp";
 import { offer, tiaLevelOnePrice, tiaLevelTwoPrice, tiaLevelThreePrice, tiaDiagnosisPrice } from "../content.js";
 import courseS7400Visual from "../assets/course-s7-400.jpg";
 import courseTiaPortalVisual from "../assets/tia-portal-nivel-1-hero.webp";
@@ -13,9 +14,11 @@ export const courseCardImageDimensions = {
   [courseTiaLevelTwoVisual]: { width: 1600, height: 900 },
   [courseTiaLevelThreeVisual]: { width: 1600, height: 900 },
   [courseTiaDiagnosisVisual]: { width: 1152, height: 648 },
+  [autocadCourseCover]: { width: 1500, height: 1000 },
   [solidworksCourseCover]: { width: 1152, height: 648 },
 };
 const s7Price = `${offer.course.priceCurrency} ${offer.course.priceValue}`;
+const autocadPrice = "USD 29";
 const solidworksPrice = "USD 29";
 const solidworksModules = 6;
 const solidworksPages = 222;
@@ -100,10 +103,10 @@ const tiaCardCopy = {
 
 export const catalogCopy = {
   es: {
-    heading: "Cursos de PLC Siemens y SolidWorks",
+    heading: "Cursos de PLC Siemens, SolidWorks y AutoCAD",
     intro: "Elige el curso según tu objetivo. En cada curso de TIA Portal puedes probar dos lecciones gratis.",
     navLabel: "Elegir un curso", compare: "Comparar cursos", anchor: "cursos-disponibles",
-    program: "Programar en TIA Portal", diagnose: "Diagnosticar fallas", design: "Diseñar en SolidWorks",
+    program: "Programar en TIA Portal", diagnose: "Diagnosticar fallas", design: "Dibujo y diseño CAD",
     priceNote: "Los precios en USD corresponden a Hotmart. En Argentina, consulta en cada curso si está disponible el pago en pesos con Mercado Pago.",
     help: "¿Qué curso se adapta a tu trabajo?",
     support: "Cuéntanos qué equipo utilizas y qué necesitas resolver. Te ayudamos a elegir una formación para ti o para tu equipo.",
@@ -120,11 +123,22 @@ export const catalogCopy = {
         "Incluye un proyecto para STEP 7 Classic con fuentes AWL para practicar en S7-PLCSIM.",
       ],
     },
+    autocad: {
+      title: "Dibujo en AutoCAD · Nivel 1",
+      summary: "30 lecciones · 6 módulos",
+      subtitle: "Dibujo 2D, capas, cotas e impresión", quickName: "AutoCAD · Planos en 2D",
+      path: "/cursos/autocad", actionLabel: "Ver material y precio",
+      data: [["Lecciones", "30"], ["Módulos", "6"], ["Manual PDF", "73 páginas"], ["Archivos DWG", "19"], ["Idioma", "Español"], ["Precio en USD", autocadPrice]],
+      bullets: [
+        "Dibuja una brida y prepara el plano de un soporte en A4 a escala 1:1.",
+        "Practica en el taller interactivo y compara tus dibujos con los solucionarios.",
+      ],
+    },
     solidworks: {
       image: solidworksCourseCover,
       title: "Diseño en SolidWorks · Nivel 1",
       summary: `${solidworksModules} módulos · PDF de ${solidworksPages} páginas`,
-      subtitle: "Croquis, piezas, ensamblajes y planos", quickName: "Nivel 1 · Piezas y ensamblajes",
+      subtitle: "Croquis, piezas, ensamblajes y planos", quickName: "SolidWorks · Piezas y ensamblajes",
       path: "/cursos/solidworks", actionLabel: "Ver material y precio",
       data: [["Módulos", String(solidworksModules)], ["Manual PDF", `${solidworksPages} páginas`], ["Idioma", "Español"], ["Precio en USD", solidworksPrice]],
       bullets: [
@@ -134,10 +148,10 @@ export const catalogCopy = {
     },
   },
   en: {
-    heading: "Siemens PLC and SolidWorks courses",
+    heading: "Siemens PLC, SolidWorks and AutoCAD courses",
     intro: "Choose a course to match your goal. Try two free lessons in each TIA Portal course. All courses are in Spanish. S7-300/400 is also available in Brazilian Portuguese.",
     navLabel: "Choose a course", compare: "Compare courses", anchor: "en-courses-available",
-    program: "Program in TIA Portal", diagnose: "Troubleshoot PLCs", design: "Design in SolidWorks",
+    program: "Program in TIA Portal", diagnose: "Troubleshoot PLCs", design: "CAD drafting and design",
     priceNote: "USD prices are for Hotmart. In Argentina, check each course page for payment in pesos with Mercado Pago.",
     help: "Which course fits your work?",
     support: "Tell us what equipment you use and what you need to solve. We can help you choose training for yourself or your team.",
@@ -154,11 +168,22 @@ export const catalogCopy = {
         "Includes a STEP 7 Classic project with AWL source files for practice in S7-PLCSIM.",
       ],
     },
+    autocad: {
+      title: "AutoCAD Drafting · Level 1",
+      summary: "30 lessons · 6 modules",
+      subtitle: "2D drafting, layers, dimensions and plotting", quickName: "AutoCAD · 2D drawings",
+      path: "/en/courses/autocad", actionLabel: "View materials and price",
+      data: [["Lessons", "30"], ["Modules", "6"], ["PDF manual", "73 pages"], ["DWG files", "19"], ["Language", "Spanish"], ["USD price", autocadPrice]],
+      bullets: [
+        "Draw a flange and lay out a bracket on an A4 sheet at 1:1 scale.",
+        "Practice in the interactive workshop and check your drawings against the solutions.",
+      ],
+    },
     solidworks: {
       image: solidworksCourseCover,
       title: "SolidWorks Design · Level 1",
       summary: `${solidworksModules} modules · ${solidworksPages}-page PDF`,
-      subtitle: "Sketches, parts, assemblies and drawings", quickName: "Level 1 · Parts and assemblies",
+      subtitle: "Sketches, parts, assemblies and drawings", quickName: "SolidWorks · Parts and assemblies",
       path: "/en/courses/solidworks", actionLabel: "View materials and price",
       data: [["Modules", String(solidworksModules)], ["PDF manual", `${solidworksPages} pages`], ["Language", "Spanish"], ["Price in USD", solidworksPrice]],
       bullets: [
@@ -168,10 +193,10 @@ export const catalogCopy = {
     },
   },
   pt: {
-    heading: "Cursos de CLP Siemens e SolidWorks",
+    heading: "Cursos de CLP Siemens, SolidWorks e AutoCAD",
     intro: "Escolha um curso de acordo com seu objetivo. Experimente duas aulas gratuitas em cada curso de TIA Portal. Todos os cursos estão disponíveis em espanhol. O de S7-300/400 também está em português do Brasil.",
     navLabel: "Escolher um curso", compare: "Comparar cursos", anchor: "pt-cursos-disponiveis",
-    program: "Programar no TIA Portal", diagnose: "Diagnosticar falhas", design: "Projetar no SolidWorks",
+    program: "Programar no TIA Portal", diagnose: "Diagnosticar falhas", design: "Desenho e projeto CAD",
     priceNote: "Os preços em USD são da Hotmart. Na Argentina, consulte a página de cada curso para saber se é possível pagar em pesos pelo Mercado Pago.",
     help: "Qual curso atende às suas necessidades?",
     support: "Conte quais equipamentos você usa e o que precisa resolver. Ajudamos a escolher a capacitação para você ou sua equipe.",
@@ -188,11 +213,22 @@ export const catalogCopy = {
         "Inclui um projeto para STEP 7 Classic com arquivos-fonte AWL para praticar no S7-PLCSIM.",
       ],
     },
+    autocad: {
+      title: "Desenho no AutoCAD · Nível 1",
+      summary: "30 aulas · 6 módulos",
+      subtitle: "Desenho 2D, camadas, cotas e impressão", quickName: "AutoCAD · Desenhos em 2D",
+      path: "/pt/cursos/autocad", actionLabel: "Ver material e preço",
+      data: [["Aulas", "30"], ["Módulos", "6"], ["Manual em PDF", "73 páginas"], ["Arquivos DWG", "19"], ["Idioma", "Espanhol"], ["Preço em USD", autocadPrice]],
+      bullets: [
+        "Desenhe uma flange e prepare o desenho de um suporte em A4 na escala 1:1.",
+        "Pratique na oficina interativa e compare seus desenhos com as soluções.",
+      ],
+    },
     solidworks: {
       image: solidworksCourseCover,
       title: "Design em SolidWorks · Nível 1",
       summary: `${solidworksModules} módulos · PDF de ${solidworksPages} páginas`,
-      subtitle: "Esboços, peças, montagens e desenhos", quickName: "Nível 1 · Peças e montagens",
+      subtitle: "Esboços, peças, montagens e desenhos", quickName: "SolidWorks · Peças e montagens",
       path: "/pt/cursos/solidworks", actionLabel: "Ver material e preço",
       data: [["Módulos", String(solidworksModules)], ["Manual PDF", `${solidworksPages} páginas`], ["Idioma", "Espanhol"], ["Preço em USD", solidworksPrice]],
       bullets: [
@@ -228,6 +264,7 @@ export function courseGroups(language) {
     ] },
     { title: page.design, icon: "Settings", courses: [
       { ...page.solidworks, shortTitle: `SolidWorks · ${copy.level} 1`, price: solidworksPrice },
+      { ...page.autocad, shortTitle: "AutoCAD · " + copy.level + " 1", image: autocadCourseCover, price: autocadPrice },
     ] },
   ];
 }

@@ -25,6 +25,7 @@ const ROUTE_ENTRIES = Object.freeze([
   "src/routes/course-tia-level-three.jsx",
   "src/routes/course-tia-diagnosis.jsx",
   "src/routes/course-solidworks.jsx",
+  "src/routes/course-autocad.jsx",
   "src/routes/app.jsx",
   "src/routes/resources.jsx",
   "src/routes/compliance.jsx",
@@ -51,6 +52,18 @@ const TIA_SAMPLE_DOCUMENTS = tiaSamplePages.map(({ path, stylesheet, images, lic
   referencedAssets: images.map((image) => image.slice(1)),
   externalStyles: CSP_SOURCE_INVENTORY.externalStyles,
 }));
+const autocadBase = "muestras/autocad";
+const autocadWorkshop = {
+  name: "MUESTRA-AUTOCAD /muestras/autocad/taller",
+  documentPath: autocadBase + "/taller.html",
+  scriptPath: autocadBase + "/taller.js",
+  stylePath: autocadBase + "/taller.css",
+  licenseFiles: [autocadBase + "/fonts/licencia.txt"],
+  referencedAssets: [
+    ...["m1-interfaz.png", "m2-coordenadas.jpg", "m3-brida.jpg"].map(file => autocadBase + "/img/" + file),
+    ...[400, 500, 600, 700, 800].map(weight => autocadBase + "/fonts/montserrat-latin-" + weight + "-normal.woff2"),
+  ],
+};
 const LM2500_HTML = `${lm2500Path.slice(1)}.html`;
 const LM2500_ASSET_DIRECTORY = "recursos/lm2500-visor";
 const LM2500_ASSETS = [
@@ -174,6 +187,7 @@ export async function verifyPrerenderedHtmlBuild(outDir) {
   const expectedPaths = new Set([
     ...expected.map(({ filePath }) => portableRelativePath(outDir, filePath)),
     ...TIA_SAMPLE_DOCUMENTS.map(({ documentPath }) => documentPath),
+    autocadWorkshop.documentPath,
     LM2500_HTML,
   ]);
   const actualPaths = new Set(await collectHtmlFiles(outDir));
@@ -181,13 +195,13 @@ export async function verifyPrerenderedHtmlBuild(outDir) {
   const unexpected = [...actualPaths].filter((filePath) => !expectedPaths.has(filePath));
   if (missing.length || unexpected.length || actualPaths.size !== expectedPaths.size) {
     throw new Error(
-      `PRERENDER-BUILD: matriz HTML distinta de ${publicRoutePaths.length}+404+${TIA_SAMPLE_DOCUMENTS.length} muestras TIA+visor LM2500; ` +
+      `PRERENDER-BUILD: matriz HTML distinta de ${publicRoutePaths.length}+404+${TIA_SAMPLE_DOCUMENTS.length} muestras TIA+taller AutoCAD+visor LM2500; ` +
       `actual=${actualPaths.size} faltantes=${missing.join(",") || "0"} ` +
       `sobrantes=${unexpected.join(",") || "0"}`
     );
   }
 
-  for (const sample of TIA_SAMPLE_DOCUMENTS) await verifyStandaloneDocument(outDir, sample);
+  for (const sample of [...TIA_SAMPLE_DOCUMENTS, autocadWorkshop]) await verifyStandaloneDocument(outDir, sample);
   await verifyStandaloneDocument(outDir, {
     name: "LM2500",
     documentPath: LM2500_HTML,
@@ -255,6 +269,7 @@ export async function verifyWebM3Build(outDir) {
   const manualConsumers = [
     "src/routes/course-s7.jsx",
     "src/routes/course-solidworks.jsx",
+    "src/routes/course-autocad.jsx",
     "src/routes/course-tia.jsx",
     "src/routes/course-tia-level-two.jsx",
     "src/routes/course-tia-level-three.jsx",

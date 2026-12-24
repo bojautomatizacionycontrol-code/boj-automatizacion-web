@@ -44,5 +44,15 @@
       "sha256": "1ae9e2f26db6f325c9bb97adfb823a8410d5949e2d1d65623ae4d6ece4424dfd",
       "bytes": 14016926
     }
+  },
+  "6": {
+    "zip": {
+      "sha256": "ab4e8b734e2756ef433dc36bd4b19b7836e743aea8e241679a03a95f042ce124",
+      "bytes": 8286965
+    },
+    "pdf": {
+      "sha256": "a8ca1e294060cd5327624bab2cbe7727e1e0ae09a8ecf62c1f58fde95181478b",
+      "bytes": 2009297
+    }
   }
 }
