@@ -360,3 +360,5 @@ button:disabled,
     margin-top: 10px;
   }
 }
+.course-available-content .course-demo-link{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;margin-top:7px;text-align:center;text-decoration:none;color:#005f84;font-weight:700;font-size:.94rem;line-height:1.35}
+.course-available-content .course-demo-link:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}

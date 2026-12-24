@@ -8,6 +8,7 @@ import {
   publicRoutePaths,
   SITE_ORIGIN,
 } from "../src/route-metadata.js";
+import { landingPaths } from "../src/aprende/cursos.js";
 import { lm2500Path } from "../src/content.js";
 import { tiaSamplePages } from "../src/routes/course-tia-samples.js";
 import { serializeJsonLd } from "./csp-policy.mjs";
@@ -310,7 +311,7 @@ function validateSameDocumentFragments(markup, route) {
 function internalLinkDestinations(markup, route) {
   const current = documentUrlForRoute(route);
   const publicDestinations = new Set(
-    [...publicRoutePaths, ...tiaSamplePages.map(({ path }) => path), "/muestras/autocad/taller", lm2500Path].map(normalizeDocumentPath)
+    [...publicRoutePaths, ...landingPaths, ...tiaSamplePages.map(({ path }) => path), "/muestras/autocad/taller", lm2500Path].map(normalizeDocumentPath)
   );
   const destinations = new Set();
   for (const href of anchorHrefs(markup)) {
@@ -690,7 +691,7 @@ function validateBodyAssetReference(reference) {
   throw new Error(`PRERENDER-BUILD: asset relativo, embebido o externo prohibido: ${reference}`);
 }
 
-export async function validateBuiltAssets(html, outDir) {
+export async function validateBuiltAssets(html, outDir, pageStyles = []) {
   const scripts = openingTags(html, "script");
   const links = openingTags(html, "link");
   const metas = openingTags(html, "meta");
@@ -706,7 +707,7 @@ export async function validateBuiltAssets(html, outDir) {
     .filter((tag) => relIncludes(tag, "stylesheet"))
     .map((tag) => attributeValue(tag, "href"))
     .filter((href) => href && localAssetPath(href));
-  if (stylesheets.length !== 1) {
+  if (stylesheets.length !== 1 + pageStyles.length || pageStyles.some(href=>!stylesheets.includes(href))) {
     throw new Error(`SEO-BUILD: se esperaba una única hoja de estilo compilada; actual=${stylesheets.length}`);
   }
 

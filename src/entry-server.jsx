@@ -16,3 +16,8 @@ export async function renderRoute(route, buildYear) {
     </React.StrictMode>
   );
 }
+export async function renderLanding(id) {
+  const {loadLanding}=await import("./aprende/Portada.jsx");
+  const Page=await loadLanding(id);
+  return {markup:renderToString(<Page/>),demo:Page.demoName};
+}
