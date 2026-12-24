@@ -1,12 +1,12 @@
-import { materialKinds, s7Filename } from "./materials.js";
-import { diagnosisLevel, s7Level } from "../../shared/tia-prices.js";
+import { autocadFilenames, materialKinds, s7Filename } from "./materials.js";
+import { autocadLevel, diagnosisLevel, s7Level } from "../../shared/tia-prices.js";
 
 // Only the Worker receives the private KV binding. The signed order determines
 // level and kind. No key, filename or metadata ever comes from a download URL.
 export const maxAssetBytes = 25 * 1024 * 1024;
 
 export function assetSpec(level, kind, manifest) {
-  if (![1, 2, 3, diagnosisLevel, s7Level].includes(level) || !materialKinds(level).includes(kind)) {
+  if (![1, 2, 3, diagnosisLevel, s7Level, autocadLevel].includes(level) || !materialKinds(level).includes(kind)) {
     throw new TypeError("Material inválido");
   }
   const { sha256, bytes } = manifest?.[level]?.[kind] ?? {};
@@ -15,7 +15,7 @@ export function assetSpec(level, kind, manifest) {
     throw new TypeError("Manifiesto de material inválido");
   }
   // Upload contract: namespace.put(key, originalBytes, { metadata }).
-  const folder = level === s7Level ? "s7-300-400" : level === diagnosisLevel ? "diagnostico" : level;
+  const folder = level === autocadLevel ? "autocad" : level === s7Level ? "s7-300-400" : level === diagnosisLevel ? "diagnostico" : level;
   return { key: `tia/${folder}/${sha256}.${kind}`, metadata: { sha256, bytes } };
 }
 
@@ -45,7 +45,7 @@ export function createFiles(namespace, manifest) {
       const stream = await open(level, kind);
       const name = kind === "zip" ? "curso.zip" : "guia.pdf";
       const label = level === diagnosisLevel ? "Diagnostico" : `Nivel-${level}`;
-      const filename = level === s7Level ? s7Filename : `BOJ-TIA-${label}-${name}`;
+      const filename = level === autocadLevel ? autocadFilenames[kind] : level === s7Level ? s7Filename : `BOJ-TIA-${label}-${name}`;
       return new Response(stream, {
         headers: {
           "Content-Type": "application/" + kind,

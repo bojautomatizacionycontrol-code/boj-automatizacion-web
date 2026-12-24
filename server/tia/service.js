@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { solidworksPrice } from "../../shared/solidworks.js";
 import { materialKinds } from "./materials.js";
-import { diagnosisLevel, s7Level, prices } from "../../shared/tia-prices.js";
+import { autocadLevel, diagnosisLevel, s7Level, prices } from "../../shared/tia-prices.js";
 import { mac, same, signedId, checkoutOrder, matchesOrder, paymentState, validId } from "./mercadopago.js";
 import { studentMessage, ownerMessage, download } from "./mail.js";
 import { readSampleOpen } from "./funnel.js";
@@ -206,6 +206,7 @@ export function createService({store, gateway, mail, config, inbox, defer, funne
     if (query.getAll("action").length !== 1) return error(400);
     if (method === "GET" && action === "config") return ok({
       mode:config.mode, ...(config.diagnosis ? {diagnosis:true} : {}), ...(config.s7 ? {s7:true} : {}),
+      ...(config.autocad ? {autocad:true} : {}),
     });
     if ((method === "GET" || method === "POST") && action === "status") {
       const post = method === "POST";
@@ -285,7 +286,8 @@ export function createService({store, gateway, mail, config, inbox, defer, funne
     const {level, language} = body;
     const name = typeof body.name === "string" ? body.name.trim() : "";
     const saleAllowed = sw ? level === 1 : [1, 2, 3].includes(level) ||
-      (config.diagnosis && level === diagnosisLevel) || (config.s7 && level === s7Level);
+      (config.diagnosis && level === diagnosisLevel) || (config.s7 && level === s7Level) ||
+      (config.autocad && level === autocadLevel);
     if (!saleAllowed || name.length<2 || name.length>80 || /[<>\x00-\x1f\x7f]/.test(name)) return error(400);
     // Fail before opening Checkout if any required private object is missing.
     if (!demo) await Promise.all(materialKinds(level).map(kind=>store.check ? store.check(level,kind) : store.sign(level,kind)));

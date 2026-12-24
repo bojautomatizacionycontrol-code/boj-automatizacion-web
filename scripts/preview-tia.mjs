@@ -3,15 +3,19 @@ import { readFileSync,statSync,createReadStream } from "node:fs";
 import { extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createDemo } from "./demo-tia.mjs";
-import { materialKinds } from "../server/tia/materials.js";
-import { diagnosisLevel, s7Level } from "../shared/tia-prices.js";
+import { autocadFilenames, materialKinds } from "../server/tia/materials.js";
+import { autocadLevel, diagnosisLevel, s7Level } from "../shared/tia-prices.js";
 
 const base=fileURLToPath(new URL("../", import.meta.url));
 const root=resolve(base,"dist");
 const sw = process.argv[3] === "solidworks";
-const source=JSON.parse(readFileSync(resolve(base,sw?".local-tia/sw/manifest.json":".local-tia/manifest.json"),"utf8").replace(/^\uFEFF/,""));
+const autocadOnly = process.argv[3] === "autocad";
+if (autocadOnly && !process.argv[4]) throw new Error("Indica el directorio de venta de AutoCAD.");
+const source=autocadOnly ? {
+  [autocadLevel]: Object.fromEntries(Object.entries(autocadFilenames).map(([kind, file]) => [kind, resolve(process.argv[4], file)])),
+} : JSON.parse(readFileSync(resolve(base,sw?".local-tia/sw/manifest.json":".local-tia/manifest.json"),"utf8").replace(/^\uFEFF/,""));
 const manifest=sw?{1:{zip:source.zip.path,pdf:source.pdf.path}}:source;
-const levels = sw ? [1] : [1,2,3,...[diagnosisLevel,s7Level].filter(level => manifest[level])];
+const levels = sw ? [1] : autocadOnly ? [autocadLevel] : [1,2,3,...[diagnosisLevel,s7Level,autocadLevel].filter(level => manifest[level])];
 for(const level of levels) for(const kind of materialKinds(level)){
   const file=manifest[level][kind];
   if(!file.toLowerCase().endsWith("."+kind) || !statSync(file).isFile()) throw new Error("Falta material para el nivel "+level);
@@ -54,4 +58,4 @@ createServer(async(req,res)=>{
     if(req.method==="HEAD") return res.end();
     createReadStream(file).on("error",()=>res.destroy()).pipe(res);
   }catch {if(!res.headersSent) res.writeHead(400);res.end();}
-}).listen(port,"127.0.0.1",()=>console.log(origin+(pilot?"/vista-piloto-n1":sw?"/cursos/solidworks#sw-compra":"/cursos/tia-portal#tia-compra")));
+}).listen(port,"127.0.0.1",()=>console.log(origin+(pilot?"/vista-piloto-n1":sw?"/cursos/solidworks#sw-compra":autocadOnly?"/cursos/autocad#ac-compra":"/cursos/tia-portal#tia-compra")));

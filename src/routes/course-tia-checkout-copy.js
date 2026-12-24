@@ -1,3 +1,21 @@
+export const autocadCheckoutCopy = {
+  es: {
+    intro: "Cuando Mercado Pago confirme tu pago, recibirás por correo los enlaces para descargar el manual en PDF y el ZIP con las 30 lecciones del taller y los archivos de práctica. Todo el material está en español.",
+    sent: "Te enviamos los enlaces al manual y al taller de AutoCAD. Si no encuentras el correo, revisa la carpeta de spam.",
+    sending: "Estamos preparando el correo con tus enlaces de descarga. No necesitas volver a pagar.",
+  },
+  en: {
+    intro: "Once Mercado Pago confirms your payment, we’ll email you links to the PDF manual and the ZIP with 30 workshop lessons and practice files. All course materials are in Spanish.",
+    sent: "We emailed you links to the AutoCAD manual and workshop. Check your spam folder if you can’t find the email.",
+    sending: "We’re preparing your email with the download links. You do not need to pay again.",
+  },
+  pt: {
+    intro: "Quando o Mercado Pago confirmar o pagamento, você receberá por e-mail os links para baixar o manual em PDF e o ZIP com as 30 aulas da oficina e os arquivos de prática. Todo o material está em espanhol.",
+    sent: "Enviamos os links do manual e da oficina de AutoCAD por e-mail. Se não encontrar a mensagem, verifique a pasta de spam.",
+    sending: "Estamos preparando o e-mail com seus links para download. Você não precisa pagar novamente.",
+  },
+};
+
 export const checkoutCopy = {
   es: {
     level: "Nivel", methods: "Opciones de compra", international: "Internacional",

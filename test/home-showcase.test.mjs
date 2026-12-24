@@ -82,7 +82,7 @@ test("Inicio conserva un primer proyecto visible y enlaza cada obra a una ficha 
   }
 });
 
-test("después de In Company aparecen los seis cursos con precios y enlaces idénticos al comparador", () => {
+test("después de In Company aparecen los siete cursos con precios y enlaces idénticos al comparador", () => {
   for (const [, route, courses] of languages) {
     const home = render(Home, route);
     const catalog = render(Catalog, courses);
@@ -97,11 +97,12 @@ test("después de In Company aparecen los seis cursos con precios y enlaces idé
     const chooser = catalog.split('class="course-chooser"')[1].split("</nav>")[0];
     const offerLinks = (html) => [...html.matchAll(/<a href="([^"]+)">[^]*?<strong>(USD \d+)<\/strong>/g)]
       .map(([, path, price]) => [path, price]);
-    assert.equal(offerLinks(cards).length, 6);
+    assert.equal(offerLinks(cards).length, 7);
     assert.deepEqual(offerLinks(cards), offerLinks(chooser));
-    assert.equal((cards.match(/<img /g) || []).length, 6);
+    assert.equal((cards.match(/<img /g) || []).length, 7);
     const catalogCards = catalog.match(/<article [^]*?<\/article>/g);
     for (const [slug, homeImage, catalogImage] of [
+      ["autocad", /autocad-hero[^"]*\.webp/, /autocad-hero[^"]*\.webp/],
       ["solidworks", /solidworks-cad-housing[^"]*\.webp/, /solidworks-cad-flange[^"]*\.webp/],
       ["s7-300-400", /course-s7-400\.jpg/, /course-s7-400-planta[^"]*\.webp/],
     ]) {
@@ -110,8 +111,8 @@ test("después de In Company aparecen los seis cursos con precios y enlaces idé
       assert.match(catalogCards.find((card) => card.includes(link)), catalogImage);
     }
     const summaries = [...cards.matchAll(/<small>([^<]+)<\/small>/g)].map(([, text]) => text);
-    assert.equal(summaries.length, 6);
-    for (const [index, lessons, modules] of [[0, 23, 6], [1, 22, 7], [2, 22, 8], [3, 26, 7], [4, 20, 7]]) {
+    assert.equal(summaries.length, 7);
+    for (const [index, lessons, modules] of [[0, 23, 6], [1, 22, 7], [2, 22, 8], [3, 26, 7], [4, 20, 7], [6, 30, 6]]) {
       assert.match(summaries[index], new RegExp(`^${lessons} .+ · ${modules} .+$`));
     }
     const s7Card = catalogCards.find((card) => card.includes(courses + "/s7-300-400"));

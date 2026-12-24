@@ -12,6 +12,7 @@ export const languageRoutePairs = [
   tiaLevelThreePaths,
   tiaDiagnosisPaths,
   { es: "/cursos/solidworks", en: "/en/courses/solidworks", pt: "/pt/cursos/solidworks" },
+  { es: "/cursos/autocad", en: "/en/courses/autocad", pt: "/pt/cursos/autocad" },
   { es: "/app", en: "/en/app", pt: "/pt/app" },
   { es: "/obras", en: "/en/projects", pt: "/pt/projetos" },
   { es: "/contacto", en: "/en/contact", pt: "/pt/contato" },
@@ -33,6 +34,7 @@ export const englishNavItems = [
     children: [
       { label: "S7-300/400 diagnostics", path: "/en/courses/s7-300-400" },
       { label: "SolidWorks — Level 1", path: "/en/courses/solidworks" },
+      { label: "AutoCAD — Level 1", path: "/en/courses/autocad" },
       { label: "TIA Portal — Level 1", path: "/en/courses/tia-portal" },
       { label: "TIA Portal — Level 2", path: tiaLevelTwoPaths.en },
       { label: "TIA Portal — Level 3", path: tiaLevelThreePaths.en },
@@ -60,6 +62,7 @@ export const portugueseNavItems = [
     children: [
       { label: "Diagnóstico S7-300/400", path: "/pt/cursos/s7-300-400" },
       { label: "SolidWorks — Nível 1", path: "/pt/cursos/solidworks" },
+      { label: "AutoCAD — Nível 1", path: "/pt/cursos/autocad" },
       { label: "TIA Portal — Nível 1", path: "/pt/cursos/tia-portal" },
       { label: "TIA Portal — Nível 2", path: tiaLevelTwoPaths.pt },
       { label: "TIA Portal — Nível 3", path: tiaLevelThreePaths.pt },

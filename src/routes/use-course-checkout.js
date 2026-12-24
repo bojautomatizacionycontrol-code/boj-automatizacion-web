@@ -8,7 +8,9 @@ export const returnUnavailable = {
   pt: "Não foi possível consultar o pagamento. Confira seu e-mail e o status da operação no Mercado Pago antes de comprar novamente.",
 };
 
-export function checkoutAvailable(config, requiredFeature) {
+export function checkoutAvailable(config, requiredFeature, hostname) {
+  // Never offer an internal payment flow on the public storefront.
+  if ((hostname === "www.bojautomatizacion.com" || hostname === "bojautomatizacion.com") && config?.mode !== "live") return false;
   return ["demo", "test", "live"].includes(config?.mode) && (!requiredFeature || config[requiredFeature] === true);
 }
 
@@ -21,7 +23,7 @@ export function useCourseCheckout(product, requiredFeature) {
     const controller = new AbortController();
     async function loadCheckout() {
       const config = await requestCourse("config", controller.signal, undefined, product);
-      if (!checkoutAvailable(config, requiredFeature)) throw new Error();
+      if (!checkoutAvailable(config, requiredFeature, window.location.hostname)) throw new Error();
       const { default: Component } = await import("./course-tia-checkout.jsx");
       if (!controller.signal.aborted) setCheckout({ Component, mode: config.mode, product, payment: takeTiaReturn(window.location.pathname) });
     }

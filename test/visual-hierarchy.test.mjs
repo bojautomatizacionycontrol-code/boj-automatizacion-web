@@ -36,7 +36,7 @@ test("las dos descargas oficiales y la obra de portada conservan sus destinos", 
   }
 });
 
-test("Cursos enlaza los seis destinos en la portada y en las tarjetas sin sellos ni texto superpuesto", async (t) => {
+test("Cursos enlaza los siete destinos en la portada y en las tarjetas sin sellos ni texto superpuesto", async (t) => {
   const server = await createServer({ logLevel: "silent", server: { middlewareMode: true, hmr: false } });
   t.after(() => server.close());
   const { default: Courses } = await server.ssrLoadModule("/src/routes/courses-index.jsx");
@@ -50,7 +50,7 @@ test("Cursos enlaza los seis destinos en la portada y en las tarjetas sin sellos
     assert.match(chooser, /S7-1200\/1500 · TIA Portal V20/);
     const destinations = [
       route + "/tia-portal", tiaLevelTwoPaths[language], tiaLevelThreePaths[language],
-      route + "/s7-300-400", tiaDiagnosisPaths[language], route + "/solidworks",
+      route + "/s7-300-400", tiaDiagnosisPaths[language], route + "/solidworks", route + "/autocad",
     ];
     assert.deepEqual([...chooser.matchAll(/href="([^"]+)"/g)].map(([, href]) => href), destinations);
     const cards = [...html.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)].map(([, card]) => card);

@@ -65,22 +65,22 @@ const protectedFileHashes = {
   "../src/AccessibleDialog.jsx": "4F33B593BA85D5F45E38E994F361B911C776E8F97039654E45A3362FF042505A",
   "../src/accessibility.js": "47C765D79B712EDDF03D4DEB5AE87C9719C3A9E1A99ECBF4FB9E6178E8A578F4",
   // Rutas localizadas y navegación de Turbine Assistant, cursos y diagnóstico de PLC.
-  "../src/i18n.js": "5EDE8446297097E0BB89A943036ACA833E053675B2F799B0085DEA4B101A9F7D",
+  "../src/i18n.js": "62269AF6F470B3C12EAE9775852B0081B3938E0081B5CDF0F2D0249909E5E1C6",
   "../src/m1-accessibility.css": "90D00A42DD1EBFE3E734BA572F11890A33685FFB45B9140E4A39C36A5AB4C4FB",
   "../src/app/preserved-analytics-inventory.js": "1EC89D5816FB33278F5A9724CF9AB909687845763DBE05581753086ACE781149",
   "../scripts/csp-policy.mjs": "CCA764C9B1F9F7813EC67CEE235D943B9E1991DA0E7E1B2A6C026BC2FEFD1D86",
   // Incluye el visor LM2500 y las fichas localizadas de Turbine Assistant y los cursos.
-  "../public/sitemap.xml": "CA167C75DF7A36B9A88D0E48B88B269F5DD6421BE023597B4B97E5A0082DAF3E",
+  "../public/sitemap.xml": "3D447E2BBE524B7AEAB124CE36B728122F17CCFFFB4ABD041B20B105B33874BE",
   "../public/robots.txt": "928DAC7480C646B5F7E1285CF8DC5E8A529EF5AD728F724FFB110AA6E3AB8FAB",
   "../package-lock.json": "9B6B206FDF31963376A261C207D9F11D7319DC2A00DC82582583A7F91897FCC5",
   "./contact-decision-paths.test.mjs": "6DD54BF4C24AC800DF1ADAF66F1B9F046E5D754A2A62DDEB3D7182C6F083F157",
-  "./site-language-navigation.test.mjs": "979AF63E033B11CCB7F50F10DFC86F8C361AFE81EB38EE34AEAF99DEF885236F",
+  "./site-language-navigation.test.mjs": "0BD621FDB1EE337A17485DECD3209585AAC6D3915A26907CC1DF5A523AFA0651",
   "./web-m1-accessibility-behavior.test.mjs": "DA4F6F57CF72D2973F89525947DC415822B8DE7A51341291927FA922082D36CB",
   "./web-m1-accessible-dialog.test.mjs": "13FC99A086AF10C6CA389B2230BC8E987826D9AF18B7AD2DBF6A0D52ADAE6D30",
   "./web-m1-accessible-navigation.test.mjs": "22B28DD4A72E694E9F7450F336B0510FD7628486B8791DC15CB7B5002A6166C0",
   "./web-m1-contact-accessibility.test.mjs": "B275449C88F3E67E5F1B21EA612F56A3B130D877A6478B958690B2000BB954BF",
   "./web-m1-protected-invariants.test.mjs": "A94256E10716BF850C55CD0761C86263D1CC870E58FF6175C2D009EDBBBAF15D",
-  "./web-m1-tia-future-state.test.mjs": "3563EADBA84C01ADBAC23BFDCF304495AC73F80898CA7A279116C7C6E54647A6",
+  "./web-m1-tia-future-state.test.mjs": "A134186F15AFB8E858FF8AD7710ECC2D2CDF39BDB210FEAFA2AC11725189B929",
   "./web-m1-visual-accessibility.test.mjs": "8CDBD268BD6D224858AAA7A748B8902E6425B872E102C210D2EA75B5FD6DF977",
 };
 
@@ -195,8 +195,8 @@ test("rutas schema CSP y redirects permanecen dentro del contrato vigente", () =
     sha256(sourceBlock(routeSource, "const appRouteSet = new Set(", "function getNotFoundMetadata(")),
     "0B46F41E6453616A1C64B5BFF8F21E086B11BE33E2D21CCB25A5930FE60FE36C"
   );
-  assert.equal(publicRoutePaths.length, 53);
-  assert.equal(indexableRoutePaths.length, 52);
+  assert.equal(publicRoutePaths.length, 56);
+  assert.equal(indexableRoutePaths.length, 55);
 
   const cspHeaders = (vercelConfig.headers || []).flatMap((rule) =>
     (rule.headers || [])
@@ -240,6 +240,7 @@ test("cada nivel de TIA presenta sus muestras y su compra sin mezclar las oferta
   for (const [menu, catalog, levelOne, levelTwo, levelThree, label, diagnosis, diagnosisLabel] of localizedCourses) {
     const items = menu.find(({ path }) => path === catalog).children;
     assert.deepEqual(items.slice(2), [
+      { label: "AutoCAD — " + label + " 1", path: `${catalog}/autocad` },
       { label: "TIA Portal — " + label + " 1", path: levelOne },
       { label: "TIA Portal — " + label + " 2", path: levelTwo },
       { label: "TIA Portal — " + label + " 3", path: levelThree },

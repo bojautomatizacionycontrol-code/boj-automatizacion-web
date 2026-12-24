@@ -8,7 +8,7 @@ import { escape } from "../server/tia/mail.js";
 export function createDemoFunnel() {
   const sqlite = new DatabaseSync(":memory:");
   sqlite.exec("PRAGMA foreign_keys = ON");
-  for (const file of ["d1.sql", "diagnosis.sql", "s7.sql", "funnel.sql"]) {
+  for (const file of ["d1.sql", "diagnosis.sql", "s7.sql", "autocad.sql", "funnel.sql"]) {
     sqlite.exec(readFileSync(new URL("../server/tia/" + file, import.meta.url), "utf8"));
   }
   function statement(sql, args = []) {
@@ -41,7 +41,8 @@ export function createDemoFunnel() {
   const report = sqlite.prepare(readFileSync(new URL("../server/tia/funnel-report.sql", import.meta.url), "utf8"));
   const motor = sqlite.prepare(readFileSync(new URL("../server/tia/motor-report.sql", import.meta.url), "utf8"));
   return {
-    storage: createD1Store(db, "tia", true, true),
+    binding: db,
+    storage: createD1Store(db, "tia", true, true, true),
     funnel: { ...createFunnelStore(db), report: async () => report.all(), motor: () => motor.all() },
   };
 }

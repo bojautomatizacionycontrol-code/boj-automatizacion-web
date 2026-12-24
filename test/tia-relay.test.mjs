@@ -5,7 +5,7 @@ import { makeHandler } from "../api/tia-delivery.js";
 import { createRelayMailer } from "../server/tia/relay.js";
 import { ownerMessage, studentMessage, ticket } from "../server/tia/mail.js";
 import { mac } from "../server/tia/mercadopago.js";
-import { prices, s7Name } from "../shared/tia-prices.js";
+import { autocadName, prices, s7Name } from "../shared/tia-prices.js";
 
 // Both HTTP boundaries run in memory. Block accidental network calls in this test process.
 before(() => mock.method(globalThis, "fetch", () => assert.fail("No se permite la red en esta prueba")));
@@ -308,6 +308,38 @@ test("S7 · el correo y el aviso de venta identifican el curso y solo hay una de
   assert.equal(payload.subject, "Recuperación de acceso · BOJ");
   assert.ok(payload.html.includes(s7Name));
   assert.match(payload.html, /TIA Portal · Nivel 3/);
+  checkLinks(payload, all, f.config);
+});
+
+test("AutoCAD · el relay de BOJ entrega taller y manual y admite recuperación con los demás cursos", async () => {
+  const f = fixture();
+  for (const kind of ["student", "recover", "owner"]) {
+    const delivery = f.delivery([6], kind);
+    await delivery.run();
+    const { payload } = f.sent.at(-1);
+    assert.ok(payload.subject.endsWith(autocadName));
+    assert.doesNotMatch(JSON.stringify(payload), /TIA Portal|Nivel 6|SolidWorks|undefined/);
+    if (kind === "owner") {
+      assert.equal(payload.to, owner);
+      assert.doesNotMatch(payload.text, /token=/);
+      assert.ok(payload.text.includes(autocadName));
+    } else {
+      assert.equal(payload.to, student);
+      checkLinks(payload, delivery, f.config);
+      assert.match(payload.text, /Taller AutoCAD - Nivel 1\.html/);
+      assert.match(payload.html, /Descargar taller y prácticas · ZIP/);
+      assert.match(payload.html, /Descargar manual · PDF/);
+    }
+  }
+  const all = f.delivery([1, 2, 3, 4, 5, 6], "recover");
+  await all.run();
+  const { payload } = f.sent.at(-1);
+  assert.equal(payload.subject, "Recuperación de acceso · BOJ");
+  assert.ok(payload.html.includes(autocadName));
+  assert.ok(payload.html.includes(s7Name));
+  assert.match(payload.html, /TIA Portal · Nivel 3/);
+  assert.equal(payload.html.match(/Descargar manual · PDF/g).length, 1);
+  assert.equal(payload.html.match(/Descargar guía · PDF/g).length, 4);
   checkLinks(payload, all, f.config);
 });
 

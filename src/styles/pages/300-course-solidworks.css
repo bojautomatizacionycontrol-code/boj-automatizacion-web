@@ -1172,3 +1172,47 @@
     transform: translateY(-2px);
   }
 }
+
+.autocad-course-page :is(#lecciones, #material, #ac-compra, #ac-taller, #programa) { scroll-margin-top: 94px; }
+.autocad-course-page .solidworks-cover figcaption {
+  margin-top: 12px;
+  color: #c4dfec;
+  line-height: 1.4;
+  font-size: .87rem;
+  text-align: center;
+}
+.autocad-course-page .ac-price-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: 10px;
+  min-height: 44px;
+  font-weight: 700;
+  color: #80e3ff;
+}
+.autocad-course-page .ac-price-link:hover { text-decoration: underline; }
+@media (max-width: 580px) {
+  .autocad-course-page .solidworks-hero-actions { justify-content: center; }
+  .autocad-course-page .solidworks-status-price { grid-column: 1 / -1; width: 100%; }
+}
+
+.ac-lessons { padding: clamp(40px, 5vw, 76px) 0; background: #f4f9fc; }
+.ac-lessons-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.ac-lessons-grid article {
+  padding: clamp(20px, 2vw, 30px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border-radius: 16px;
+  border: 1px solid #c2dfed;
+  background: #fff;
+  box-shadow: 0 12px 30px #0626440a;
+}
+.ac-lessons-grid article > span { display: flex; align-items: center; gap: 10px; color: #006995; font-size: .9rem; font-weight: 750; }
+.ac-lessons-grid h3 { margin: 18px 0 8px; color: #061f35; font-size: clamp(1.16rem, 1.5vw, 1.38rem); }
+.ac-lessons-grid p { line-height: 1.6; margin: 0 0 24px; color: #234360; }
+.ac-lessons-grid a { margin-top: auto; }
+@media (max-width: 840px) {
+  .ac-lessons-grid { grid-template-columns: 1fr; gap: 16px; }
+  .ac-lessons-grid a { width: 100%; }
+}

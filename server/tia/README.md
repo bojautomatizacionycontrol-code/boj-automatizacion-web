@@ -1,6 +1,15 @@
-# BOJ · Venta y entrega de TIA Portal y S7-300/400
+# BOJ · Venta y entrega de TIA Portal, S7-300/400 y AutoCAD
 
 El checkout argentino y Hotmart son independientes. Sin variables privadas válidas, el sitio solo ofrece el enlace de Hotmart de cada nivel. Las URLs de Hotmart se mantienen en VITE_TIA_LEVEL_ONE_CHECKOUT_URL, VITE_TIA_LEVEL_TWO_CHECKOUT_URL y VITE_TIA_LEVEL_THREE_CHECKOUT_URL.
+
+## Dibujo en AutoCAD · Nivel 1
+
+AutoCAD usa la cuenta de BOJ y el identificador interno `6`. El precio de USD 29 se convierte a pesos mediante `shared/tia-prices.js`. El ZIP del taller y el manual PDF se distribuyen con enlaces firmados independientes.
+
+1. Aplicar `server/tia/autocad.sql` a la base D1 del entorno. Solo crea la tabla `autocad_orders` y sus índices si no existen.
+2. Ejecutar `node scripts/tia-kv-autocad.mjs --dry-run "<directorio de venta>"` para validar los dos originales de `server/tia/assets.json`. Para comprobar las descargas localmente, definir `BOJ_AUTOCAD_QA_DIR` con ese directorio y ejecutar `node --test test/tia-autocad.test.mjs`. La prueba sustituye los proveedores externos por servicios en memoria.
+3. En producción, comprobar la identidad de `boj-tia-assets-prod` y usar en un único proceso local `TIA_MODE=live`, `CLOUDFLARE_ACCOUNT_ID`, `TIA_KV_PROD_NAMESPACE_ID` y `TIA_KV_PROD_API_TOKEN` temporal. En el comando del paso 2 sustituir `--dry-run` por `--upload-prod=<id>` y luego por `--verify-prod=<id>`. El comando limita las operaciones a las dos claves de AutoCAD. Confirmar `remoteVerified: 2` y revocar la credencial. Evitar cargas concurrentes.
+4. Desplegar el sitio con `/api/tia` y `/api/tia-delivery` antes de habilitar la venta con `TIA_AUTOCAD_ENABLED=1` en el Worker. Comprobar `"autocad":true` en `/api/tia?action=config` y el acceso a `/cursos/autocad#ac-compra`. Para pausar ventas manteniendo entregas, reintentos y recuperación, usar `TIA_AUTOCAD_ENABLED=delivery`.
 
 ## Diagnóstico S7-300/400 con STEP 7 Classic
 

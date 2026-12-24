@@ -1,5 +1,5 @@
 import { solidworksPath } from "../../shared/solidworks.js";
-import { diagnosisLevel, diagnosisName, s7Level, s7Name } from "../../shared/tia-prices.js";
+import { autocadLevel, autocadName, diagnosisLevel, diagnosisName, s7Level, s7Name } from "../../shared/tia-prices.js";
 import { tiaDiagnosisPaths, routeFamilies } from "../../src/routes/route-families.js";
 import { Buffer } from "node:buffer";
 import { createHmac, timingSafeEqual } from "node:crypto";
@@ -32,6 +32,7 @@ export function signedId(query, headers, key, now = Date.now()) {
 export function coursePath(level, language = "es") {
   const lang = ["en", "pt"].includes(language) ? language : "es";
   if (level === diagnosisLevel) return tiaDiagnosisPaths[lang];
+  if (level === autocadLevel) return routeFamilies.courseAutocad[{ es: 0, en: 1, pt: 2 }[lang]];
   if (level === s7Level) return routeFamilies.courseS7[{ es: 0, en: 1, pt: 2 }[lang]];
   const path = {es:"/cursos/", en:"/en/courses/", pt:"/pt/cursos/"}[lang] + "tia-portal";
   return level === 1 ? path : path + (lang === "en" ? "-level-" : "-nivel-") + level;
@@ -40,11 +41,13 @@ export function coursePath(level, language = "es") {
 export function checkoutOrder(order, language, origin, mode, product = "tia") {
   const sw = product === "solidworks";
   if (sw && order.level !== 1) throw new Error("Nivel de SolidWorks inválido");
-  const back = origin + (sw ? solidworksPath(language) : coursePath(order.level,language)) + "?pedido=" + order.id;
+  const autocad = order.level === autocadLevel;
+  const back = origin + (sw ? solidworksPath(language) : coursePath(order.level,language)) + "?pedido=" + order.id + (autocad ? "#ac-compra" : "");
   const price=order.amount.toFixed(2);
   const diagnosis = order.level === diagnosisLevel;
-  const title = sw ? "SolidWorks · Nivel 1" : order.level === s7Level ? s7Name : diagnosis ? diagnosisName : "TIA Portal · Nivel " + order.level;
+  const title = autocad ? autocadName : sw ? "SolidWorks · Nivel 1" : order.level === s7Level ? s7Name : diagnosis ? diagnosisName : "TIA Portal · Nivel " + order.level;
   const description = sw ? "SolidWorks · Nivel 1, taller de 30 lecciones, manual PDF y prácticas"
+    : autocad ? autocadName + " · Taller de 30 lecciones, manual PDF y prácticas con archivos DWG"
     : order.level === s7Level ? s7Name + " · Simulador de 26 lecciones, manuales en español y portugués y proyecto de práctica"
     : diagnosis ? diagnosisName + " · 20 lecciones interactivas y guía PDF"
     : "Curso interactivo de TIA Portal Nivel " + order.level + " y guía de ejercicios en PDF";

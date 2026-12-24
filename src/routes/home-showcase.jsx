@@ -112,9 +112,9 @@ export function HomeProjects({ language = "es" }) {
 }
 
 const courseCopy = {
-  es: ["Cursos de PLC y SolidWorks", "/cursos"],
-  en: ["PLC and SolidWorks courses", "/en/courses"],
-  pt: ["Cursos de PLC e SolidWorks", "/pt/cursos"],
+  es: ["Cursos de PLC, SolidWorks y AutoCAD", "/cursos"],
+  en: ["PLC, SolidWorks and AutoCAD courses", "/en/courses"],
+  pt: ["Cursos de PLC, SolidWorks e AutoCAD", "/pt/cursos"],
 };
 
 export function HomeCourses({ language = "es" }) {

@@ -64,7 +64,7 @@ export function renderStudentEmail({ items, course, intro, linkNotice }) {
         <tr><td class="email-body" bgcolor="#ffffff" style="background:#ffffff;color:#142b40;padding:22px 24px 24px;
                 font:15px/23px Arial,sans-serif;">
           <p style="margin:0 0 18px;">${escape(intro)}</p>
-          ${items.map(item => downloads(item, course, multiple)).join("")}
+          ${items.map(item => downloads(item, item.labels ?? course, multiple)).join("")}
           <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-top:8px;">
             <tr><td class="email-step" bgcolor="#f2f7fb" style="background:#f2f7fb;color:#142b40;padding:14px 16px;
                     border:1px solid #d7e8f1;border-left:3px solid #00a6d6;border-radius:6px;

@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, BookOpen, CheckCircle2, Clock, CreditCard, Globe, Mail, RefreshCcw, ShieldCheck, TriangleAlert, X } from "lucide-react";
-import { diagnosisLevel, prices, s7Level } from "../../shared/tia-prices.js";
+import { autocadLevel, diagnosisLevel, prices, s7Level } from "../../shared/tia-prices.js";
 import { solidworksPrice } from "../../shared/solidworks.js";
 import { focusHashTarget } from "../accessibility.js";
 import { hotmartLinks } from "../hotmart-links.js";
 import { checkoutSampleVisit } from "../tia-level-one-visit.js";
 import { tiaPreviewAnchors as anchors } from "./course-tia-links.js";
-import { checkoutCopy } from "./course-tia-checkout-copy.js";
+import { autocadCheckoutCopy, checkoutCopy } from "./course-tia-checkout-copy.js";
 import { checkoutDestination, demoInbox, paymentResult, requestCourse } from "./course-tia-checkout.js";
 
 const contact = { es: "/contacto", en: "/en/contact", pt: "/pt/contato" };
@@ -222,14 +222,16 @@ export function CheckoutDialog({ mode, labels, course, close, children }) {
 export default function CourseCheckout({ mode, copy, price, language, level, children, payment, product = "tia" }) {
   const solidworks = product === "solidworks";
   const s7 = !solidworks && level === s7Level;
-  const labels = solidworks || s7 ? { ...checkoutCopy[language], ...copy.checkout } : checkoutCopy[language];
+  const autocad = product === "tia" && level === autocadLevel;
+  const overrides = autocad ? autocadCheckoutCopy[language] : (solidworks || s7) && copy.checkout;
+  const labels = overrides ? { ...checkoutCopy[language], ...overrides } : checkoutCopy[language];
   const amount = "ARS " + (solidworks ? solidworksPrice : prices[level]).toLocaleString(language === "en" ? "en-US" : "es-AR");
-  const course = level === diagnosisLevel || s7 ? copy.title : (solidworks ? "SolidWorks" : "TIA Portal") + " · " + labels.level + " " + level;
+  const course = level === diagnosisLevel || s7 || autocad ? copy.title : (solidworks ? "SolidWorks" : "TIA Portal") + " · " + labels.level + " " + level;
   const [flow, navigate] = useState(payment ? "status" : null);
   const opener = useRef(null);
-  const purchaseId = s7 ? copy.purchaseId : solidworks ? "sw-compra" : anchors.purchase;
-  const alias = solidworks || s7 ? undefined : "tia-compra";
-  const materialId = s7 ? copy.includesId : solidworks ? "material" : anchors.pdf;
+  const purchaseId = s7 ? copy.purchaseId : solidworks ? "sw-compra" : autocad ? "ac-compra" : anchors.purchase;
+  const alias = solidworks || s7 || autocad ? undefined : "tia-compra";
+  const materialId = s7 ? copy.includesId : solidworks || autocad ? "material" : anchors.pdf;
 
   useEffect(() => {
     // The checkout replaces the static offer after its configuration loads.

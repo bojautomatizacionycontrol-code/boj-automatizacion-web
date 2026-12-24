@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { configure } from "../api/tia.js";
-import { arsPerUsd, prices, s7Level, s7Name, s7Usd } from "../shared/tia-prices.js";
+import { arsPerUsd, autocadLevel, autocadName, autocadUsd, prices, s7Level, s7Name, s7Usd } from "../shared/tia-prices.js";
 import { createDemo } from "../scripts/demo-tia.mjs";
 import { createGateway,mac,signedId,paymentState,checkoutOrder,buyerFinanced } from "../server/tia/mercadopago.js";
 import { createService } from "../server/tia/service.js";
@@ -377,6 +377,33 @@ test("TIA · los datos de entrega permiten al relay reconstruir cada correo sin 
   assert.equal(messages.length,7);
   assert.ok(messages[6].key.startsWith("tia-recover-"));
   assert.deepEqual(messages[6].orders.map(o=>o.level),[1,2,3]);
+});
+
+test("AutoCAD · solo BOJ ofrece el taller completo a USD 29 con retorno a su página", async () => {
+  assert.equal(autocadLevel, 6);
+  assert.equal(autocadUsd, 29);
+  assert.equal(prices[autocadLevel], autocadUsd * arsPerUsd);
+  const files = { [autocadLevel]: { zip:"practicas.zip", pdf:"manual.pdf" } };
+  for (const d of [createDemo(origin,{}), createDemo(origin,{6:{zip:"practicas.zip"}}),
+    createDemo(origin,{6:{pdf:"manual.pdf"}}), createDemo(origin,files,"solidworks")]) {
+    assert.equal((await d.service(call("config"))).data.autocad, undefined);
+    assert.equal((await d.service(checkout(autocadLevel))).code, 400);
+    assert.equal(d.prefs.size, 0);
+  }
+  const demo = createDemo(origin, files);
+  assert.deepEqual((await demo.service(call("config"))).data,{mode:"demo",autocad:true});
+  for (const [language,path] of [["es","/cursos/"],["en","/en/courses/"],["pt","/pt/cursos/"]]) {
+    const request = checkout(autocadLevel);
+    request.body.language = language;
+    const result = await demo.service(request);
+    const payment = demo.prefs.get(result.data.url.split("/").pop());
+    assert.equal(payment.total_amount,"47995.00");
+    assert.deepEqual(payment.items,[{title:"BOJ · "+autocadName,quantity:1,unit_price:payment.total_amount}]);
+    assert.match(payment.description,/30 lecciones.*manual PDF.*DWG/);
+    for (const key of ["success_url","pending_url","failure_url"]) {
+      assert.equal(payment.config.online[key],origin+path+"autocad?pedido="+payment.external_reference+"#ac-compra");
+    }
+  }
 });
 
 test("S7 · la oferta se habilita por separado y usa 49 USD al tipo de cambio del sitio",async()=>{

@@ -67,11 +67,11 @@ function prerenderFixture(route, buildYear) {
     `<footer>© ${buildYear} BOJ Automatización y Control</footer>`;
 }
 
-test("inventaría 52 rutas indexables y una ruta transaccional noindex", () => {
-  assert.equal(indexableRoutePaths.length, 52);
-  assert.equal(publicRoutePaths.length, 53);
-  assert.equal(new Set(indexableRoutePaths).size, 52);
-  assert.equal(new Set(publicRoutePaths).size, 53);
+test("inventaría 55 rutas indexables y una ruta transaccional noindex", () => {
+  assert.equal(indexableRoutePaths.length, 55);
+  assert.equal(publicRoutePaths.length, 56);
+  assert.equal(new Set(indexableRoutePaths).size, 55);
+  assert.equal(new Set(publicRoutePaths).size, 56);
   assert.ok(!publicRoutePaths.includes("/inicio"));
   assert.ok(publicRoutePaths.includes("/gracias"));
   assert.equal(getRouteMetadata("/gracias").robots, "noindex, follow");
@@ -98,9 +98,9 @@ test("produce metadata original completa y canonical propio para cada ruta", () 
   assert.deepEqual(routeMetadata["/"], routeMetadata["/inicio"]);
 });
 
-test("limita hreflang a los trece grupos comerciales realmente equivalentes", () => {
+test("limita hreflang a los catorce grupos comerciales realmente equivalentes", () => {
   const localizedRoutes = publicRoutePaths.filter((route) => getRouteMetadata(route).alternates.length > 0);
-  assert.equal(localizedRoutes.length, 39);
+  assert.equal(localizedRoutes.length, 42);
 
   for (const route of localizedRoutes) {
     const alternates = getRouteMetadata(route).alternates;
@@ -120,6 +120,7 @@ test("limita hreflang a los trece grupos comerciales realmente equivalentes", ()
     ["/cursos/tia-portal-nivel-2", "/en/courses/tia-portal-level-2", "/pt/cursos/tia-portal-nivel-2"],
     ["/cursos/tia-portal-nivel-3", "/en/courses/tia-portal-level-3", "/pt/cursos/tia-portal-nivel-3"],
     ["/cursos/diagnostico-tia-portal", "/en/courses/tia-portal-diagnostics", "/pt/cursos/diagnostico-tia-portal"],
+    ["/cursos/autocad", "/en/courses/autocad", "/pt/cursos/autocad"],
   ]) {
     for (const route of paths) {
       assert.deepEqual(
@@ -128,6 +129,20 @@ test("limita hreflang a los trece grupos comerciales realmente equivalentes", ()
         route
       );
     }
+  }
+});
+
+test("cada ficha de AutoCAD anuncia el material en español y utiliza la portada del curso", () => {
+  const languages = [/español/, /Spanish/, /espanhol/];
+  for (const [index, route] of routeFamilies.courseAutocad.entries()) {
+    const entry = getRouteMetadata(route);
+    assert.match(entry.title, /AutoCAD.*2D.*USD 29/);
+    assert.match(entry.description, languages[index]);
+    assert.match(entry.description, /30.*73.*19.*DWG/);
+    assert.equal(entry.image, SITE_ORIGIN + "/og-autocad-1200x630.jpg");
+    const catalog = getRouteMetadata(route.slice(0, route.lastIndexOf("/")));
+    assert.match(catalog.title, /SolidWorks.*AutoCAD/);
+    assert.match(catalog.description, /SolidWorks.*AutoCAD/);
   }
 });
 
@@ -195,7 +210,7 @@ test("limita Course y Offer a las fichas de diagnóstico y valida sus precios y 
   assert.equal(getRouteMetadata("/gracias").jsonLd, null);
 });
 
-test("genera 53 HTML prerenderizados y 404 con el mismo entrypoint hidratable", async () => {
+test("genera 56 HTML prerenderizados y 404 con el mismo entrypoint hidratable", async () => {
   const directory = await mkdtemp(join(tmpdir(), "boj-route-html-"));
   try {
     await writeFile(join(directory, "index.html"), templateFor(), "utf8");
@@ -217,7 +232,7 @@ test("genera 53 HTML prerenderizados y 404 con el mismo entrypoint hidratable", 
       renderRoute: async (route, year) => prerenderFixture(route, year),
       buildYear,
     });
-    assert.equal(generated.length, 54);
+    assert.equal(generated.length, 57);
 
     for (const route of publicRoutePaths) {
       const html = await readFile(outputFileForRoute(directory, route), "utf8");
@@ -250,14 +265,14 @@ test("genera 53 HTML prerenderizados y 404 con el mismo entrypoint hidratable", 
   }
 });
 
-test("mapea las 53 rutas públicas a chunks exactos y reserva compliance para el 404", () => {
+test("mapea las 56 rutas públicas a chunks exactos y reserva compliance para el 404", () => {
   const mappedPublicRoutes = Object.keys(routeFamilyByPath)
     .filter((route) => route !== "/inicio")
     .sort();
   assert.deepEqual(mappedPublicRoutes, [...publicRoutePaths].sort());
   assert.deepEqual(
     Object.fromEntries(Object.entries(routeFamilies).map(([family, routes]) => [family, routes.length])),
-    { home: 4, services: 6, copilot: 3, coursesIndex: 3, courseS7: 3, courseTia: 3, courseTiaLevelTwo: 3, courseTiaLevelThree: 3, courseTiaDiagnosis: 3, courseSolidworks: 3, app: 3, resources: 9, compliance: 8 }
+    { home: 4, services: 6, copilot: 3, coursesIndex: 3, courseS7: 3, courseTia: 3, courseTiaLevelTwo: 3, courseTiaLevelThree: 3, courseTiaDiagnosis: 3, courseSolidworks: 3, courseAutocad: 3, app: 3, resources: 9, compliance: 8 }
   );
   for (const [route, family] of Object.entries(routeFamilyByPath)) {
     assert.equal(getRouteFamily(route), family, route);

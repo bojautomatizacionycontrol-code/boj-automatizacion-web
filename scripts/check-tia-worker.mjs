@@ -9,7 +9,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { build } from "esbuild";
 import { configure } from "../api/tia.js";
 import { assetSpec } from "../server/tia/kv.js";
-import { diagnosisLevel, diagnosisName, s7Level, s7Name, prices } from "../shared/tia-prices.js";
+import { autocadLevel, autocadName, diagnosisLevel, diagnosisName, s7Level, s7Name, prices } from "../shared/tia-prices.js";
 
 const { Miniflare } = createRequire(resolve(process.argv[2] || ".", "package.json"))("miniflare");
 const readJson = path => JSON.parse(readFileSync(path, "utf8").replace(/^\uFEFF/, ""));
@@ -17,7 +17,8 @@ const originals = readJson(".local-tia/manifest.json");
 const assets = readJson("server/tia/assets.json");
 const diagnosis = !!originals[diagnosisLevel];
 const s7 = !!originals[s7Level];
-const courses = [1, 2, 3, ...[diagnosisLevel, s7Level].filter(level => originals[level])];
+const autocad = !!originals[autocadLevel];
+const courses = [1, 2, 3, ...[diagnosisLevel, s7Level, autocadLevel].filter(level => originals[level])];
 const sha256 = b => createHash("sha256").update(b).digest("hex");
 const secret = () => randomBytes(24).toString("hex");
 const env = {
@@ -30,6 +31,7 @@ const env = {
   RESEND_API_KEY: "re_" + secret(),
   ...(diagnosis ? { TIA_DIAGNOSIS_ENABLED: "1" } : {}),
   ...(s7 ? { TIA_S7_ENABLED: "1" } : {}),
+  ...(autocad ? { TIA_AUTOCAD_ENABLED: "1" } : {}),
 };
 const url = env.TIA_WORKER_ORIGIN + "/api/tia?action=";
 const student = { name: "Alumno QA", email: "qa@example.invalid" };
@@ -147,7 +149,7 @@ function links(message) {
 }
 async function waitForMail(db, id, level) {
   const end = Date.now() + 5000;
-  const table = level === s7Level ? "s7_orders" : level === diagnosisLevel ? "tia_diagnosis_orders" : "tia_orders";
+  const table = level === autocadLevel ? "autocad_orders" : level === s7Level ? "s7_orders" : level === diagnosisLevel ? "tia_diagnosis_orders" : "tia_orders";
   while (Date.now() < end) {
     const order = await db.prepare("SELECT * FROM " + table + " WHERE id = ?").bind(id).first();
     if (order?.sent_at && order.notified_at) return order;
@@ -165,7 +167,7 @@ try {
   await db.batch(funnelSchema.split(";").map(s => s.trim()).filter(Boolean).map(s => db.prepare(s)));
   const reportSql = readFileSync("server/tia/funnel-report.sql", "utf8");
   const report = () => db.prepare(reportSql).first();
-  for (const [enabled, schema] of [[diagnosis,"diagnosis"], [s7,"s7"]]) {
+  for (const [enabled, schema] of [[diagnosis,"diagnosis"], [s7,"s7"], [autocad,"autocad"]]) {
     if (!enabled) continue;
     const sql = readFileSync("server/tia/" + schema + ".sql", "utf8");
     await db.batch(sql.split(";").map(s => s.trim()).filter(Boolean).map(s => db.prepare(s)));
@@ -192,7 +194,7 @@ try {
   assert.ok([401, 403, 404].includes((await send(url + "checkout", checkout(1))).status));
   assert.ok([401, 403, 404].includes((await direct("checkout", checkout(1), {"x-boj-mode": "live"})).status));
   assert.equal((await direct("checkout", checkout(1), {origin: "https://other.invalid"})).status, 403);
-  assert.deepEqual(await json(await proxy("config"), "Configuración"), { mode: "test", ...(diagnosis ? {diagnosis:true} : {}), ...(s7 ? {s7:true} : {}) });
+  assert.deepEqual(await json(await proxy("config"), "Configuración"), { mode: "test", ...(diagnosis ? {diagnosis:true} : {}), ...(s7 ? {s7:true} : {}), ...(autocad ? {autocad:true} : {}) });
   assert.equal((await proxy("download&token=unauthorized")).status, 404);
   assert.equal((await send(url + "retry")).status, 404);
   assert.ok((await proxy("checkout", checkout(1))).status >= 400, "No se debe vender sin ambos archivos");
@@ -201,11 +203,14 @@ try {
   assert.equal((await proxy("checkout", checkout(s7Level))).status, s7 ? 503 : 400);
   assert.equal(orders.size, 0, "No se debe vender S7 sin el ZIP");
 
+  assert.equal((await proxy("checkout", checkout(autocadLevel))).status, autocad ? 503 : 400);
+  assert.equal(orders.size, 0, "No se debe vender AutoCAD sin manual y taller");
+
   let total = 0;
   const results = [];
   for (const [index, level] of courses.entries()) {
     const expectedKinds = level === s7Level ? ["zip"] : ["zip", "pdf"];
-    const title = level === s7Level ? s7Name : level === diagnosisLevel ? diagnosisName : "Nivel " + level;
+    const title = level === autocadLevel ? autocadName : level === s7Level ? s7Name : level === diagnosisLevel ? diagnosisName : "Nivel " + level;
     for (const kind of expectedKinds) {
       const { key, metadata } = assetSpec(level, kind, assets);
       const data = readFileSync(originals[level][kind]);
@@ -229,9 +234,9 @@ try {
     assert.equal(payment.url, remote.checkout_url);
     assert.equal(remote.total_amount, prices[level].toFixed(2));
     assert.ok(remote.items[0].title.endsWith(title));
-    if (level === diagnosisLevel || level === s7Level) {
+    if (level === diagnosisLevel || level === s7Level || level === autocadLevel) {
       const back = new URL(remote.config.online.success_url);
-      assert.equal(back.pathname, level === s7Level ? "/cursos/s7-300-400" : "/cursos/diagnostico-tia-portal");
+      assert.equal(back.pathname, level === autocadLevel ? "/cursos/autocad" : level === s7Level ? "/cursos/s7-300-400" : "/cursos/diagnostico-tia-portal");
       assert.equal(back.searchParams.get("pedido"),remote.external_reference);
     }
     assert.equal(remote.config.payment_method.max_installments, 3);
@@ -277,7 +282,7 @@ try {
       const kind = response.headers.get("content-type").split("/")[1];
       assert.ok(expectedKinds.includes(kind));
       assert.match(response.headers.get("cache-control"), /no-store/);
-      const filePrefix = level === s7Level ? "BOJ-S7-300-400-STEP7-Classic-ES-PT-BR.zip" : level === diagnosisLevel ? "BOJ-TIA-Diagnostico-" : "BOJ-TIA-Nivel-" + level + "-";
+      const filePrefix = level === autocadLevel ? "BOJ-AutoCAD-Nivel-1-" : level === s7Level ? "BOJ-S7-300-400-STEP7-Classic-ES-PT-BR.zip" : level === diagnosisLevel ? "BOJ-TIA-Diagnostico-" : "BOJ-TIA-Nivel-" + level + "-";
       assert.ok(response.headers.get("content-disposition").includes(filePrefix));
       const data = Buffer.from(await response.arrayBuffer());
       assert.equal(data.length, assets[level][kind].bytes);

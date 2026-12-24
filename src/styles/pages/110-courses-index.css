@@ -322,3 +322,21 @@
     font-size: 0.86rem;
   }
 }
+
+/* Tres niveles de TIA, dos cursos de diagnóstico y dos de dibujo. */
+@media (min-width: 1081px) {
+  .courses-available-list { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .courses-available-list > article { grid-column: span 2; }
+  .courses-available-list > article:nth-child(n + 4) { grid-column: span 3; }
+}
+@media (min-width: 761px) and (max-width: 1080px) {
+  .courses-available-list > article:nth-child(3) { grid-column: 1 / -1; }
+}
+
+@media (min-width: 761px) and (max-width: 1080px) {
+  .courses-redesign-page .courses-available-list article:nth-child(3) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  }
+  .courses-redesign-page article:nth-child(3) .course-available-visual { aspect-ratio: auto; }
+}
