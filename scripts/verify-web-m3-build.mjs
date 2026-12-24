@@ -3,6 +3,8 @@ import { join, posix, relative } from "node:path";
 import { gzipSync } from "node:zlib";
 
 import { lm2500Path } from "../src/content.js";
+import { validateLanding } from "./course-landings.mjs";
+import { landingPaths } from "../src/aprende/cursos.js";
 import { getRouteMetadata, publicRoutePaths } from "../src/route-metadata.js";
 import { tiaSamplePages } from "../src/routes/course-tia-samples.js";
 import { CSP_SOURCE_INVENTORY, validateBuiltCsp } from "./csp-policy.mjs";
@@ -186,6 +188,7 @@ export async function verifyPrerenderedHtmlBuild(outDir) {
   ];
   const expectedPaths = new Set([
     ...expected.map(({ filePath }) => portableRelativePath(outDir, filePath)),
+    ...landingPaths.map(route=>portableRelativePath(outDir,outputFileForRoute(outDir,route))),
     ...TIA_SAMPLE_DOCUMENTS.map(({ documentPath }) => documentPath),
     autocadWorkshop.documentPath,
     LM2500_HTML,
@@ -195,7 +198,7 @@ export async function verifyPrerenderedHtmlBuild(outDir) {
   const unexpected = [...actualPaths].filter((filePath) => !expectedPaths.has(filePath));
   if (missing.length || unexpected.length || actualPaths.size !== expectedPaths.size) {
     throw new Error(
-      `PRERENDER-BUILD: matriz HTML distinta de ${publicRoutePaths.length}+404+${TIA_SAMPLE_DOCUMENTS.length} muestras TIA+taller AutoCAD+visor LM2500; ` +
+      `PRERENDER-BUILD: matriz HTML distinta de ${publicRoutePaths.length}+404+${TIA_SAMPLE_DOCUMENTS.length} muestras TIA+taller AutoCAD+visor LM2500+${landingPaths.length} portadas; ` +
       `actual=${actualPaths.size} faltantes=${missing.join(",") || "0"} ` +
       `sobrantes=${unexpected.join(",") || "0"}`
     );
@@ -212,6 +215,13 @@ export async function verifyPrerenderedHtmlBuild(outDir) {
       `${LM2500_ASSET_DIRECTORY}/fonts/${path}`
     ),
   });
+  for(const route of landingPaths) {
+    const html=await readFile(outputFileForRoute(outDir,route),"utf8");
+    validateLanding(html,route,extractBuildYear(html,route));
+    const styles=Array.from(html.matchAll(/<link rel="stylesheet" href="(\/assets\/(?:Portada|Demo[a-zA-Z]+)-[\w-]+\.css)">/g),m=>m[1]);
+    if(!styles.some(s=>s.includes("/Portada-")))throw new Error("Falta el CSS de la portada "+route);
+    await validateBuiltAssets(html,outDir,styles);
+  }
   const documents = [];
   let fragments = 0;
   for (const { route, filePath } of expected) {
@@ -236,6 +246,21 @@ export async function verifyPrerenderedHtmlBuild(outDir) {
 export async function verifyWebM3Build(outDir) {
   const html = await verifyPrerenderedHtmlBuild(outDir);
   const manifest = JSON.parse(await readFile(join(outDir, ".vite", "manifest.json"), "utf8"));
+  const portal = JSON.parse(await readFile(join(outDir, ".vite", "landings.json"), "utf8"));
+  const landingKey = "src/aprende/cliente.jsx";
+  if (!requireRecord(portal, landingKey).isEntry) throw new Error("Falta el cliente de portadas");
+  enforceBudget("Portadas", await measureFiles(outDir, collectStaticFiles(portal, landingKey)), ENTRY_BUDGET);
+  // A visit loads one exercise, at most one syllabus and the checkout for that course.
+  const demos = Object.keys(portal).filter(key => key.startsWith("src/aprende/Demo"));
+  const programs = Object.keys(portal).filter(key => key.startsWith("src/routes/course-tia-") && key.endsWith("content.js"));
+  if (demos.length !== 4 || programs.length !== 4) throw new Error("Faltan prácticas o programas");
+  for (const demo of demos) {
+    for (const program of programs) {
+      const files = new Set();
+      for (const key of [landingKey, demo, program, "src/aprende/Compra.jsx"]) collectStaticFiles(portal, key, files);
+      enforceBudget(demo + " + " + program, await measureFiles(outDir, files), ROUTE_INITIAL_BUDGET);
+    }
+  }
   const entry = requireRecord(manifest, "index.html");
   if (!entry.isEntry) throw new Error("WEB-M3-BUDGET: index.html no identifica el entrypoint cliente");
   if (entry.dynamicImports?.length !== ROUTE_ENTRIES.length) {

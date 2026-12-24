@@ -176,7 +176,7 @@ function App({ initialRoute = "/", initialRouteComponent = null, buildYear = new
       if (anchor.target && anchor.target !== "_self") return;
       if (url.origin !== window.location.origin) return; // externos
       if (url.protocol !== "http:" && url.protocol !== "https:") return; // mailto/tel/javascript
-      if (url.pathname === lm2500Path || url.pathname.startsWith("/muestras/")) return; // documentos HTML independientes
+      if (url.pathname === lm2500Path || url.pathname.startsWith("/aprende/") || url.pathname.startsWith("/muestras/")) return; // documentos HTML independientes
       event.preventDefault();
       preloadRouteSafely(url.pathname);
       navigate(url.pathname + url.search + url.hash);
@@ -188,7 +188,7 @@ function App({ initialRoute = "/", initialRouteComponent = null, buildYear = new
       try {
         const url = new URL(anchor.href);
         if (attributeCheckoutAnchor(anchor, url)) return;
-        if (url.origin === window.location.origin && url.pathname !== lm2500Path && !url.pathname.startsWith("/muestras/")) {
+        if (url.origin === window.location.origin && url.pathname !== lm2500Path && !url.pathname.startsWith("/aprende/") && !url.pathname.startsWith("/muestras/")) {
           preloadRouteSafely(url.pathname);
         }
       } catch {

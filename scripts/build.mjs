@@ -6,6 +6,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { build as viteBuild } from "vite";
 
 import { validateBuiltCsp } from "./csp-policy.mjs";
+import { buildLandings } from "./course-landings.mjs";
 import { generateRouteHtml } from "./generate-route-html.mjs";
 import { verifyWebM3Build } from "./verify-web-m3-build.mjs";
 
@@ -40,6 +41,18 @@ export async function buildSite({ rootDir = projectRoot, environment = process.e
       configFile,
     });
 
+    // A dedicated entry keeps exercises and checkout code out of the main site's route bundles.
+    await viteBuild({
+      root: rootDir,
+      configFile,
+      build: {
+        emptyOutDir: false,
+        copyPublicDir: false,
+        manifest: ".vite/landings.json",
+        rollupOptions: { input: { Portada: join(rootDir, "src", "aprende", "cliente.jsx") } },
+      },
+    });
+
     await viteBuild({
       root: rootDir,
       configFile,
@@ -66,6 +79,8 @@ export async function buildSite({ rootDir = projectRoot, environment = process.e
       throw new Error("WEB-M3: el bundle SSR no exporta renderRoute(route, buildYear)");
     }
 
+    const landings = await buildLandings(outDir,serverModule.renderLanding,buildYear);
+    console.log("Portadas interactivas:",landings);
     const generated = await generateRouteHtml(outDir, {
       renderRoute: serverModule.renderRoute,
       buildYear,

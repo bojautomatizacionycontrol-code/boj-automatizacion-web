@@ -5,6 +5,8 @@ import { dirname, join, posix } from "node:path";
 import test from "node:test";
 
 import { lm2500Path } from "../src/content.js";
+import { landingPaths } from "../src/aprende/cursos.js";
+import { metadata as landingMetadata } from "../scripts/course-landings.mjs";
 import {
   getRouteMetadata,
   publicRoutePaths,
@@ -12,6 +14,7 @@ import {
 import {
   generateRouteHtml,
   getSameDocumentFragmentIds,
+  injectPrerenderedRoot,
   outputFileForRoute,
   renderRouteMetadataFragment,
   SSR_HTML_DOCUMENT_BUDGET,
@@ -109,6 +112,17 @@ async function createGeneratedFixture() {
     renderRoute: async (route, year) => prerenderFixture(route, year),
     buildYear: 2026,
   });
+  await mkdir(join(directory, "aprende"), { recursive: true });
+  await writeFile(join(directory, "assets", "Portada-fixture1234.css"), ".gu-demo { display: grid; }", "utf8");
+  await writeFile(join(directory, "assets", "Portada-fixture1234.js"), "export {};", "utf8");
+  for (const route of landingPaths) {
+    const template = templateFor(landingMetadata(route)).replace("</head>",
+      '<link rel="stylesheet" href="/assets/Portada-fixture1234.css">\n' +
+      '<link rel="modulepreload" href="/assets/Portada-fixture1234.js">\n</head>'
+    );
+    const markup = prerenderFixture(route, 2026).replace('<section id="detalle-tecnico"', '<section class="gu-demo" id="detalle-tecnico"');
+    await writeFile(outputFileForRoute(directory, route), injectPrerenderedRoot(template, route, 2026, markup), "utf8");
+  }
   return { directory, generated };
 }
 
@@ -235,17 +249,28 @@ test("aplica presupuestos HTML por documento y para la matriz completa", () => {
   assert.throws(() => validateHtmlBudgets(matrix), /matriz \d+\+404 excede presupuesto HTML/);
 });
 
-test("verifica 56 rutas, 404, las ocho muestras TIA, el taller AutoCAD y el visor LM2500 con assets, CSP y presupuestos", async () => {
+test("verifica 56 rutas, 404, siete portadas, ocho muestras TIA, el taller AutoCAD y el visor LM2500 con assets, CSP y presupuestos", async () => {
   const { directory, generated } = await createGeneratedFixture();
   try {
     assert.equal(generated.length, 57);
     const verified = await verifyPrerenderedHtmlBuild(directory);
-    assert.equal(verified.files, 67);
+    assert.equal(landingPaths.length, 7);
+    assert.equal(verified.files, 74);
     assert.equal(verified.fragments, 114);
     assert.equal(verified.budgets.count, 57);
     assert.equal(verified.csp.generatedFiles, 57);
     assert.equal(verified.csp.inlineScripts, 55);
     assert.equal(verified.csp.hashes, 55);
+
+    const landingPath = outputFileForRoute(directory, landingPaths[0]);
+    const landing = await readFile(landingPath, "utf8");
+    await rm(landingPath);
+    await assert.rejects(verifyPrerenderedHtmlBuild(directory), /faltantes=aprende\//);
+    await writeFile(landingPath, landing.replace('class="gu-demo"', 'class="sin-ejercicio"'), "utf8");
+    await assert.rejects(verifyPrerenderedHtmlBuild(directory), /Portada inválida/);
+    await writeFile(landingPath, landing.replace('<link rel="stylesheet" href="/assets/Portada-fixture1234.css">', ""), "utf8");
+    await assert.rejects(verifyPrerenderedHtmlBuild(directory), /Falta el CSS de la portada/);
+    await writeFile(landingPath, landing, "utf8");
 
     const contactoPath = outputFileForRoute(directory, "/contacto");
     const contacto = await readFile(contactoPath, "utf8");

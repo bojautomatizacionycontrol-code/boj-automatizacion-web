@@ -96,7 +96,9 @@ test("la entrada WEB-M3 hidrata el prerender sin relajar las protecciones previa
   assert.match(mainSource, /rootElement\.dataset\.bojRoute/);
   assert.match(mainSource, /loadRouteComponent\(initialRoute\)/);
   assert.match(packageSource, /"build": "node scripts\/build\.mjs"/);
-  assert.equal((buildSource.match(/await viteBuild\(\{/g) || []).length, 2);
+  assert.equal((buildSource.match(/await viteBuild\(\{/g) || []).length, 3);
+  assert.match(buildSource, /manifest: "\.vite\/landings\.json"/);
+  assert.match(buildSource, /Portada: join\(rootDir, "src", "aprende", "cliente\.jsx"\)/);
   assert.match(buildSource, /ssr: join\(rootDir, "src", "entry-server\.jsx"\)/);
   assert.match(buildSource, /await rm\(prerenderDir, \{ recursive: true, force: true \}\)/);
 });
