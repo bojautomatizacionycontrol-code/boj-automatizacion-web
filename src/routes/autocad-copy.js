@@ -1,5 +1,6 @@
 export const autocadCopy = {
   es: {
+    soon: "Próximamente en Hotmart", deliveryLocal: "Con Mercado Pago recibes los enlaces al PDF y al ZIP por correo. Extrae el ZIP en tu computadora y abre el taller en el navegador.",
     try: "Probar 3 lecciones gratis", free: "Tres lecciones gratuitas", lesson: "Lección", start: "Iniciar la práctica",
     freeIntro: "Elige una práctica y empieza en el navegador, sin instalar AutoCAD ni registrarte. Para dibujar con precisión, te recomendamos usar una computadora con ratón.",
     samples: [
@@ -51,6 +52,7 @@ export const autocadCopy = {
     independent: "Curso independiente de BOJ Automatización y Control. AutoCAD es una marca de Autodesk. La vista isométrica de portada ilustra la pieza del ejercicio 2D.",
   },
   en: {
+    soon: "Coming soon to Hotmart", deliveryLocal: "Mercado Pago buyers receive links to the PDF and ZIP by email. Extract the ZIP on your computer and open the workshop in your browser.",
     try: "Try 3 free lessons", free: "Three free lessons", lesson: "Lesson", start: "Start practice",
     freeIntro: "Try the workshop in Spanish in your browser. No installation or sign-up is required. For precision, use a computer with a mouse.",
     samples: [
@@ -98,6 +100,7 @@ export const autocadCopy = {
     independent: "Independent course by BOJ Automatización y Control. AutoCAD is an Autodesk trademark. The isometric illustration shows the part used in the 2D exercise.",
   },
   pt: {
+    soon: "Em breve na Hotmart", deliveryLocal: "Com o Mercado Pago, você recebe os links do PDF e do ZIP por e-mail. Extraia o ZIP no computador e abra a oficina no navegador.",
     try: "Testar 3 aulas grátis", free: "Três aulas gratuitas", lesson: "Aula", start: "Iniciar a prática",
     freeIntro: "Teste a oficina em espanhol no navegador, sem instalar o AutoCAD nem fazer cadastro. Para desenhar com precisão, use um computador com mouse.",
     samples: [

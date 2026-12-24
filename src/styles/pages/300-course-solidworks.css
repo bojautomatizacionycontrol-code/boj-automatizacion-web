@@ -1197,6 +1197,7 @@
 }
 
 .ac-lessons { padding: clamp(40px, 5vw, 76px) 0; background: #f4f9fc; }
+.ac-lessons .solidworks-section-heading h2 { color: #061b2b; margin-top: 0; }
 .ac-lessons-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .ac-lessons-grid article {
   padding: clamp(20px, 2vw, 30px);
@@ -1215,4 +1216,15 @@
 @media (max-width: 840px) {
   .ac-lessons-grid { grid-template-columns: 1fr; gap: 16px; }
   .ac-lessons-grid a { width: 100%; }
+}
+
+.autocad-course-page .ac-upcoming {
+  display: block;
+  padding: 12px 14px;
+  color: #e6f5ff;
+  font-weight: 700;
+  text-align: center;
+  background: #12384d;
+  border: 1px solid #42718c;
+  border-radius: 8px;
 }

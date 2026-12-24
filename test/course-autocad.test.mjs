@@ -17,7 +17,7 @@ const order = "039c1947-6138-42c3-afcc-cf1ef0b4307d";
 test("AutoCAD muestra el material de BOJ, temario y precio de Hotmart incluso sin Mercado Pago", async t => {
   const server = await createServer({ logLevel: "silent", server: { middlewareMode: true, hmr: false } });
   t.after(() => server.close());
-  const { default: Course } = await server.ssrLoadModule("/src/routes/course-autocad.jsx");
+  const { default: Course, autocadHotmartActive } = await server.ssrLoadModule("/src/routes/course-autocad.jsx");
   const { manualSelection } = await server.ssrLoadModule("/src/routes/autocad-preview.js");
   assert.equal(new Set(manualSelection.map(p => p.page)).size, 15);
   assert.equal(new Set(manualSelection.map(p => p.image)).size, 15);
@@ -38,7 +38,7 @@ test("AutoCAD muestra el material de BOJ, temario y precio de Hotmart incluso si
     assert.match(html, /id="material"[^]*id="ac-taller"[^]*id="programa"[^]*id="ac-compra"[^]*USD 29/);
     assert.equal((html.match(/<details /g) || []).length, 6);
     for (const id of ["ac-taller", "ac-compra", "programa", "material"]) assert.ok(html.includes('href="#' + id + '"'));
-    assert.equal(html.split(hotmart).length - 1, 1);
+    assert.equal(html.split(hotmart).length - 1, Number(autocadHotmartActive));
     assert.doesNotMatch(html, /ac-draft|tia-mp-buy|solidworks-cad|\.zip["?]|\.dwg["?]|\.pdf["?]/i);
   }
 });
@@ -77,7 +77,7 @@ test("AutoCAD cobra con BOJ y ofrece recuperación del manual y taller en los tr
   const { AutoCADCourseContent: Content } = await server.ssrLoadModule("/src/routes/course-autocad.jsx");
   const { default: Checkout, CheckoutDialog, PurchaseForm } = await server.ssrLoadModule("/src/routes/course-tia-checkout.jsx");
   const { autocadCopy } = await server.ssrLoadModule("/src/routes/autocad-copy.js");
-  const render = props => renderToStaticMarkup(createElement(Content, props));
+  const render = props => renderToStaticMarkup(createElement(Content, { international: true, ...props }));
   assert.equal(autocadLevel, 6);
   assert.equal(autocadUsd, 29);
   assert.equal(prices[autocadLevel], 47995);
@@ -91,6 +91,9 @@ test("AutoCAD cobra con BOJ y ofrece recuperación del manual y taller en los tr
     const copy = autocadCopy[language];
     const labels = { ...checkoutCopy[language], ...autocadCheckoutCopy[language] };
     const amount = language === "en" ? "ARS 47,995" : "ARS 47.995";
+    const pending = render({ route, international: false, checkout: { Component, mode: "live" } });
+    assert.ok(pending.includes(copy.soon) && pending.includes("tia-mp-buy") && !pending.includes(hotmart));
+    assert.ok(!pending.includes(hotmartLinks.subscriptionManagementUrl));
     const fallback = render({ route, unavailable: true });
     assert.match(fallback, /role="alert"/);
     assert.ok(fallback.includes(returnUnavailable[language]) && fallback.includes(hotmart));

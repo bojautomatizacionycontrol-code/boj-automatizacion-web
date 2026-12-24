@@ -219,7 +219,7 @@ export function CheckoutDialog({ mode, labels, course, close, children }) {
   );
 }
 
-export default function CourseCheckout({ mode, copy, price, language, level, children, payment, product = "tia" }) {
+export default function CourseCheckout({ mode, copy, price, language, level, children, payment, international = true, product = "tia" }) {
   const solidworks = product === "solidworks";
   const s7 = !solidworks && level === s7Level;
   const autocad = product === "tia" && level === autocadLevel;
@@ -278,11 +278,11 @@ export default function CourseCheckout({ mode, copy, price, language, level, chi
           <section className="tia-channel tia-hotmart">
             <h3><Globe size={17} aria-hidden="true" /> {labels.international}</h3>
             <strong>{price}</strong>
-            <p>{labels.hotmart} <span className="tia-channel-material">{labels.hotmartMaterial}</span></p>
+            <p>{labels.hotmart} {international && <span className="tia-channel-material">{labels.hotmartMaterial}</span>}</p>
             {children}
-            <a className="tia-purchase-guide" href={hotmartLinks.subscriptionManagementUrl} title={labels.hotmartHint} target="_blank" rel="noopener noreferrer">
+            {international && <a className="tia-purchase-guide" href={hotmartLinks.subscriptionManagementUrl} title={labels.hotmartHint} target="_blank" rel="noopener noreferrer">
               <BookOpen size={16} aria-hidden="true" /> {labels.hotmartAccess}
-            </a>
+            </a>}
           </section>
         </div>
       </div>

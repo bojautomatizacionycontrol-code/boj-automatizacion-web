@@ -20,6 +20,8 @@ const materialIcons = [Monitor, BookOpenText, FolderOpen, Download];
 
 // Hotmart BOJ 9400066. Mercado Pago uses BOJ's shared course service.
 const checkoutUrl = "https://pay.hotmart.com/E109158070C";
+// Enable only after the public checkout shows the approved BOJ product.
+export const autocadHotmartActive = false;
 const price = "USD " + autocadUsd;
 
 export default function AutoCADCoursePage({ route }) {
@@ -27,11 +29,13 @@ export default function AutoCADCoursePage({ route }) {
   return <AutoCADCourseContent route={route} checkout={checkout} unavailable={unavailable} />;
 }
 
-export function AutoCADCourseContent({ route = "/cursos/autocad", checkout, unavailable }) {
+export function AutoCADCourseContent({ route = "/cursos/autocad", checkout, unavailable, international = autocadHotmartActive }) {
   const language = route.startsWith("/en/") ? "en" : route.startsWith("/pt/") ? "pt" : "es";
   const c = autocadCopy[language];
-  const hotmartLink = (
+  const hotmartLink = international ? (
     <a className="mock-btn mock-btn-primary solidworks-purchase-link" href={checkoutUrl} target="_blank" rel="noopener noreferrer">{c.buy}<ShoppingCart size={18} aria-hidden="true" /></a>
+  ) : (
+    <span className="ac-upcoming">{c.soon}</span>
   );
   const pages = manualSelection.map(sample => ({
     label: (language === "en" ? "p. " : "pág. ") + sample.page + " · " + sample[language],
@@ -108,7 +112,7 @@ export function AutoCADCourseContent({ route = "/cursos/autocad", checkout, unav
 
       <section className="solidworks-offer" id="incluye">
         <div className="section-container">
-          <div className="solidworks-section-heading"><h2>{c.included}</h2><p>{c.delivery}</p></div>
+          <div className="solidworks-section-heading"><h2>{c.included}</h2><p>{international ? c.delivery : c.deliveryLocal}</p></div>
           <div className="solidworks-offer-grid">
             <div className="solidworks-includes-list">
               {c.materials.map(([title, text], i) => {
@@ -151,7 +155,7 @@ export function AutoCADCourseContent({ route = "/cursos/autocad", checkout, unav
       {checkout ? (
         <checkout.Component product="tia" mode={checkout.mode} payment={checkout.payment}
           copy={{ title: c.title, companionPdf: c.purchase, pdfLink: c.sample }}
-          price={price} language={language} level={autocadLevel}>
+          international={international} price={price} language={language} level={autocadLevel}>
           {hotmartLink}
         </checkout.Component>
       ) : (
