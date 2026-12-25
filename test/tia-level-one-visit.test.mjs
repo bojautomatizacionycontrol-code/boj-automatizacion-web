@@ -251,13 +251,13 @@ test("La práctica en la ficha conserva solo los tres códigos, reutiliza el rec
 
 test("Impultienda conserva la campaña y el checkout al alternar las dos muestras", () => {
   const browser = storageBrowser();
-  const query = "checkout=impultienda&utm_source=Facebook&utm_medium=paid_social&utm_campaign=N1%20Diciembre&utm_content=Reel%201&utm_term=Principiantes&utm_id=123&email=oculto%40example.test&fbclid=omitido";
+  const query = "checkout=impultienda&utm_source=Facebook&utm_medium=paid_social&utm_campaign=N1%20Diciembre&utm_content=Reel%201%20%2B%20TON%20%232&utm_term=Principiantes&utm_id=123&email=oculto%40example.test&fbclid=omitido";
   const first = sample({ browser, search: "?" + query });
   const checkout = new URL(first.offers[0].href);
   assert.equal(checkout.origin + checkout.pathname, "https://bojautomatizacion.impultienda.ar/checkout");
   assert.deepEqual(Object.fromEntries(checkout.searchParams), {
     utm_source: "Facebook", utm_medium: "paid_social", utm_campaign: "N1 Diciembre",
-    utm_content: "Reel 1", utm_term: "Principiantes", utm_id: "123",
+    utm_content: "Reel 1 + TON #2", utm_term: "Principiantes", utm_id: "123",
   });
   const alternate = new URL(first.offers[1].href, origin);
   assert.equal(alternate.searchParams.get("checkout"), "impultienda");

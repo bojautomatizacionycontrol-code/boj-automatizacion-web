@@ -56,7 +56,7 @@
   const coursePath = "/cursos/tia-portal";
   const storeOrigin = "https://bojautomatizacion.impultienda.ar";
   const transferKeys = [...campaignKeys, "utm_content", "utm_term", "utm_id"];
-  const transferValue = /^[\p{L}\p{N}][\p{L}\p{N} _|.-]{0,95}$/u;
+  const transferValue = /^[\p{L}\p{N}][\p{L}\p{N} _|.#()+-]{0,99}$/u;
   const transferred = new URLSearchParams();
   if (fromImpultienda) {
     for (const field of transferKeys) {
