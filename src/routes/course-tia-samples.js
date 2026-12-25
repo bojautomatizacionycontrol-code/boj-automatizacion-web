@@ -1,6 +1,6 @@
-export const tiaSampleMenuStylesheet = "/muestras/menu-lecciones.css";
-const sampleMenuScript = "/muestras/tia-portal/menu-lecciones.js";
-const levelOneHeadScripts = ["/muestras/tia-portal/recorrido.js", sampleMenuScript];
+export const tiaSampleMobileStylesheet = "/muestras/leccion-movil.css";
+const sampleMobileScript = "/muestras/leccion-movil.js";
+const levelOneHeadScripts = ["/muestras/tia-portal/recorrido.js", sampleMobileScript];
 export const tiaLevelOneSamples = [
   {
     path: "/muestras/tia-portal/enclavamiento",
@@ -19,7 +19,7 @@ export const tiaLevelOneSamples = [
   },
 ];
 
-const levelTwoHeadScripts = ["/muestras/tia-portal-nivel-2/tema.js", sampleMenuScript];
+const levelTwoHeadScripts = ["/muestras/tia-portal-nivel-2/tema.js", sampleMobileScript];
 export const tiaLevelTwoSamples = [
   {
     path: "/muestras/tia-portal-nivel-2/entradas-analogicas",
@@ -49,14 +49,14 @@ const levelThreeLicenses = ["barlow", "barlowsemicondensed", "jetbrainsmono"].ma
 export const tiaLevelThreeSamples = [
   {
     path: levelThreeRoot + "/scl-intro",
-    headScripts: [sampleMenuScript],
+    headScripts: [sampleMobileScript],
     stylesheet: levelThreeRoot + "/muestra.css",
     licenses: levelThreeLicenses,
     images: [levelThreeRoot + "/img/tia-scl-intro.jpg"],
   },
   {
     path: levelThreeRoot + "/graph-intro",
-    headScripts: [sampleMenuScript],
+    headScripts: [sampleMobileScript],
     stylesheet: levelThreeRoot + "/muestra.css",
     licenses: levelThreeLicenses,
     images: [levelThreeRoot + "/img/tia-graph-intro.jpg", levelThreeRoot + "/img/tia-graph-intro-2.jpg"],
@@ -66,7 +66,7 @@ export const tiaLevelThreeSamples = [
 const diagnosisRoot = "/muestras/diagnostico-tia-portal";
 export const tiaDiagnosisSamples = ["led-cpu", "bufer"].map((lesson) => ({
   path: `${diagnosisRoot}/${lesson}`,
-  headScripts: [sampleMenuScript],
+  headScripts: [sampleMobileScript],
   stylesheet: diagnosisRoot + "/muestra.css",
   licenses: levelThreeLicenses,
   images: [],
