@@ -10,7 +10,7 @@ import { getTiaCheckoutUrl, tiaLevelOne, tiaPreviewAnchors } from "../src/routes
 import { tiaDiagnosis } from "../src/routes/course-tia-diagnosis-content.js";
 import { tiaLevelThree } from "../src/routes/course-tia-level-three-content.js";
 import { tiaLevelTwo } from "../src/routes/course-tia-level-two-content.js";
-import { tiaLevelOneSamples, tiaLevelTwoSamples, tiaLevelThreeSamples, tiaDiagnosisSamples, tiaSampleMenuStylesheet } from "../src/routes/course-tia-samples.js";
+import { tiaLevelOneSamples, tiaLevelTwoSamples, tiaLevelThreeSamples, tiaDiagnosisSamples, tiaSampleMobileStylesheet } from "../src/routes/course-tia-samples.js";
 
 const appSource = await readRuntimeAppSource();
 const [tiaSource, tiaLevelTwoSource, tiaLevelThreeSource, tiaSharedSource] = await Promise.all(
@@ -143,7 +143,7 @@ test("las fichas enlazan ocho lecciones completas con sus recursos y conservan p
     {
       folder: "/muestras/tia-portal/",
       registry: tiaLevelOneSamples,
-      extra: ["recorrido.js", "menu-lecciones.js"],
+      extra: ["recorrido.js"],
       lessonId: /\{id:'([^']+)',shot:/g,
       style: "enclavamiento.css",
       lessons: [
@@ -203,7 +203,7 @@ test("las fichas enlazan ocho lecciones completas con sus recursos y conservan p
       assert.equal(registry[index].stylesheet, folder + style);
       assert.deepEqual(registry[index].images, images.map((image) => folder + "img/" + image));
       assert.ok(document.includes('href="' + folder + style + '"'));
-      assert.ok(document.includes('href="' + tiaSampleMenuStylesheet + '"'));
+      assert.ok(document.includes('href="' + tiaSampleMobileStylesheet + '"'));
       assert.match(document, /<button class="sample-menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Mostrar lecciones<\/button>\s*<nav id="nav"/);
       assert.ok(document.includes('src="' + folder + slug + '.js"'));
       for (const headScript of registry[index].headScripts ?? []) {

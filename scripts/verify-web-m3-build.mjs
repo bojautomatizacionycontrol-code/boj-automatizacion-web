@@ -6,7 +6,7 @@ import { lm2500Path } from "../src/content.js";
 import { validateLanding } from "./course-landings.mjs";
 import { landingPaths } from "../src/aprende/cursos.js";
 import { getRouteMetadata, publicRoutePaths } from "../src/route-metadata.js";
-import { tiaSampleMenuStylesheet, tiaSamplePages } from "../src/routes/course-tia-samples.js";
+import { tiaSampleMobileStylesheet, tiaSamplePages } from "../src/routes/course-tia-samples.js";
 import { CSP_SOURCE_INVENTORY, validateBuiltCsp } from "./csp-policy.mjs";
 import {
   getSameDocumentFragmentIds,
@@ -51,7 +51,7 @@ const TIA_SAMPLE_DOCUMENTS = tiaSamplePages.map(({ path, stylesheet, images, lic
   headScripts: headScripts.map((script) => script.slice(1)),
   scriptPath: `${path.slice(1)}.js`,
   stylePath: stylesheet.slice(1),
-  additionalStyles: [tiaSampleMenuStylesheet.slice(1)],
+  additionalStyles: [tiaSampleMobileStylesheet.slice(1)],
   referencedAssets: images.map((image) => image.slice(1)),
   externalStyles: CSP_SOURCE_INVENTORY.externalStyles,
 }));

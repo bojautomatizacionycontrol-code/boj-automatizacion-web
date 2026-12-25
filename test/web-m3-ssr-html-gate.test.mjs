@@ -89,7 +89,9 @@ async function createGeneratedFixture() {
     );
   }
 
-  await cp(new URL("../public/muestras/menu-lecciones.css", import.meta.url), join(directory, "muestras/menu-lecciones.css"));
+  for (const file of ["leccion-movil.css", "leccion-movil.js"]) {
+    await cp(new URL("../public/muestras/" + file, import.meta.url), join(directory, "muestras", file));
+  }
 
   const lm2500Document = `${lm2500Path.slice(1)}.html`;
   await mkdir(join(directory, "recursos"), { recursive: true });

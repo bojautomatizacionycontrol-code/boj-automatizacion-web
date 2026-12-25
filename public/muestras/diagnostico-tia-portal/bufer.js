@@ -151,7 +151,7 @@ function dgPane(){const D=L.D,tabs=L.dg.tabs||['planta','tia','prog','parte'];if
 /* ---- planta: cinta transportadora con su tablero ----
    field: q1 guardamotor cerrado · k1 bobina del contactor sana · b1 sensor sano · b1c cable del sensor sano · f2 fusible de 24 V de salidas sano · cable red conectado · trip: el motor se sobrecarga y dispara Q1 */
 function plantaHTML(){const F=()=>L.D.field,box=(x,y,w,t1,t2,ok,cls='plok')=>`<g transform="translate(${x},${y})"><rect width="${w}" height="40" rx="4" class="pld"/><text x="${w/2}" y="17" class="pls" text-anchor="middle">${t1}</text><text x="${w/2}" y="32" class="pls" text-anchor="middle">${t2}</text><circle cx="${w-8}" cy="8" r="4" data-k="${K(ok)}" data-c="on" class="${cls}"/></g>`;
-  return`<div class="plnt"><svg viewBox="0 0 640 250" class="plsvg" role="img" aria-label="Planta: tablero, cinta transportadora, motor y sensor">
+  return`<div class="plnt"><div class="plant-diagram" tabindex="0" role="region" aria-label="Diagrama de la planta"><svg viewBox="0 0 640 250" class="plsvg" role="img" aria-label="Planta: tablero, cinta transportadora, motor y sensor">
   <rect x="6" y="8" width="214" height="232" rx="8" class="plb"/><text x="16" y="28" class="plt">Tablero de la cinta</text>
   ${box(16,40,62,'F2','24 V salidas',()=>F().f2!==false)}${box(84,40,62,'Q1','guardamotor',()=>F().q1!==false)}${box(152,40,60,'K1','contactor',()=>dgK1(),'plon')}
   ${box(16,92,96,'Q0','seccionador',()=>F().sec!==false)}
@@ -164,7 +164,7 @@ function plantaHTML(){const F=()=>L.D.field,box=(x,y,w,t1,t2,ok,cls='plok')=>`<g
   <g transform="translate(250,192)"><circle cx="22" cy="22" r="20" class="plm"/><g data-k="${K(()=>dgMotor())}" data-c="mv" class="plrot">${[0,120,240].map(a=>`<path d="M22 22L19 6Q22 4 25 6Z" transform="rotate(${a} 22 22)" class="plf"/>`).join('')}</g><text x="52" y="27" class="pls">M1 · motor de la cinta</text></g>
   <text x="240" y="30" class="pls" data-v="${V(()=>'Pieza: '+(L.D.pos>=1?'al final de la cinta':dgMotor()?'avanzando':'quieta'))}"></text>
   <text x="240" y="50" class="pls" data-v="${V(()=>'LED del sensor B1: '+(dgB1()?'encendido':'apagado'))}"></text>
-  </svg>
+  </svg></div>
   ${L.dg.acts&&L.dg.acts.length?`<div class="dga"><h4>Acciones en la planta</h4>${[...new Set(L.dg.acts.map(a=>a.c))].map(c=>`<div class="dgag"><small>${esc(c)}</small>${L.dg.acts.filter(a=>a.c===c).map(a=>`<button data-dga="${a.id}">${esc(a.l)}</button>`).join('')}</div>`).join('')}</div>`:''}
   <div class="dglog"><h4>Registro de la guardia <small data-v="${V(()=>dgScore())}"></small> <button class="mini dgrs" data-dgc="reset">Empezar la guardia de nuevo</button></h4><ol id="dglog"></ol></div></div>`}
 const dgK1=()=>!L.D.off&&L.D.pw!==false&&!!get('Q0.0')&&L.D.field.f2!==false&&L.D.field.k1!==false&&!L.D.stop;
