@@ -46,12 +46,44 @@
   } catch { /* La sesión de pestaña es opcional. */ }
   const active = tabVisit ? visits.find(item => item.visit === tabVisit) : visits[0];
   const campaign = campaignFrom(location.search) || active?.campaign || "";
-  const allowedLinks = new Set(["/cursos/tia-portal", ...samples.map(id => "/muestras/tia-portal/" + id)]);
+  const query = new URLSearchParams(location.search);
+  const destinations = query.getAll("checkout");
+  const impultiendaOrigin = destinations.length === 1 && destinations[0] === "impultienda";
+  const legacyImpultiendaOrigin = destinations.length === 0 &&
+    campaignFrom(location.search) === "utm_source=impultienda&utm_medium=referral&utm_campaign=tia_n1";
+  const fromImpultienda = impultiendaOrigin || legacyImpultiendaOrigin;
+  const samplePaths = new Set(samples.map(id => "/muestras/tia-portal/" + id));
+  const coursePath = "/cursos/tia-portal";
+  const storeOrigin = "https://bojautomatizacion.impultienda.ar";
+  const transferKeys = [...campaignKeys, "utm_content", "utm_term", "utm_id"];
+  const transferValue = /^[\p{L}\p{N}][\p{L}\p{N} _|.#()+-]{0,99}$/u;
+  const transferred = new URLSearchParams();
+  if (fromImpultienda) {
+    for (const field of transferKeys) {
+      const values = query.getAll(field);
+      if (values.length === 1 && transferValue.test(values[0])) transferred.set(field, values[0]);
+    }
+  }
   globalThis.bojN1CampaignLinks = () => {
-    if (!campaign) return;
+    if (!campaign && !fromImpultienda) return;
     for (const link of document.querySelectorAll('a[href^="/cursos/tia-portal"],a[href^="/muestras/tia-portal/"]')) {
       const url = new URL(link.href, location.origin);
-      if (url.origin === location.origin && allowedLinks.has(url.pathname)) {
+      const isSample = samplePaths.has(url.pathname);
+      if (url.origin !== location.origin || (!isSample && url.pathname !== coursePath)) continue;
+      if (fromImpultienda && isSample) {
+        const next = new URLSearchParams(transferred);
+        next.set("checkout", "impultienda");
+        link.setAttribute("href", url.pathname + "?" + next + url.hash);
+      } else if (fromImpultienda && (url.hash === "#tia-compra" || url.hash === "#tia-muestra")) {
+        const checkout = url.hash === "#tia-compra";
+        const destination = new URL(checkout ? "/checkout" : "/#practicas", storeOrigin);
+        destination.search = transferred.toString();
+        link.setAttribute("href", destination.href);
+        link.setAttribute("referrerpolicy", "no-referrer");
+        if (checkout && link.firstChild?.nodeType === 3) {
+          link.firstChild.textContent = "Comprar Nivel 1 en Impultienda ";
+        }
+      } else if (campaign) {
         link.setAttribute("href", url.pathname + "?" + campaign + url.hash);
       }
     }
