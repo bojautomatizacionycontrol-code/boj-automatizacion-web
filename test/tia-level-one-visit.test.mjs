@@ -17,7 +17,7 @@ const key = "boj-tia-n1-visit";
 function sample({ browser, search = "", sample = "enclavamiento", uuid = visit, time = now }) {
   const makeLink = (path) => ({
     href: path,
-    setAttribute(_, value) { this.href = value; },
+    setAttribute(name, value) { this[name] = value; },
   });
   const offers = [makeLink("/cursos/tia-portal#tia-compra"), makeLink("/muestras/tia-portal/temporizador-ton")];
   const requests = [];
@@ -247,4 +247,33 @@ test("La práctica en la ficha conserva solo los tres códigos, reutiliza el rec
   Object.defineProperty(browser, "localStorage", { get() { throw new Error("blocked"); } });
   record("start");
   assert.equal(bodies.length, 4);
+});
+
+test("Impultienda conserva la campaña y el checkout al alternar las dos muestras", () => {
+  const browser = storageBrowser();
+  const query = "checkout=impultienda&utm_source=Facebook&utm_medium=paid_social&utm_campaign=N1%20Diciembre&utm_content=Reel%201&utm_term=Principiantes&utm_id=123&email=oculto%40example.test&fbclid=omitido";
+  const first = sample({ browser, search: "?" + query });
+  const checkout = new URL(first.offers[0].href);
+  assert.equal(checkout.origin + checkout.pathname, "https://bojautomatizacion.impultienda.ar/checkout");
+  assert.deepEqual(Object.fromEntries(checkout.searchParams), {
+    utm_source: "Facebook", utm_medium: "paid_social", utm_campaign: "N1 Diciembre",
+    utm_content: "Reel 1", utm_term: "Principiantes", utm_id: "123",
+  });
+  const alternate = new URL(first.offers[1].href, origin);
+  assert.equal(alternate.searchParams.get("checkout"), "impultienda");
+  assert.equal(alternate.pathname, "/muestras/tia-portal/temporizador-ton");
+  const second = sample({ browser: storageBrowser(), search: alternate.search, sample: "temporizador-ton" });
+  assert.equal(second.offers[0].href, first.offers[0].href);
+});
+
+test("el retorno funciona con GPC, con la campaña anterior y sin parámetros ajenos", () => {
+  const browser = storageBrowser();
+  browser.navigator.globalPrivacyControl = true;
+  const resolved = sample({ browser, search: "?checkout=impultienda&utm_source=one&utm_source=two&utm_content=nombre%40example.test&next=https%3A%2F%2Fpago.test" });
+  assert.equal(resolved.requests.length, 0);
+  assert.equal(resolved.offers[0].href, "https://bojautomatizacion.impultienda.ar/checkout");
+  const legacy = sample({ browser, search: "?utm_source=impultienda&utm_medium=referral&utm_campaign=tia_n1" });
+  assert.equal(legacy.offers[0].href, "https://bojautomatizacion.impultienda.ar/checkout?utm_source=impultienda&utm_medium=referral&utm_campaign=tia_n1");
+  const direct = sample({ browser });
+  assert.equal(direct.offers[0].href, "/cursos/tia-portal#tia-compra");
 });
