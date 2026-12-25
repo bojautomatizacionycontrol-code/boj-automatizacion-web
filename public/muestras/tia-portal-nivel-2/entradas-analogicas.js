@@ -463,6 +463,7 @@ function drawTrace(){
 function nav(){
   let i=0,o='';G.forEach(([g,n])=>{o+=`<h3>${g}</h3>`;for(let k=0;k<n;k++,i++){const l=LS[i];if(!l)break;o+=`<a href="#${l.id}" class="${l===L?'cur ':''}${isDone(l)?'ok':''}"><span class="n">${isDone(l)?'✓':i+1}</span><span class="t">${esc(l.n)}</span></a>`}});
   const dn=LS.filter(isDone).length;$('#nav').innerHTML=`<div class="nh"><b>Programación LAD en TIA Portal · Nivel 2</b><small class="by">BOJ Automatización &amp; Control</small><div class="bar"><i data-sample-style="width:${dn/LS.length*100}%"></i></div><small>${dn} de ${LS.length} lección completada</small><a class="sample-return" href="/cursos/tia-portal-nivel-2#tia-muestra">← Volver a la ficha del Nivel 2</a><button class="thm" type="button" data-thm><span class="thm-to-light"><span aria-hidden="true">☀</span> Modo claro</span><span class="thm-to-dark"><span aria-hidden="true">☾</span> Modo oscuro</span></button></div>`+o;
+  $('#nav').insertAdjacentHTML("beforeend", '<h3>Otra muestra gratuita</h3><a class="other" href="/muestras/tia-portal-nivel-2/fb-db-instancia"><span class="t">FB y DB de instancia</span></a>');
   applySampleStyles($('#nav'));
   $('#pct').textContent=Math.round(dn/LS.length*100)+' %';$('#pcs').textContent=`${dn} de ${LS.length} lección completada`;$('#pbar').style.width=dn/LS.length*100+'%';
 }

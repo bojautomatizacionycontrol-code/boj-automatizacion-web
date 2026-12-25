@@ -1,4 +1,6 @@
-const levelOneHeadScripts = ["/muestras/tia-portal/recorrido.js", "/muestras/tia-portal/menu-lecciones.js"];
+export const tiaSampleMenuStylesheet = "/muestras/menu-lecciones.css";
+const sampleMenuScript = "/muestras/tia-portal/menu-lecciones.js";
+const levelOneHeadScripts = ["/muestras/tia-portal/recorrido.js", sampleMenuScript];
 export const tiaLevelOneSamples = [
   {
     path: "/muestras/tia-portal/enclavamiento",
@@ -17,11 +19,11 @@ export const tiaLevelOneSamples = [
   },
 ];
 
-const levelTwoThemeScript = "/muestras/tia-portal-nivel-2/tema.js";
+const levelTwoHeadScripts = ["/muestras/tia-portal-nivel-2/tema.js", sampleMenuScript];
 export const tiaLevelTwoSamples = [
   {
     path: "/muestras/tia-portal-nivel-2/entradas-analogicas",
-    headScripts: [levelTwoThemeScript],
+    headScripts: levelTwoHeadScripts,
     stylesheet: "/muestras/tia-portal-nivel-2/entradas-analogicas.css",
     images: [
       "/muestras/tia-portal-nivel-2/img/tia-analog-entrada.jpg",
@@ -30,7 +32,7 @@ export const tiaLevelTwoSamples = [
   },
   {
     path: "/muestras/tia-portal-nivel-2/fb-db-instancia",
-    headScripts: [levelTwoThemeScript],
+    headScripts: levelTwoHeadScripts,
     stylesheet: "/muestras/tia-portal-nivel-2/entradas-analogicas.css",
     images: [
       "/muestras/tia-portal-nivel-2/img/tia-fb.jpg",
@@ -47,12 +49,14 @@ const levelThreeLicenses = ["barlow", "barlowsemicondensed", "jetbrainsmono"].ma
 export const tiaLevelThreeSamples = [
   {
     path: levelThreeRoot + "/scl-intro",
+    headScripts: [sampleMenuScript],
     stylesheet: levelThreeRoot + "/muestra.css",
     licenses: levelThreeLicenses,
     images: [levelThreeRoot + "/img/tia-scl-intro.jpg"],
   },
   {
     path: levelThreeRoot + "/graph-intro",
+    headScripts: [sampleMenuScript],
     stylesheet: levelThreeRoot + "/muestra.css",
     licenses: levelThreeLicenses,
     images: [levelThreeRoot + "/img/tia-graph-intro.jpg", levelThreeRoot + "/img/tia-graph-intro-2.jpg"],
@@ -62,6 +66,7 @@ export const tiaLevelThreeSamples = [
 const diagnosisRoot = "/muestras/diagnostico-tia-portal";
 export const tiaDiagnosisSamples = ["led-cpu", "bufer"].map((lesson) => ({
   path: `${diagnosisRoot}/${lesson}`,
+  headScripts: [sampleMenuScript],
   stylesheet: diagnosisRoot + "/muestra.css",
   licenses: levelThreeLicenses,
   images: [],

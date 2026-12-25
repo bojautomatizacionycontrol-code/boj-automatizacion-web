@@ -6,7 +6,7 @@ import { lm2500Path } from "../src/content.js";
 import { validateLanding } from "./course-landings.mjs";
 import { landingPaths } from "../src/aprende/cursos.js";
 import { getRouteMetadata, publicRoutePaths } from "../src/route-metadata.js";
-import { tiaSamplePages } from "../src/routes/course-tia-samples.js";
+import { tiaSampleMenuStylesheet, tiaSamplePages } from "../src/routes/course-tia-samples.js";
 import { CSP_SOURCE_INVENTORY, validateBuiltCsp } from "./csp-policy.mjs";
 import {
   getSameDocumentFragmentIds,
@@ -51,6 +51,7 @@ const TIA_SAMPLE_DOCUMENTS = tiaSamplePages.map(({ path, stylesheet, images, lic
   headScripts: headScripts.map((script) => script.slice(1)),
   scriptPath: `${path.slice(1)}.js`,
   stylePath: stylesheet.slice(1),
+  additionalStyles: [tiaSampleMenuStylesheet.slice(1)],
   referencedAssets: images.map((image) => image.slice(1)),
   externalStyles: CSP_SOURCE_INVENTORY.externalStyles,
 }));
@@ -140,7 +141,7 @@ function extractBuildYear(html, route) {
 }
 
 async function verifyStandaloneDocument(outDir, {
-  name, documentPath, scriptPath, stylePath, referencedAssets, licenseFiles = [], externalStyles = [], headScripts = [],
+  name, documentPath, scriptPath, stylePath, referencedAssets, licenseFiles = [], externalStyles = [], headScripts = [], additionalStyles = [],
 }) {
   const html = await readFile(join(outDir, documentPath), "utf8");
   const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
@@ -156,13 +157,13 @@ async function verifyStandaloneDocument(outDir, {
   const stylesheetHrefs = [...html.matchAll(/<link\b[^>]*\shref\s*=\s*(["'])(.*?)\1[^>]*>/gi)]
     .filter(([tag]) => /\srel\s*=\s*(["'])stylesheet\1/i.test(tag))
     .map((match) => match[2]);
-  const localStyle = `/${stylePath}`;
-  if (!stylesheetHrefs.includes(localStyle) || stylesheetHrefs.some((href) =>
-    href !== localStyle && !externalStyles.some((origin) => href.startsWith(`${origin}/`))
+  const localStyles = [stylePath, ...additionalStyles].map((path) => `/${path}`);
+  if (localStyles.some((href) => !stylesheetHrefs.includes(href)) || stylesheetHrefs.some((href) =>
+    !localStyles.includes(href) && !externalStyles.some((origin) => href.startsWith(`${origin}/`))
   )) {
     throw new Error(`${name}: se esperaba la hoja de estilos local y solo orígenes de estilos permitidos por CSP`);
   }
-  for (const path of [...expectedScripts, stylePath, ...referencedAssets, ...licenseFiles]) {
+  for (const path of [...expectedScripts, stylePath, ...additionalStyles, ...referencedAssets, ...licenseFiles]) {
     const assetFile = await stat(join(outDir, path)).catch(() => null);
     if (!assetFile?.isFile() || !assetFile.size) {
       throw new Error(`${name}: asset inexistente o vacío /${path}`);
