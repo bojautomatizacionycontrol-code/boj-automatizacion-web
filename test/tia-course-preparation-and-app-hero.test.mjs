@@ -143,7 +143,7 @@ test("las fichas enlazan ocho lecciones completas con sus recursos y conservan p
     {
       folder: "/muestras/tia-portal/",
       registry: tiaLevelOneSamples,
-      extra: ["recorrido.js"],
+      extra: ["recorrido.js", "menu-lecciones.js"],
       lessonId: /\{id:'([^']+)',shot:/g,
       style: "enclavamiento.css",
       lessons: [

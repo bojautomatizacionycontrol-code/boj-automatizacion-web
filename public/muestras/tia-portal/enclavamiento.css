@@ -75,7 +75,7 @@
    PICTURE each lesson's live ladder program (green power flow, blue dashed when off) driven by a real-looking bench of pushbuttons, lamps and motors
    COLOUR white sheet, petrol #0d4a52 band, dark metal bench, TIA green for power flow, blue for no flow, amber accent
    TYPE Barlow Semi Condensed 700 (industrial labelling) + Barlow, JetBrains Mono for operands
-   LAYOUT laptop: lesson rail left, ladder + bench side by side, missions under bench; phone: chips row, ladder, bench, theory */
+   LAYOUT laptop: lesson rail left, ladder + bench side by side, missions under bench; phone: collapsible lesson list, ladder, bench, theory */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1416);--ink:light-dark(#13201f,#e4ebe9);--mut:light-dark(#566565,#97a6a5);--line:light-dark(#d8dfde,#243238);--sheet:light-dark(#f8faf9,#111a1d);--soft:light-dark(#eef3f2,#16232a);--pe:#0d4a52;--pe2:#0a3a41;--bench:#1b2a30;--bench2:#243840;--on:light-dark(#13a137,#38d15c);--off:light-dark(#2d6bd4,#5f92f0);--acc:#ffb000;--bad:light-dark(#c7362a,#ff6b5c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -85,7 +85,7 @@ h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.05;
 code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88em}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.top{background:var(--pe);color:#fff;padding:12px max(3vw,16px);display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+.top{background:var(--pe);color:#fff;padding:12px max(3vw,16px);display:none;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
 .top h1{font-size:clamp(22px,2.4vw,28px)}
 .top p{margin:2px 0 0;color:#cfe5e4;font-size:15px;max-width:70ch}
 @media(max-height:950px){.top p{display:none}}
@@ -101,8 +101,7 @@ nav{border-right:1px solid var(--line);padding:0 12px 30px;position:sticky;top:0
 .nh .bar{height:8px;background:#ffffff26;border-radius:4px;overflow:hidden;margin:10px 0 4px}
 .nh .bar i{display:block;height:100%;background:var(--acc)}
 .nh small{font-size:13px;color:#cfe5e4}
-@media(min-width:821px){.top{display:none}}
-@media(max-width:820px){.nh{display:none}}
+.sample-menu-toggle{display:none}
 nav h3{font-size:13px;color:var(--mut);margin:16px 8px 6px;font-family:Barlow;font-weight:600;letter-spacing:0}
 nav a{display:flex;gap:10px;align-items:center;padding:7px 8px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.25}
 nav a:hover{background:var(--soft)}
@@ -316,7 +315,7 @@ body{padding-bottom:92px}
 .foot{color:var(--mut);font-size:13px;margin-top:30px}.foot b{color:var(--ink)}.nh .by{display:block;margin-top:3px;color:#cfe5e4;font-size:13px}.nh .lic{display:block;margin-top:8px;padding:5px 8px;border-radius:6px;background:#ffffff1a;color:#fff;font-size:12.5px;line-height:1.3}
 @media(prefers-reduced-motion:reduce){.scan div,.motor.on .rot{animation:none}}
 @media(max-width:1100px){.lab{display:flex;flex-direction:column;height:auto;max-height:none}.lab>.side{display:contents}.lab>.ed{order:1}.bench{order:2}.ins{order:3;height:auto}.msb{order:4}.ed>.segs{max-height:58svh}.pane{max-height:340px}.cols{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr)}nav{position:static;max-height:none;height:auto;align-items:center;border-right:0;border-bottom:1px solid var(--line);display:flex;overflow-x:auto;gap:6px;padding:10px 12px}nav h3{display:none}nav a{flex:none;font-size:14px;border:1px solid var(--line)}nav a .t{max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.ctl>div{width:76px}.tb .cyc{margin-left:0;width:100%}}
 
 /* ---- nivel 2 ---- */
@@ -759,14 +758,46 @@ nav a:focus-visible,.nx a:focus-visible{outline:2px solid var(--acc);outline-off
 .sample-right{text-align:right}
 .sample-entries{margin-top:10px}
 .sample-note{margin:10px 14px}
-@media(max-width:820px){
- .top {flex-wrap:wrap;gap:8px}
- .top .prog {display:none}
- .top h1{font-size:17px}
+@media (max-width:820px), (max-width:1100px) and (hover:none) and (pointer:coarse) {
+ .top{display:flex;gap:8px}
  .top a{color:#ffda75;font-weight:600}
- nav {padding:6px 10px;display:grid;grid-template-columns:1fr 1fr}
- nav a .t{white-space:normal;max-width:none;text-overflow:clip;overflow:visible}
- nav a,nav a.other{font-size:13px;white-space:normal;min-width:0;margin:0;min-height:46px;padding:6px 4px;gap:6px}
+ .wrap{grid-template-columns:minmax(0,1fr)}
+ .sample-menu-toggle{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  justify-self:start;
+  min-height:44px;
+  margin:8px 16px 0;
+  padding:6px 14px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--soft);
+  font-weight:600;
+ }
+ .sample-menu-toggle::after{
+  content:"";
+  width:7px;
+  height:7px;
+  border-right:2px solid currentColor;
+  border-bottom:2px solid currentColor;
+  transform:rotate(45deg);
+ }
+ .sample-menu-toggle[aria-expanded="true"]::after{transform:rotate(225deg)}
+ .sample-menu-toggle[aria-expanded="false"] + nav{display:none}
+ nav{
+  position:static;
+  height:auto;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+  gap:6px;
+  border-right:0;
+  border-bottom:1px solid var(--line);
+  padding:8px 16px 12px;
+ }
+ nav .nh,nav h3{display:none}
+ nav a,nav a.other{border:1px solid var(--line);min-height:46px;margin:0;font-size:14px}
  nav a .n{width:22px;height:22px;font-size:12px}
 }
 
@@ -834,7 +865,7 @@ nav a.other,.nx a{background:var(--soft);color:var(--ink)}
  .cpr select{font-size:16px;min-height:42px}
  .tb label{white-space:normal}
 }
-@media(max-width:820px){
+@media (max-width:820px), (max-width:1100px) and (hover:none) and (pointer:coarse) {
  .top .prog{display:flex;flex:1 0 100%;max-width:none;gap:10px}
  .top .prog>div:first-child{display:flex;align-items:baseline;gap:8px}
  .top .prog b{font-size:15px}
