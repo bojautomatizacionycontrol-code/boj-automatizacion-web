@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Cog, Play, Square } from "lucide-react";
+import { ArrowRight, CircleCheck, Fan, Play, Square } from "lucide-react";
 import { idleMotor, scanMotor } from "./tia-motor.js";
 import "./TiaMotorPractice.css";
 
-function MotorButton({ input, label, pressed, onChange, Icon }) {
+function MotorButton({ input, label, pressed, suggested, onChange, Icon }) {
   const owner = useRef(null);
   useEffect(() => () => clearTimeout(owner.current?.timer), []);
 
@@ -37,6 +37,7 @@ function MotorButton({ input, label, pressed, onChange, Icon }) {
       type="button"
       className={`tia-motor-switch tia-motor-${input}`}
       data-down={pressed}
+      data-suggested={suggested}
       onPointerDown={(event) => {
         if (event.button !== 0 || owner.current !== null) return;
         event.currentTarget.setPointerCapture(event.pointerId);
@@ -74,7 +75,7 @@ function MotorRung({ start, stop, running }) {
     <div className="tia-motor-monitor">
       <div className="tia-motor-readout">
         <span className={live(running)}>
-          <Cog size={22} aria-hidden="true" />
+          <Fan size={28} aria-hidden="true" />
           M1 · {running ? "En marcha" : "Detenido"}
         </span>
         <span>LAD · Red 1</span>
@@ -107,17 +108,32 @@ function MotorRung({ start, stop, running }) {
 }
 
 function guide({ start, stop, running, completed }) {
-  if (stop && start) return "Paro tiene prioridad. Suelta Marcha y luego Paro.";
-  if (stop) return "Paro interrumpe las dos ramas del circuito.";
-  if (start) return "Suelta Marcha y observa si el motor se detiene.";
-  if (running) return <>El contacto <strong>%Q0.0</strong> mantiene el motor en marcha. Pulsa <strong>Paro</strong>.</>;
-  if (completed) return <>¡Lo lograste! <strong>Paro</strong> desactivó la retención. Puedes volver a probar.</>;
-  return <>Pulsa y suelta <strong>Marcha</strong>. ¿Qué mantiene el motor encendido?</>;
+  if (stop && start) return <>Suelta <strong>Marcha</strong> y luego <strong>Paro</strong>. Paro tiene prioridad.</>;
+  if (stop && !completed) return <>Primero pulsa <strong>Marcha</strong> para arrancar el motor.</>;
+  if (start) return <>Suelta <strong>Marcha</strong> y observa el contacto de retención.</>;
+  if (running) return <><strong>Pulsa Paro.</strong> La retención mantiene el motor en marcha.</>;
+  if (completed) return <><strong>¡Lo lograste!</strong> Paro cortó la retención y detuvo el motor.</>;
+  return <><strong>Pulsa y suelta Marcha.</strong> Observa la línea verde del circuito.</>;
 }
 
-export default function TiaMotorPractice({ onStart, onComplete, lessonHref, timerHref, priceHref }) {
+export default function TiaMotorPractice({ onStart, onComplete, lessonHref, timerHref, priceHref, localPrice, internationalPrice }) {
   const circuit = useRef(idleMotor);
   const [motor, setMotor] = useState(idleMotor);
+  const offer = useRef(null);
+  const revealed = useRef(false);
+
+  // Esperar a que se suelten los pulsadores. En pantallas bajas, mostrar
+  // la propuesta sin quitar el foco del botón ni desplazar cada repetición.
+  useEffect(() => {
+    if (revealed.current || !motor.completed || motor.start || motor.stop || !offer.current) return;
+    revealed.current = true;
+    if (offer.current.getBoundingClientRect().bottom > window.innerHeight) {
+      offer.current.scrollIntoView({
+        block: "nearest",
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      });
+    }
+  }, [motor.completed, motor.start, motor.stop]);
 
   function changeInput(input, pressed) {
     // Un toque breve puede activar y soltar una entrada antes del siguiente render.
@@ -130,24 +146,38 @@ export default function TiaMotorPractice({ onStart, onComplete, lessonHref, time
   }
 
   return (
-    <div className="tia-motor">
+    <div className="tia-motor" data-running={motor.running}>
       <div className="tia-motor-heading">
-        <span>TIA Portal · Nivel 1 · Práctica gratis</span>
-        <h2 id="tia-preview-title">Prueba el motor en el simulador</h2>
+        <span>Simulador gratis · TIA Portal Nivel 1</span>
+        <h2 id="tia-preview-title">¿El motor seguirá girando al soltar Marcha?</h2>
       </div>
       <MotorRung {...motor} />
-      <div className="tia-motor-controls" role="group" aria-label="Pulsadores del motor M1">
-        <MotorButton input="start" label="Marcha" Icon={Play} pressed={motor.start} onChange={changeInput} />
-        <MotorButton input="stop" label="Paro" Icon={Square} pressed={motor.stop} onChange={changeInput} />
-      </div>
       <p className="tia-motor-guide" role="status" aria-atomic="true">
+        <span className="tia-motor-step" aria-hidden="true">
+          {motor.completed && !motor.running ? <CircleCheck size={23} /> : motor.running ? "2/2" : "1/2"}
+        </span>
         <span className="tia-motor-sr">Motor {motor.running ? "en marcha" : "detenido"}. </span>
-        {guide(motor)}
+        <span>{guide(motor)}</span>
       </p>
+      <div className="tia-motor-controls" role="group" aria-label="Pulsadores del motor M1">
+        <MotorButton input="start" label="Marcha" Icon={Play} pressed={motor.start} suggested={!motor.running && !motor.completed} onChange={changeInput} />
+        <MotorButton input="stop" label="Paro" Icon={Square} pressed={motor.stop} suggested={motor.running} onChange={changeInput} />
+      </div>
       <div className="tia-motor-next">
-        <a href={lessonHref}>Continuar la lección <ArrowRight size={17} aria-hidden="true" /></a>
+        {motor.completed && (
+          <div className="tia-motor-offer" ref={offer}>
+            <h3>Ahora programa un arranque estrella-triángulo</h3>
+            <p>Aprende LAD en tu computadora con 23 lecciones interactivas y una guía PDF de 46 páginas.</p>
+            <div className="tia-motor-prices">
+              {localPrice && <span>Argentina <strong>{localPrice}</strong></span>}
+              <span>Internacional <strong>{internationalPrice}</strong></span>
+            </div>
+            <a href={priceHref}>Comprar Nivel 1 <ArrowRight size={18} aria-hidden="true" /></a>
+          </div>
+        )}
+        <a href={lessonHref}>Ver la lección completa</a>
         <a href={timerHref}>Probar el temporizador TON</a>
-        <a href={priceHref}>Ver precio</a>
+        {!motor.completed && <a href={priceHref}>Ver precio</a>}
       </div>
     </div>
   );

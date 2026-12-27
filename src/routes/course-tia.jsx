@@ -23,6 +23,7 @@ import { getTiaCheckoutUrl, tiaLevelOne, tiaPreviewAnchors as anchors } from "./
 import { tiaLevelOneSamples } from "./course-tia-samples.js";
 import { CourseTiaPage } from "./course-tia-shared.jsx";
 import { tiaLevelTwoPaths } from "./route-families.js";
+export { legacyTiaBioPath } from "./tia-legacy-bio.js";
 
 const captureImages = [contactCapture, timerCapture, trafficCapture].map((src) => ({ src, width: 1366, height: src === timerCapture ? 720 : 704 }));
 const course = {

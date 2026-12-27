@@ -429,6 +429,8 @@ test("la SPA consume el manifiesto y Vercel prioriza archivos limpios sin catch-
   assert.equal(vercelConfig.trailingSlash, false);
   assert.equal("rewrites" in vercelConfig, false);
   assert.deepEqual(vercelConfig.redirects, [
+    { source: "/ig", destination: "https://www.bojautomatizacion.com/cursos/tia-portal?utm_source=instagram&utm_medium=organic_social&utm_campaign=tia_n1_bio_ig", permanent: false },
+    { source: "/tt", destination: "https://www.bojautomatizacion.com/cursos/tia-portal?utm_source=tiktok&utm_medium=organic_social&utm_campaign=tia_n1_bio_tt", permanent: false },
     { source: "/inicio", destination: "/", permanent: true },
     { source: "/contact", destination: "/contacto", permanent: true },
     { source: "/servicios/copiloto-de-turbinas", destination: "/servicios/turbine-assistant", permanent: true },

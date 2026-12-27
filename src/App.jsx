@@ -28,7 +28,8 @@ import {
 import bojLogo from "./assets/boj-logo-real-cropped.png";
 import { contactAddresses } from "./contact-addresses.js";
 import { hotmartLinks } from "./hotmart-links.js";
-import { addCampaignToHotmart, keepCampaignOnSite, readCampaign } from "./marketing-attribution.js";
+import { addCampaignToHotmart, keepCampaignOnSite } from "./marketing-attribution.js";
+import { opensTiaSample } from "./tia-social-entry.js";
 import { M2Picture, track, whatsappUrl } from "./app/shared-eager.jsx";
 import { serializeJsonLd } from "./json-ld.js";
 import { readBrowserRoute } from "./routes/browser-route.js";
@@ -220,12 +221,10 @@ function App({ initialRoute = "/", initialRouteComponent = null, buildYear = new
   useEffect(() => {
     if (readyRoute !== route) return undefined;
     const animationFrame = window.requestAnimationFrame(() => {
-      // Mantener los anclajes explícitos (incluido el regreso del pago) aunque
-      // el navegador de la red social haya eliminado el fragmento del anuncio.
-      const paidSample = route === "/cursos/tia-portal" &&
-        readCampaign(window.location.search)?.get("utm_medium") === "paid_social";
-      const destination = window.location.hash || (paidSample ? "#tia-muestra" : "");
-      if (paidSample && destination === "#tia-muestra") {
+      // Los anclajes explícitos, incluido el regreso del pago, tienen prioridad.
+      const directSample = opensTiaSample(route, window.location);
+      const destination = window.location.hash || (directSample ? "#tia-muestra" : "");
+      if (directSample) {
         document.getElementById("tia-muestra")?.scrollIntoView({ behavior: "instant" });
       }
       if (!focusHashTarget(destination)) {

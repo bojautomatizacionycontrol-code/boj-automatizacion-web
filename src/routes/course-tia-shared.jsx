@@ -46,9 +46,7 @@ function CoursePurchaseControls({ checkoutUrl, copy }) {
   );
 }
 
-function CoursePurchaseStrip({ copy, price, checkoutUrl, language, level }) {
-  const { checkout, unavailable } = useCourseCheckout("tia", level === diagnosisLevel ? "diagnosis" : null);
-
+function CoursePurchaseStrip({ copy, price, checkoutUrl, language, level, checkout, unavailable }) {
   if (checkout) {
     return (
       <checkout.Component mode={checkout.mode} product={checkout.product} payment={checkout.payment} copy={copy} price={price} language={language} level={level}>
@@ -422,6 +420,7 @@ function CourseHeroPreview({ course, copy, language }) {
 
 export function CourseTiaPage({ course, copy, language, continuation, Practice }) {
   const campaignSearch = useTiaCampaignSearch(course.level, language);
+  const purchase = useCourseCheckout("tia", course.level === diagnosisLevel ? "diagnosis" : null);
   const { sampleIndex, media, duration, chapterStarts } = course.workshop;
   return (
     <div className="tia-course-page" data-course={course.id}>
@@ -440,7 +439,7 @@ export function CourseTiaPage({ course, copy, language, continuation, Practice }
           <CourseFacts facts={copy.facts} />
           <section id={anchors.sample} className="tia-section" aria-labelledby="tia-preview-title">
             {Practice ? (
-              <Practice samples={course.samples} campaignSearch={campaignSearch} />
+              <Practice samples={course.samples} campaignSearch={campaignSearch} localCheckout={Boolean(purchase.checkout)} />
             ) : (
               <CourseSamples copy={copy} language={language} samples={course.samples} campaignSearch={campaignSearch} />
             )}
@@ -461,7 +460,7 @@ export function CourseTiaPage({ course, copy, language, continuation, Practice }
             </a>
           </CourseWorkshop>
           <CourseScope scope={copy.scope} language={language} resources={copy.resources} />
-          <CoursePurchaseStrip copy={copy} price={course.price} checkoutUrl={course.checkoutUrl} language={language} level={course.level} />
+          <CoursePurchaseStrip copy={copy} price={course.price} checkoutUrl={course.checkoutUrl} language={language} level={course.level} {...purchase} />
           <CourseFaq copy={copy} />
           {continuation}
           <section className="tia-course-support" aria-labelledby="tia-support-title">
