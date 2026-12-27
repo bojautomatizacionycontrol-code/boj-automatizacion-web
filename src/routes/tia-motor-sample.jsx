@@ -1,10 +1,12 @@
 import { useEffect, useRef } from "react";
+import { prices } from "../../shared/tia-prices.js";
+import { tiaLevelOnePrice } from "../content.js";
 import TiaMotorPractice from "../components/TiaMotorPractice.jsx";
 import { keepCampaignOnSite } from "../marketing-attribution.js";
 import { createMotorTracking } from "../tia-level-one-visit.js";
 import { tiaPreviewAnchors as anchors } from "./course-tia-links.js";
 
-export default function MotorSample({ samples, campaignSearch }) {
+export default function MotorSample({ samples, campaignSearch, localCheckout }) {
   const section = useRef(null);
   const tracker = useRef(null);
   function record(step) {
@@ -39,6 +41,8 @@ export default function MotorSample({ samples, campaignSearch }) {
         lessonHref={keepCampaignOnSite(samples[0].path, campaignSearch)}
         timerHref={keepCampaignOnSite(samples[1].path, campaignSearch)}
         priceHref={`#${anchors.purchase}`}
+        localPrice={localCheckout ? "ARS " + prices[1].toLocaleString("es-AR") : null}
+        internationalPrice={tiaLevelOnePrice}
         onStart={() => record("start")}
         onComplete={() => record("complete")}
       />

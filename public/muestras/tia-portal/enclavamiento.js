@@ -170,7 +170,7 @@ function refreshScores(){
     q.querySelector('.ex').hidden=!ok;
     if(ok)q.querySelector('.ex').innerHTML='Correcto. '+L.q[i][3];
   });
-  checkDone();paint();
+  checkDone(false);paint();
 }
 addEventListener('storage',e=>{
   if(e.key!==KEY||!e.newValue)return;
@@ -582,22 +582,26 @@ function render(){
   const th=L.th();const hasDB=DBROWS.length>0;
   $('#main').innerHTML=`<div class="lh"><h2>${esc(L.title)}</h2><span class="tag">Lección 8 de 23 · Muestra gratuita</span></div><p class="key">${L.key}</p>
   <div class="lab"><div class="ed"><div class="tb"><button id="run" data-k="${K(()=>!run)}" data-c="go" data-v="${V(()=>run?'Pausa':'RUN')}"></button><button id="step" title="Pausa la CPU y ejecuta un solo ciclo (${L.cyc||100} ms)">1 ciclo</button>${L.stopBtn?'<button id="stop" title="Pasa la CPU a STOP: deja de ejecutar el programa">STOP</button>':''}<button id="rst" title="Pasa la CPU de STOP a RUN: se borra lo no remanente">Reiniciar CPU</button>${L.useComp&&L.comp&&!L.fAct?'<span class="cptag">Tu programa: completar el segmento</span>':L.fAct?'<span class="cptag">Falla de prueba activa</span>':L.alt?`<label><input type="checkbox" id="alt"${L.useAlt?' checked':''}>${esc(L.alt.label)}</label>`:''}<span class="cyc" data-v="${V(()=>`Ciclo ${cyc} · ${(simT/1000).toFixed(1).replace('.',',')} s`)}"></span></div><div class="segs">${segsHTML()}</div></div>
-  <div class="side">${bench()}${L.falla?`<div class="box flb" id="flb">${fallaHTML()}</div>`:''}${L.comp?`<div class="box flb cpb" id="cpb">${compHTML()}</div>`:''}<div class="box msb"><h3>Misiones <span class="mc" data-v="${V(()=>mDone(L).length+' de '+L.ms.length)}"></span></h3><ul class="ms" id="ms">${L.ms.map((m,i)=>`<li data-i="${i}" class="${mDone(L).includes(i)?'ok':''}"><i>${mDone(L).includes(i)?'✓':''}</i><span>${m[0]}</span></li>`).join('')}</ul><p class="ms-next">Para completar la lección, cumple todas las misiones y responde las cuatro preguntas de «Comprueba lo aprendido».</p><div class="done" id="done" hidden><span>Lección completada</span><a href="/muestras/tia-portal/temporizador-ton">Temporizador TON →</a></div></div></div>
+  <div class="side">${bench()}${L.falla?`<div class="box flb" id="flb">${fallaHTML()}</div>`:''}${L.comp?`<div class="box flb cpb" id="cpb">${compHTML()}</div>`:''}<div class="box msb"><h3>Misiones <span class="mc" data-v="${V(()=>mDone(L).length+' de '+L.ms.length)}"></span></h3><ul class="ms" id="ms">${L.ms.map((m,i)=>`<li data-i="${i}" class="${mDone(L).includes(i)?'ok':''}"><i>${mDone(L).includes(i)?'✓':''}</i><span>${m[0]}</span></li>`).join('')}</ul><p class="ms-next">Para completar la lección, cumple todas las misiones y responde las cuatro preguntas de «Comprueba lo aprendido».</p></div></div>
   <div class="ins${insMin&&collapsible.matches?' min':''}"><div class="tabs" role="tablist"><button data-tab="obs" role="tab" class="${tab==='obs'?'cur':''}">${hasDB?'Observación y DB':'Tabla de observación'}</button><button data-tab="trc" role="tab" class="${tab==='trc'?'cur':''}">Diagrama de tiempos</button><button class="mn" id="mn" aria-expanded="${!insMin}">${insMin?'Mostrar panel':'Minimizar panel'}</button></div><div class="panes" data-tab="${tab}"><div class="pane obs"><h4 class="pt">${hasDB?`<span class="ov"><button data-ov="var" class="${obsView==='var'?'cur':''}">Tabla de observación</button><button data-ov="db" class="${obsView==='db'?'cur':''}">Bloques de datos</button></span>`:'Tabla de observación'}</h4>${hasDB?'':''}<div class="ovp" data-ov="${obsView}"><div class="ovv"><table class="wt"><tr><th>Nombre</th><th>Dirección</th><th>Tipo</th><th class="sample-right">Valor</th></tr>${rows.map(r=>`<tr title="${esc(r[5])}"><td>${esc(r[0])}</td><td><code>${r[1]}</code></td><td>${r[2]}</td><td class="v" data-k="${K(r[4])}" data-v="${V(r[3])}"></td></tr>`).join('')}</table></div>${hasDB?`<div class="ovd">${dbView()}</div>`:''}</div></div><div class="pane trp"><h4 class="pt">Diagrama de tiempos</h4><div class="fig" data-height="${sig.length*34+30}"><svg id="trs"></svg></div></div></div></div></div>
   <div class="dock" aria-label="Acceso rápido a entradas y salidas">${L.ins.length?`<div class="di">${L.ins.filter(b=>b.k==='sel').map(b=>`<span class="dsel">${b.pos.map((p,j)=>`<button data-sel="${L.ins.indexOf(b)}|${j}" data-k="${K(()=>b.p===j)}" data-c="cur">${esc(p)}</button>`).join('')}</span>`).join('')}${L.ins.filter(b=>b.k!=='sens'&&b.k!=='sel').map(b=>`<button class="db ${b.k==='switch'?(b.c==='emg'?'r':'dsw'):b.c}" data-in="${b.t}" data-k="${K(()=>b.on)}" data-c="dn">${esc(b.n)}</button>`).join('')}</div>`:''}<div class="dq">${L.outs.filter((q,i,a)=>a.findIndex(z=>z.t===q.t)===i).map(q=>`<span><i data-k="${K(()=>!!get(q.t))}" data-lamp="${q.c||'g'}"></i>${esc(q.n)}</span>`).join('')}</div></div>
   <div class="cols"><div class="th">${th}<div class="note"><b>En TIA Portal</b>${L.tia}</div><div class="note bad"><b>Error típico</b>${L.err}${L.alt?`<small class="alth">Pruébalo en el simulador: marca la casilla «${esc(L.alt.label)}», arriba del programa.</small>`:''}</div></div>
   <div><div class="box"><h3>Comprueba lo aprendido</h3>${L.q.map((q,i)=>`<div class="q" data-q="${i}"><p>${q[0]}</p>${qOrd(L.id,i,q[1].length).map(j=>`<button data-o="${j}" class="${qDone(L)[i]&&j===q[2]?'yes':''}">${q[1][j]}</button>`).join('')}<p class="ex"${qDone(L)[i]?'':' hidden'}>${q[3]}</p></div>`).join('')}</div></div></div>
-  ${L.shot?`<section class="real"><h3>Así se ve en TIA Portal <small>${esc(L.shot.sub)}</small></h3><div class="rg"><figure>${[].concat(L.shot.src).map((u,i)=>`<button data-zoom="${u}" class="shv"${i?' hidden':''} aria-label="Ampliar captura"><img src="${u}" alt="${esc(L.shot.alt)}" loading="lazy"></button>`).join('')}${[].concat(L.shot.src).length>1?`<div class="shs" role="tablist">${[].concat(L.shot.src).map((u,i)=>`<button data-shv="${i}" class="${i?'':'cur'}">${esc((L.shot.views||[])[i]||'Vista '+(i+1))}</button>`).join('')}</div>`:''}<figcaption>Captura real de TIA Portal ${L.shot.v||CURSO.ver} · clic para ampliar</figcaption></figure><ol>${L.shot.pts.map(p=>`<li>${p}</li>`).join('')}</ol></div></section>`:''}
   <section class="sample-offer" aria-labelledby="sample-offer-title">
     <div>
-      <h3 id="sample-offer-title">Sigue practicando LAD en el Nivel 1</h3>
-      <p>De los primeros contactos a tus propios programas, con 23 lecciones interactivas y una guía práctica.</p>
+      <strong id="done" role="status" hidden><span aria-hidden="true">✓</span> Lección completada</strong>
+      <h3 id="sample-offer-title">Del control de un motor al arranque estrella-triángulo</h3>
+      <p>Con TIA Portal Nivel 1 tienes el taller completo para computadora, 23 lecciones interactivas y una guía PDF de 46 páginas.</p>
     </div>
-    <a href="/cursos/tia-portal#tia-compra" class="sample-offer-link">Ver el curso completo y precio <span aria-hidden="true">→</span></a>
+    <div class="sample-offer-actions">
+      <a href="/cursos/tia-portal#tia-compra" class="sample-offer-link">Ver precio y formas de pago <span aria-hidden="true">→</span></a>
+      <a href="/muestras/tia-portal/temporizador-ton" class="sample-next">Probar gratis · Temporizador TON <span aria-hidden="true">→</span></a>
+    </div>
   </section>
-  <div class="nx"><a href="/cursos/tia-portal#tia-muestra">← Volver al Nivel 1</a><a href="/muestras/tia-portal/temporizador-ton">Otra muestra · Temporizador TON →</a></div>
+  ${L.shot?`<section class="real"><h3>Así se ve en TIA Portal <small>${esc(L.shot.sub)}</small></h3><div class="rg"><figure>${[].concat(L.shot.src).map((u,i)=>`<button data-zoom="${u}" class="shv"${i?' hidden':''} aria-label="Ampliar captura"><img src="${u}" alt="${esc(L.shot.alt)}" loading="lazy"></button>`).join('')}${[].concat(L.shot.src).length>1?`<div class="shs" role="tablist">${[].concat(L.shot.src).map((u,i)=>`<button data-shv="${i}" class="${i?'':'cur'}">${esc((L.shot.views||[])[i]||'Vista '+(i+1))}</button>`).join('')}</div>`:''}<figcaption>Captura real de TIA Portal ${L.shot.v||CURSO.ver} · clic para ampliar</figcaption></figure><ol>${L.shot.pts.map(p=>`<li>${p}</li>`).join('')}</ol></div></section>`:''}
+  <div class="nx"><a href="/cursos/tia-portal#tia-muestra">← Volver al Nivel 1</a></div>
   <p class="foot">Simulador didáctico: reproduce la lógica y la visualización de ${CURSO.sim}, no sustituye a PLCSIM ni a una CPU real. Para completar la lección, cumple las misiones y acierta las cuatro preguntas. Tu avance se guarda en este navegador.</p><p class="foot">Material de uso personal del alumno: prohibida su copia, reventa o distribución. © 2026 BOJ Automatización &amp; Control. Curso independiente, sin relación con Siemens AG. ${CURSO.marcas} son marcas registradas de Siemens AG; las capturas de pantalla se muestran con fines educativos.</p>`;
-  bind();scan(0);paint();checkDone();
+  bind();scan(0);paint();checkDone(false);
   if(sideScroll) $('.lab>.side').scrollTop=sideScroll;
   trRO.disconnect();trRO.observe($('#trs'));
 }
@@ -662,7 +666,17 @@ function checkMs(){
   // un clic corto cuenta como presionado en la próxima comprobación, aunque ya se haya soltado
   (L.ins||[]).forEach(b=>{b.ph=false});
 }
-function checkDone(){const d=$('#done');if(d)d.hidden=!isDone(L);nav()}
+function checkDone(reveal=true){
+  const done=$('#done'),complete=isDone(L);
+  const justCompleted=complete && done.hidden;
+  done.hidden=!complete;
+  $('.ms-next').hidden=complete;
+  nav();
+  // Recuperar el progreso o redibujar el simulador debe conservar la posición de lectura.
+  if(reveal && justCompleted){
+    $('.sample-offer').scrollIntoView?.({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  }
+}
 
 /* ---------- eventos ---------- */
 const press=(t,on)=>{const b=btn(t);if(!b||b.k==='sens')return;if(b.k==='switch'){if(on)b.on=!b.on}else if(!b.lock){b.on=on;if(on){b.hit=true;b.ph=true}}};

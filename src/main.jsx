@@ -2,7 +2,7 @@ import React from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App.jsx";
 import { readBrowserRoute } from "./routes/browser-route.js";
-import { loadRouteComponent } from "./routes/manifest.jsx";
+import { loadRouteComponent, preloadRouteFamily } from "./routes/manifest.jsx";
 import { prepareTiaReturn } from "./tia-return.js";
 import "./styles.css";
 import "./audit.css";
@@ -13,34 +13,32 @@ import "./m1-accessibility.css";
 // history.replaceState (sin recarga). No toca anclas intra-página (#planes-pro,
 // #servicios-principales, etc.), conserva y combina los query strings, y no genera
 // bucles (tras el replaceState el hash de ruta desaparece y no vuelve a entrar).
-function migrateLegacyHash() {
-  const hash = window.location.hash;
+async function migrateLegacyHash() {
+  const { hash, search } = window.location;
   if (!hash.startsWith("#/")) return; // solo hashes de RUTA; anclas "#ancla" intactas
 
-  const rest = hash.slice(1); // p.ej. "/servicios" o "/servicios?x=1"
-  const qIndex = rest.indexOf("?");
-  let path = qIndex === -1 ? rest : rest.slice(0, qIndex);
-  const hashQuery = qIndex === -1 ? "" : rest.slice(qIndex + 1);
-
-  if (path === "/inicio") path = "/"; // home canónico en /
-  if (path.length > 1 && path.endsWith("/")) path = path.replace(/\/+$/, "");
+  const [route, ...query] = hash.slice(1).split("?");
+  const path = route === "/inicio" ? "/" : route.replace(/\/+$/, "") || "/";
 
   // Combinar el query actual (?...) con el que pudiera venir dentro del hash.
   // Ante conflicto de clave, prevalece el valor del hash legacy.
-  const params = new URLSearchParams(window.location.search);
-  if (hashQuery) {
-    for (const [key, value] of new URLSearchParams(hashQuery)) {
-      params.set(key, value);
-    }
+  const params = new URLSearchParams(search);
+  for (const [key, value] of new URLSearchParams(query.join("?"))) params.set(key, value);
+  // Solo el favorito histórico puede necesitar la lógica específica del curso.
+  let bio;
+  if (route === "/inicio" && window.location.pathname === "/") {
+    try {
+      const course = await preloadRouteFamily("/cursos/tia-portal");
+      bio = course.legacyTiaBioPath(window.location, document.referrer, navigator.userAgent);
+    } catch { /* Sin el módulo se conserva el destino histórico. */ }
   }
   const qs = params.toString();
-  window.history.replaceState(null, "", path + (qs ? `?${qs}` : ""));
+  window.history.replaceState(!bio && hash === "#/inicio" && !qs ? { legacyHome: true } : null, "", bio || path + (qs ? "?" + qs : ""));
 }
 
-migrateLegacyHash();
-prepareTiaReturn(window);
-
 async function bootstrap() {
+  await migrateLegacyHash();
+  prepareTiaReturn(window);
   const rootElement = document.getElementById("root");
   const prerenderedRoute = rootElement.dataset.bojRoute;
   const browserRoute = readBrowserRoute(window);

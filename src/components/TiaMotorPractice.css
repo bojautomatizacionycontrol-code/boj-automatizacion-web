@@ -4,9 +4,10 @@
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   grid-template-areas:
     "monitor heading"
-    "monitor controls"
     "monitor guide"
+    "monitor controls"
     "monitor next";
+  grid-template-rows: auto auto auto 1fr;
   align-items: center;
   gap: 14px clamp(18px, 3vw, 40px);
   background: #fff;
@@ -30,7 +31,7 @@
 }
 .tia-motor-heading h2 {
   color: var(--tia-ink);
-  font-size: clamp(1.6rem, 3.15vw, 2.55rem);
+  font-size: clamp(1.6rem, 2.7vw, 2.35rem);
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -.04em;
@@ -73,7 +74,7 @@
 }
 .tia-motor-readout span.is-live { color: var(--motor-signal); }
 @media (prefers-reduced-motion: no-preference) {
-  .tia-motor-readout .is-live svg { animation: tia-motor-spin 3s linear infinite; }
+  .tia-motor-readout .is-live svg { animation: tia-motor-spin 1.15s linear infinite; }
 }
 @keyframes tia-motor-spin { to { transform: rotate(1turn); } }
 
@@ -113,8 +114,17 @@
   user-select: none;
 }
 .tia-motor-switch svg { pointer-events: none; }
-.tia-motor-start { background: #047556; }
-.tia-motor-stop { background: #b32837; }
+.tia-motor-start { background: #047556; --switch-ink: #047556; }
+.tia-motor-stop { background: #b32837; --switch-ink: #b32837; }
+.tia-motor-switch[data-suggested="false"] {
+  color: var(--switch-ink);
+  border: 2px solid;
+  background: #fff;
+  box-shadow: none;
+}
+.tia-motor-switch[data-suggested="true"] {
+  box-shadow: inset 0 -3px #03162b38, 0 3px 12px #041a2b2b;
+}
 .tia-motor-switch[data-down="true"] {
   box-shadow: inset 0 3px 8px #02152473;
   transform: translateY(2px);
@@ -126,9 +136,27 @@
 }
 .tia-motor-guide {
   grid-area: guide;
+  display: flex;
+  align-items: center;
+  gap: 11px;
   color: var(--tia-muted);
   min-height: 2.8em;
   font-size: 1rem;
+}
+.tia-motor-step {
+  display: grid;
+  flex: 0 0 42px;
+  height: 36px;
+  place-items: center;
+  color: #04684c;
+  background: #def8ef;
+  font-size: .9rem;
+  font-weight: 800;
+  border-radius: 9px;
+}
+.tia-motor[data-running="true"] .tia-motor-step {
+  background: #ffeaed;
+  color: #a62130;
 }
 .tia-motor-guide strong { color: var(--tia-ink); }
 .tia-motor-sr {
@@ -140,6 +168,7 @@
 }
 .tia-motor-next {
   grid-area: next;
+  align-self: start;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -157,25 +186,58 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.tia-motor-next a:first-child {
+.tia-motor-offer {
   width: 100%;
-  border-radius: 9px;
-  background: #e9f6fc;
-  border: 1px solid #b3dded;
+  scroll-margin-bottom: 14px;
+  display: grid;
+  gap: 9px;
+  padding: clamp(12px, 1.4vw, 18px);
+  background: linear-gradient(130deg, #07354c, #041a2b);
+  border-radius: 12px;
+  color: white;
+}
+.tia-motor-offer h3 {
+  font-size: clamp(1.08rem, 1.6vw, 1.35rem);
+  line-height: 1.16;
+  color: white;
+  text-wrap: balance;
+}
+.tia-motor-offer p { color: #dcf3ff; font-size: .92rem; line-height: 1.35; }
+.tia-motor-prices {
+  display: flex;
+  gap: 6px 24px;
+  color: #b2d7eb;
+  font-size: .79rem;
+  flex-wrap: wrap;
+}
+.tia-motor-prices strong { display: block; font-size: 1.08rem; color: #fff; }
+.tia-motor-next .tia-motor-offer a {
+  border-radius: 8px;
+  background: #51d9fc;
+  color: #041a2b;
+  font-weight: 800;
   font-size: 1rem;
   text-decoration: none;
 }
+.tia-motor-offer a:focus-visible { outline-color: #fff; }
+.tia-motor-offer a:hover { background: #92ecff; }
 
 @media (max-width: 760px) {
   .tia-motor {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "heading" "monitor" "controls" "guide" "next";
-    gap: 12px;
+    grid-template-areas: "heading" "monitor" "guide" "controls" "next";
+    grid-template-rows: auto;
+    gap: 10px;
     padding: clamp(10px, 3.6vw, 18px);
   }
   .tia-motor-heading span { font-size: .69rem; }
   .tia-motor-heading h2 { font-size: clamp(1.38rem, 6.4vw, 1.9rem); }
   .tia-motor-readout { padding: 9px 11px; font-size: .76rem; }
-  .tia-motor-guide { font-size: .94rem; }
+  .tia-motor-guide { font-size: .94rem; min-height: 3.9em; line-height: 1.3; }
   .tia-motor-next a { font-size: .84rem; }
+  .tia-motor-offer p { font-size: .85rem; }
+  .tia-motor-offer { gap: 7px; }
+}
+@media (min-width: 390px) and (max-width: 760px) {
+  .tia-motor-guide { min-height: 2.6em; }
 }

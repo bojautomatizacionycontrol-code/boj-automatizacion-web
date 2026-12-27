@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import {
   ArrowRight,
   Mail,
@@ -229,6 +230,10 @@ function HomePage() {
 }
 
 function HomeLandingRedesign() {
+  // Algunos navegadores de las redes omiten el referente de #/inicio.
+  // Ofrecer la práctica sin desviar a quien usó un marcador antiguo.
+  const [legacyHome, setLegacyHome] = useState(false);
+  useEffect(() => setLegacyHome(window.history.state?.legacyHome === true), []);
   return (
     <div className="mock-home">
       <Hero
@@ -236,7 +241,9 @@ function HomeLandingRedesign() {
         title="Diagnóstico de fallas y automatización industrial en PLC Siemens"
         subtitle="Más de 15 años de experiencia en diagnóstico y puesta en marcha en planta. Cursos de PLC, SolidWorks y AutoCAD, servicios de automatización y la app BOJ S7-PLC para mantenimiento industrial."
         primary={{ label: "Solicitar diagnóstico", href: whatsappUrl("Hola, escribo desde la web de BOJ para solicitar un diagnóstico industrial.") }}
-        secondary={{ label: "Ver cursos", href: "/cursos" }}
+        secondary={legacyHome
+          ? { label: "Probar simulador gratis", href: "/cursos/tia-portal#tia-muestra" }
+          : { label: "Ver cursos", href: "/cursos" }}
         aside={<HomeHeroNavigator />}
       />
 
