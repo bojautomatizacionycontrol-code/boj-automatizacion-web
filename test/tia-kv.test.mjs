@@ -38,7 +38,7 @@ test("TIA KV · el manifiesto contiene doce huellas distintas y tamaños válido
     });
     hashes.add(metadata.sha256);
   }
-  const zero = { sha256:"7db95f9bdf2ff5ab6a07b1a5b5e5df5b3ad41061662f38acb5b0d3f5d82b77f9", bytes:3900151 };
+  const zero = { sha256:"8c8a605400f400f65b35e51c9a351c97c1aeb4ad0cbcb1015e819eaa0b0d2b29", bytes:3937021 };
   assert.deepEqual(manifest[zeroLevel], { zip:zero });
   assert.deepEqual(assetSpec(zeroLevel, "zip", manifest), {
     key: "tia/automatizacion-desde-cero/" + zero.sha256 + ".zip", metadata:zero,
