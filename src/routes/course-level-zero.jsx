@@ -10,7 +10,7 @@ import { useZeroSample, zeroHotmartUrl } from "./nivel-cero-enlaces.js";
 
 const internationalPrice = "USD " + zeroUsd;
 const localPrice = "ARS " + prices[zeroLevel].toLocaleString("es-AR");
-const launch = <><del>ARS {zeroBaseArs.toLocaleString("es-AR")}</del> · 15 % de lanzamiento</>;
+const launch = <><del>ARS {zeroBaseArs.toLocaleString("es-AR")}</del> · 15 % de lanzamiento<br /><strong>Ahorras ARS {(zeroBaseArs - prices[zeroLevel]).toLocaleString("es-AR")}</strong></>;
 const purchase = {
   title: zeroName,
   companionPdf: "12 módulos interactivos, proyecto final y certificado BOJ al completar las 59 lecciones.",
@@ -104,12 +104,12 @@ function Certificate() {
         <a className="n0-link" href="#precio">Ver precio del curso <ArrowRight size={17} /></a>
       </div>
       <button type="button" className="n0-example" onClick={() => dialog.current.showModal()} aria-haspopup="dialog">
-        <img src={certificate} alt="Modelo de certificado de capacitación de BOJ" width="1200" height="849" loading="lazy" />
+        <img src={certificate} alt="Modelo de certificado de capacitación de BOJ · Nivel introductorio" width="1200" height="849" loading="lazy" />
         <span><Expand size={16} /> Ampliar modelo</span>
       </button>
       <dialog ref={dialog} aria-label="Modelo de certificado BOJ" onClick={e => { if(e.target === dialog.current) dialog.current.close(); }}>
         <button type="button" onClick={() => dialog.current.close()}><X size={18} /> Cerrar</button>
-        <img src={certificate} alt="Certificado de ejemplo sin firma" width="1200" height="849" loading="lazy" />
+        <img src={certificate} alt="Certificado de ejemplo sin firma · Nivel introductorio" width="1200" height="849" loading="lazy" />
       </dialog>
     </div>
   </section>;

@@ -26,6 +26,7 @@ test("Nivel 0 publica solo las ocho lecciones y ofrece el ZIP a precio de lanzam
   assert.doesNotMatch(html, /compras están desactivadas|precios propuestos|\.zip["?]|\.pdf["?]|tia-mp-buy/i);
   assert.match(html, /59 lecciones/);
   assert.match(html, /certificado de capacitación/);
+  assert.match(html, /Modelo de certificado de capacitación de BOJ · Nivel introductorio/);
   assert.equal(zeroLevel, 7);
   assert.equal(zeroUsd, 29);
   assert.equal(zeroBaseArs, 47995);
@@ -42,7 +43,7 @@ test("Nivel 0 publica solo las ocho lecciones y ofrece el ZIP a precio de lanzam
   const fallback = renderToStaticMarkup(createElement(ZeroPurchase, { unavailable: true }));
   for (const text of [html, offer, fallback]) {
     assert.equal(text.split('id="precio"').length, 2);
-    for (const label of ["ARS 40.796", "ARS 47.995", "15 % de lanzamiento", "USD 29"]) assert.ok(text.includes(label), label);
+    for (const label of ["ARS 40.796", "ARS 47.995", "15 % de lanzamiento", "Ahorras ARS 7.199", "USD 29"]) assert.ok(text.includes(label), label);
     assert.doesNotMatch(text, /Nivel 7|Vista previa|Prueba sin cargo/);
     assert.equal(text.includes("Comprar en Hotmart"), Boolean(zeroHotmartUrl));
     if (zeroHotmartUrl) {
