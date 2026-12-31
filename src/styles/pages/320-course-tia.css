@@ -784,7 +784,7 @@ html:has(.tia-mp-dialog[open]) { overflow: hidden; }
 
 .tia-hero-caption { gap: 8px; }
 .tia-slide-number { flex: none; color: #67ddff; font-variant-numeric: tabular-nums; }
-.tia-hero-controls { flex: none; gap: 5px; }
+.tia-hero-controls { flex: none; gap: 5px; min-width: 142px; }
 
 .tia-hero-controls button {
   display: grid;

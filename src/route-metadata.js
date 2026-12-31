@@ -97,7 +97,7 @@ export const routeMetadata = Object.freeze({
   "/cursos": {
     title: "Cursos de PLC Siemens, SolidWorks y AutoCAD | BOJ",
     description:
-      "Compara los tres niveles de TIA Portal, los cursos de diagnóstico de PLC Siemens, el diseño 3D en SolidWorks y el dibujo 2D en AutoCAD.",
+      "Prueba el primer módulo gratis, sin registro. Elige entre ocho cursos de automatización industrial, TIA Portal, diagnóstico de PLC, SolidWorks y AutoCAD.",
   },
   "/cursos/automatizacion-desde-cero": {
     title: "Automatización industrial desde cero · Nivel 0 | BOJ",
@@ -106,35 +106,35 @@ export const routeMetadata = Object.freeze({
   "/cursos/s7-300-400": {
     title: "Curso diagnóstico industrial PLC Siemens S7-300/400 | BOJ",
     description:
-      "Diagnóstico de PLC Siemens S7-300/400 con STEP 7 Classic y PROFIBUS. 26 lecciones con simulador y manuales en español y portugués de Brasil.",
+      "Prueba 3 lecciones gratis de diagnóstico de PLC Siemens S7-300/400 con STEP 7 Classic. Curso de 26 lecciones con simulador y manuales en español y portugués.",
   },
   "/cursos/tia-portal": {
     title: "Programación LAD en TIA Portal · Nivel 1 | BOJ",
     description:
-      "23 lecciones de LAD en 6 módulos con TIA Portal V18 o superior y S7-1200. Guía PDF de 46 páginas. Prueba el enclavamiento marcha-paro y el temporizador TON.",
+      "23 lecciones de LAD con TIA Portal V18 y S7-1200. Prueba gratis el módulo 1, el enclavamiento marcha-paro y el temporizador TON. Incluye guía PDF.",
   },
   [tiaDiagnosisPaths.es]: {
     title: "Diagnóstico de PLC S7-1200 y S7-1500 en TIA Portal | BOJ",
-    description: "Practica el diagnóstico y mantenimiento de PLC Siemens con una cinta simulada. Prueba dos lecciones sobre los LED de la CPU y el búfer de TIA Portal V20.",
+    description: "Investiga una falla en una cinta simulada. Prueba el módulo 1 gratis y dos casos adicionales de diagnóstico de PLC S7-1200 y S7-1500 en TIA Portal V20.",
   },
   [tiaLevelThreePaths.es]: {
     title: "TIA Portal · Nivel 3 · SCL, GRAPH y puesta en marcha | BOJ",
-    description: "Programa y prueba una estación de bombeo con un S7-1500 simulado. Prueba dos lecciones de SCL y GRAPH. Incluye 22 lecciones y una guía PDF de 35 páginas.",
+    description: "Programa una estación de bombeo con un S7-1500 simulado. Prueba gratis el módulo 1 y dos prácticas de SCL y GRAPH. Curso de 22 lecciones con guía PDF.",
   },
   [tiaLevelTwoPaths.es]: {
     title: "Programación LAD en TIA Portal · Nivel 2 | BOJ",
     description:
-      "Nivel 2 de LAD en TIA Portal V18 para S7-1200. Señales analógicas, FC y FB, diagnóstico y secuencias en 22 lecciones interactivas. Incluye guía PDF.",
+      "LAD en TIA Portal V18 para S7-1200. Prueba 4 lecciones gratis. Señales analógicas, FC, FB y secuencias en 22 lecciones con guía PDF.",
   },
   "/cursos/solidworks": {
     title: "Curso de SolidWorks Nivel 1 · USD 29 | BOJ",
     description:
-      "Aprende SolidWorks en español con 6 módulos y un manual PDF de 222 páginas. En Argentina, la compra con Mercado Pago incluye un taller interactivo de 30 lecciones.",
+      "Prueba 3 lecciones de SolidWorks gratis. Curso con manual de 222 páginas. En Argentina, Mercado Pago incluye el taller de 30 lecciones con certificado BOJ.",
   },
   "/cursos/autocad": {
     title: "Curso de AutoCAD Nivel 1 · Dibujo 2D · USD 29 | BOJ",
     description:
-      "Aprende a dibujar en AutoCAD desde cero y prepara un plano a escala. Incluye 30 lecciones interactivas en español, un manual de 73 páginas y 19 archivos DWG.",
+      "Prueba 4 lecciones gratis de AutoCAD en español. Aprende dibujo 2D a escala con 30 lecciones interactivas, un manual de 73 páginas y 19 archivos DWG.",
   },
   "/app": {
     title: "BOJ S7-PLC PRO | App de diagnóstico PLC Siemens S7-300/400",
@@ -248,11 +248,11 @@ export const routeMetadata = Object.freeze({
   },
   [tiaDiagnosisPaths.en]: {
     title: "S7-1200 and S7-1500 PLC diagnostics in TIA Portal | BOJ",
-    description: "Diagnose faults on a simulated conveyor. Try two free Spanish lessons on CPU LEDs and the diagnostic buffer. Includes 20 lessons and a 47-page PDF guide.",
+    description: "Diagnose faults on a simulated conveyor. Try the first module and two extra cases for free in Spanish. Includes 20 lessons and a 47-page PDF guide.",
   },
   [tiaLevelThreePaths.en]: {
     title: "TIA Portal · Level 3 · SCL, GRAPH and commissioning | BOJ",
-    description: "Learn SCL, GRAPH and PID control with a simulated S7-1500 pumping station. Try two free lessons. Includes 22 lessons and a 35-page PDF in Spanish.",
+    description: "Learn SCL, GRAPH and PID control with a simulated S7-1500 pumping station. Try the first module and two extra exercises for free. Includes 22 lessons and a 35-page PDF in Spanish.",
   },
   [tiaLevelTwoPaths.en]: {
     title: "LAD programming in TIA Portal · Level 2 | BOJ",
@@ -316,11 +316,11 @@ export const routeMetadata = Object.freeze({
   },
   [tiaDiagnosisPaths.pt]: {
     title: "Diagnóstico de CLPs S7-1200 e S7-1500 no TIA Portal | BOJ",
-    description: "Investigue falhas em uma esteira simulada. Teste duas aulas em espanhol sobre os LEDs da CPU e o buffer de diagnóstico. Inclui 20 aulas e um guia de 47 páginas.",
+    description: "Investigue falhas em uma esteira simulada. Experimente o módulo 1 e dois casos extras grátis em espanhol. Inclui 20 aulas e um guia de 47 páginas.",
   },
   [tiaLevelThreePaths.pt]: {
     title: "TIA Portal · Nível 3 · SCL, GRAPH e comissionamento | BOJ",
-    description: "Programe e teste uma estação de bombeamento com um S7-1500 simulado. Experimente duas aulas de SCL e GRAPH. Inclui 22 lições e um guia em espanhol.",
+    description: "Programe e teste uma estação de bombeamento com um S7-1500 simulado. Experimente o módulo 1 grátis e pratique SCL e GRAPH. Inclui 22 lições e um guia em espanhol.",
   },
   [tiaLevelTwoPaths.pt]: {
     title: "Programação LAD no TIA Portal · Nível 2 | BOJ",

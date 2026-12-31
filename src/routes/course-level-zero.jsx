@@ -36,7 +36,7 @@ const questions = [
   ["¿Puedo comenzar sin saber electricidad ni programación?", "Sí. Primero recorrerás la planta y verás cómo funciona cada máquina. En el segundo módulo comenzarás con un circuito eléctrico sencillo."],
   ["¿Necesito instalar programas para hacer las 8 lecciones gratis?", "Solo necesitas un navegador actualizado. Puedes practicar desde tu celular o computadora, sin registrarte ni ingresar datos de pago."],
   ["¿Cómo abro el curso completo?", "Descarga el ZIP y extrae su contenido en una carpeta de tu computadora. Abre Automatizacion-Nivel-0.html con Chrome o Edge. Puedes estudiar sin conexión. Cada lección reúne la explicación, la práctica y las preguntas."],
-  ["¿Cómo continúo desde el módulo 2?", "En la muestra, elige «Guardar mi avance». Cuando abras el curso completo, si no reconoce tu progreso, pulsa «Ya hice la muestra» y selecciona el archivo que guardaste. Si completaste las 8 lecciones, podrás continuar en el módulo 2."],
+  ["¿Cómo continúo desde el módulo 2?", "En «Contenido» de la muestra, elige «Guardar mi avance». Si practicaste en el celular, pasa el archivo a la computadora donde abrirás el curso completo. Pulsa «Ya hice la muestra» y selecciona ese archivo. Al completar las 8 lecciones podrás seguir desde el módulo 2."],
   ["¿Qué necesito para el proyecto final?", "Los ejercicios del simulador BOJ se hacen en el navegador, sin equipos físicos. Para repetir el proyecto en el software de Siemens necesitas una PC compatible, TIA Portal con STEP 7 y S7-PLCSIM. El proyecto de referencia usa V20. Las licencias se obtienen por separado."],
   ["¿Qué acredita el certificado?", "Es un certificado de capacitación de BOJ Automatización y Control. Lo puedes generar cuando termines las 59 lecciones, incluidas las prácticas y evaluaciones. La muestra gratuita por sí sola no otorga un certificado."],
 ];
@@ -117,8 +117,8 @@ function Certificate() {
       <div>
         <div className="n0-kicker">Curso completo</div>
         <h2>Tu certificado BOJ</h2>
-        <p>Cuando completes las 59 lecciones con sus prácticas y evaluaciones, podrás generar un certificado de capacitación a tu nombre.</p>
-        <p>Lo emite BOJ Automatización y Control. Puedes guardarlo en PDF o imprimirlo.</p>
+        <p>Al completar las 59 lecciones con sus prácticas y evaluaciones, podrás generar a tu nombre el certificado de capacitación de BOJ Automatización y Control con la mención «Nivel introductorio».</p>
+        <p>Abre «Contenido» y elige «Certificado de capacitación». Puedes descargarlo en PDF o imprimirlo.</p>
         <a className="n0-link" href="#precio">Ver precio del curso <ArrowRight size={17} /></a>
       </div>
       <button type="button" className="n0-example" onClick={() => dialog.current.showModal()} aria-haspopup="dialog">
@@ -203,7 +203,7 @@ export default function CourseLevelZero() {
             <p>Sigue el recorrido del agua hasta el empaque. Al final del módulo, tu reto será llenar tres botellas de 500 mL en el simulador.</p>
             <ol>{lessons.map((l, i) => <li key={l}><a href={sample + "#1." + (i+1)}><span>1.{i+1}</span> {l}<ArrowRight size={16} aria-hidden="true" /></a></li>)}</ol>
             <SampleButton sample={sample}>Empezar el módulo gratis</SampleButton>
-            <small>Sin registro ni tarjeta. Practica desde el navegador.</small>
+            <small>Sin registro ni tarjeta. Puedes guardar tu avance y continuar en el curso completo.</small>
           </div>
           <Filler />
         </div>
@@ -214,7 +214,7 @@ export default function CourseLevelZero() {
             <div className="n0-kicker">59 lecciones · 12 módulos</div>
             <h2>De la fábrica a tu primer programa</h2>
             <p>Después del módulo gratuito te esperan otras 51 lecciones. Cada tema combina una explicación, una práctica y preguntas para comprobar lo aprendido.</p>
-            <div className="n0-progress"><CircleCheck size={20} /><div><strong>Continúa desde el módulo 2</strong><p>Elige «Guardar mi avance» en la muestra. Si el curso completo no reconoce tu progreso, pulsa «Ya hice la muestra» e importa la copia.</p></div></div>
+            <div className="n0-progress"><CircleCheck size={20} /><div><strong>Continúa desde el módulo 2</strong><p>Al terminar las 8 lecciones gratis, abre «Contenido» y pulsa «Guardar mi avance». En el curso completo, elige «Ya hice la muestra» para importar el archivo.</p></div></div>
           </div>
           <div>{blocks.map(([m, name, count, body]) =>
             <details key={m}><summary><span><small>{m === "12" ? "Módulo" : "Módulos"} {m} · {count} lecciones</small>{name}</span><ChevronDown size={20} /></summary><p>{body}</p></details>

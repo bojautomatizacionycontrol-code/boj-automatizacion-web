@@ -55,7 +55,7 @@ export default function CursoGuiado({id, onPractice, onBuy, url, content, video,
   return <div className="boj-camp gu-page">
     <header className="gu-head"><div className="gu-wrap">
       <a href="#inicio" aria-label="BOJ · Inicio"><img width="139" height="44" src={logo} alt="BOJ Automatización y Control"/></a>
-      <nav aria-label="Secciones del curso"><a href="#practicas">{course.lessons?"Prácticas gratis":"Muestra"}</a><a href="#programa">Programa</a><a href="#preguntas">Preguntas</a></nav>
+      <nav aria-label="Secciones del curso"><a href="#practicas">Módulo 1 gratis</a><a href="#programa">Programa</a><a href="#preguntas">Preguntas</a></nav>
       <a href="#curso" className="gu-price-link">Ver precio <ArrowDown size={16}/></a>
     </div></header>
     <main id="main-content">
@@ -77,9 +77,8 @@ export default function CursoGuiado({id, onPractice, onBuy, url, content, video,
       <section id="practicas" className="gu-pale"><div className="gu-wrap gu-row">
         <div className="gu-try">
           <FreeModule slug={product.slug} guided onStart={onPractice} />
-          <p className="gu-label">{course.lessons?"Más prácticas gratuitas":"También puedes explorar"}</p>
-          <h2>{id==="s7"?"Explora el simulador y el manual.":"Prueba cómo se aprende en el taller."}</h2>
-          <p>{course.sampleText || (id==="cad"? "Elige un dibujo y sigue los comandos. Para trabajar con precisión en el taller, usa una computadora con ratón.":"Elige una práctica y resuelve las misiones en el simulador. Puedes empezar sin registrarte.")}</p>
+          <h2>{course.lessons ? "Dos prácticas adicionales" : "Manual y programa del curso"}</h2>
+          <p>{course.sampleText || (id==="cad"? "Elige un dibujo y sigue los comandos. Para trabajar con precisión en el taller, usa una computadora con ratón.":"Explora otras lecciones del curso. Estas prácticas son independientes del primer módulo.")}</p>
           {course.practices.map(({Icon,tag,title,path})=>
             <a key={path} href={url(path)} onClick={()=>onPractice()} className="gu-lesson">
               <Icon size={23}/><span><small>{tag}</small>{title}</span><ArrowRight size={19}/>
@@ -110,25 +109,28 @@ export default function CursoGuiado({id, onPractice, onBuy, url, content, video,
       </div></section>
       <section id="curso"><div className="gu-wrap gu-row">
         <div><p className="gu-label">{content.label}</p><h2>Todo listo para practicar a tu ritmo.</h2>
-        <ul>{course.benefits.map(t=><li key={t}><Check size={17}/>{t}</li>)}</ul></div>
+        <ul>{[...course.benefits, id==="sw" ? "Certificado de BOJ al finalizar el taller de Mercado Pago" : "Certificado de BOJ al completar todas las lecciones"].map(t=><li key={t}><Check size={17}/>{t}</li>)}</ul></div>
         <div className="gu-pay">
           <p><span className="gu-mobile-name">{product.name}</span>Argentina · Mercado Pago</p><strong>{ars(product.ars)}</strong>
           <p>Hasta 3 cuotas. Los intereses dependen de tu tarjeta.</p>
           {onBuy?<button className="boj-camp-cta" type="button" onClick={onBuy}>{id==="n1"||id==="n2"||id==="n3"?"Comprar el "+level:"Comprar el curso"} <ArrowRight size={18}/></button>:<a className="boj-camp-cta" href={url("#"+(content.priceAnchor || tiaPreviewAnchors.purchase))}>Ver opciones de compra <ArrowRight size={18}/></a>}
           <small>{delivery}</small>
-          <a href={url('#'+(content.priceAnchor || tiaPreviewAnchors.purchase))}><Globe2 size={17}/> Internacional · Hotmart · USD {product.usd} <ArrowRight size={16}/></a>
+          <a href={url('#'+(content.priceAnchor || tiaPreviewAnchors.purchase))}><Globe2 size={17}/> {id==="sw"?"Manual en Hotmart":"Internacional · Hotmart"} · USD {product.usd} <ArrowRight size={16}/></a>
         </div>
       </div></section>
       <section id="preguntas" className="gu-white"><div className="gu-wrap gu-row">
         <div><p className="gu-label">ANTES DE COMPRAR</p><h2>Preguntas frecuentes</h2>
         <a href="/contacto" className="gu-contact">Consultar a BOJ <ArrowUpRight size={17}/></a></div>
         <div className="gu-questions">
-          {[...course.faq, ["¿Dónde recibo el material?", "Con Mercado Pago recibes los enlaces por correo. Con Hotmart accedes a los archivos desde tu cuenta de comprador."]].map(([q,a])=>
+          {[...course.faq,
+            ["¿Cómo conservo mi avance del módulo gratuito?", "Abre «Mi avance» o «Continuar» si terminaste el módulo. Pulsa «Descargar mi avance». Abre el taller completo, entra en «Mi avance» y selecciona «Importar avance del módulo 1». Elige el archivo que guardaste." + (id==="sw"?" En SolidWorks, el taller completo se incluye con Mercado Pago.":"")],
+            ["¿Cómo obtengo el certificado?", "Completa todas las lecciones del taller, abre «Certificado» y selecciona «Generar certificado». Escribe tu nombre y guarda el PDF. Es una constancia privada de finalización emitida por BOJ" + (id==="sw"?", disponible en la edición de Mercado Pago.":".")],
+            ["¿Dónde recibo el material?", "Con Mercado Pago recibes los enlaces por correo cuando se aprueba el pago. Tienes 7 días para descargar los archivos y puedes renovar los enlaces desde «Recuperar mi acceso». Con Hotmart accedes al material de esa edición desde tu cuenta de comprador."]].map(([q,a])=>
           <details key={q}><summary>{q}<ChevronDown size={18}/></summary><p>{a}</p></details>)}
           <details><summary>¿Cómo solicito un reembolso?<ChevronDown size={18}/></summary><p>Consulta las condiciones según tu medio de pago en <a href="/reembolsos#mercado-pago">Mercado Pago</a> o <a href="/reembolsos#hotmart">Hotmart</a>.</p></details>
         </div>
       </div></section>
-      <aside className="gu-last"><div className="gu-wrap"><h2>{course.last}</h2><a className="boj-camp-cta" href="#practicas">{course.lessons?"Probar las lecciones":"Ver la muestra"} <MousePointerClick size={18}/></a><a className="boj-camp-link" href="#curso">Ver precio <ArrowRight size={17}/></a></div></aside>
+      <aside className="gu-last"><div className="gu-wrap"><h2>{course.last}</h2><a className="boj-camp-cta" href="#practicas">Probar el módulo 1 gratis <MousePointerClick size={18}/></a><a className="boj-camp-link" href="#curso">Ver precio <ArrowRight size={17}/></a></div></aside>
     </main>
     <footer className="boj-camp-wrap boj-camp-foot"><span>BOJ Automatización y Control</span><a href="/cursos">Todos los cursos</a><a href={url(product.url)}>Ficha completa</a><a href="/privacidad">Privacidad</a><a href="/terminos">Términos</a></footer>
   </div>

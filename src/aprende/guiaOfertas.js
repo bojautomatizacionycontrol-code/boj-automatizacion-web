@@ -1,6 +1,6 @@
 import {
   Timer, Power, Waves, Boxes, Workflow, Code2, History, Flashlight,
-  BookOpen, ListChecks, Terminal, Crosshair, CircleDot,
+  BookOpen, ListChecks, Crosshair, CircleDot,
 } from "lucide-react";
 import { s7Course } from "../content.js";
 import { autocadCopy } from "../routes/autocad-copy.js";
@@ -103,13 +103,13 @@ const data = {
     size:[1536,1024], image:brida, caption:"Brida con un patrón circular de agujeros",
     pages:222, count:15, page:patternPage, anchor:"#material",
     preview:"Repasa las operaciones con ejemplos ilustrados. Consulta cómo distribuir elementos con una matriz circular.",
-    benefits:["Manual en español de 222 páginas","Guías de ejercicios y soluciones por módulo","Modelos para practicar en SolidWorks","Taller interactivo de 30 lecciones con Mercado Pago"],
+    benefits:["Manual en español de 222 páginas","Guías de ejercicios y soluciones por módulo","Taller de 30 lecciones y modelos 3D con Mercado Pago"],
     last:"¿Quieres ver cómo se construye la brida?",
   },
   cad: {
     title:["Traza un soporte.","Acótalo en 2D."],
     lead:"Dibuja un agujero, crea dos copias y agrega las medidas sin instalar AutoCAD.",
-    practices:[[Terminal,"Lección 1","Dibuja tu primera línea","/muestras/autocad/taller#interfaz"],[Crosshair,"Lección 5","Ubica puntos con coordenadas","/muestras/autocad/taller#coordenadas"],[CircleDot,"Lección 16","Traza una brida con chavetero","/muestras/autocad/taller#brida"]],
+    practices:[[Crosshair,"Lección 5","Ubica puntos con coordenadas","/muestras/autocad/taller#coordenadas"],[CircleDot,"Lección 16","Traza una brida con chavetero","/muestras/autocad/taller#brida"]],
     heading:"De la línea de comandos a un plano a escala.",
     detail:"Dibuja con precisión, organiza los objetos en capas y prepara un plano de un soporte en L para imprimir en una hoja A4.",
     blocks:autocadCopy.es.modules.map(([title,,...topics])=>[title,topics]),
@@ -134,7 +134,7 @@ export function guideFor(id,content,course) {
     faq:course && [...course.scope,course.faq[0],course.faq[id==="diag"?1:2]],
     count:10, anchor:"#"+tiaPreviewAnchors.pdf,
     ...config, lessons,
-    action:lessons ? "Probar "+config.practices.length+" lecciones gratis" : "Ver una muestra del curso",
+    action:"Probar el módulo 1 gratis",
     practices:config.practices.map(([Icon,tag,title,path],index)=>({
       Icon,tag,title,path:path || (index===0?content.sample:content.extra[1]),
     })),
