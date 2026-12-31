@@ -109,13 +109,13 @@ export default function CursoGuiado({id, onPractice, onBuy, url, content, video,
       </div></section>
       <section id="curso"><div className="gu-wrap gu-row">
         <div><p className="gu-label">{content.label}</p><h2>Todo listo para practicar a tu ritmo.</h2>
-        <ul>{[...course.benefits, id==="sw" ? "Certificado de BOJ al finalizar el taller de Mercado Pago" : "Certificado de BOJ al completar todas las lecciones"].map(t=><li key={t}><Check size={17}/>{t}</li>)}</ul></div>
+        <ul>{[...course.benefits, id==="sw" ? "Certificado de BOJ en el taller de Mercado Pago o por soporte para Hotmart" : "Certificado de BOJ al completar todas las lecciones"].map(t=><li key={t}><Check size={17}/>{t}</li>)}</ul></div>
         <div className="gu-pay">
           <p><span className="gu-mobile-name">{product.name}</span>Argentina · Mercado Pago</p><strong>{ars(product.ars)}</strong>
           <p>Hasta 3 cuotas. Los intereses dependen de tu tarjeta.</p>
           {onBuy?<button className="boj-camp-cta" type="button" onClick={onBuy}>{id==="n1"||id==="n2"||id==="n3"?"Comprar el "+level:"Comprar el curso"} <ArrowRight size={18}/></button>:<a className="boj-camp-cta" href={url("#"+(content.priceAnchor || tiaPreviewAnchors.purchase))}>Ver opciones de compra <ArrowRight size={18}/></a>}
           <small>{delivery}</small>
-          <a href={url('#'+(content.priceAnchor || tiaPreviewAnchors.purchase))}><Globe2 size={17}/> {id==="sw"?"Manual en Hotmart":"Internacional · Hotmart"} · USD {product.usd} <ArrowRight size={16}/></a>
+          <a href={url('#'+(content.priceAnchor || tiaPreviewAnchors.purchase))}><Globe2 size={17}/> {id==="sw"?"Manual y ejercicios en Hotmart":"Internacional · Hotmart"} · USD {product.usd} <ArrowRight size={16}/></a>
         </div>
       </div></section>
       <section id="preguntas" className="gu-white"><div className="gu-wrap gu-row">
@@ -124,7 +124,9 @@ export default function CursoGuiado({id, onPractice, onBuy, url, content, video,
         <div className="gu-questions">
           {[...course.faq,
             ["¿Cómo conservo mi avance del módulo gratuito?", "Abre «Mi avance» o «Continuar» si terminaste el módulo. Pulsa «Descargar mi avance». Abre el taller completo, entra en «Mi avance» y selecciona «Importar avance del módulo 1». Elige el archivo que guardaste." + (id==="sw"?" En SolidWorks, el taller completo se incluye con Mercado Pago.":"")],
-            ["¿Cómo obtengo el certificado?", "Completa todas las lecciones del taller, abre «Certificado» y selecciona «Generar certificado». Escribe tu nombre y guarda el PDF. Es una constancia privada de finalización emitida por BOJ" + (id==="sw"?", disponible en la edición de Mercado Pago.":".")],
+            ["¿Cómo obtengo el certificado?", id==="sw"
+              ? <>Si compraste con Mercado Pago, completa las 30 lecciones del taller y abre «Certificado» para generar tu PDF. Si compraste en Hotmart, completa los 6 módulos y <a href={url("#certificado-hotmart")}>solicita tu certificado a BOJ</a>. Soporte verifica la compra y la finalización antes de enviarlo al correo de compra. Es una constancia privada de BOJ.</>
+              : "Con Mercado Pago o Hotmart, completa el taller, abre «Certificado» y pulsa «Generar certificado». Escribe tu nombre y guarda tu PDF en español. Es una constancia privada de BOJ. El módulo gratuito por sí solo no da derecho al certificado."],
             ["¿Dónde recibo el material?", "Con Mercado Pago recibes los enlaces por correo cuando se aprueba el pago. Tienes 7 días para descargar los archivos y puedes renovar los enlaces desde «Recuperar mi acceso». Con Hotmart accedes al material de esa edición desde tu cuenta de comprador."]].map(([q,a])=>
           <details key={q}><summary>{q}<ChevronDown size={18}/></summary><p>{a}</p></details>)}
           <details><summary>¿Cómo solicito un reembolso?<ChevronDown size={18}/></summary><p>Consulta las condiciones según tu medio de pago en <a href="/reembolsos#mercado-pago">Mercado Pago</a> o <a href="/reembolsos#hotmart">Hotmart</a>.</p></details>

@@ -107,7 +107,7 @@ const tiaCardCopy = {
 export const catalogCopy = {
   es: {
     heading: "Cursos de PLC Siemens, SolidWorks y AutoCAD",
-    intro: "Prueba el primer módulo de cualquiera de los ocho cursos sin registrarte ni usar una tarjeta. Si empiezas desde cero, recorre la fábrica virtual del Nivel 0.",
+    intro: "Prueba el primer módulo de cualquiera de los ocho cursos sin registrarte ni usar una tarjeta. Si empiezas desde cero, recorre la fábrica virtual del Nivel 0. Al completar el curso de pago, puedes obtener tu certificado de BOJ en PDF.",
     navLabel: "Elegir un curso", compare: "Comparar cursos", anchor: "cursos-disponibles",
     program: "Programar en TIA Portal", diagnose: "Diagnosticar fallas", design: "Dibujo y diseño CAD",
     priceNote: "Los precios en dólares corresponden a Hotmart. En Argentina también puedes pagar en pesos con Mercado Pago. Consulta el precio y los materiales de cada opción en la página del curso.",
@@ -146,13 +146,13 @@ export const catalogCopy = {
       data: [["Módulos", String(solidworksModules)], ["Manual PDF", `${solidworksPages} páginas`], ["Idioma", "Español"], ["Precio en USD", solidworksPrice]],
       bullets: [
         "Practica con guías y solucionarios por módulo. Incluye 30 días de soporte por correo.",
-        "Con Mercado Pago también recibes el taller de 30 lecciones con certificado de BOJ al finalizar.",
+        "Genera tu certificado en el taller de 30 lecciones de Mercado Pago o solicítalo a BOJ al completar los 6 módulos de Hotmart.",
       ],
     },
   },
   en: {
     heading: "Siemens PLC, SolidWorks and AutoCAD courses",
-    intro: "Try the first module of any course for free in Spanish. No registration or card required. The full S7-300/400 simulator and manuals are also available in Brazilian Portuguese.",
+    intro: "Try the first module of any course for free in Spanish. No registration or card required. Complete the paid course to get a BOJ certificate. The full S7-300/400 simulator and manuals are also available in Brazilian Portuguese.",
     navLabel: "Choose a course", compare: "Compare courses", anchor: "en-courses-available",
     program: "Program in TIA Portal", diagnose: "Troubleshoot PLCs", design: "CAD drafting and design",
     priceNote: "USD prices are for Hotmart. In Argentina, check each course page for payment in pesos with Mercado Pago.",
@@ -191,13 +191,13 @@ export const catalogCopy = {
       data: [["Modules", String(solidworksModules)], ["PDF manual", `${solidworksPages} pages`], ["Language", "Spanish"], ["Price in USD", solidworksPrice]],
       bullets: [
         "Work through practice guides and solutions for each module. Includes 30 days of email support.",
-        "Purchases via Mercado Pago in Argentina also include a 30-lesson interactive workshop for desktop browsers.",
+        "Generate your certificate in the 30-lesson Mercado Pago workshop or request it from BOJ after completing all 6 Hotmart modules.",
       ],
     },
   },
   pt: {
     heading: "Cursos de CLP Siemens, SolidWorks e AutoCAD",
-    intro: "Experimente o primeiro módulo de qualquer curso grátis, em espanhol, sem cadastro nem cartão. O simulador completo e os manuais de S7-300/400 também estão disponíveis em português do Brasil.",
+    intro: "Experimente o primeiro módulo de qualquer curso grátis, em espanhol, sem cadastro nem cartão. Ao concluir o curso pago, você pode obter o certificado BOJ. O simulador completo e os manuais de S7-300/400 também estão disponíveis em português do Brasil.",
     navLabel: "Escolher um curso", compare: "Comparar cursos", anchor: "pt-cursos-disponiveis",
     program: "Programar no TIA Portal", diagnose: "Diagnosticar falhas", design: "Desenho e projeto CAD",
     priceNote: "Os preços em USD são da Hotmart. Na Argentina, consulte a página de cada curso para saber se é possível pagar em pesos pelo Mercado Pago.",
@@ -236,7 +236,7 @@ export const catalogCopy = {
       data: [["Módulos", String(solidworksModules)], ["Manual PDF", `${solidworksPages} páginas`], ["Idioma", "Espanhol"], ["Preço em USD", solidworksPrice]],
       bullets: [
         "Pratique com guias e soluções por módulo. Inclui 30 dias de suporte por e-mail.",
-        "A compra pelo Mercado Pago na Argentina inclui também uma oficina interativa de 30 aulas para computador.",
+        "Gere o certificado na oficina de 30 aulas pelo Mercado Pago ou solicite à BOJ ao concluir os 6 módulos da Hotmart.",
       ],
     },
   },

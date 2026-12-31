@@ -19,6 +19,10 @@ export const courseS7Copy = {
       ["Elige cómo pagar", "En Argentina puedes pagar en pesos con Mercado Pago. Para compras internacionales, elige Hotmart."],
       ["Descarga el ZIP", "Con Mercado Pago recibirás el enlace por correo. En Hotmart, abre el curso en Mis compras y descarga el archivo de la primera clase."],
     ],
+    certificateFaq: dual => ({
+      question: "¿Cómo obtengo el certificado?",
+      answer: (dual ? "Con Mercado Pago o Hotmart" : "Con Hotmart") + ", lo generas en el curso completo sin pedirlo a soporte. Abre «Certificado», pulsa «Generar certificado», escribe tu nombre y descarga el PDF en español. Es una constancia privada de BOJ sin validez oficial. La muestra gratuita no otorga certificado.",
+    }),
     directFaq: {
       question: "¿Cómo recupero mi descarga si pagué con Mercado Pago?",
       answer: "Selecciona «Recuperar mi acceso» en las opciones de compra e ingresa el correo que usaste en BOJ antes de pagar. Si necesitas ayuda con la compra o un reembolso, contacta con BOJ e indica el número de operación.",
@@ -53,7 +57,7 @@ export const courseS7Copy = {
       ["26 lecciones en 7 módulos", "Cada lección combina teoría, una planta simulada con una falla y un cuestionario."],
       ["140 misiones", "Elige qué revisar, observa cómo responde la máquina y registra los resultados en el parte de guardia."],
       ["Continúa desde el módulo 2", "Al terminar las 3 lecciones gratis, abre «Continuar» y pulsa «Descargar mi avance». En el simulador completo, elige «Mi avance» y luego «Importar avance del módulo 1»."],
-      ["Certificado de finalización de BOJ", "Completa las misiones y responde correctamente las preguntas de las 26 lecciones. En «Certificado» podrás generar el certificado a tu nombre, descargarlo en PDF o imprimirlo."],
+      ["Certificado de finalización de BOJ", "Completa las misiones y responde correctamente las preguntas de las 26 lecciones para habilitar el certificado en español."],
     ],
     simulatorNote: "Funciona sin conexión en Chrome, Edge y Firefox. Puedes completar el curso sin STEP 7 ni un PLC físico.",
     manualTitle: "Manual en PDF y proyecto de práctica",
@@ -138,6 +142,10 @@ export const courseS7Copy = {
       ["Choose how to pay", "In Argentina, pay in pesos with Mercado Pago. For international purchases, choose Hotmart."],
       ["Download the ZIP file", "Mercado Pago buyers receive a link by email. On Hotmart, open the course under My purchases and download the file from the first lesson."],
     ],
+    certificateFaq: dual => ({
+      question: "How do I get my certificate?",
+      answer: (dual ? "Whether you use Mercado Pago or Hotmart" : "With Hotmart") + ", you can generate it in the full course without contacting support. Select “Certificado”, then “Generar certificado”. Enter your name and download the PDF in Spanish. This is a private BOJ certificate with no official accreditation. The free sample does not qualify.",
+    }),
     directFaq: {
       question: "How do I recover my download if I paid with Mercado Pago?",
       answer: "Choose “Recover my access” under purchase options and enter the email address you provided on BOJ before paying. For purchase or refund assistance, contact BOJ with your transaction number.",
@@ -173,7 +181,7 @@ export const courseS7Copy = {
       ["26 lessons across 7 modules", "Each lesson combines theory, a fault in a simulated plant and a quiz."],
       ["140 missions", "Choose what to check, observe the machine’s response and record your findings in a shift report."],
       ["Continue with module 2", "After the 3 free lessons, open “Continuar” and select “Descargar mi avance”. In the full simulator, open “Mi avance” and choose “Importar avance del módulo 1” to load the file."],
-      ["BOJ certificate of completion", "Complete the missions and answer the quizzes correctly in all 26 lessons. Open “Certificado” to generate your certificate in Spanish, then download the PDF or print it."],
+      ["BOJ certificate of completion", "Complete the missions and answer the quizzes correctly in all 26 lessons to unlock your certificate in Spanish."],
     ],
     simulatorNote: "Works offline in Chrome, Edge and Firefox. You can complete the course without STEP 7 or a physical PLC.",
     manualTitle: "PDF manual and practice project",
@@ -258,6 +266,10 @@ export const courseS7Copy = {
       ["Escolha como pagar", "Na Argentina, pague em pesos pelo Mercado Pago. Para compras internacionais, escolha a Hotmart."],
       ["Baixe o ZIP", "Com o Mercado Pago, você recebe o link por e-mail. Na Hotmart, abra o curso em Minhas compras e baixe o arquivo da primeira aula."],
     ],
+    certificateFaq: dual => ({
+      question: "Como obtenho o certificado?",
+      answer: (dual ? "Com Mercado Pago ou Hotmart" : "Na compra pela Hotmart") + ", você mesmo gera o certificado no curso completo, sem solicitar ao suporte. Abra “Certificado”, clique em “Generar certificado”, digite seu nome e baixe o PDF em espanhol. É um certificado privado da BOJ, sem validade oficial. A amostra grátis não dá direito ao certificado.",
+    }),
     directFaq: {
       question: "Como recupero o download se paguei pelo Mercado Pago?",
       answer: "Selecione “Recuperar meu acesso” nas opções de compra e digite o e-mail informado na BOJ antes de pagar. Para obter ajuda com a compra ou um reembolso, entre em contato com a BOJ e informe o número da transação.",
@@ -293,7 +305,7 @@ export const courseS7Copy = {
       ["26 aulas em 7 módulos", "Cada aula combina teoria, uma planta simulada com uma falha e um questionário."],
       ["140 missões", "Escolha o que verificar, observe a resposta da máquina e registre os resultados no relatório de turno."],
       ["Continue no módulo 2", "Ao terminar as 3 aulas grátis, abra “Continuar” e selecione “Descargar mi avance”. No simulador completo, abra “Mi avance” e escolha “Importar avance del módulo 1” para carregar o arquivo."],
-      ["Certificado de conclusão da BOJ", "Conclua as missões e acerte as questões das 26 aulas. Em “Certificado”, você pode gerar o certificado em espanhol no seu nome e baixar o PDF ou imprimi-lo."],
+      ["Certificado de conclusão da BOJ", "Conclua as missões e responda corretamente às perguntas das 26 aulas para liberar o certificado em espanhol."],
     ],
     simulatorNote: "Funciona sem internet no Chrome, Edge e Firefox. Você pode concluir o curso sem STEP 7 nem CLP físico.",
     manualTitle: "Manual em PDF e projeto de prática",

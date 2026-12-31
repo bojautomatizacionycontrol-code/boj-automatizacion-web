@@ -37,7 +37,8 @@ test("la portada S7 conserva el fondo original y muestra solo la imagen del catÃ
     assert.doesNotMatch(page, /S7-PLC PRO|app\.bojautomatizacion\.com|app-tour-|s7-testimonials|1 (?:mes|mÃªs|month)\b/i);
     assert.equal(page.match(/class="s7-sales-program-item"/g)?.length, 7);
     assert.equal(page.match(/class="s7-method-step"/g)?.length, 5);
-    assert.equal(page.match(/class="s7-sales-faq-item"/g)?.length, 6);
+    assert.equal(page.match(/class="s7-sales-faq-item"/g)?.length, 7);
+    assert.match(page, /Generar certificado/);
     assert.ok(page.includes("course-s7-simulator-" + (language === "pt" ? "pt" : "es") + ".webp"));
     assert.match(page, /class="s7-sales-include-card s7-sales-include-simulator"[^]*?aria-haspopup="dialog"/);
     assert.match(page, /class="s7-sales-include-card s7-sales-include-course"[^]*?data-deferred-manual-flipbook/);

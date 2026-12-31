@@ -194,7 +194,7 @@ export function S7SalesContent({ course, language, checkout, unavailable }) {
   const manualPages = s7ManualPages.map((page) => ({
     label: language === "es" ? page.label : page[`${language}Label`],
   }));
-  const faq = dual ? [...course.faq, copy.directFaq] : course.faq;
+  const faq = [...course.faq, copy.certificateFaq(dual), ...(dual ? [copy.directFaq] : [])];
   const courseFaqColumns = [
     faq.filter((_, index) => index % 2 === 0),
     faq.filter((_, index) => index % 2 === 1),

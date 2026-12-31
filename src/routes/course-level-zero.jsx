@@ -38,7 +38,7 @@ const questions = [
   ["¿Cómo abro el curso completo?", "Descarga el ZIP y extrae su contenido en una carpeta de tu computadora. Abre Automatizacion-Nivel-0.html con Chrome o Edge. Puedes estudiar sin conexión. Cada lección reúne la explicación, la práctica y las preguntas."],
   ["¿Cómo continúo desde el módulo 2?", "En «Contenido» de la muestra, elige «Guardar mi avance». Si practicaste en el celular, pasa el archivo a la computadora donde abrirás el curso completo. Pulsa «Ya hice la muestra» y selecciona ese archivo. Al completar las 8 lecciones podrás seguir desde el módulo 2."],
   ["¿Qué necesito para el proyecto final?", "Los ejercicios del simulador BOJ se hacen en el navegador, sin equipos físicos. Para repetir el proyecto en el software de Siemens necesitas una PC compatible, TIA Portal con STEP 7 y S7-PLCSIM. El proyecto de referencia usa V20. Las licencias se obtienen por separado."],
-  ["¿Qué acredita el certificado?", "Es un certificado de capacitación de BOJ Automatización y Control. Lo puedes generar cuando termines las 59 lecciones, incluidas las prácticas y evaluaciones. La muestra gratuita por sí sola no otorga un certificado."],
+  ["¿Tengo que solicitar el certificado a soporte?", "No. Tanto con Mercado Pago como con Hotmart, lo generas desde el curso completo. Es una constancia privada de BOJ, sin validez oficial. El módulo gratuito no otorga certificado."],
 ];
 
 // All SVG markup comes from the local lesson renderer and numeric state.
@@ -117,8 +117,8 @@ function Certificate() {
       <div>
         <div className="n0-kicker">Curso completo</div>
         <h2>Tu certificado BOJ</h2>
-        <p>Al completar las 59 lecciones con sus prácticas y evaluaciones, podrás generar a tu nombre el certificado de capacitación de BOJ Automatización y Control con la mención «Nivel introductorio».</p>
-        <p>Abre «Contenido» y elige «Certificado de capacitación». Puedes descargarlo en PDF o imprimirlo.</p>
+        <p>Completa las 59 lecciones, incluidas las prácticas y evaluaciones, para obtener tu certificado de capacitación en español con la mención «Nivel introductorio».</p>
+        <p>Abre «Contenido», elige «Certificado de capacitación», escribe tu nombre y pulsa «Descargar PDF».</p>
         <a className="n0-link" href="#precio">Ver precio del curso <ArrowRight size={17} /></a>
       </div>
       <button type="button" className="n0-example" onClick={() => dialog.current.showModal()} aria-haspopup="dialog">
