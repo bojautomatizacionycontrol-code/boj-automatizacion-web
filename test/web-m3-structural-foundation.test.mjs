@@ -28,13 +28,13 @@ test("mantiene el CSS modularizado con los cimientos visuales vigentes", () => {
   assert.doesNotMatch(mainSource, /commercial-impact\.css/);
 });
 
-test("conserva catorce familias de ruta dinámicas sin volver a importar páginas desde el entry", () => {
-  assert.equal((manifestSource.match(/:\s*\(\) => import\("\.\//g) || []).length, 14);
+test("conserva quince familias de ruta dinámicas sin volver a importar páginas desde el entry", () => {
+  assert.equal((manifestSource.match(/:\s*\(\) => import\("\.\//g) || []).length, 15);
   assert.match(manifestSource, /courseTiaLevelTwo: \(\) => import\("\.\/course-tia-level-two\.jsx"\)/);
   assert.match(manifestSource, /courseTiaLevelThree: \(\) => import\("\.\/course-tia-level-three\.jsx"\)/);
   assert.match(manifestSource, /courseTiaDiagnosis: \(\) => import\("\.\/course-tia-diagnosis\.jsx"\)/);
   assert.match(manifestSource, /courseAutocad: \(\) => import\("\.\/course-autocad\.jsx"\)/);
-  assert.doesNotMatch(mainSource, /\.\/routes\/(?:home|services|copilot|courses-index|course-s7|course-tia|course-tia-level-two|course-tia-level-three|course-tia-diagnosis|course-solidworks|course-autocad|app|resources|compliance)\.jsx/);
+  assert.doesNotMatch(mainSource, /\.\/routes\/(?:home|services|copilot|courses-index|course-s7|course-tia|course-tia-level-two|course-tia-level-three|course-tia-diagnosis|course-solidworks|course-autocad|course-level-zero|app|resources|compliance)\.jsx/);
   assert.match(mainSource, /loadRouteComponent\(initialRoute\)/);
   assert.match(mainSource, /hydrateRoot\(rootElement, tree/);
   assert.match(manifestSource, /getDerivedStateFromProps\(props, state\)[\s\S]*props\.route === state\.route[\s\S]*failed: false, route: props\.route/);

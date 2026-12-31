@@ -54,6 +54,7 @@ export const navItems = [
     label: "Cursos",
     path: "/cursos",
     children: [
+      { label: "Automatización — Nivel 0", path: "/cursos/automatizacion-desde-cero" },
       { label: "Diagnóstico S7-300/400", path: "/cursos/s7-300-400" },
       { label: "SolidWorks — Nivel 1", path: "/cursos/solidworks" },
       { label: "AutoCAD — Nivel 1", path: "/cursos/autocad" },

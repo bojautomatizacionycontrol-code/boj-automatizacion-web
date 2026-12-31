@@ -99,6 +99,10 @@ export const routeMetadata = Object.freeze({
     description:
       "Compara los tres niveles de TIA Portal, los cursos de diagnóstico de PLC Siemens, el diseño 3D en SolidWorks y el dibujo 2D en AutoCAD.",
   },
+  "/cursos/automatizacion-desde-cero": {
+    title: "Automatización industrial desde cero · Nivel 0 | BOJ",
+    description: "Prueba 8 lecciones gratis en una fábrica virtual. Aprende a programar una llenadora con TIA Portal y obtén tu certificado BOJ al completar las 59 lecciones.",
+  },
   "/cursos/s7-300-400": {
     title: "Curso diagnóstico industrial PLC Siemens S7-300/400 | BOJ",
     description:
@@ -382,6 +386,7 @@ export function getRouteLanguage(route) {
 export function getLocalizedPath(route, language) {
   if (route === "/inicio" && language === "es") return "/";
   const normalizedLanguage = language === "pt-BR" ? "pt" : language;
+  if (route === "/cursos/automatizacion-desde-cero") return normalizedLanguage === "es" ? route : normalizedLanguage === "pt" ? "/pt/cursos" : "/en/courses";
   const pair = languageRoutePairs.find((item) => Object.values(item).includes(route));
   if (pair) return pair[normalizedLanguage];
   return normalizedLanguage === "es" ? "/" : `/${normalizedLanguage}`;

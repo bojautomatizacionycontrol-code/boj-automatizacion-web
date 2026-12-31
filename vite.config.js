@@ -5,6 +5,7 @@ import { tiaSamplePages } from "./src/routes/course-tia-samples.js";
 // Match production clean URLs for standalone sample files in public/.
 // Otherwise Vite's development server serves the React entry point.
 const samples = new Set(tiaSamplePages.map(({ path }) => path));
+samples.add("/muestras/automatizacion-desde-cero/modulo-1");
 const sampleUrls = {
   name: "boj-sample-urls",
   configureServer(server) {
@@ -19,7 +20,18 @@ const sampleUrls = {
 export default defineConfig({
   plugins: [react(), sampleUrls],
   server: { fs: { deny: [".env", ".env.*", "*.{crt,pem}", "**/.git/**", "**/.local-tia/**", "**/.wrangler/**", "**/.dev.vars*", "**/server/tia/wrangler.jsonc"] } },
+  // Keep the licence notices together at the end of each generated file.
+  esbuild: { legalComments: "eof" },
   build: {
     manifest: true,
+    // Keep the shared action icons in one request instead of three small chunks.
+    rollupOptions: {
+      output: {
+        onlyExplicitManualChunks: true,
+        manualChunks(id) {
+          if (/lucide-react\/dist\/esm\/icons\/(arrow-right|circle-check|play)\.js$/.test(id)) return "course-actions";
+        },
+      },
+    },
   },
 });

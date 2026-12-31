@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { takeTiaReturn } from "../tia-return.js";
-import { requestCourse } from "./course-tia-checkout.js";
+import { requestCourse } from "./request-course.js";
 
 export const returnUnavailable = {
   es: "No pudimos consultar tu pago. Revisa tu correo y el estado de la operación en Mercado Pago antes de volver a comprar.",
@@ -19,7 +19,7 @@ export function useCourseCheckout(product, requiredFeature) {
   const [unavailable, setUnavailable] = useState(false);
 
   useEffect(() => {
-    // The static page always has a working international offer.
+    // The static offer remains usable until the checkout is available.
     const controller = new AbortController();
     async function loadCheckout() {
       const config = await requestCourse("config", controller.signal, undefined, product);

@@ -16,7 +16,7 @@ const order = (changes = {}) => ({
 const paid = changes => order({ status: "approved", paid_at: minutesAgo(1), payment_id: randomUUID(), ...changes });
 
 // Use the actual schema and SQL on Node 22.13+ without requiring a D1 account or any dependency.
-function fixture(t, withS7 = false, withAutocad = false) {
+function fixture(t, withS7 = false, withAutocad = false, withZero = false) {
   const db = new sqlite.DatabaseSync(":memory:");
   t.after(() => db.close());
   db.exec(schema);
@@ -25,6 +25,7 @@ function fixture(t, withS7 = false, withAutocad = false) {
     db.exec(readFileSync(new URL("../server/tia/s7.sql", import.meta.url), "utf8"));
   }
   if (withAutocad) db.exec(readFileSync(new URL("../server/tia/autocad.sql", import.meta.url), "utf8"));
+  if (withZero) db.exec(readFileSync(new URL("../server/tia/zero.sql", import.meta.url), "utf8"));
   const store = createD1Store({
     prepare(sql) {
       const stmt = db.prepare(sql);
@@ -46,7 +47,7 @@ function fixture(t, withS7 = false, withAutocad = false) {
         throw error;
       }
     },
-  }, "tia", withS7, withS7, withAutocad);
+  }, "tia", withS7, withS7, withAutocad, withZero);
   return { db, store };
 }
 
@@ -263,4 +264,22 @@ test("AutoCAD · D1 · la migración conserva pedidos y turnos de reintento", { 
   await store.update(ac.id, 0, { status:"refunded" });
   assert.equal((await store.get(ac.id)).status, "refunded");
   assert.deepEqual((await store.byEmail(ac.email)).map(o => o.level).sort(), [1,2,3,4,5]);
+});
+
+test("Nivel 0 · D1 · migración repetible y aislamiento de pedidos, reintentos y recuperación", {skip: !sqlite}, async t => {
+  const {db,store} = fixture(t,true,true,true);
+  const previous = [];
+  for (let level = 1; level <= 6; level++) previous.push(await store.create(paid({level})));
+  const row = await store.create(paid({level:7, amount:40796}));
+  db.exec(readFileSync(new URL("../server/tia/zero.sql", import.meta.url), "utf8"));
+  assert.equal(db.prepare("SELECT id FROM zero_orders").get().id,row.id);
+  assert.throws(() => db.exec("UPDATE zero_orders SET level = 1"), /CHECK/);
+  await assert.rejects(store.create(paid({level:7, payment_id:row.payment_id})), {code:"payment_conflict"});
+  await assert.rejects(store.create(paid({level:7, mp_order_id:row.mp_order_id})), {code:"payment_conflict"});
+  for (const p of previous) assert.deepEqual(await store.get(p.id),p);
+  assert.deepEqual((await store.byEmail(row.email)).map(o=>o.level).sort(),[1,2,3,4,5,6,7]);
+  assert.deepEqual((await store.due(5)).slice(1).map(o=>o.level),[4,5,6,7]);
+  await store.update(row.id,0,{status:"refunded"});
+  assert.equal((await store.get(row.id)).status,"refunded");
+  assert.deepEqual((await store.byEmail(row.email)).map(o=>o.level).sort(),[1,2,3,4,5,6]);
 });

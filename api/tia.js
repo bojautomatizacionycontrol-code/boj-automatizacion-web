@@ -28,6 +28,7 @@ function publicData(action, data, mode) {
   if (action === "config") return data.mode === mode ? {
     mode, ...(data.diagnosis === true ? { diagnosis: true } : {}), ...(data.s7 === true ? { s7: true } : {}),
     ...(data.autocad === true ? { autocad: true } : {}),
+    ...(data.zero === true ? { zero: true } : {}),
   } : null;
   if (action === "recover" || action === "sample-open") return data.ok === true ? { ok: true } : null;
   if (action === "status") {

@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { configure } from "../api/tia.js";
-import { arsPerUsd, autocadLevel, autocadName, autocadUsd, prices, s7Level, s7Name, s7Usd } from "../shared/tia-prices.js";
+import { arsPerUsd, autocadLevel, autocadName, autocadUsd, prices, s7Level, s7Name, s7Usd, zeroLevel, zeroName, zeroUsd, zeroBaseArs } from "../shared/tia-prices.js";
 import { createDemo } from "../scripts/demo-tia.mjs";
 import { createGateway,mac,signedId,paymentState,checkoutOrder,buyerFinanced } from "../server/tia/mercadopago.js";
 import { createService } from "../server/tia/service.js";
@@ -402,6 +402,35 @@ test("AutoCAD · solo BOJ ofrece el taller completo a USD 29 con retorno a su p�
     assert.match(payment.description,/30 lecciones.*manual PDF.*DWG/);
     for (const key of ["success_url","pending_url","failure_url"]) {
       assert.equal(payment.config.online[key],origin+path+"autocad?pedido="+payment.external_reference+"#ac-compra");
+    }
+  }
+});
+
+test("Nivel 0 · precio fijo de BOJ, retorno a la ficha y activación independiente", async () => {
+  assert.equal(zeroLevel,7);
+  assert.equal(zeroUsd,29);
+  assert.equal(zeroBaseArs,47995);
+  assert.equal(prices[zeroLevel],40796);
+  const files = { [zeroLevel]:{zip:"curso.zip"} };
+  for (const demo of [createDemo(origin,{}),createDemo(origin,{7:{pdf:"invalido.pdf"}}),createDemo(origin,files,"solidworks")]) {
+    assert.equal((await demo.service(call("config"))).data.zero,undefined);
+    assert.equal((await demo.service(checkout(zeroLevel))).code,400);
+    assert.equal(demo.prefs.size,0);
+  }
+  const demo = createDemo(origin,files);
+  assert.deepEqual((await demo.service(call("config"))).data,{mode:"demo",zero:true});
+  for (const level of [0,4,5,6,"7",8,null]) assert.equal((await demo.service(checkout(level))).code,400);
+  for (const language of ["es","en","pt"]) {
+    const request = checkout(zeroLevel);
+    request.body.language = language;
+    const response = await demo.service(request);
+    const payment = demo.prefs.get(response.data.url.split("/").pop());
+    assert.equal(payment.total_amount,"40796.00");
+    assert.deepEqual(payment.items,[{title:"BOJ · "+zeroName,quantity:1,unit_price:"40796.00"}]);
+    assert.match(payment.description,/59 lecciones.*certificado/);
+    assert.doesNotMatch(payment.description,/PDF|Nivel 7/);
+    for (const key of ["success_url","pending_url","failure_url"]) {
+      assert.equal(payment.config.online[key],origin+"/cursos/automatizacion-desde-cero?pedido="+payment.external_reference+"#precio");
     }
   }
 });

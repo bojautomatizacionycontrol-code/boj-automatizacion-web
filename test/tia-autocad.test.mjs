@@ -1,5 +1,5 @@
-// All provider calls stay in process. BOJ_AUTOCAD_QA_DIR optionally supplies the
-// private originals for byte-for-byte verification, never required in CI.
+// All provider calls stay in process. Optional QA directories supply private
+// originals for byte-for-byte verification, never required in CI.
 import assert from "node:assert/strict";
 import { createHash, randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -7,27 +7,31 @@ import { resolve } from "node:path";
 import test from "node:test";
 import { configure } from "../api/tia.js";
 import { makeHandler } from "../api/tia-delivery.js";
-import { autocadLevel, autocadName } from "../shared/tia-prices.js";
+import { autocadLevel, autocadName, zeroLevel, zeroName } from "../shared/tia-prices.js";
 import assets from "../server/tia/assets.json" with { type: "json" };
 import { assetSpec } from "../server/tia/kv.js";
-import { autocadFilenames } from "../server/tia/materials.js";
+import { autocadFilenames, zeroFilename } from "../server/tia/materials.js";
 import { mac } from "../server/tia/mercadopago.js";
 import worker from "../server/tia/worker.js";
 
-const directory = process.env.BOJ_AUTOCAD_QA_DIR;
-const materials = Object.entries(autocadFilenames).map(([kind, name]) => {
-  const {key, metadata} = assetSpec(autocadLevel, kind, assets);
-  const bytes = directory ? readFileSync(resolve(directory, name)) : Buffer.from("fixture-" + kind);
-  if (directory) {
-    assert.equal(bytes.length, metadata.bytes);
-    assert.equal(createHash("sha256").update(bytes).digest("hex"), metadata.sha256);
-  }
-  return { kind, key, metadata, name, bytes };
-});
-
-test("AutoCAD · proxy, Worker, D1, KV y relay con aprobación y recuperación" +
-  (directory ? " y originales verificados" : " locales"),
+for (const {level, title, flag, directory, filenames, amount} of [
+  {level:autocadLevel, title:autocadName, flag:"autocad", directory:process.env.BOJ_AUTOCAD_QA_DIR,
+    filenames:autocadFilenames, amount:"47995.00"},
+  {level:zeroLevel, title:zeroName, flag:"zero", directory:process.env.BOJ_ZERO_QA_DIR,
+    filenames:{zip:zeroFilename}, amount:"40796.00"},
+]) test(title + " · proxy, Worker, D1, KV y relay con aprobación y recuperación" +
+  (directory ? " (originales verificados)" : " locales"),
   { skip: !process.getBuiltinModule?.("node:sqlite") }, async t => {
+  const enabled = "TIA_" + flag.toUpperCase() + "_ENABLED";
+  const materials = Object.entries(filenames).map(([kind, name]) => {
+    const {key, metadata} = assetSpec(level, kind, assets);
+    const bytes = directory ? readFileSync(resolve(directory, name)) : Buffer.from("fixture-" + kind);
+    if (directory) {
+      assert.equal(bytes.length, metadata.bytes);
+      assert.equal(createHash("sha256").update(bytes).digest("hex"), metadata.sha256);
+    }
+    return { kind, key, metadata, name, bytes };
+  });
   const { createDemoFunnel } = await import("../scripts/demo-tia-funnel.mjs");
   const { binding, storage } = createDemoFunnel();
   const files = new Map();
@@ -97,20 +101,20 @@ test("AutoCAD · proxy, Worker, D1, KV y relay con aprobación y recuperación" 
     });
   };
   const email = "alumno@example.invalid";
-  const checkout = () => request("checkout",{level:autocadLevel,email,name:"Ana Pérez",language:"es",amount:1});
+  const checkout = () => request("checkout",{level,email,name:"Ana Pérez",language:"es",amount:1});
   assert.equal((await checkout()).code, 400);
-  env.TIA_AUTOCAD_ENABLED = "1";
-  assert.deepEqual((await request("config")).data, { mode:"test", diagnosis:true, s7:true, autocad:true });
-  for (const file of materials) {
-    files.set(file.key,file);
+  env[enabled] = "1";
+  assert.deepEqual((await request("config")).data, { mode:"test", diagnosis:true, s7:true, [flag]:true });
+  for (const missing of materials) {
+    for (const file of materials) if (file !== missing) files.set(file.key,file);
     assert.equal((await checkout()).code,503);
     assert.equal(order,undefined);
     files.clear();
   }
   for (const file of materials) files.set(file.key,file);
   assert.equal((await checkout()).data.url,order.checkout_url);
-  assert.equal(order.total_amount,"47995.00");
-  assert.equal(order.items[0].title, "BOJ · " + autocadName);
+  assert.equal(order.total_amount,amount);
+  assert.equal(order.items[0].title, "BOJ · " + title);
   assert.equal(order.config.payment_method.max_installments,3);
   assert.equal(order.config.payment_method.installments.interest_free.type,"none");
   const lookup = {order:order.external_reference};
@@ -123,18 +127,22 @@ test("AutoCAD · proxy, Worker, D1, KV y relay con aprobación y recuperación" 
   assert.equal((await webhook()).status,200);
   assert.equal(outbox.length,0);
   order.user_id = env.MP_COLLECTOR_ID;
+  order.total_paid_amount = "1.00";
+  assert.equal((await webhook()).status,200);
+  assert.equal(outbox.length,0);
+  order.total_paid_amount = amount;
   assert.equal((await webhook()).status,200);
   assert.equal((await webhook()).status,200);
-  assert.deepEqual((await request("status",lookup)).data,{level:autocadLevel,status:"approved",delivery:"sent"});
+  assert.deepEqual((await request("status",lookup)).data,{level,status:"approved",delivery:"sent"});
   assert.equal(outbox.length,2);
-  assert.ok(outbox[1].subject.includes("Venta confirmada · " + autocadName));
+  assert.ok(outbox[1].subject.includes("Venta confirmada · " + title));
   assert.doesNotMatch(outbox[1].text,/token=/);
   assert.equal((await storage.get(lookup.order)).payment_id,"PAYTST6");
 
   const links = [];
   async function downloads(message) {
     const urls = message.text.match(/https:\/\/[^\s]+/g) ?? [];
-    assert.equal(urls.length,2);
+    assert.equal(urls.length,materials.length);
     for (const file of materials) {
       const url = urls.find(link => link.includes("." + file.kind + "."));
       assert.ok(message.html.includes(url.replaceAll("&","&amp;")));
@@ -149,14 +157,14 @@ test("AutoCAD · proxy, Worker, D1, KV y relay con aprobación y recuperación" 
     }
   }
   await downloads(outbox[0]);
-  env.TIA_AUTOCAD_ENABLED = "delivery";
-  assert.equal((await request("config")).data.autocad,undefined);
+  env[enabled] = "delivery";
+  assert.equal((await request("config")).data[flag],undefined);
   assert.equal((await checkout()).code,400);
   assert.deepEqual((await request("recover",{email:"inexistente@example.invalid"})).data,{ok:true});
   assert.equal(outbox.length,2);
   assert.deepEqual((await request("recover",{email})).data,{ok:true});
   assert.equal(outbox.length,3);
-  assert.ok(outbox[2].subject.includes("Recuperación de acceso · " + autocadName));
+  assert.ok(outbox[2].subject.includes("Recuperación de acceso · " + title));
   await downloads(outbox[2]);
   order.status = "refunded";
   for (const url of links) assert.equal((await run(url)).status,410);

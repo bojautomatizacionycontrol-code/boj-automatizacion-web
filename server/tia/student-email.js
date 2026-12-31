@@ -70,7 +70,7 @@ export function renderStudentEmail({ items, course, intro, linkNotice }) {
                     border:1px solid #d7e8f1;border-left:3px solid #00a6d6;border-radius:6px;
                     font:14px/21px Arial,sans-serif;">
               <h2 style="margin:0 0 4px;font-size:15px;line-height:21px;">Cómo empezar</h2>
-              <p style="margin:0;">${escape(course.instructions)}</p>
+              <p style="margin:0;">${escape(course.instructions).replaceAll("\n","<br><br>")}</p>
             </td></tr>
           </table>
           <p class="email-note" style="margin:15px 0 0;color:#3e586d;font-size:13px;line-height:20px;">
