@@ -15,7 +15,8 @@ test("SolidWorks presenta la oferta confirmada y habilita el checkout oficial de
   assert.match(routeSource, /respuesta dentro de 2 días hábiles/);
   assert.match(routeSource, /Ejercicios_NivelPrincipiante/);
   assert.match(routeSource, /<DeferredManualFlipbook images=\{manualPreviewImages\}/);
-  assert.match(routeSource, /No incluye certificado/);
+  assert.doesNotMatch(routeSource, /No incluye certificado/);
+  assert.match(routeSource, /Solicitar certificado de SolidWorks · Hotmart/);
   assert.match(routeSource, /No incluye el software SolidWorks ni su licencia/);
   assert.match(routeSource, /const solidworksCheckoutUrl = "https:\/\/pay\.hotmart\.com\/P108131947K";/);
   assert.equal(routeSource.match(/href=\{solidworksCheckoutUrl\} target="_blank" rel="noopener noreferrer"/g)?.length, 2);

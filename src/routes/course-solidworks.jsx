@@ -1,6 +1,6 @@
 import FreeModule from "../components/FreeModule.jsx";
 import { solidworksCheckoutEs } from "./solidworks-checkout-es.js";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowRight,
   CirclePlay,
@@ -129,7 +129,7 @@ const copyByLanguage = {
     inquirySubject: "Consulta sobre el manual de SolidWorks · Nivel 1",
     coverAlt: "Modelo CAD de una brida metálica con perforaciones y cotas en perspectiva.",
     statusTitle: "SolidWorks · Nivel 1 en Hotmart",
-    statusText: "En Hotmart figura como «Nivel Principiante». Incluye el manual de 222 páginas en PDF, ejercicios y cuestionarios en español.",
+    statusText: "En Hotmart figura como «Nivel Principiante». Incluye el manual de 222 páginas en PDF, ejercicios y cuestionarios en español. Al finalizar, solicita tu certificado de BOJ a soporte.",
     previewTitle: "Muestra del manual",
     previewText: "Explora 15 de las 222 páginas del manual. Sigue el proceso desde el primer croquis hasta el plano de ensamblaje y amplía las capturas para ver cada herramienta.",
     previewAlt: "Vista previa real del manual de SolidWorks",
@@ -154,7 +154,7 @@ const copyByLanguage = {
     supportLabel: "Soporte incluido:",
     refundNote: "Hotmart gestiona los reembolsos. Puedes consultar las condiciones antes de pagar.",
     notIncludedTitle: "Información importante antes de comprar",
-    hotmartExclusion: "No incluye certificado de BOJ en la edición de Hotmart.",
+    certificateLink: "Solicitar certificado de SolidWorks · Hotmart",
     softwareExclusion: "No incluye el software SolidWorks ni su licencia.",
     audienceTitle: "¿Para quién es?",
     audiences: [
@@ -187,7 +187,7 @@ const copyByLanguage = {
     inquirySubject: "Inquiry about the SolidWorks Level 1 manual",
     coverAlt: "CAD model of a metal flange with drilled holes and dimensions shown in perspective.",
     statusTitle: "SolidWorks · Level 1 on Hotmart",
-    statusText: "Listed as “Nivel Principiante” on Hotmart. Includes the 222-page PDF manual, exercises and quizzes in Spanish.",
+    statusText: "Listed as “Nivel Principiante” on Hotmart. Includes the 222-page PDF manual, exercises and quizzes in Spanish. Request your BOJ certificate from support after completion.",
     previewTitle: "Manual preview",
     previewText: "Browse 15 of the 222 pages of the Spanish manual. Follow the process from the first sketch to an assembly drawing and enlarge the screenshots to see each tool.",
     previewAlt: "Real preview of the Spanish SolidWorks manual",
@@ -212,7 +212,7 @@ const copyByLanguage = {
     supportLabel: "Support included:",
     refundNote: "Refund policy managed through Hotmart; applicable terms will be shown at checkout.",
     notIncludedTitle: "Important information before buying",
-    hotmartExclusion: "The Hotmart edition does not include a BOJ certificate.",
+    certificateLink: "Request a SolidWorks certificate · Hotmart",
     softwareExclusion: "SolidWorks software and its license are not included.",
     audienceTitle: "Who is it for?",
     audiences: [
@@ -245,7 +245,7 @@ const copyByLanguage = {
     inquirySubject: "Consulta sobre o manual de SolidWorks · Nível 1",
     coverAlt: "Modelo CAD de uma flange metálica com furos e cotas em perspectiva.",
     statusTitle: "SolidWorks · Nível 1 na Hotmart",
-    statusText: "Na Hotmart, aparece como “Nivel Principiante”. Inclui o manual de 222 páginas em PDF, exercícios e questionários em espanhol.",
+    statusText: "Na Hotmart, aparece como “Nivel Principiante”. Inclui o manual de 222 páginas em PDF, exercícios e questionários em espanhol. Ao concluir, solicite seu certificado BOJ ao suporte.",
     previewTitle: "Prévia do manual",
     previewText: "Explore 15 das 222 páginas do manual em espanhol. Acompanhe o processo do primeiro esboço ao desenho de montagem e amplie as imagens para ver cada ferramenta.",
     previewAlt: "Prévia real do manual de SolidWorks em espanhol",
@@ -270,7 +270,7 @@ const copyByLanguage = {
     supportLabel: "Suporte incluído:",
     refundNote: "Política de reembolso gerenciada pela Hotmart; as condições aplicáveis serão exibidas no checkout.",
     notIncludedTitle: "Informações importantes antes da compra",
-    hotmartExclusion: "A edição da Hotmart não inclui certificado BOJ.",
+    certificateLink: "Solicitar certificado de SolidWorks · Hotmart",
     softwareExclusion: "Não inclui o software SolidWorks nem sua licença.",
     audienceTitle: "Para quem é?",
     audiences: [
@@ -298,7 +298,7 @@ const directOffers = {
     productFormat: "Manual y ejercicios de SolidWorks",
     lead: "Diseña una pieza, ajusta sus medidas y comprueba cómo encaja en un ensamblaje. Termina el recorrido con un plano técnico.",
     heroFacts: ["6 módulos", "Material en español", "3 lecciones gratis"],
-    companionPdf: "Ambas opciones incluyen el manual de 222 páginas en español. Con Mercado Pago también recibes el taller con certificado BOJ.",
+    companionPdf: "Las dos ediciones incluyen el manual de 222 páginas en español y un certificado de BOJ al finalizar. Con Mercado Pago lo generas en el taller. Con Hotmart lo solicitas a soporte.",
     offerTitle: "Del primer croquis al plano de conjunto",
     offerIntro: "Con Mercado Pago recibes el manual en PDF y el taller completo en ZIP. La edición de Hotmart incluye el manual, los ejercicios y los cuestionarios.",
     workshop: { title: "Taller y certificado de BOJ", text: "Con Mercado Pago accedes a 30 lecciones interactivas con 179 misiones y 126 preguntas. Al completarlas, pulsa «Certificado»." },
@@ -307,7 +307,7 @@ const directOffers = {
       label: "30 lecciones incluidas con el curso",
       title: "Taller interactivo",
       intro: "¿Cómo pasas de 6 a 8 agujeros sin volver a dibujar la brida? En la lección 20 editas la matriz circular, giras la pieza y compruebas su masa.",
-      instructions: "Al terminar el módulo 1, descarga tu avance en «Continuar». Extrae el ZIP, abre el HTML e importa el avance en «Mi avance».",
+      instructions: "Al terminar el módulo 1, descarga tu avance en «Continuar». Con la edición de Mercado Pago, extrae el ZIP, abre el HTML e importa el avance en «Mi avance».",
       video: "Lección 20 · Modificar una brida",
       play: "Reproducir la demostración del taller de SolidWorks",
       description: "El puntero selecciona MatrizC1, cambia de 6 a 8 instancias y gira la brida. Al consultar las propiedades físicas se completan las seis misiones.",
@@ -320,7 +320,7 @@ const directOffers = {
     options: "Ver opciones de compra",
     methods: "Elige cómo pagar",
     purchaseNote: "Paga en pesos con Mercado Pago en Argentina o compra en dólares con Hotmart desde otros países.",
-    refundNote: "Para consultas sobre Mercado Pago, escríbenos con el número de operación. En Hotmart, gestiona la solicitud desde tu cuenta.",
+    refundNote: "Para reembolsos de Mercado Pago, escríbenos con el número de operación. En Hotmart, pide el reembolso desde tu cuenta.",
     closeText: "Elige tu forma de pago o escríbenos si tienes dudas sobre el material.",
     checkout: solidworksCheckoutEs,
   },
@@ -328,7 +328,7 @@ const directOffers = {
     productFormat: "SolidWorks manual and exercises",
     lead: "Design a part, change its dimensions and check how it fits into an assembly. Finish with a technical drawing.",
     heroFacts: ["6 modules", "Materials in Spanish", "3 free lessons"],
-    companionPdf: "Both options include the 222-page PDF manual in Spanish. The Mercado Pago option adds the workshop with a BOJ certificate.",
+    companionPdf: "Both editions include the 222-page Spanish manual and a BOJ certificate of completion. Generate it in the Mercado Pago workshop or request it from BOJ support for Hotmart.",
     offerTitle: "From your first sketch to an assembly drawing",
     offerIntro: "The Mercado Pago edition includes the PDF manual and the full workshop ZIP. The Hotmart edition includes the manual, exercises and quizzes.",
     workshop: { title: "Workshop and BOJ certificate", text: "The Mercado Pago edition includes 30 interactive lessons with 179 missions and 126 questions. After all 30 lessons, select “Certificado”." },
@@ -337,7 +337,7 @@ const directOffers = {
       label: "30 lessons included with the course",
       title: "Interactive workshop",
       intro: "How do you go from 6 to 8 holes without redrawing the flange? In lesson 20, you edit the circular pattern, rotate the part and check its mass.",
-      instructions: "After module 1, download your progress under “Continuar”. Extract the ZIP, open the HTML and import your progress under “Mi avance”.",
+      instructions: "After module 1, download your progress under “Continuar”. With the Mercado Pago edition, extract the ZIP, open the HTML and import your progress under “Mi avance”.",
       video: "Lesson 20 · Modifying a flange",
       play: "Play the SolidWorks workshop demo in Spanish",
       description: "The pointer selects MatrizC1, changes the instance count from 6 to 8 and rotates the flange. Checking the mass properties completes all six missions.",
@@ -350,11 +350,11 @@ const directOffers = {
     options: "View payment options",
     methods: "Choose how to pay",
     purchaseNote: "Pay in pesos with Mercado Pago in Argentina or in US dollars with Hotmart from other countries.",
-    refundNote: "For help with a Mercado Pago purchase, email us the transaction number. For Hotmart purchases, submit your request through your account.",
+    refundNote: "For help with a Mercado Pago purchase, email us the transaction number. For Hotmart purchases, request refunds in your Hotmart account.",
     closeText: "Choose a payment method or contact us with any questions about the material.",
     checkout: {
       directMaterial: "Get the PDF and a ZIP with 30 lessons, practice guides and CAD models by email.",
-      hotmartMaterial: "Listed as “Nivel Principiante” on Hotmart. Includes the PDF, exercises and quizzes.",
+      hotmartMaterial: "Listed as “Nivel Principiante” on Hotmart. Includes the PDF, exercises and quizzes. Request your certificate from BOJ support.",
       intro: "After Mercado Pago confirms payment, we’ll email you links to the PDF manual and a ZIP with the 30-lesson workshop, practice guides, solutions and models. All materials are in Spanish.",
       recoverIntro: "To recover your SolidWorks materials, enter the email address you gave BOJ before paying with Mercado Pago.",
       seller: "Sabrina Daniela Chaile will receive the payment.",
@@ -366,7 +366,7 @@ const directOffers = {
     productFormat: "Manual e exercícios de SolidWorks",
     lead: "Aprenda a projetar uma peça, ajustar as dimensões e conferir o encaixe na montagem. Finalize com um desenho técnico.",
     heroFacts: ["6 módulos", "Material em espanhol", "3 aulas grátis"],
-    companionPdf: "As duas opções incluem o manual de 222 páginas em espanhol. Pelo Mercado Pago, você também recebe a oficina com certificado BOJ.",
+    companionPdf: "As duas edições incluem o manual de 222 páginas em espanhol e certificado BOJ ao concluir. Pelo Mercado Pago, gere o PDF na oficina. Pela Hotmart, solicite ao suporte.",
     offerTitle: "Do primeiro esboço ao desenho de conjunto",
     offerIntro: "Pelo Mercado Pago, você recebe o manual em PDF e a oficina completa em ZIP. A edição da Hotmart inclui o manual, os exercícios e os questionários.",
     workshop: { title: "Oficina e certificado BOJ", text: "Pelo Mercado Pago, você tem acesso a 30 aulas interativas com 179 missões e 126 perguntas. Ao concluir as 30 aulas, toque em “Certificado”." },
@@ -375,7 +375,7 @@ const directOffers = {
       label: "30 aulas incluídas no curso",
       title: "Oficina interativa",
       intro: "Como passar de 6 para 8 furos sem redesenhar a flange? Na aula 20, você edita o padrão circular, gira a peça e confere a massa.",
-      instructions: "Ao concluir o módulo 1, baixe seu progresso em “Continuar”. Extraia o ZIP, abra o HTML e importe o progresso em “Mi avance”.",
+      instructions: "Ao concluir o módulo 1, baixe seu progresso em “Continuar”. Na edição do Mercado Pago, extraia o ZIP, abra o HTML e importe o progresso em “Mi avance”.",
       video: "Aula 20 · Como modificar uma flange",
       play: "Reproduzir a demonstração da oficina de SolidWorks em espanhol",
       description: "O cursor seleciona MatrizC1, altera o número de instâncias de 6 para 8 e gira a flange. Ao consultar as propriedades de massa, as seis missões são concluídas.",
@@ -388,11 +388,11 @@ const directOffers = {
     options: "Ver opções de compra",
     methods: "Escolha como pagar",
     purchaseNote: "Na Argentina, pague em pesos pelo Mercado Pago. Nos demais países, compre em dólares pela Hotmart.",
-    refundNote: "Em caso de dúvidas sobre o Mercado Pago, envie o número da operação por e-mail. Na Hotmart, faça a solicitação pela sua conta.",
+    refundNote: "Para reembolsos pelo Mercado Pago, envie o número da operação por e-mail. Na Hotmart, solicite o reembolso pela sua conta.",
     closeText: "Escolha a forma de pagamento ou fale conosco se tiver dúvidas sobre o material.",
     checkout: {
       directMaterial: "Receba por e-mail o PDF e o ZIP com 30 aulas, exercícios e modelos CAD.",
-      hotmartMaterial: "Na Hotmart, aparece como “Nivel Principiante”. Inclui PDF, exercícios e questionários.",
+      hotmartMaterial: "Na Hotmart, aparece como “Nivel Principiante”. Inclui PDF, exercícios e questionários. Certificado pelo suporte.",
       intro: "Após a confirmação do Mercado Pago, você receberá por e-mail os links para o manual em PDF e o ZIP com a oficina de 30 aulas, os guias, as soluções e os modelos. Todo o material está em espanhol.",
       recoverIntro: "Para recuperar o material de SolidWorks, informe o e-mail que você usou na BOJ antes de pagar pelo Mercado Pago.",
       seller: "Sabrina Daniela Chaile receberá o pagamento.",
@@ -409,6 +409,14 @@ const previewIcons = { pages: BookOpenText, modules: Layers3, language: Language
 
 export function SolidWorksCourseContent({ route = "/cursos/solidworks", checkout, unavailable }) {
   const language = route.startsWith("/en/") ? "en" : route.startsWith("/pt/") ? "pt" : "es";
+  const [Certificate, setCertificate] = useState(null);
+  useEffect(() => {
+    let active = true;
+    import("./SolidWorksCertificate.jsx").then(module => {
+      if (active) setCertificate(() => module.default);
+    }).catch(() => {}); // Keep the direct email link if the form cannot load.
+    return () => { active = false; };
+  }, []);
   const offer = checkout && directOffers[language];
   const copy = offer ? { ...copyByLanguage[language], ...offer } : copyByLanguage[language];
   const hotmartLink = (
@@ -502,13 +510,16 @@ export function SolidWorksCourseContent({ route = "/cursos/solidworks", checkout
               <p className="solidworks-methods-note">{copy.purchaseNote}</p>
               {paymentLink}
               <a className="solidworks-support-link" href={`mailto:${contact.email}`}><Mail size={17} aria-hidden="true" /><span><strong>{copy.supportLabel}</strong>{contact.email}</span></a>
+              <a className="solidworks-support-link" href="#certificado-hotmart" onClick={() => {
+                const panel = document.querySelector("#certificado-hotmart .sw-cert-panel");
+                if (panel) panel.open = true;
+              }}><CheckCircle2 size={17} aria-hidden="true" /><strong>{copy.certificateLink}</strong></a>
               <p className="solidworks-refund-note"><ShieldCheck size={17} aria-hidden="true" />{copy.refundNote}</p>
             </aside>
           </div>
           <div className="solidworks-not-included">
             <h3>{copy.notIncludedTitle}</h3>
             <ul>
-              {!offer && <li><XCircle size={18} aria-hidden="true" />{copy.hotmartExclusion}</li>}
               <li><XCircle size={18} aria-hidden="true" />{copy.softwareExclusion}</li>
             </ul>
           </div>
@@ -555,6 +566,12 @@ export function SolidWorksCourseContent({ route = "/cursos/solidworks", checkout
         </section>
       )}
 
+      <section id="certificado-hotmart" tabIndex={-1}>
+        <div className="section-container">{Certificate
+          ? <Certificate language={language} email={contact.email} />
+          : <a href={`mailto:${contact.email}?subject=Certificado%20SolidWorks%20Hotmart`}>{copy.certificateLink}</a>}</div>
+      </section>
+
       <section className="solidworks-outcomes">
         <div className="section-container solidworks-outcomes-grid">
           <div><h2>{copy.outcomesTitle}</h2></div>
@@ -584,7 +601,7 @@ export default function SolidWorksCoursePage({ route }) {
   const { checkout, unavailable } = useCourseCheckout("solidworks");
   useEffect(() => {
     // The workshop is mounted only after the local offer has loaded.
-    if (checkout && window.location.hash === "#sw-taller") focusHashTarget("#sw-taller");
+    if (checkout && ["#sw-taller", "#certificado-hotmart"].includes(window.location.hash)) focusHashTarget(window.location.hash);
   }, [checkout]);
 
   return <SolidWorksCourseContent route={route} checkout={checkout} unavailable={unavailable} />;

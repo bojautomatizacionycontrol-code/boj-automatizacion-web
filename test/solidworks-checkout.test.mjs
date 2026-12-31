@@ -65,7 +65,9 @@ test("SolidWorks conserva la oferta de Hotmart y activa Mercado Pago por separad
     assert.match(inactive, /class="s7-flip-counter">1 \/ 15<\/span>/);
     assert.doesNotMatch(inactive, /Mercado Pago|tia-mp-buy|ARS 47|sw-taller/);
     const hotmartExclusion = /No incluye certificado de BOJ en la edición de Hotmart|Hotmart edition does not include a BOJ certificate|edição da Hotmart não inclui certificado BOJ/;
-    assert.match(inactive, hotmartExclusion);
+    assert.doesNotMatch(inactive, hotmartExclusion);
+    assert.match(inactive, /id="certificado-hotmart"/);
+    assert.match(inactive, /href="#certificado-hotmart"/);
     const failed = render(SolidWorksCourseContent, { route, unavailable: true });
     assert.ok(failed.includes('role="alert"'));
     assert.ok(failed.includes(hotmart));
@@ -89,7 +91,8 @@ test("SolidWorks conserva la oferta de Hotmart y activa Mercado Pago por separad
       assert.match(demo, /Mi avance/);
       assert.doesNotMatch(html, hotmartExclusion);
       assert.match(html, /certificado de BOJ|BOJ certificate|certificado BOJ/);
-      assert.doesNotMatch(demo, /Mercado Pago|Argentina/);
+      assert.match(demo, /Mercado Pago/);
+      assert.doesNotMatch(demo, /Incluido con Mercado Pago en Argentina/i);
       assert.match(demo, /ZIP.*HTML/);
       assert.match(demo, /<video [^>]*controls.*playsinline.*preload="none"/i);
       assert.doesNotMatch(demo, /autoplay/i);
@@ -100,7 +103,9 @@ test("SolidWorks conserva la oferta de Hotmart y activa Mercado Pago por separad
       const [local, international] = html.split('class="tia-channel"')[1].split('class="tia-channel tia-hotmart"');
       assert.ok(local.includes("30") && local.includes("CAD") && local.includes(labels.recover));
       const hotmartOffer = international.split("</section>")[0];
-      assert.doesNotMatch(hotmartOffer, /certificad[oa]|certificate|taller|workshop|oficina/i);
+      assert.match(hotmartOffer, /certificad[oa]|certificate/i);
+      assert.match(hotmartOffer, /soporte|support|suporte/i);
+      assert.doesNotMatch(hotmartOffer, /taller|workshop|oficina/i);
       assert.match(hotmartOffer, /cuestionarios|quizzes|questionários/);
       assert.ok(hotmartOffer.includes(hotmart) && hotmartOffer.includes(labels.hotmartAccess));
       for (const text of ['id="sw-compra"', 'href="#material"', '222', '179', '126', 'WebGL 2', {es:"30 lecciones interactivas",en:"30 interactive lessons",pt:"30 aulas interativas"}[language], "USD 29", amount, labels.installments,

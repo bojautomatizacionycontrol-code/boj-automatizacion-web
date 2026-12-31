@@ -137,8 +137,9 @@ export function AutoCADCourseContent({ route = "/cursos/autocad", checkout, unav
               })}
             </div>
             <aside className="solidworks-purchase-help">
-              <h3>{c.requirements}</h3>
-              <p className="solidworks-methods-note">{c.software}</p>
+              <h3>{c.faqTitle}</h3>
+              <p className="solidworks-methods-note"><strong>{c.requirements}</strong><br />{c.software}</p>
+              <p className="solidworks-methods-note"><strong>{c.certificateQuestion}</strong><br />{c.certificateAnswer}</p>
               {priceLink}
               <a className="solidworks-support-link" href={contactUrl}><Mail size={17} aria-hidden="true" /><span><strong>{c.help}</strong>{contact.email}</span></a>
             </aside>

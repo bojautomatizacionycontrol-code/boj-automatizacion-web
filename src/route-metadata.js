@@ -129,7 +129,7 @@ export const routeMetadata = Object.freeze({
   "/cursos/solidworks": {
     title: "Curso de SolidWorks Nivel 1 · USD 29 | BOJ",
     description:
-      "Prueba 3 lecciones de SolidWorks gratis. Curso con manual de 222 páginas. En Argentina, Mercado Pago incluye el taller de 30 lecciones con certificado BOJ.",
+      "Prueba 3 lecciones de SolidWorks gratis. Manual de 222 páginas. Certificado BOJ al finalizar, en el taller de Mercado Pago o por soporte con Hotmart.",
   },
   "/cursos/autocad": {
     title: "Curso de AutoCAD Nivel 1 · Dibujo 2D · USD 29 | BOJ",
@@ -262,7 +262,7 @@ export const routeMetadata = Object.freeze({
   "/en/courses/solidworks": {
     title: "SolidWorks Level 1 course · USD 29 | BOJ",
     description:
-      "Learn SolidWorks in Spanish with 6 modules and a 222-page PDF manual. In Argentina, purchases through Mercado Pago include a 30-lesson interactive workshop.",
+      "Learn SolidWorks in Spanish with a 222-page PDF. Generate your BOJ certificate in the Mercado Pago workshop or request it from support for Hotmart.",
   },
   "/en/courses/autocad": {
     title: "AutoCAD Level 1 course · 2D drafting · USD 29 | BOJ",
@@ -330,7 +330,7 @@ export const routeMetadata = Object.freeze({
   "/pt/cursos/solidworks": {
     title: "Curso de SolidWorks Nível 1 · USD 29 | BOJ",
     description:
-      "Aprenda SolidWorks em espanhol com 6 módulos e um manual em PDF de 222 páginas. Na Argentina, a compra pelo Mercado Pago inclui uma oficina interativa de 30 aulas.",
+      "Aprenda SolidWorks em espanhol com um manual de 222 páginas. Gere o certificado BOJ na oficina do Mercado Pago ou solicite ao suporte pela Hotmart.",
   },
   "/pt/cursos/autocad": {
     title: "Curso de AutoCAD Nível 1 · Desenho 2D · USD 29 | BOJ",
