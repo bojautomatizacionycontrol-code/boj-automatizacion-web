@@ -1,7 +1,7 @@
 export const autocadCopy = {
   es: {
     soon: "Próximamente en Hotmart", deliveryLocal: "Con Mercado Pago recibes los enlaces al PDF y al ZIP por correo. Extrae el ZIP en tu computadora y abre el taller en el navegador.",
-    try: "Probar 3 lecciones gratis", free: "Tres lecciones gratuitas", lesson: "Lección", start: "Iniciar la práctica",
+    try: "Probar el módulo 1 gratis", free: "Accesos directos a tres prácticas", lesson: "Lección", start: "Iniciar la práctica",
     freeIntro: "Elige una práctica y empieza en el navegador, sin instalar AutoCAD ni registrarte. Para dibujar con precisión, te recomendamos usar una computadora con ratón.",
     samples: [
       ["La línea de comandos", "Explora la interfaz y sigue las indicaciones para trazar tu primera línea."],

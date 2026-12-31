@@ -193,6 +193,8 @@ test("las fichas enlazan ocho lecciones completas con sus recursos y conservan p
       files.push("img");
       assert.deepEqual((await readdir(new URL("img/", directory))).sort(), images.sort());
     }
+    files.push("modulo-1.html","modulo-1.css","modulo-1.js");
+    if (folder !== "/muestras/diagnostico-tia-portal/") files.push("modulo-1-img");
     assert.deepEqual((await readdir(directory)).sort(), [...files, style, ...extra].sort());
 
     for (const [index, [slug, id, topics, images]] of lessons.entries()) {

@@ -49,7 +49,9 @@ export async function buildSite({ rootDir = projectRoot, environment = process.e
         emptyOutDir: false,
         copyPublicDir: false,
         manifest: ".vite/landings.json",
-        rollupOptions: { input: { Portada: join(rootDir, "src", "aprende", "cliente.jsx") } },
+        // Keep Lucide and createLucideIcon in the same entry. The main site’s icon
+        // split would create a circular import in this separate landing bundle.
+        rollupOptions: { input: { Portada: join(rootDir, "src", "aprende", "cliente.jsx") }, output: { manualChunks: () => undefined } },
       },
     });
 

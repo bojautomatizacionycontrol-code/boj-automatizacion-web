@@ -1,5 +1,6 @@
+import FreeModule from "../components/FreeModule.jsx";
 import { lazy, Suspense, useEffect, useState } from "react";
-import { ArrowRight, BookOpen, ExternalLink, ShoppingCart } from "lucide-react";
+import { BookOpen, ShoppingCart } from "lucide-react";
 import CourseWorkshop from "../components/CourseWorkshop.jsx";
 import DeferredManualFlipbook from "../components/DeferredManualFlipbook.jsx";
 import "../ProjectPhotoGallery.css";
@@ -14,7 +15,7 @@ import { tiaHeroBackdrop } from "./tia-portal-visuals.js";
 const ProjectPhotoDialog = lazy(() => import("../ProjectPhotoDialog.jsx"));
 
 const sampleTitles = {
-  es: "Dos lecciones gratuitas",
+  es: "Dos prácticas adicionales gratis",
   en: "Two free lessons",
   pt: "Duas lições gratuitas",
 };
@@ -123,7 +124,7 @@ function CourseSamples({ copy, language, samples, campaignSearch }) {
                   rel="noopener"
                   aria-label={`${copy.openLesson} · ${lesson.title} (${copy.openNewTab})`}
                 >
-                  {copy.openLesson} <ArrowRight size={17} aria-hidden="true" />
+                  {copy.openLesson} <span aria-hidden="true">→</span>
                 </a>
               </div>
             </article>
@@ -142,10 +143,7 @@ function navigateImagesByKey(event, move) {
 
 function ZoomIcon() {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="10" cy="10" r="7.5" />
-      <path d="M16 16l6 6M7 10h6M10 7v6" />
-    </svg>
+    <i aria-hidden="true" />
   );
 }
 
@@ -269,16 +267,16 @@ function CourseScope({ scope, language, resources }) {
           {resources?.[index] ? (
             <div className="tia-scope-actions">
               <a className="mock-btn" href={resources[index].path} hrefLang={resources[index].lang || language}>
-                {resources[index].label} <ArrowRight size={16} aria-hidden="true" />
+                {resources[index].label} <span aria-hidden="true">→</span>
               </a>
             </div>
           ) : !resources && index === 1 ? (
             <div className="tia-scope-actions">
               <a className="mock-btn" href={`${tiaPortalResourcePath}#${tiaV18DownloadAnchor}`} hrefLang="es">
-                {links.resources} <ArrowRight size={16} aria-hidden="true" />
+                {links.resources} <span aria-hidden="true">→</span>
               </a>
               <a className="mock-btn" href={tiaV18OfficialUrl} target="_blank" rel="noreferrer">
-                {links.download} <ExternalLink size={16} aria-hidden="true" />
+                {links.download} <span aria-hidden="true">↗</span>
               </a>
             </div>
           ) : null}
@@ -431,13 +429,14 @@ export function CourseTiaPage({ course, copy, language, continuation, Practice }
           <>{copy.subtitle} <a className="tia-hero-program" href={`#${anchors.program}`}>{copy.heroProgram}</a></>
         ) : copy.subtitle}
         heroImage={course.heroBackdrop || tiaHeroBackdrop}
-        heroPrimary={{ href: `#${anchors.sample}`, label: copy.heroSample }}
+        heroPrimary={{ href: `#${anchors.sample}`, label: language === "es" ? "Probar el módulo 1 gratis" : copy.heroSample }}
         heroSecondary={{ href: `#${anchors.purchase}`, label: coursePriceAction[language] }}
         heroAside={<CourseHeroPreview course={course} copy={copy} language={language} />}
       >
         <div className="tia-course">
           <CourseFacts facts={copy.facts} />
           <section id={anchors.sample} className="tia-section" aria-labelledby="tia-preview-title">
+            <FreeModule slug={course.samples[0].path.split("/")[2]} language={language} />
             {Practice ? (
               <Practice samples={course.samples} campaignSearch={campaignSearch} localCheckout={Boolean(purchase.checkout)} />
             ) : (
@@ -469,7 +468,7 @@ export function CourseTiaPage({ course, copy, language, continuation, Practice }
               <p>{copy.support}</p>
             </div>
             <a className="mock-btn mock-btn-outline" href={contactPaths[language]}>
-              {copy.supportAction} <ArrowRight size={17} aria-hidden="true" />
+              {copy.supportAction} <span aria-hidden="true">→</span>
             </a>
           </section>
         </div>

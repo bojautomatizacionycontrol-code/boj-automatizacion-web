@@ -742,26 +742,24 @@ html:has(.tia-mp-dialog[open]) { overflow: hidden; }
   cursor: zoom-in;
 }
 
-.tia-capture-zoom svg,
-.tia-hero-zoom svg {
+.tia-capture-zoom i,
+.tia-hero-zoom i {
   width: 17px;
   height: 17px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
+  background: url("/images/zoom-lesson.svg") center/17px no-repeat;
 }
-.tia-hero-zoom svg {
+.tia-hero-zoom i {
   width: 19px;
   height: 19px;
   box-sizing: content-box;
   padding: 7px;
   border: 1px solid #496e83;
   border-radius: 8px;
-  background: #122a3cee;
+  background-color: #122a3cee;
+  background-size: 19px;
 }
 
-.tia-hero-zoom:hover svg { border-color: #4fccec; }
+.tia-hero-zoom:hover i { border-color: #4fccec; }
 .tia-hero-zoom:focus-visible { outline: 2px solid #7ce5ff; outline-offset: -4px; }
 
 .tia-hero-figure figcaption {

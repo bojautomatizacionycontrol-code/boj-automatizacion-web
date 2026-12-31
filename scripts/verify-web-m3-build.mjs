@@ -6,6 +6,7 @@ import { lm2500Path } from "../src/content.js";
 import { validateLanding } from "./course-landings.mjs";
 import { landingPaths } from "../src/aprende/cursos.js";
 import { getRouteMetadata, publicRoutePaths } from "../src/route-metadata.js";
+import { firstModules } from "../src/first-modules.js";
 import { tiaSampleMobileStylesheet, tiaSamplePages } from "../src/routes/course-tia-samples.js";
 import { CSP_SOURCE_INVENTORY, validateBuiltCsp } from "./csp-policy.mjs";
 import {
@@ -56,6 +57,18 @@ const TIA_SAMPLE_DOCUMENTS = tiaSamplePages.map(({ path, stylesheet, images, lic
   referencedAssets: images.map((image) => image.slice(1)),
   externalStyles: CSP_SOURCE_INVENTORY.externalStyles,
 }));
+const firstModuleDocuments = Object.keys(firstModules).map(slug => {
+  const base = "muestras/" + slug + "/modulo-1";
+  return {
+    name: "MÓDULO-GRATUITO " + slug,
+    documentPath: base + ".html",
+    headScripts: ["muestras/modulo-boj.js", ...(slug === "solidworks" ? [base + "-three.js"] : [])],
+    scriptPath: base + ".js",
+    stylePath: base + ".css",
+    licenseFiles: ["muestras/modulo-boj.css"],
+    referencedAssets: [],
+  };
+});
 const levelZeroBase = "muestras/automatizacion-desde-cero";
 const levelZeroWorkshop = {
   name: "MUESTRA-NIVEL-0",
@@ -200,6 +213,7 @@ export async function verifyPrerenderedHtmlBuild(outDir) {
     ...expected.map(({ filePath }) => portableRelativePath(outDir, filePath)),
     ...landingPaths.map(route=>portableRelativePath(outDir,outputFileForRoute(outDir,route))),
     ...TIA_SAMPLE_DOCUMENTS.map(({ documentPath }) => documentPath),
+    ...firstModuleDocuments.map(sample => sample.documentPath),
     autocadWorkshop.documentPath,
     levelZeroWorkshop.documentPath,
     LM2500_HTML,
@@ -215,7 +229,7 @@ export async function verifyPrerenderedHtmlBuild(outDir) {
     );
   }
 
-  for (const sample of [...TIA_SAMPLE_DOCUMENTS, autocadWorkshop, levelZeroWorkshop]) await verifyStandaloneDocument(outDir, sample);
+  for (const sample of [...TIA_SAMPLE_DOCUMENTS, ...firstModuleDocuments, autocadWorkshop, levelZeroWorkshop]) await verifyStandaloneDocument(outDir, sample);
   await verifyStandaloneDocument(outDir, {
     name: "LM2500",
     documentPath: LM2500_HTML,

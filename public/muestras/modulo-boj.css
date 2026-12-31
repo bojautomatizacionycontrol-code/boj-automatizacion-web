@@ -1,0 +1,47 @@
+/* Controles compartidos del taller BOJ. Selectores acotados para los siete simuladores. */
+button#boj-advance {
+  box-sizing:border-box;flex:0 0 auto;position:relative;display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid #57dbff92;border-radius:9px;background:#0a3854;color:#fff;
+  font:600 14px/1.15 system-ui,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer;
+  min-height:40px;min-width:44px;padding:8px 12px;margin:0;gap:8px;white-space:nowrap;box-shadow:none;
+}
+#boj-advance span {font:inherit;color:inherit;white-space:nowrap}
+#boj-advance b{font:700 13px/1.1 system-ui,sans-serif;color:#78e5ff}
+button#boj-advance.boj-done{background:#006856}
+button#boj-advance.boj-done b{color:#fff}
+button#boj-advance:hover,button#boj-advance:focus-visible {background:#08547f}
+button#boj-advance.boj-corner {position:fixed;z-index:51;right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}
+button#boj-advance svg{width:18px;height:18px;flex-shrink:0;color:inherit;display:block}
+dialog#boj-study{position:fixed;inset:0;box-sizing:border-box;width:min(484px,calc(100vw - 24px));height:auto;max-height:90vh;max-height:92dvh;overflow:auto;margin:auto;border:0;border-radius:18px;background:white;color:#0a2740;padding:0;box-shadow:0 20px 90px #001e3a45;text-align:left;overscroll-behavior:contain;color-scheme:light;font:400 15px/1.46 system-ui,sans-serif}
+#boj-study:not([open]){display:none}
+#boj-study::backdrop{background:#001a31a6}
+#boj-study *{box-sizing:border-box;font-family:system-ui,sans-serif;letter-spacing:normal;text-transform:none}
+#boj-study .bs-body{padding:20px 24px 24px;margin:0;display:block}
+#boj-study .bs-head{position:sticky;top:0;background:#08263c;color:white;padding:14px 17px 14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px;z-index:1}
+#boj-study .bs-head b{color:white;line-height:1.35}
+#boj-study h2{font-size:24px;line-height:1.14;margin:0 0 10px;color:#07223d;font-weight:720}
+#boj-study p{font-size:15px;line-height:1.46;margin:9px 0 13px;color:#344f66}
+#boj-study .bs-kicker{font:bold 12px/1.4 system-ui,sans-serif;letter-spacing:1px;color:#04659d;margin:0 0 6px;text-transform:uppercase}
+#boj-study :is(button,a){appearance:none;position:static;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 13px;margin:8px 0 0;width:100%;height:auto;background:#fff;color:#064f80;font-size:15px;font-weight:650;line-height:1.35;border-radius:10px;border:1px solid #c7ddea;box-shadow:none;text-decoration:none;white-space:normal;text-align:center}
+#boj-study :is(button,a):hover{background:#e5f6ff}
+#boj-study :is(a,button).bs-primary{background:#0368a7;color:#fff;border-color:#0368a7}
+#boj-study .bs-primary:hover{background:#004f87}
+#boj-study .bs-close{color:#fff;background:#143e5b;border-color:#49718c;margin:0;padding:0;width:40px;height:40px;min-height:40px;min-width:40px;font-size:24px;font-weight:400}
+#boj-study .bs-close:hover{background:#255875}
+#boj-study .bs-lesson{justify-content:flex-start;text-align:left;font-weight:550;gap:10px;margin-top:5px}
+#boj-study .bs-lesson.active{background:#eaf8ff;border-color:#3786b6;color:#023d66}
+#boj-study .bs-lesson span{color:#075477;background:#e3f2fa;display:grid;place-items:center;border-radius:50%;width:25px;height:25px;flex-shrink:0;font:700 13px system-ui}
+#boj-study .bs-lesson span.checked{color:#036348;background:#cff9ec}
+#boj-study details{padding:0;margin:15px 0;background:none;border:0}
+#boj-study summary{font-size:14px;color:#174c6d;font-weight:650;padding:9px 0;cursor:pointer;display:list-item}
+#boj-study .bs-lock{font-size:14px;color:#405b70;padding:6px 2px;border-top:1px solid #e4eef5}
+#boj-study .bs-more{margin-top:16px;padding:15px;background:#eef8ff;border-radius:12px}
+#boj-study .bs-more strong{font-size:17px;color:#08263c}
+#boj-study :is(button,a,summary):focus-visible,#boj-advance:focus-visible{outline:3px solid #f09b21;outline-offset:1px}
+#boj-study .bs-small{font-size:13px;color:#476071;margin-bottom:0}
+#boj-study .bs-status{color:#a0331d;font-weight:550}
+#boj-study .bs-status:empty{display:none}
+#boj-study progress{appearance:auto;display:block;accent-color:#008276;margin:12px 0;width:100%;height:9px}
+@media(max-width:970px){button#boj-advance{padding:6px 9px;gap:5px}button#boj-advance span{display:none}}
+@media(max-width:640px){button#boj-advance{min-height:40px}#boj-study .bs-body{padding:18px 16px}#boj-study .bs-head{padding:11px 12px 11px 16px}#boj-study h2{font-size:22px}}
+@media print {button#boj-advance,dialog#boj-study{display:none!important}}#boj-study p.bs-section {margin-top:18px}
