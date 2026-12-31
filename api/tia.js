@@ -3,7 +3,7 @@ import { isIP } from "node:net";
 import { httpAdapter } from "../server/tia/service.js";
 import { validId } from "../server/tia/mercadopago.js";
 import { readSampleOpen } from "../server/tia/funnel.js";
-import { prices } from "../shared/tia-prices.js";
+import { prices, zeroBaseArs, zeroLaunchArs, zeroLevel, zeroPriceAt } from "../shared/tia-prices.js";
 
 const productionOrigin = "https://www.bojautomatizacion.com";
 const downloadOrigin = "https://descargas.bojautomatizacion.com";
@@ -29,6 +29,8 @@ function publicData(action, data, mode) {
     mode, ...(data.diagnosis === true ? { diagnosis: true } : {}), ...(data.s7 === true ? { s7: true } : {}),
     ...(data.autocad === true ? { autocad: true } : {}),
     ...(data.zero === true ? { zero: true } : {}),
+    ...(data.zero === true && Number.isSafeInteger(data.zeroNow) && data.zeroNow > 0 && data.zeroArs === zeroPriceAt(data.zeroNow)
+      ? { zeroNow: data.zeroNow, zeroArs: data.zeroArs } : {}),
   } : null;
   if (action === "recover" || action === "sample-open") return data.ok === true ? { ok: true } : null;
   if (action === "status") {
@@ -86,7 +88,9 @@ export function configure(env, fetchImpl = fetch, product = "tia") {
         payload = JSON.stringify(sampleOpen);
       } else if (action === "checkout") {
         const visit = !sw && level === 1 && validId(body.visit) ? body.visit : undefined;
-        payload = JSON.stringify({ level, language, name, email, visit });
+        const expectedAmount = !sw && level === zeroLevel ? body.expectedAmount : undefined;
+        if (expectedAmount !== undefined && ![zeroLaunchArs, zeroBaseArs].includes(expectedAmount)) return error(400);
+        payload = JSON.stringify({ level, language, name, email, visit, expectedAmount });
       } else {
         payload = JSON.stringify(lookup ? { order: body.order } : { email });
       }
@@ -101,6 +105,8 @@ export function configure(env, fetchImpl = fetch, product = "tia") {
         },
         body: payload,
       });
+      if (response.status === 409 && !sw && action === "checkout" && body.level === zeroLevel &&
+          (await response.json())?.error === "price_changed") return { code: 409, data: { error: "price_changed" } };
       if (!response.ok) return error([400, 403, 404, 405, 429].includes(response.status) ? response.status : 503);
       const data = publicData(action, await response.json(), mode);
       if (sw && action === "status" && data?.level !== 1) return error(503);

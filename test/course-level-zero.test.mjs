@@ -5,7 +5,7 @@ import { runInNewContext } from "node:vm";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createServer } from "vite";
-import { prices, zeroBaseArs, zeroLevel, zeroUsd } from "../shared/tia-prices.js";
+import { zeroBaseArs, zeroLaunchArs, zeroLevel, zeroOfferEnd, zeroUsd } from "../shared/tia-prices.js";
 import { routeFamilies } from "../src/routes/route-families.js";
 import { zeroHotmartUrl, zeroSample } from "../src/routes/nivel-cero-enlaces.js";
 import { prepareTiaReturn, takeTiaReturn } from "../src/tia-return.js";
@@ -29,8 +29,8 @@ test("Nivel 0 publica solo las ocho lecciones y ofrece el ZIP a precio de lanzam
   assert.match(html, /Modelo de certificado de capacitación de BOJ · Nivel introductorio/);
   assert.equal(zeroLevel, 7);
   assert.equal(zeroUsd, 29);
-  assert.equal(zeroBaseArs, 47995);
-  assert.equal(prices[zeroLevel], Math.round(zeroBaseArs * .85));
+  assert.equal(zeroBaseArs, 50995);
+  assert.equal(zeroLaunchArs, zeroBaseArs * .8);
   function Component(props) {
     assert.equal(props.product, "tia");
     assert.equal(props.level, zeroLevel);
@@ -38,12 +38,20 @@ test("Nivel 0 publica solo las ocho lecciones y ofrece el ZIP a precio de lanzam
     assert.doesNotMatch(props.copy.checkout.intro, /PDF/);
     return createElement(Checkout, props);
   }
+  const start = Date.parse("2027-01-15T00:00:00-03:00");
+  assert.equal(zeroOfferEnd - start,72*3600000);
+  // El servidor manda su hora, aunque el dispositivo tenga otra fecha.
+  const local = Date.parse("2027-02-05T18:00:00Z");
+  t.mock.method(Date,"now",() => local);
   const checkout = { Component, mode: "live" };
-  const offer = renderToStaticMarkup(createElement(ZeroPurchase, { checkout }));
+  const renderAt = now => renderToStaticMarkup(createElement(ZeroPurchase, { checkout: {...checkout,zeroOffset:now-local} }));
+  const offer = renderAt(start-1);
+  const regular = renderAt(zeroOfferEnd);
   const fallback = renderToStaticMarkup(createElement(ZeroPurchase, { unavailable: true }));
-  for (const text of [html, offer, fallback]) {
+  for (const text of [html, offer, regular, fallback]) {
     assert.equal(text.split('id="precio"').length, 2);
-    for (const label of ["ARS 40.796", "ARS 47.995", "15 % de lanzamiento", "Ahorras ARS 7.199", "USD 29"]) assert.ok(text.includes(label), label);
+    assert.match(text,/USD 29/);
+    assert.doesNotMatch(text,/role="timer"|ARS 47\.995|15 % de lanzamiento/);
     assert.doesNotMatch(text, /Nivel 7|Vista previa|Prueba sin cargo/);
     assert.equal(text.includes("Comprar en Hotmart"), Boolean(zeroHotmartUrl));
     if (zeroHotmartUrl) {
@@ -51,6 +59,16 @@ test("Nivel 0 publica solo las ocho lecciones y ofrece el ZIP a precio de lanzam
       assert.equal(text.split('href="' + zeroHotmartUrl + '"').length, 2);
     } else assert.doesNotMatch(text, /pay\.hotmart\.com/);
   }
+  for (const text of [html, fallback]) assert.doesNotMatch(text,/ARS 40\.796|ARS 50\.995|descuento/);
+  for (const label of ["ARS 40.796", "<del>ARS 50.995</del>", "20 % de descuento", "Ahorras ARS 10.199", "Hasta el 17 de enero inclusive", "Desde el 18 de enero"]) assert.ok(offer.includes(label), label);
+  for (const [time, counter] of [[start,"72:00:00"],[start+1,"72:00:00"],[start+1000,"71:59:59"],[zeroOfferEnd-1,"00:00:01"]]) {
+    const current = renderAt(time);
+    assert.match(current,/role="timer" aria-live="off"/);
+    assert.ok(current.includes(counter), counter);
+    assert.match(current,/ARS 40\.796/);
+  }
+  assert.match(regular,/<strong>ARS 50\.995<\/strong>/);
+  assert.doesNotMatch(regular,/ARS 40\.796|descuento|Ahorras|<del>|17 de enero|18 de enero/);
   assert.match(offer, /Pagar con Mercado Pago[^]*Recuperar mi acceso/);
   assert.match(offer, /href="#programa"/);
   assert.ok(fallback.includes(returnUnavailable.es));

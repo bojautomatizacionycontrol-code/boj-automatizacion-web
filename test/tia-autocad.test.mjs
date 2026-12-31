@@ -7,7 +7,7 @@ import { resolve } from "node:path";
 import test from "node:test";
 import { configure } from "../api/tia.js";
 import { makeHandler } from "../api/tia-delivery.js";
-import { autocadLevel, autocadName, zeroLevel, zeroName } from "../shared/tia-prices.js";
+import { autocadLevel, autocadName, zeroLevel, zeroName, zeroOfferEnd } from "../shared/tia-prices.js";
 import assets from "../server/tia/assets.json" with { type: "json" };
 import { assetSpec } from "../server/tia/kv.js";
 import { autocadFilenames, zeroFilename } from "../server/tia/materials.js";
@@ -22,6 +22,7 @@ for (const {level, title, flag, directory, filenames, amount} of [
 ]) test(title + " · proxy, Worker, D1, KV y relay con aprobación y recuperación" +
   (directory ? " (originales verificados)" : " locales"),
   { skip: !process.getBuiltinModule?.("node:sqlite") }, async t => {
+  if (level === zeroLevel) t.mock.timers.enable({apis:["Date"],now:zeroOfferEnd-1000});
   const enabled = "TIA_" + flag.toUpperCase() + "_ENABLED";
   const materials = Object.entries(filenames).map(([kind, name]) => {
     const {key, metadata} = assetSpec(level, kind, assets);
@@ -118,6 +119,7 @@ for (const {level, title, flag, directory, filenames, amount} of [
   assert.equal(order.config.payment_method.max_installments,3);
   assert.equal(order.config.payment_method.installments.interest_free.type,"none");
   const lookup = {order:order.external_reference};
+  if (level === zeroLevel) t.mock.timers.tick(2000); // La aprobación llega después de la suba.
   assert.equal((await webhook()).status,200);
   assert.equal(outbox.length,0);
   const paid = {status:"processed",status_detail:"accredited"};

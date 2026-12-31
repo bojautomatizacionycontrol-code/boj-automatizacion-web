@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { configure } from "../api/tia.js";
-import { arsPerUsd, autocadLevel, autocadName, autocadUsd, prices, s7Level, s7Name, s7Usd, zeroLevel, zeroName, zeroUsd, zeroBaseArs } from "../shared/tia-prices.js";
+import { arsPerUsd, autocadLevel, autocadName, autocadUsd, prices, s7Level, s7Name, s7Usd, zeroLevel, zeroName, zeroUsd, zeroBaseArs, zeroLaunchArs, zeroOfferEnd } from "../shared/tia-prices.js";
 import { createDemo } from "../scripts/demo-tia.mjs";
 import { createGateway,mac,signedId,paymentState,checkoutOrder,buyerFinanced } from "../server/tia/mercadopago.js";
 import { createService } from "../server/tia/service.js";
@@ -406,10 +406,12 @@ test("AutoCAD · solo BOJ ofrece el taller completo a USD 29 con retorno a su p�
   }
 });
 
-test("Nivel 0 · precio fijo de BOJ, retorno a la ficha y activación independiente", async () => {
+test("Nivel 0 · lanzamiento de BOJ, retorno a la ficha y activación independiente", async t => {
+  t.mock.timers.enable({apis:["Date"],now:zeroOfferEnd-1});
   assert.equal(zeroLevel,7);
   assert.equal(zeroUsd,29);
-  assert.equal(zeroBaseArs,47995);
+  assert.equal(zeroBaseArs,50995);
+  assert.equal(zeroLaunchArs,40796);
   assert.equal(prices[zeroLevel],40796);
   const files = { [zeroLevel]:{zip:"curso.zip"} };
   for (const demo of [createDemo(origin,{}),createDemo(origin,{7:{pdf:"invalido.pdf"}}),createDemo(origin,files,"solidworks")]) {
@@ -433,6 +435,41 @@ test("Nivel 0 · precio fijo de BOJ, retorno a la ficha y activación independie
       assert.equal(payment.config.online[key],origin+"/cursos/automatizacion-desde-cero?pedido="+payment.external_reference+"#precio");
     }
   }
+});
+
+test("Nivel 0 · Argentina cambia a medianoche, mantiene pedidos anteriores y exige confirmar el nuevo importe", async t => {
+  const end = Date.parse("2027-01-18T00:00:00-03:00");
+  assert.equal(zeroOfferEnd,end);
+  t.mock.timers.enable({apis:["Date"],now:end-1});
+  const demo = createDemo(origin,{7:{zip:"curso.zip"}});
+  const service = createService({
+    store:demo.store, config:{...demo.config,mode:"live"},
+    gateway:{start:async()=>assert.fail("Un formulario desactualizado no debe abrir ningún pago")},
+  });
+  assert.deepEqual((await service(call("config"))).data,{mode:"live",zero:true,zeroNow:end-1,zeroArs:40796});
+  const {pref,id}=await fixture(zeroLevel,demo);
+  assert.equal((await demo.store.get(id)).created_at,"2027-01-18T02:59:59.999Z");
+  t.mock.timers.tick(1);
+  assert.equal(prices[zeroLevel],50995);
+  assert.deepEqual((await service(call("config"))).data,{mode:"live",zero:true,zeroNow:end,zeroArs:50995});
+  for (const expectedAmount of [undefined,40796,1,null,"50995"]) {
+    const req = checkout(zeroLevel);
+    if (expectedAmount !== undefined) req.body.expectedAmount=expectedAmount;
+    assert.deepEqual(await service(req),{code:409,data:{error:"price_changed"}});
+  }
+  await demo.service(demo.setPayment(pref,"approved"));
+  const old = await demo.store.get(id);
+  assert.equal(old.amount,40796);
+  assert.equal(old.status,"approved");
+  assert.ok(old.sent_at);
+  const current = checkout(zeroLevel);
+  current.body.expectedAmount=50995;
+  const response=await demo.service(current);
+  const payment=demo.prefs.get(response.data.url.split("/").pop());
+  assert.equal(payment.total_amount,"50995.00");
+  assert.equal(payment.items[0].unit_price,"50995.00");
+  assert.equal((await demo.store.get(payment.external_reference)).amount,50995);
+  assert.equal(demo.prefs.size,2);
 });
 
 test("S7 · la oferta se habilita por separado y usa 49 USD al tipo de cambio del sitio",async()=>{

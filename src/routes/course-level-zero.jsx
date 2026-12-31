@@ -2,23 +2,19 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Award, ChevronDown, CircleCheck, Expand, Play, RotateCcw, X } from "lucide-react";
 import certificate from "../assets/certificado-nivel-0.webp";
 import initialFiller from "../assets/llenadora-nivel-0.svg";
-import factory from "../assets/fabrica-nivel-0.png";
 import { baseLinea, cuadro, duracion } from "./nivel-cero-llenadora.js";
-import { prices, zeroBaseArs, zeroLevel, zeroName, zeroUsd } from "../../shared/tia-prices.js";
+import { zeroLevel, zeroName, zeroOfferEnd, zeroPriceAt, zeroUsd } from "../../shared/tia-prices.js";
+import { useZeroTime, ZeroOfferTerms } from "./nivel-cero-oferta.jsx";
 import { returnUnavailable, useCourseCheckout } from "./use-course-checkout.js";
 import { useZeroSample, zeroHotmartUrl } from "./nivel-cero-enlaces.js";
 
 const internationalPrice = "USD " + zeroUsd;
-const localPrice = "ARS " + prices[zeroLevel].toLocaleString("es-AR");
-const launch = <><del>ARS {zeroBaseArs.toLocaleString("es-AR")}</del> · 15 % de lanzamiento<br /><strong>Ahorras ARS {(zeroBaseArs - prices[zeroLevel]).toLocaleString("es-AR")}</strong></>;
 const purchase = {
   title: zeroName,
   companionPdf: "12 módulos interactivos, proyecto final y certificado BOJ al completar las 59 lecciones.",
   purchaseId: "precio", includesId: "programa", pdfLink: "Ver el programa",
   checkout: {
     intro: "Cuando Mercado Pago confirme el pago, recibirás por correo el enlace para descargar el curso en ZIP. Extrae el archivo y abre el HTML en tu navegador.",
-    base: "Precio de lanzamiento",
-    installments: launch,
     directMaterial: "Curso en ZIP por correo",
     ...(zeroHotmartUrl ? {} : { hotmart: "Pago único · Curso en español", hotmartHint: null }),
   },
@@ -45,6 +41,27 @@ const questions = [
 ];
 
 // All SVG markup comes from the local lesson renderer and numeric state.
+function FactoryTour() {
+  const player = useRef(null);
+  useEffect(() => {
+    const video = player.current;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function respectMotion() {
+      if (motion.matches) video.pause();
+      else video.play()?.catch(() => {}); // Los controles siguen disponibles con ahorro de batería.
+    }
+    respectMotion();
+    motion.addEventListener("change", respectMotion);
+    return () => motion.removeEventListener("change", respectMotion);
+  }, []);
+  return <figure className="n0-tour">
+    <video ref={player} muted loop playsInline controls preload="metadata"
+      src="/videos/nivel-0/portada-nivel-0.mp4" poster="/videos/nivel-0/portada-nivel-0.webp"
+      width="960" height="540" aria-label="Recorrido sin audio por la embotelladora, el llenado de 500 mL y el robot que mueve las cajas." />
+    <figcaption className="n0-caption"><span>Embotelladora BOJ</span><span>0:24</span></figcaption>
+  </figure>;
+}
+
 function Filler() {
   const [mode, setMode] = useState("idle");
   const frame = useRef(null);
@@ -116,12 +133,17 @@ function Certificate() {
 }
 
 export function ZeroPurchase({ checkout, unavailable }) {
+  const now = useZeroTime(checkout);
+  const amount = now === null ? null : zeroPriceAt(now);
+  const installments = <ZeroOfferTerms now={now} />;
+  const base = now !== null && now < zeroOfferEnd ? "Precio de lanzamiento" : "Precio del curso";
   const international = zeroHotmartUrl
     ? <a className="mock-btn mock-btn-primary" href={zeroHotmartUrl} target="_blank" rel="noopener noreferrer">Comprar en Hotmart <ArrowRight size={17} aria-hidden="true" /></a>
     : <a className="mock-btn mock-btn-primary" href="/contacto">Consultar compra en USD</a>;
   return checkout ? (
     <checkout.Component product="tia" mode={checkout.mode} payment={checkout.payment}
-      copy={purchase} language="es" level={zeroLevel} price={internationalPrice} international={Boolean(zeroHotmartUrl)}>
+      copy={{ ...purchase, checkout: { ...purchase.checkout, base, installments } }} localAmount={amount}
+      language="es" level={zeroLevel} price={internationalPrice} international={Boolean(zeroHotmartUrl)}>
       {international}
     </checkout.Component>
   ) : (
@@ -136,8 +158,8 @@ export function ZeroPurchase({ checkout, unavailable }) {
           </div>
           <div>
             <strong>Argentina</strong>
-            <b>{localPrice}</b>
-            <small>{launch}</small>
+            <b>{amount === null ? "En pesos" : "ARS " + amount.toLocaleString("es-AR")}</b>
+            <small>{installments}</small>
             <a className="mock-btn mock-btn-primary" href="/contacto">Consultar por Mercado Pago</a>
           </div>
           <div>
@@ -169,7 +191,7 @@ export default function CourseLevelZero() {
             </div>
             <a className="n0-proof" href="#certificado"><Award size={19} /> Certificado BOJ al completar el curso</a>
           </div>
-          <Filler />
+          <FactoryTour />
         </div>
       </section>
       <section className="n0-inner n0-sample" id="muestra">
@@ -182,10 +204,7 @@ export default function CourseLevelZero() {
             <SampleButton sample={sample}>Empezar el módulo gratis</SampleButton>
             <small>Sin registro ni tarjeta. Practica desde el navegador.</small>
           </div>
-          <figure>
-            <img width="1072" height="605" src={factory} alt="Embotelladora de la lección 1.1, con la línea de envasado y los equipos auxiliares" loading="lazy" />
-            <figcaption>Lección 1.1 · Tu primera visita a la planta virtual</figcaption>
-          </figure>
+          <Filler />
         </div>
       </section>
       <section className="n0-program" id="programa">

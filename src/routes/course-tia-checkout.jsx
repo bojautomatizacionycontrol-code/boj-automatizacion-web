@@ -83,10 +83,12 @@ function PaymentStatus({ order, level, mode, labels, language, navigate, product
   );
 }
 
-export function PurchaseForm({ recovery, mode, labels, language, level, amount, product = "tia" }) {
+export function PurchaseForm({ recovery, mode, labels, language, level, amount, expectedAmount, product = "tia" }) {
   const [sent, setSent] = useState(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [reviewedAmount, setReviewedAmount] = useState(expectedAmount);
+  const changed = !recovery && expectedAmount !== reviewedAmount;
   const request = useRef(null);
 
   useEffect(() => {
@@ -102,6 +104,11 @@ export function PurchaseForm({ recovery, mode, labels, language, level, amount, 
   async function submit(event) {
     event.preventDefault();
     if (busy || request.current) return;
+    if (changed) {
+      setReviewedAmount(expectedAmount);
+      setError("");
+      return;
+    }
     const fields = event.currentTarget.elements;
     const email = fields.email.value.trim();
     const name = fields.fullName?.value.trim();
@@ -121,7 +128,7 @@ export function PurchaseForm({ recovery, mode, labels, language, level, amount, 
     setError("");
     try {
       const visit = !recovery && product === "tia" && level === 1 ? checkoutSampleVisit(window) : null;
-      const data = recovery ? { email } : { level, language, name, email, ...(visit ? { visit } : {}) };
+      const data = recovery ? { email } : { level, language, name, email, expectedAmount, ...(visit ? { visit } : {}) };
       const response = await requestCourse(recovery ? "recover" : "checkout", controller.signal, data, product);
       if (controller.signal.aborted) return;
       if (recovery && response.ok === true) {
@@ -134,7 +141,8 @@ export function PurchaseForm({ recovery, mode, labels, language, level, amount, 
     } catch (err) {
       if (!controller.signal.aborted) {
         setBusy(false);
-        setError(err.message === "rate" ? labels.rate : labels.error);
+        setError(err.message === "price_changed" ? "El precio cambió. Actualiza la página para ver el importe vigente."
+          : err.message === "rate" ? labels.rate : labels.error);
       }
     } finally {
       request.current = null;
@@ -183,9 +191,10 @@ export function PurchaseForm({ recovery, mode, labels, language, level, amount, 
           </div>
         </>
       )}
-      {error && <p className="tia-mp-error" role="alert">{error}</p>}
+      {changed ? <p className="tia-mp-notice" role="alert">El precio cambió a {amount}. Revisa el importe para continuar.</p>
+        : error && <p className="tia-mp-error" role="alert">{error}</p>}
       <button type="submit" className="mock-btn mock-btn-primary" disabled={busy}>
-        {busy ? labels.wait : action} <ArrowRight size={17} aria-hidden="true" />
+        {busy ? labels.wait : changed ? "Confirmar nuevo importe" : action} <ArrowRight size={17} aria-hidden="true" />
       </button>
       {recovery && labels.hotmartHint && (
         <p className="tia-mp-other">
@@ -219,14 +228,15 @@ export function CheckoutDialog({ mode, labels, course, close, children }) {
   );
 }
 
-export default function CourseCheckout({ mode, copy, price, language, level, children, payment, international = true, product = "tia" }) {
+export default function CourseCheckout({ mode, copy, price, localAmount, language, level, children, payment, international = true, product = "tia" }) {
   const solidworks = product === "solidworks";
   const s7 = !solidworks && level === s7Level;
   const autocad = product === "tia" && level === autocadLevel;
   const zero = product === "tia" && level === zeroLevel;
   const overrides = autocad ? autocadCheckoutCopy[language] : (solidworks || s7 || zero) && copy.checkout;
   const labels = overrides ? { ...checkoutCopy[language], ...overrides } : checkoutCopy[language];
-  const amount = "ARS " + (solidworks ? solidworksPrice : prices[level]).toLocaleString(language === "en" ? "en-US" : "es-AR");
+  const amountArs = solidworks ? solidworksPrice : zero ? localAmount ?? prices[level] : prices[level];
+  const amount = "ARS " + amountArs.toLocaleString(language === "en" ? "en-US" : "es-AR");
   const course = level === diagnosisLevel || s7 || autocad || zero ? copy.title : (solidworks ? "SolidWorks" : "TIA Portal") + " · " + labels.level + " " + level;
   const [flow, navigate] = useState(payment ? "status" : null);
   const opener = useRef(null);
@@ -291,7 +301,8 @@ export default function CourseCheckout({ mode, copy, price, language, level, chi
         <CheckoutDialog key={flow} labels={labels} mode={mode} course={course} close={() => navigate(null)}>
           {flow === "status"
             ? <PaymentStatus product={product} level={level} mode={mode} labels={labels} order={payment?.order} language={language} navigate={navigate} />
-            : <PurchaseForm product={product} mode={mode} labels={labels} language={language} level={level} amount={amount} recovery={flow === "recover"} />}
+            : <PurchaseForm product={product} mode={mode} labels={labels} language={language} level={level} amount={amount}
+                expectedAmount={zero ? amountArs : undefined} recovery={flow === "recover"} />}
         </CheckoutDialog>
       )}
     </section>

@@ -54,8 +54,6 @@
 .n0-controls span { max-width: 34ch; font-size: 14px; line-height: 1.45; color:#e1f3ff; text-wrap:pretty }
 .n0 .n0-sample,.n0 .n0-program,.n0 .n0-cert,.n0 .n0-pricing { padding-block: var(--n0-pad) }
 .n0-sample .n0-split { grid-template-columns: minmax(0,.89fr) minmax(0,1.11fr) }
-.n0-sample figure { overflow: hidden; border-radius: 15px; border: 1px solid var(--n0-line); box-shadow:0 20px 44px #08284512 }
-.n0-sample figcaption { color:#264762; font-size:14px; font-weight:600; line-height:1.45; padding: 13px 18px; background:#f5fafe; border-top:1px solid var(--n0-line) }
 .n0 .n0-sample ol { margin: 16px 0 22px; list-style: none }
 .n0-sample li a { display:flex; gap:14px; align-items:center; min-height:45px; border-bottom:1px solid #dbeaf3; padding:8px 0; line-height:1.4; font-weight:550; font-size:16px }
 .n0-sample li a svg { margin-left:auto; color:var(--n0-blue); flex-shrink:0 }
@@ -89,6 +87,11 @@
 .n0-panes b { font-size:clamp(28px,2.5vw,36px); margin-block:8px; letter-spacing:-.04em }
 .n0-panes small,.n0 .n0-panes p { color:#d9ecf6; font-size:15px; line-height:1.5 }
 .n0-panes .mock-btn { width:100%; text-align:center; margin-top:18px }
+.n0-offer { display:grid; gap:3px; text-wrap:pretty }
+.n0-offer > strong { color:#68e7ff }
+.n0-offer del { white-space:nowrap; text-decoration-color:#f1f8fc }
+.n0-countdown { display:inline-flex; align-items:center; gap:10px; width:fit-content; margin:5px 0; padding:5px 10px; color:#c8f6ff; border:1px solid #42d8ff73; border-radius:7px; background:#031b2e }
+.n0-countdown strong { color:white; font-size:1.08rem; font-variant-numeric:tabular-nums; letter-spacing:.03em }
 .n0 .n0-pricing [role=alert] { margin:0 0 18px; padding:15px; border:1px solid #bf651b; border-radius:10px; background:#fff5e7; color:#6a350f }
 .n0-page .tia-purchase { background:white; border:none; scroll-margin-top:76px; padding-block:clamp(44px,5vw,76px) }
 .n0-page .tia-purchase > .section-container { width:min(1160px,92%) }
@@ -130,4 +133,21 @@
   .n0 .n0-controls { flex-direction:column-reverse; gap:6px }
   .n0 .n0-controls span { text-align:center; min-height:2.6em }
   .n0 .n0-controls button { width:100% }
+}
+
+.n0-tour {
+  min-width:0;
+  margin:0;
+  border-radius:18px;
+  overflow:hidden;
+  background:#091e30;
+  border:1px solid #48788c;
+  box-shadow:0 20px 54px #00101d66;
+}
+.n0-tour video { display:block; width:100%; height:auto; aspect-ratio:16/9; background:#e1f4ff }
+.n0-tour .n0-caption { padding-inline:18px }
+.n0-tour .n0-caption span:last-child { color:#79e3ff; font-variant-numeric:tabular-nums }
+.n0-sample .n0-machine { color:white; box-shadow:0 14px 34px #07243920 }
+@media(min-width:921px){
+  .n0-hero .n0-split { grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr); gap:clamp(25px,3.8vw,54px) }
 }
