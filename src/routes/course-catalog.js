@@ -53,7 +53,7 @@ const tiaCardCopy = {
       bullets: [
         "Investiga por qué se detiene una cinta transportadora en 98 misiones interactivas.",
         "Resuelve tres guardias de mantenimiento y redacta un informe por turno.",
-        "Prueba dos lecciones gratis sobre los LED de la CPU y el búfer de diagnóstico.",
+        "Practica el método de diagnóstico y resuelve dos casos adicionales gratis.",
       ],
     },
     bullets: [
@@ -73,7 +73,7 @@ const tiaCardCopy = {
       bullets: [
         "Find out why a conveyor stops in 98 interactive missions.",
         "Work through three maintenance shifts and write a report for each one.",
-        "Try two free lessons on CPU LEDs and the diagnostic buffer.",
+        "Try the first module and two additional troubleshooting cases for free.",
       ],
     },
     bullets: [
@@ -93,7 +93,7 @@ const tiaCardCopy = {
       bullets: [
         "Investigue a parada de uma esteira transportadora em 98 missões interativas.",
         "Resolva os casos de três turnos de manutenção e prepare um relatório por turno.",
-        "Experimente duas aulas gratuitas sobre os LEDs da CPU e o buffer de diagnóstico.",
+        "Pratique o diagnóstico no primeiro módulo e em dois casos extras gratuitos.",
       ],
     },
     bullets: [
@@ -107,10 +107,10 @@ const tiaCardCopy = {
 export const catalogCopy = {
   es: {
     heading: "Cursos de PLC Siemens, SolidWorks y AutoCAD",
-    intro: "Si estás empezando, prueba gratis las 8 lecciones del primer módulo de Automatización. Todos los cursos incluyen el primer módulo gratis, sin registro.",
+    intro: "Prueba el primer módulo de cualquiera de los ocho cursos sin registrarte ni usar una tarjeta. Si empiezas desde cero, recorre la fábrica virtual del Nivel 0.",
     navLabel: "Elegir un curso", compare: "Comparar cursos", anchor: "cursos-disponibles",
     program: "Programar en TIA Portal", diagnose: "Diagnosticar fallas", design: "Dibujo y diseño CAD",
-    priceNote: "Los precios en USD corresponden a Hotmart. En Argentina, consulta en cada curso si está disponible el pago en pesos con Mercado Pago.",
+    priceNote: "Los precios en dólares corresponden a Hotmart. En Argentina también puedes pagar en pesos con Mercado Pago. Consulta el precio y los materiales de cada opción en la página del curso.",
     help: "¿Qué curso se adapta a tu trabajo?",
     support: "Cuéntanos qué equipo utilizas y qué necesitas resolver. Te ayudamos a elegir una formación para ti o para tu equipo.",
     contact: "Consultar por WhatsApp", contactHref: trainingWhatsApp,
@@ -146,13 +146,13 @@ export const catalogCopy = {
       data: [["Módulos", String(solidworksModules)], ["Manual PDF", `${solidworksPages} páginas`], ["Idioma", "Español"], ["Precio en USD", solidworksPrice]],
       bullets: [
         "Practica con guías y solucionarios por módulo. Incluye 30 días de soporte por correo.",
-        "La compra por Mercado Pago en Argentina incluye además un taller interactivo de 30 lecciones para computadora.",
+        "Con Mercado Pago también recibes el taller de 30 lecciones con certificado de BOJ al finalizar.",
       ],
     },
   },
   en: {
     heading: "Siemens PLC, SolidWorks and AutoCAD courses",
-    intro: "Choose a course to match your goal. Try two free lessons in each TIA Portal course. All courses are in Spanish. S7-300/400 is also available in Brazilian Portuguese.",
+    intro: "Try the first module of any course for free in Spanish. No registration or card required. The full S7-300/400 simulator and manuals are also available in Brazilian Portuguese.",
     navLabel: "Choose a course", compare: "Compare courses", anchor: "en-courses-available",
     program: "Program in TIA Portal", diagnose: "Troubleshoot PLCs", design: "CAD drafting and design",
     priceNote: "USD prices are for Hotmart. In Argentina, check each course page for payment in pesos with Mercado Pago.",
@@ -197,7 +197,7 @@ export const catalogCopy = {
   },
   pt: {
     heading: "Cursos de CLP Siemens, SolidWorks e AutoCAD",
-    intro: "Escolha um curso de acordo com seu objetivo. Experimente duas aulas gratuitas em cada curso de TIA Portal. Todos os cursos estão disponíveis em espanhol. O de S7-300/400 também está em português do Brasil.",
+    intro: "Experimente o primeiro módulo de qualquer curso grátis, em espanhol, sem cadastro nem cartão. O simulador completo e os manuais de S7-300/400 também estão disponíveis em português do Brasil.",
     navLabel: "Escolher um curso", compare: "Comparar cursos", anchor: "pt-cursos-disponiveis",
     program: "Programar no TIA Portal", diagnose: "Diagnosticar falhas", design: "Desenho e projeto CAD",
     priceNote: "Os preços em USD são da Hotmart. Na Argentina, consulte a página de cada curso para saber se é possível pagar em pesos pelo Mercado Pago.",

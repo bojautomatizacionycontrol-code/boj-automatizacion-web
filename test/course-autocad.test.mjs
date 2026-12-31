@@ -32,8 +32,11 @@ test("AutoCAD muestra el material de BOJ, temario y precio de Hotmart incluso si
     assert.match(html, /<h1[^>]*>[^<]*AutoCAD/);
     assert.match(html, /1 \/ 15/);
     assert.match(html, /href="#lecciones"[^]*id="lecciones"[^]*id="material"/);
-    assert.deepEqual([...html.matchAll(/href="\/muestras\/autocad\/taller#([^"]+)"/g)].map(m => m[1]),
-      ["interfaz", "coordenadas", "brida"]);
+    assert.deepEqual([...html.matchAll(/href="\/muestras\/autocad\/([^"]+#[^"]+)"/g)].map(m => m[1]),
+      ["modulo-1#interfaz", "taller#coordenadas", "taller#brida"]);
+    assert.match(html, /Mi avance/);
+    assert.match(html, /certificado de BOJ|BOJ certificate|certificado BOJ/);
+    assert.doesNotMatch(html, /Try 3 free lessons|Testar 3 aulas grátis|Mercado Pago/);
     assert.match(html, /<video[^>]*poster="\/videos\/autocad\/brida.webp"[^>]*src="\/videos\/autocad\/brida.mp4"/);
     assert.match(html, /id="material"[^]*id="ac-taller"[^]*id="programa"[^]*id="ac-compra"[^]*USD 29/);
     assert.equal((html.match(/<details /g) || []).length, 6);

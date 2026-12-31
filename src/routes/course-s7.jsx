@@ -419,6 +419,10 @@ export function S7SalesContent({ course, language, checkout, unavailable }) {
                     <span>{item}</span>
                   </li>
                 ))}
+                <li>
+                  <CheckCircle2 size={18} aria-hidden="true" />
+                  <span>{copy.certificate}</span>
+                </li>
               </ul>
             </div>
 

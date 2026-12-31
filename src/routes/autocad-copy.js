@@ -1,8 +1,8 @@
 export const autocadCopy = {
   es: {
     soon: "Próximamente en Hotmart", deliveryLocal: "Con Mercado Pago recibes los enlaces al PDF y al ZIP por correo. Extrae el ZIP en tu computadora y abre el taller en el navegador.",
-    try: "Probar el módulo 1 gratis", free: "Accesos directos a tres prácticas", lesson: "Lección", start: "Iniciar la práctica",
-    freeIntro: "Elige una práctica y empieza en el navegador, sin instalar AutoCAD ni registrarte. Para dibujar con precisión, te recomendamos usar una computadora con ratón.",
+    try: "Probar el módulo 1 gratis", free: "Prácticas destacadas", lesson: "Lección", start: "Iniciar la práctica",
+    freeIntro: "La lección 1 abre el módulo gratuito de 4 lecciones. También puedes probar por separado las lecciones 5 y 16. Para dibujar con precisión, usa una computadora con ratón.",
     samples: [
       ["La línea de comandos", "Explora la interfaz y sigue las indicaciones para trazar tu primera línea."],
       ["Coordenadas y distancias", "Ubica los puntos de un dibujo con coordenadas e introduce la longitud de cada tramo."],
@@ -21,11 +21,12 @@ export const autocadCopy = {
     demo: {
       label: "30 lecciones incluidas con el curso", title: "Taller interactivo",
       intro: "¿Cómo repartes seis agujeros a la misma distancia sin dibujarlos uno por uno? En la lección 16 trazas el primero, creas una matriz polar y recortas el chavetero de la brida.",
-      instructions: "El taller te indica qué misiones completaste. Después, repite el ejercicio en AutoCAD y compara tu dibujo con la solución.",
+      instructions: "Al terminar el módulo 1, descarga tu avance en «Continuar». En el taller completo, importa el archivo en «Mi avance».",
       play: "Reproducir demostración del taller de AutoCAD", video: "Lección 16 · Brida con chavetero",
     },
     programLink: "Ver los 6 módulos",
     included: "¿Qué recibes con el curso?",
+    deliveryHotmart: "Descarga el PDF y el ZIP desde tu cuenta de Hotmart. Extrae el ZIP en tu computadora y abre el taller en el navegador.",
     delivery: "Con Mercado Pago recibes los enlaces al PDF y al ZIP por correo. Con Hotmart descargas ambos archivos desde tu cuenta. Descomprime el ZIP en tu computadora y abre el taller en el navegador.",
     materials: [
       ["Taller sin conexión", "Practica comandos de dibujo y edición en 30 lecciones. Comprueba lo aprendido con 120 preguntas."],
@@ -45,7 +46,7 @@ export const autocadCopy = {
       ["Textos, cotas y anotación", "Indica medidas y agrega notas que se lean al imprimir.", "Texto y estilos", "Cotas lineales, radios y diámetros", "Tablas y directrices", "Escalas anotativas"],
       ["Presentación e impresión", "Prepara el plano del soporte en L en una hoja A4 a escala 1:1.", "Espacio modelo y espacio papel", "Ventanas gráficas y escalas", "Cajetín y configuración de trazado", "Proyecto final y comprobación del PDF"],
     ],
-    purchase: "Incluye el manual, el taller interactivo y los archivos de práctica en español.", payment: "Pago único", buy: "Comprar en Hotmart",
+    purchase: "Manual, taller y prácticas en español. Al completar las 30 lecciones, genera tu certificado de BOJ en «Certificado».", payment: "Pago único", buy: "Comprar en Hotmart",
     close: "¿Es el curso adecuado para ti?",
     closeText: "Si quieres dibujar piezas en 2D o preparar planos de taller y tienes dudas sobre cómo empezar, escríbenos.",
     ask: "Consultar a BOJ", all: "Comparar cursos", allPath: "/cursos#cursos-disponibles",
@@ -53,8 +54,8 @@ export const autocadCopy = {
   },
   en: {
     soon: "Coming soon to Hotmart", deliveryLocal: "Mercado Pago buyers receive links to the PDF and ZIP by email. Extract the ZIP on your computer and open the workshop in your browser.",
-    try: "Try 3 free lessons", free: "Three free lessons", lesson: "Lesson", start: "Start practice",
-    freeIntro: "Try the workshop in Spanish in your browser. No installation or sign-up is required. For precision, use a computer with a mouse.",
+    try: "Try module 1 for free", free: "Featured practice lessons", lesson: "Lesson", start: "Start practice",
+    freeIntro: "Lesson 1 opens the free four-lesson module in Spanish. You can also try lessons 5 and 16 separately. For precise drawing, use a computer with a mouse.",
     samples: [
       ["The command line", "Explore the interface and follow the prompts to draw your first line."],
       ["Coordinates and distances", "Place points using coordinates and enter the length of each segment."],
@@ -72,10 +73,11 @@ export const autocadCopy = {
     demo: {
       label: "30 lessons included", title: "Interactive workshop",
       intro: "How do you space six holes evenly without drawing them one at a time? In lesson 16 you draw the first hole, create a polar array and trim the keyway in a flange.",
-      instructions: "The workshop tracks completed tasks. Try the exercise again in AutoCAD and compare your drawing with the solution.",
+      instructions: "After module 1, select “Continuar” to download your progress. In the full workshop, import the file under “Mi avance”.",
       play: "Play AutoCAD workshop demo", video: "Lesson 16 · Flange with a keyway",
     },
     programLink: "Explore the 6 modules", included: "What do you get?",
+    deliveryHotmart: "Download the PDF and ZIP from your Hotmart account. Extract the ZIP on your computer and open the workshop in your browser.",
     delivery: "Mercado Pago buyers receive links to the PDF and ZIP by email. With Hotmart, download both files from your account. Extract the ZIP on your computer and open the workshop in your browser.",
     materials: [
       ["Offline workshop", "Practice drafting and editing in 30 lessons. Check your understanding with 120 questions."],
@@ -94,15 +96,15 @@ export const autocadCopy = {
       ["Text, dimensions and annotation", "Make measurements and notes easy to read in print.", "Text and styles", "Linear dimensions, radii and diameters", "Tables and leaders", "Annotation scales"],
       ["Layouts and plotting", "Lay out the L-shaped bracket on A4 at 1:1 scale.", "Model space and paper space", "Viewports and scales", "Title block and plot setup", "Final project and PDF check"],
     ],
-    purchase: "Includes the manual, interactive workshop and practice files in Spanish.", payment: "One-time payment", buy: "Buy on Hotmart",
+    purchase: "Manual and workshop in Spanish. After all 30 lessons, select “Certificado” to get your BOJ certificate.", payment: "One-time payment", buy: "Buy on Hotmart",
     close: "Is this the right course for you?", closeText: "If you want to draw parts in 2D or prepare workshop drawings, ask us how to get started.",
     ask: "Contact BOJ", all: "Compare courses", allPath: "/en/courses#en-courses-available",
     independent: "Independent course by BOJ Automatización y Control. AutoCAD is an Autodesk trademark. The isometric illustration shows the part used in the 2D exercise.",
   },
   pt: {
     soon: "Em breve na Hotmart", deliveryLocal: "Com o Mercado Pago, você recebe os links do PDF e do ZIP por e-mail. Extraia o ZIP no computador e abra a oficina no navegador.",
-    try: "Testar 3 aulas grátis", free: "Três aulas gratuitas", lesson: "Aula", start: "Iniciar a prática",
-    freeIntro: "Teste a oficina em espanhol no navegador, sem instalar o AutoCAD nem fazer cadastro. Para desenhar com precisão, use um computador com mouse.",
+    try: "Testar o módulo 1 grátis", free: "Práticas em destaque", lesson: "Aula", start: "Iniciar a prática",
+    freeIntro: "A aula 1 abre o módulo gratuito de 4 aulas em espanhol. Você também pode testar as aulas 5 e 16 separadamente. Para desenhar com precisão, use um computador com mouse.",
     samples: [
       ["A linha de comando", "Explore a interface e siga as instruções para desenhar sua primeira linha."],
       ["Coordenadas e distâncias", "Posicione os pontos com coordenadas e insira o comprimento de cada segmento."],
@@ -120,10 +122,11 @@ export const autocadCopy = {
     demo: {
       label: "30 aulas incluídas no curso", title: "Oficina interativa",
       intro: "Como distribuir seis furos de maneira uniforme sem desenhar um por um? Na aula 16 você desenha o primeiro, cria uma matriz polar e apara o rasgo de chaveta da flange.",
-      instructions: "A oficina indica as missões concluídas. Depois, repita o exercício no AutoCAD e compare seu desenho com a solução.",
+      instructions: "Ao concluir o módulo 1, baixe seu progresso em “Continuar”. Na oficina completa, importe o arquivo em “Mi avance”.",
       play: "Reproduzir demonstração da oficina de AutoCAD", video: "Aula 16 · Flange com rasgo de chaveta",
     },
     programLink: "Ver os 6 módulos", included: "O que você recebe?",
+    deliveryHotmart: "Baixe o PDF e o ZIP na sua conta da Hotmart. Extraia o ZIP no computador e abra a oficina no navegador.",
     delivery: "Com o Mercado Pago, você recebe os links do PDF e do ZIP por e-mail. Na Hotmart, baixe os dois arquivos pela sua conta. Extraia o ZIP no computador e abra a oficina no navegador.",
     materials: [
       ["Oficina offline", "Pratique comandos de desenho e edição em 30 aulas. Teste o que aprendeu com 120 perguntas."],
@@ -142,7 +145,7 @@ export const autocadCopy = {
       ["Textos, cotas e anotações", "Indique medidas e adicione notas legíveis na impressão.", "Texto e estilos", "Cotas lineares, raios e diâmetros", "Tabelas e chamadas", "Escalas anotativas"],
       ["Apresentação e impressão", "Prepare o desenho do suporte em L em uma folha A4 na escala 1:1.", "Espaço do modelo e do papel", "Janelas de visualização e escalas", "Carimbo e configuração da impressão", "Projeto final e conferência do PDF"],
     ],
-    purchase: "Inclui manual, oficina interativa e arquivos de prática em espanhol.", payment: "Pagamento único", buy: "Comprar na Hotmart",
+    purchase: "Manual e oficina em espanhol. Ao concluir as 30 aulas, gere seu certificado BOJ em “Certificado”.", payment: "Pagamento único", buy: "Comprar na Hotmart",
     close: "Este curso é para você?", closeText: "Se deseja desenhar peças em 2D ou preparar desenhos técnicos e tem dúvidas sobre como começar, fale conosco.",
     ask: "Falar com a BOJ", all: "Comparar cursos", allPath: "/pt/cursos#pt-cursos-disponiveis",
     independent: "Curso independente da BOJ Automatización y Control. AutoCAD é uma marca da Autodesk. A vista isométrica ilustra a peça do exercício 2D.",

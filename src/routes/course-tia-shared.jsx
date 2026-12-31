@@ -1,6 +1,5 @@
 import FreeModule from "../components/FreeModule.jsx";
 import { lazy, Suspense, useEffect, useState } from "react";
-import { BookOpen, ShoppingCart } from "lucide-react";
 import CourseWorkshop from "../components/CourseWorkshop.jsx";
 import DeferredManualFlipbook from "../components/DeferredManualFlipbook.jsx";
 import "../ProjectPhotoGallery.css";
@@ -16,8 +15,8 @@ const ProjectPhotoDialog = lazy(() => import("../ProjectPhotoDialog.jsx"));
 
 const sampleTitles = {
   es: "Dos prácticas adicionales gratis",
-  en: "Two free lessons",
-  pt: "Duas lições gratuitas",
+  en: "Two more free exercises",
+  pt: "Duas atividades extras gratuitas",
 };
 
 const paymentOptions = {
@@ -33,12 +32,12 @@ function CoursePurchaseControls({ checkoutUrl, copy }) {
     <div className="tia-purchase-controls">
       {checkoutUrl ? (
         <a className="mock-btn mock-btn-primary tia-purchase-action" href={checkoutUrl}>
-          {copy.buyAction} <ShoppingCart size={17} aria-hidden="true" />
+          {copy.buyAction} <span aria-hidden="true">→</span>
         </a>
       ) : (
         <>
           <button className="mock-btn mock-btn-primary tia-purchase-action" type="button" disabled>
-            {copy.buyAction} <ShoppingCart size={17} aria-hidden="true" />
+            {copy.buyAction} <span aria-hidden="true">→</span>
           </button>
           <p className="tia-purchase-pending">{copy.buyPending}</p>
         </>
@@ -69,7 +68,7 @@ function CoursePurchaseStrip({ copy, price, checkoutUrl, language, level, checko
             <p>{copy.companionPdf}</p>
             {checkoutUrl && <p>{copy.paymentOptions || paymentOptions[language]}</p>}
             <a className="tia-purchase-guide" href={`#${anchors.pdf}`}>
-              <BookOpen size={16} aria-hidden="true" /> {copy.pdfLink}
+              {copy.pdfLink} <span aria-hidden="true">↑</span>
             </a>
           </div>
           <CoursePurchaseControls checkoutUrl={checkoutUrl} copy={copy} />
@@ -287,13 +286,21 @@ function CourseScope({ scope, language, resources }) {
 }
 
 function CourseFaq({ copy }) {
+  // The progress controls are only available with JavaScript in the interactive workshop.
+  const [help, setHelp] = useState([]);
+  useEffect(() => {
+    let active = true;
+    copy.workshopHelp().then(items => { if (active) setHelp(items); }).catch(() => {});
+    return () => { active = false; };
+  }, [copy.workshopHelp]);
+  const questions = [...help, ...copy.faq];
   return (
     <section id="tia-preguntas" className="tia-section" aria-labelledby="tia-faq-title">
       <div className="tia-section-heading">
         <h2 id="tia-faq-title">{copy.faqTitle}</h2>
       </div>
       <div className="tia-faq">
-        {copy.faq.map(([question, answer]) => (
+        {questions.map(([question, answer]) => (
           <details key={question}>
             <summary>
               <span>{question}</span>
@@ -374,9 +381,9 @@ function CourseHeroPreview({ course, copy, language }) {
               <img src={src} alt={index === activeIndex ? alt : ""} width={width} height={height} loading={index === 0 ? "eager" : "lazy"} decoding="async" />
             </div>
           ))}
-          <button type="button" className="tia-hero-zoom" aria-haspopup="dialog" aria-label={`${copy.openImage} · ${slide.caption}`} onClick={expand}>
+          {interactive && <button type="button" className="tia-hero-zoom" aria-haspopup="dialog" aria-label={`${copy.openImage} · ${slide.caption}`} onClick={expand}>
             <ZoomIcon />
-          </button>
+          </button>}
         </div>
         <figcaption>
           <span className="tia-hero-caption" aria-live={paused ? "polite" : "off"}>
@@ -384,15 +391,17 @@ function CourseHeroPreview({ course, copy, language }) {
             {slide.caption}
           </span>
           <span className="tia-hero-controls">
-            <button type="button" aria-label={paused ? labels.play : labels.pause} onClick={() => setPaused((value) => !value)}>
-              <span aria-hidden="true">{paused ? "▶" : "Ⅱ"}</span>
-            </button>
-            <button type="button" aria-label={labels.previous} onClick={() => move(-1)}>
-              <span aria-hidden="true">‹</span>
-            </button>
-            <button type="button" aria-label={labels.next} onClick={() => move(1)}>
-              <span aria-hidden="true">›</span>
-            </button>
+            {interactive && <>
+              <button type="button" aria-label={paused ? labels.play : labels.pause} onClick={() => setPaused((value) => !value)}>
+                <span aria-hidden="true">{paused ? "▶" : "Ⅱ"}</span>
+              </button>
+              <button type="button" aria-label={labels.previous} onClick={() => move(-1)}>
+                <span aria-hidden="true">‹</span>
+              </button>
+              <button type="button" aria-label={labels.next} onClick={() => move(1)}>
+                <span aria-hidden="true">›</span>
+              </button>
+            </>}
           </span>
         </figcaption>
       </figure>
@@ -429,7 +438,7 @@ export function CourseTiaPage({ course, copy, language, continuation, Practice }
           <>{copy.subtitle} <a className="tia-hero-program" href={`#${anchors.program}`}>{copy.heroProgram}</a></>
         ) : copy.subtitle}
         heroImage={course.heroBackdrop || tiaHeroBackdrop}
-        heroPrimary={{ href: `#${anchors.sample}`, label: language === "es" ? "Probar el módulo 1 gratis" : copy.heroSample }}
+        heroPrimary={{ href: `#${anchors.sample}`, label: copy.heroSample }}
         heroSecondary={{ href: `#${anchors.purchase}`, label: coursePriceAction[language] }}
         heroAside={<CourseHeroPreview course={course} copy={copy} language={language} />}
       >

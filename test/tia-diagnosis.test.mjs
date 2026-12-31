@@ -70,6 +70,11 @@ test("Diagnóstico publica una única oferta de Hotmart y dos prácticas en los 
     assert.equal(copy.captures.length, 3);
     assert.equal(copy.samples.length, 2);
     assert.equal(copy.faq.length, 6);
+    const help = await copy.workshopHelp();
+    assert.equal(help.length, 3);
+    assert.ok(help[0][1].includes(copy.blocks[0][0]));
+    assert.match(help[1][1], /Descargar mi avance.*Importar avance del módulo 1/);
+    assert.match(help[2][1], /20 .*Generar certificado.*PDF/);
   }
 });
 

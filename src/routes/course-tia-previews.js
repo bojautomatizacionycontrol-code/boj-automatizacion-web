@@ -5,7 +5,11 @@ export function withTiaCaptures(locales, versions) {
       caption: `TIA Portal ${versions[index]} · ${title}`,
       alt,
     }));
-    return [language, { ...copy, heroSlides: [...slides, ...copy.heroSlides] }];
+    const [topic, lessons] = copy.blocks[0];
+    const total = copy.facts[0][0];
+    const workshopHelp = () => import("./course-tia-workshop-help.js")
+      .then(({ workshopFaq }) => workshopFaq[language](topic, lessons.length, total));
+    return [language, { ...copy, workshopHelp, heroSlides: [...slides, ...copy.heroSlides] }];
   }));
 }
 

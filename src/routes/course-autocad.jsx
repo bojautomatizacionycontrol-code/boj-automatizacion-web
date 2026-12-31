@@ -1,4 +1,6 @@
+import { useEffect, useState } from "react";
 import FreeModule from "../components/FreeModule.jsx";
+import { keepCampaignOnSite } from "../marketing-attribution.js";
 import {
   ArrowRight, BookOpenText, CheckCircle2, CirclePlay, Download, DraftingCompass,
   FileText, FolderOpen, Languages, Layers3, Mail, Monitor, PencilRuler, Printer, ShoppingCart,
@@ -14,7 +16,11 @@ import hero from "../assets/autocad-hero.webp";
 import { manualSelection, manualPreviewImages } from "./autocad-preview.js";
 import { autocadCopy } from "./autocad-copy.js";
 
-const samples = [["01", "interfaz", Monitor], ["05", "coordenadas", DraftingCompass], ["16", "brida", PencilRuler]];
+const samples = [
+  ["01", "/muestras/autocad/modulo-1#interfaz", Monitor],
+  ["05", "/muestras/autocad/taller#coordenadas", DraftingCompass],
+  ["16", "/muestras/autocad/taller#brida", PencilRuler],
+];
 const moduleIcons = [Monitor, DraftingCompass, PencilRuler, Layers3, FileText, Printer];
 const factIcons = [BookOpenText, Layers3, PencilRuler, Languages];
 const materialIcons = [Monitor, BookOpenText, FolderOpen, Download];
@@ -33,6 +39,14 @@ export default function AutoCADCoursePage({ route }) {
 export function AutoCADCourseContent({ route = "/cursos/autocad", checkout, unavailable, international = autocadHotmartActive }) {
   const language = route.startsWith("/en/") ? "en" : route.startsWith("/pt/") ? "pt" : "es";
   const c = autocadCopy[language];
+  const [campaignSearch, setCampaignSearch] = useState("");
+  useEffect(() => {
+    const update = () => setCampaignSearch(window.location.search);
+    update();
+    window.addEventListener("popstate", update);
+    return () => window.removeEventListener("popstate", update);
+  }, [route]);
+  const delivery = international ? (checkout ? c.delivery : c.deliveryHotmart) : c.deliveryLocal;
   const hotmartLink = international ? (
     <a className="mock-btn mock-btn-primary solidworks-purchase-link" href={checkoutUrl} target="_blank" rel="noopener noreferrer">{c.buy}<ShoppingCart size={18} aria-hidden="true" /></a>
   ) : (
@@ -72,12 +86,12 @@ export function AutoCADCourseContent({ route = "/cursos/autocad", checkout, unav
           <FreeModule slug="autocad" language={language} />
           <div className="solidworks-section-heading"><h2 id="ac-samples">{c.free}</h2><p>{c.freeIntro}</p></div>
           <div className="ac-lessons-grid">
-            {samples.map(([number, id, Icon], i) => (
-              <article key={id}>
+            {samples.map(([number, path, Icon], i) => (
+              <article key={path}>
                 <span><Icon size={21} aria-hidden="true" />{c.lesson} {number}</span>
                 <h3>{c.samples[i][0]}</h3>
                 <p>{c.samples[i][1]}</p>
-                <a className="mock-btn mock-btn-primary" href={"/muestras/autocad/taller#" + id}
+                <a className="mock-btn mock-btn-primary" hrefLang="es" href={keepCampaignOnSite(path, campaignSearch)}
                   aria-label={c.start + " · " + c.samples[i][0]}>{c.start}<ArrowRight size={17} aria-hidden="true" /></a>
               </article>
             ))}
@@ -114,7 +128,7 @@ export function AutoCADCourseContent({ route = "/cursos/autocad", checkout, unav
 
       <section className="solidworks-offer" id="incluye">
         <div className="section-container">
-          <div className="solidworks-section-heading"><h2>{c.included}</h2><p>{international ? c.delivery : c.deliveryLocal}</p></div>
+          <div className="solidworks-section-heading"><h2>{c.included}</h2><p>{delivery}</p></div>
           <div className="solidworks-offer-grid">
             <div className="solidworks-includes-list">
               {c.materials.map(([title, text], i) => {

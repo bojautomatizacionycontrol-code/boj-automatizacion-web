@@ -96,7 +96,7 @@ function mount(o){
     }
     const download=parent=>{
       action("Descargar mi avance",save,"",parent);
-      el("p",parent,"bs-small","Conserva este archivo. Si tu taller completo incluye «Mi avance», podrás importarlo allí para continuar.");
+      el("p",parent,"bs-small","Conserva el archivo. Para continuar en el taller completo, abre «Mi avance», pulsa «Importar avance del módulo 1» y elige el archivo guardado.");
     };
     if(completo)download(body);
     const header=el("p",body,"bs-kicker","01 · "+programa.split("|")[0]);
