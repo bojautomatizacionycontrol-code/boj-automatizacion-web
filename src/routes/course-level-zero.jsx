@@ -7,6 +7,7 @@ import { zeroLevel, zeroName, zeroOfferEnd, zeroPriceAt, zeroUsd } from "../../s
 import { useZeroTime, ZeroOfferTerms } from "./nivel-cero-oferta.jsx";
 import { returnUnavailable, useCourseCheckout } from "./use-course-checkout.js";
 import { useZeroSample, zeroHotmartUrl } from "./nivel-cero-enlaces.js";
+import { routeFamilies } from "./route-families.js";
 
 const internationalPrice = "USD " + zeroUsd;
 const purchase = {
@@ -56,9 +57,9 @@ function FactoryTour() {
   }, []);
   return <figure className="n0-tour">
     <video ref={player} muted loop playsInline controls preload="metadata"
-      src="/videos/nivel-0/portada-nivel-0.mp4" poster="/videos/nivel-0/portada-nivel-0.webp"
-      width="960" height="540" aria-label="Recorrido sin audio por la embotelladora, el llenado de 500 mL y el robot que mueve las cajas." />
-    <figcaption className="n0-caption"><span>Embotelladora BOJ</span><span>0:24</span></figcaption>
+      src="/videos/nivel-0/portada-nivel-0.mp4?v=2" poster="/videos/nivel-0/portada-nivel-0.webp"
+      width="960" height="540" aria-label="Recorrido sin audio por la embotelladora, el llenado de 500 mL y el robot que mueve las cajas. Al final, observa cómo el programa Ladder controla la llenadora en la simulación." />
+    <figcaption className="n0-caption"><span>Embotelladora BOJ</span><span>0:36</span></figcaption>
   </figure>;
 }
 
@@ -228,6 +229,15 @@ export default function CourseLevelZero() {
         <h2>Preguntas frecuentes</h2>
         {questions.map(([q,a]) => <details key={q}><summary>{q}<ChevronDown size={20} /></summary><p>{a}</p></details>)}
         <SampleButton sample={sample}>Probar 8 lecciones gratis</SampleButton>
+      </section>
+      <section className="n0-inner n0-next" aria-labelledby="n0-next-title">
+        <div className="n0-kicker">Cursos complementarios</div>
+        <h2 id="n0-next-title">¿Qué sigue después del Nivel 0?</h2>
+        <p>En <strong>TIA Portal Nivel 1</strong> aprenderás a programar la marcha y el paro de un motor y a usar temporizadores. También puedes explorar los cursos de diagnóstico de PLC y diseño técnico. Estos cursos se venden por separado.</p>
+        <div className="n0-next-links">
+          <a className="n0-link" href={routeFamilies.courseTia[0]}>Ver TIA Portal Nivel 1 <ArrowRight size={17} aria-hidden="true" /></a>
+          <a className="n0-link" href={routeFamilies.coursesIndex[0]}>Explorar todos los cursos <ArrowRight size={17} aria-hidden="true" /></a>
+        </div>
       </section>
     </div>
   </div>;

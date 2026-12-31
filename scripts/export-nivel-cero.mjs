@@ -36,7 +36,11 @@ function destinoMuestra(search) {
   const keep = store ? campaign.size > 0 : campaign.size === primary.length;
   return base + (keep ? "?" + campaign : "") + "#precio";
 }
+// Cuando ya no queda una lección pendiente, la nota ocupa el lugar del
+// enlace para continuar. El único destino de compra sigue siendo el Nivel 0.
+const otrosCursos = "<small>Después del Nivel 0 puedes continuar con TIA Portal Nivel 1 o explorar los cursos de diagnóstico de PLC. Se venden por separado.</small>";
 const script = html.match(/<script>([\s\S]*?)<\/script>/)[1]
+  .replace(/(const sigue=faltante\?B\([^\n]+\):)''/, (_, start) => start + JSON.stringify(otrosCursos))
   .replace('const DESTINO_NIVEL_0=""', () => 'const DESTINO_NIVEL_0=(' + destinoMuestra + ')(location.search)')
   .replace('target="_blank" rel="noopener"\'', 'target="_blank" rel="noopener noreferrer"\'')
   .replaceAll('style="font-family:Geist,Arial,sans-serif"', 'font-family="Geist,Arial,sans-serif"')
@@ -49,6 +53,7 @@ html = html.replace(/<style>[\s\S]*?<\/style>/, '<link rel="stylesheet" href="'+
   .replace(/<script>[\s\S]*?<\/script>/, '<script src="'+prefix+'modulo-1.js"></script>')
   .replace('</title>', '</title><link rel="icon" href="/favicon.svg" type="image/svg+xml">')
   .replace('style="position:absolute"','class="boj-iconos"');
+if (!script.includes(otrosCursos)) throw Error("Verificar el cierre del módulo gratuito");
 if (/\sstyle=|data:image\/|data:font\//.test(html + script + css) || n !== 15) throw Error("Verificar recursos de la muestra");
 const helpers = '\nfunction ubicarElementos(el) {\n  el.querySelectorAll("[data-avance]").forEach(node => node.style.width = node.dataset.avance)\n  el.querySelectorAll("[data-x][data-y]").forEach(node => {\n    node.style.left = node.dataset.x\n    node.style.top = node.dataset.y\n  })\n}\n';
 files.set("modulo-1.html",html);

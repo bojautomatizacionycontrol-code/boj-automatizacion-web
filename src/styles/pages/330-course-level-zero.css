@@ -102,6 +102,10 @@
 .n0-faq { max-width:900px; padding-bottom: var(--n0-pad) }
 .n0-faq h2 { margin-bottom:18px }
 .n0-faq .n0-button { margin-top:28px }
+.n0-next { max-width:900px; padding-block:clamp(28px,4vw,44px) var(--n0-pad); border-top:1px solid var(--n0-line) }
+.n0 .n0-next h2 { font-size:clamp(24px,3vw,32px) }
+.n0-next-links { display:flex; flex-wrap:wrap; gap:0 28px; margin-top:10px }
+.n0 .n0-next-links .n0-link,.n0 .n0-next-links svg { color:var(--n0-blue) }
 @media(max-width:920px){
   .n0-inner { width:min(92%,650px) }
   .n0 .n0-split,.n0 .n0-panes { grid-template-columns:minmax(0,1fr) }

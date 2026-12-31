@@ -1173,7 +1173,7 @@ const BOJ=(()=>{
    ]
    const titulo=final?'Ya llenaste tres botellas. <em>¿Cómo lo programarías?</em>':'De la botella a tu <em>primer programa</em>'
    const estado=faltante?total()+' de 8 lecciones gratuitas':'Completaste las 8 lecciones gratuitas'
-   const sigue=faltante?B('go:'+faltante.id,'Continuar con la lección '+faltante.numero+icon('ArrowRight',17),'subtle'):''
+   const sigue=faltante?B('go:'+faltante.id,'Continuar con la lección '+faltante.numero+icon('ArrowRight',17),'subtle'):"<small>Después del Nivel 0 puedes continuar con TIA Portal Nivel 1 o explorar los cursos de diagnóstico de PLC. Se venden por separado.</small>"
    const accion=DESTINO_NIVEL_0?'Ver precio y acceso':'Consultar por el curso'
    showModal(dialogHead('Automatización industrial · Nivel 0')+
      '<div class="propuesta"><div class="achievement">'+icon(faltante?'BookOpen':'CircleCheck',20)+estado+'</div>'+
