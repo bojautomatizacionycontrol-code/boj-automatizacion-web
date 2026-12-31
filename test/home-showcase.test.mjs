@@ -82,7 +82,7 @@ test("Inicio conserva un primer proyecto visible y enlaza cada obra a una ficha 
   }
 });
 
-test("después de In Company aparecen los siete cursos con precios y enlaces idénticos al comparador", () => {
+test("después de In Company aparecen los cursos con precios y enlaces idénticos al comparador", () => {
   for (const [, route, courses] of languages) {
     const home = render(Home, route);
     const catalog = render(Catalog, courses);
@@ -97,9 +97,10 @@ test("después de In Company aparecen los siete cursos con precios y enlaces id�
     const chooser = catalog.split('class="course-chooser"')[1].split("</nav>")[0];
     const offerLinks = (html) => [...html.matchAll(/<a href="([^"]+)">[^]*?<strong>(USD \d+)<\/strong>/g)]
       .map(([, path, price]) => [path, price]);
-    assert.equal(offerLinks(cards).length, 7);
+    const count = courses === "/cursos" ? 8 : 7;
+    assert.equal(offerLinks(cards).length, count);
     assert.deepEqual(offerLinks(cards), offerLinks(chooser));
-    assert.equal((cards.match(/<img /g) || []).length, 7);
+    assert.equal((cards.match(/<img /g) || []).length, count);
     const catalogCards = catalog.match(/<article [^]*?<\/article>/g);
     for (const [slug, homeImage, catalogImage] of [
       ["autocad", /autocad-hero[^"]*\.webp/, /autocad-hero[^"]*\.webp/],
@@ -111,7 +112,11 @@ test("después de In Company aparecen los siete cursos con precios y enlaces id�
       assert.match(catalogCards.find((card) => card.includes(link)), catalogImage);
     }
     const summaries = [...cards.matchAll(/<small>([^<]+)<\/small>/g)].map(([, text]) => text);
-    assert.equal(summaries.length, 7);
+    assert.equal(summaries.length, count);
+    if (courses === "/cursos") {
+      assert.deepEqual(offerLinks(cards)[0], ["/cursos/automatizacion-desde-cero", "USD 29"]);
+      assert.equal(summaries.shift(), "59 lecciones · 12 módulos");
+    }
     for (const [index, lessons, modules] of [[0, 23, 6], [1, 22, 7], [2, 22, 8], [3, 26, 7], [4, 20, 7], [6, 30, 6]]) {
       assert.match(summaries[index], new RegExp(`^${lessons} .+ · ${modules} .+$`));
     }

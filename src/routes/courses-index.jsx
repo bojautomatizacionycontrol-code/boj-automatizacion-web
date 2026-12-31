@@ -6,6 +6,7 @@ import solidworksCatalogCover from "../assets/solidworks-cad-flange.webp";
 import { M2Picture } from "../app/shared-eager.jsx";
 import { catalogCopy, courseCardImageDimensions, courseGroups } from "./course-catalog.js";
 import { Hero, Icon } from "./shared.jsx";
+import { useZeroSample, zeroSample } from "./nivel-cero-enlaces.js";
 
 function CourseChooser({ groups, label }) {
   return (
@@ -27,7 +28,7 @@ function CourseChooser({ groups, label }) {
 }
 
 function CourseAvailableCard({ course, cover }) {
-  const landing = course.path.startsWith("/cursos/") ? course.path.replace("/cursos/", "/aprende/") : null;
+  const landing = course.sample || (course.path.startsWith("/cursos/") ? course.path.replace("/cursos/", "/aprende/") : null);
   const image = cover ?? { src: course.image, ...courseCardImageDimensions[course.image] };
   return (
     <article id={course.anchor} className="course-available-card">
@@ -50,13 +51,14 @@ function CourseAvailableCard({ course, cover }) {
         <a className="mock-btn mock-btn-primary" href={course.path}>
           {course.actionLabel} <ArrowRight size={18} aria-hidden="true" />
         </a>
-        {landing && <a className="course-demo-link" href={landing} aria-label={"Probar ejercicio interactivo de "+course.title}>Probar ejercicio interactivo <ArrowRight size={16} aria-hidden="true"/></a>}
+        {landing && <a className="course-demo-link" href={landing} aria-label={(course.sample ? "Probar 8 lecciones gratis de " : "Probar ejercicio interactivo de ")+course.title}>{course.sample ? "Probar 8 lecciones gratis" : "Probar ejercicio interactivo"} <ArrowRight size={16} aria-hidden="true"/></a>}
       </div>
     </article>
   );
 }
 
 function CoursesIndexRoutes({ route }) {
+  const sample = useZeroSample();
   const language = route === "/en/courses" ? "en" : route === "/pt/cursos" ? "pt" : "es";
   const page = catalogCopy[language];
   const groups = courseGroups(language);
@@ -81,7 +83,7 @@ function CoursesIndexRoutes({ route }) {
           </div>
           <div className="courses-available-list">
             {groups.flatMap((group) => group.courses).map((course) => (
-              <CourseAvailableCard key={course.path} course={course} cover={catalogCovers[course.path]} />
+              <CourseAvailableCard key={course.path} course={course.sample === zeroSample ? { ...course, sample } : course} cover={catalogCovers[course.path]} />
             ))}
           </div>
         </div>

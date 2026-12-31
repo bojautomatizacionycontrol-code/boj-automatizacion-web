@@ -21,6 +21,7 @@ const ROUTE_ENTRIES = Object.freeze([
   "src/routes/services.jsx",
   "src/routes/copilot.jsx",
   "src/routes/courses-index.jsx",
+  "src/routes/course-level-zero.jsx",
   "src/routes/course-s7.jsx",
   "src/routes/course-tia.jsx",
   "src/routes/course-tia-level-two.jsx",
@@ -55,6 +56,14 @@ const TIA_SAMPLE_DOCUMENTS = tiaSamplePages.map(({ path, stylesheet, images, lic
   referencedAssets: images.map((image) => image.slice(1)),
   externalStyles: CSP_SOURCE_INVENTORY.externalStyles,
 }));
+const levelZeroBase = "muestras/automatizacion-desde-cero";
+const levelZeroWorkshop = {
+  name: "MUESTRA-NIVEL-0",
+  documentPath: levelZeroBase + "/modulo-1.html",
+  scriptPath: levelZeroBase + "/modulo-1.js",
+  stylePath: levelZeroBase + "/modulo-1.css",
+  referencedAssets: Array.from({length:15}, (_,i)=> levelZeroBase + "/recurso-" + (i+1) + (i<3?".ttf":i===3?".png":".jpeg")),
+};
 const autocadBase = "muestras/autocad";
 const autocadWorkshop = {
   name: "MUESTRA-AUTOCAD /muestras/autocad/taller",
@@ -192,6 +201,7 @@ export async function verifyPrerenderedHtmlBuild(outDir) {
     ...landingPaths.map(route=>portableRelativePath(outDir,outputFileForRoute(outDir,route))),
     ...TIA_SAMPLE_DOCUMENTS.map(({ documentPath }) => documentPath),
     autocadWorkshop.documentPath,
+    levelZeroWorkshop.documentPath,
     LM2500_HTML,
   ]);
   const actualPaths = new Set(await collectHtmlFiles(outDir));
@@ -199,13 +209,13 @@ export async function verifyPrerenderedHtmlBuild(outDir) {
   const unexpected = [...actualPaths].filter((filePath) => !expectedPaths.has(filePath));
   if (missing.length || unexpected.length || actualPaths.size !== expectedPaths.size) {
     throw new Error(
-      `PRERENDER-BUILD: matriz HTML distinta de ${publicRoutePaths.length}+404+${TIA_SAMPLE_DOCUMENTS.length} muestras TIA+taller AutoCAD+visor LM2500+${landingPaths.length} portadas; ` +
+      `PRERENDER-BUILD: matriz HTML distinta de ${publicRoutePaths.length}+404+${TIA_SAMPLE_DOCUMENTS.length} muestras TIA+taller AutoCAD+Nivel 0+visor LM2500+${landingPaths.length} portadas; ` +
       `actual=${actualPaths.size} faltantes=${missing.join(",") || "0"} ` +
       `sobrantes=${unexpected.join(",") || "0"}`
     );
   }
 
-  for (const sample of [...TIA_SAMPLE_DOCUMENTS, autocadWorkshop]) await verifyStandaloneDocument(outDir, sample);
+  for (const sample of [...TIA_SAMPLE_DOCUMENTS, autocadWorkshop, levelZeroWorkshop]) await verifyStandaloneDocument(outDir, sample);
   await verifyStandaloneDocument(outDir, {
     name: "LM2500",
     documentPath: LM2500_HTML,

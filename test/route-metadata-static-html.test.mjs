@@ -67,11 +67,11 @@ function prerenderFixture(route, buildYear) {
     `<footer>© ${buildYear} BOJ Automatización y Control</footer>`;
 }
 
-test("inventaría 55 rutas indexables y una ruta transaccional noindex", () => {
-  assert.equal(indexableRoutePaths.length, 55);
-  assert.equal(publicRoutePaths.length, 56);
-  assert.equal(new Set(indexableRoutePaths).size, 55);
-  assert.equal(new Set(publicRoutePaths).size, 56);
+test("inventaría 56 rutas indexables y una ruta transaccional noindex", () => {
+  assert.equal(indexableRoutePaths.length, 56);
+  assert.equal(publicRoutePaths.length, 57);
+  assert.equal(new Set(indexableRoutePaths).size, 56);
+  assert.equal(new Set(publicRoutePaths).size, 57);
   assert.ok(!publicRoutePaths.includes("/inicio"));
   assert.ok(publicRoutePaths.includes("/gracias"));
   assert.equal(getRouteMetadata("/gracias").robots, "noindex, follow");
@@ -210,7 +210,7 @@ test("limita Course y Offer a las fichas de diagnóstico y valida sus precios y 
   assert.equal(getRouteMetadata("/gracias").jsonLd, null);
 });
 
-test("genera 56 HTML prerenderizados y 404 con el mismo entrypoint hidratable", async () => {
+test("genera 57 HTML prerenderizados y 404 con el mismo entrypoint hidratable", async () => {
   const directory = await mkdtemp(join(tmpdir(), "boj-route-html-"));
   try {
     await writeFile(join(directory, "index.html"), templateFor(), "utf8");
@@ -232,7 +232,7 @@ test("genera 56 HTML prerenderizados y 404 con el mismo entrypoint hidratable", 
       renderRoute: async (route, year) => prerenderFixture(route, year),
       buildYear,
     });
-    assert.equal(generated.length, 57);
+    assert.equal(generated.length, 58);
 
     for (const route of publicRoutePaths) {
       const html = await readFile(outputFileForRoute(directory, route), "utf8");
@@ -265,14 +265,14 @@ test("genera 56 HTML prerenderizados y 404 con el mismo entrypoint hidratable", 
   }
 });
 
-test("mapea las 56 rutas públicas a chunks exactos y reserva compliance para el 404", () => {
+test("mapea las 57 rutas públicas a chunks exactos y reserva compliance para el 404", () => {
   const mappedPublicRoutes = Object.keys(routeFamilyByPath)
     .filter((route) => route !== "/inicio")
     .sort();
   assert.deepEqual(mappedPublicRoutes, [...publicRoutePaths].sort());
   assert.deepEqual(
     Object.fromEntries(Object.entries(routeFamilies).map(([family, routes]) => [family, routes.length])),
-    { home: 4, services: 6, copilot: 3, coursesIndex: 3, courseS7: 3, courseTia: 3, courseTiaLevelTwo: 3, courseTiaLevelThree: 3, courseTiaDiagnosis: 3, courseSolidworks: 3, courseAutocad: 3, app: 3, resources: 9, compliance: 8 }
+    { home: 4, services: 6, copilot: 3, coursesIndex: 3, courseLevelZero: 1, courseS7: 3, courseTia: 3, courseTiaLevelTwo: 3, courseTiaLevelThree: 3, courseTiaDiagnosis: 3, courseSolidworks: 3, courseAutocad: 3, app: 3, resources: 9, compliance: 8 }
   );
   for (const [route, family] of Object.entries(routeFamilyByPath)) {
     assert.equal(getRouteFamily(route), family, route);

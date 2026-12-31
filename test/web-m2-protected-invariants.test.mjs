@@ -70,7 +70,7 @@ const protectedFileHashes = {
   "../src/app/preserved-analytics-inventory.js": "1EC89D5816FB33278F5A9724CF9AB909687845763DBE05581753086ACE781149",
   "../scripts/csp-policy.mjs": "CCA764C9B1F9F7813EC67CEE235D943B9E1991DA0E7E1B2A6C026BC2FEFD1D86",
   // Incluye el visor LM2500 y las fichas localizadas de Turbine Assistant y los cursos.
-  "../public/sitemap.xml": "3D447E2BBE524B7AEAB124CE36B728122F17CCFFFB4ABD041B20B105B33874BE",
+  "../public/sitemap.xml": "EC9F370E38DDDAD1184443EB1E06A9716E7A9D1892E17AF8266ECCB57B6A1CA9",
   "../public/robots.txt": "928DAC7480C646B5F7E1285CF8DC5E8A529EF5AD728F724FFB110AA6E3AB8FAB",
   "../package-lock.json": "9B6B206FDF31963376A261C207D9F11D7319DC2A00DC82582583A7F91897FCC5",
   "./contact-decision-paths.test.mjs": "6DD54BF4C24AC800DF1ADAF66F1B9F046E5D754A2A62DDEB3D7182C6F083F157",
@@ -80,7 +80,7 @@ const protectedFileHashes = {
   "./web-m1-accessible-navigation.test.mjs": "22B28DD4A72E694E9F7450F336B0510FD7628486B8791DC15CB7B5002A6166C0",
   "./web-m1-contact-accessibility.test.mjs": "B275449C88F3E67E5F1B21EA612F56A3B130D877A6478B958690B2000BB954BF",
   "./web-m1-protected-invariants.test.mjs": "A94256E10716BF850C55CD0761C86263D1CC870E58FF6175C2D009EDBBBAF15D",
-  "./web-m1-tia-future-state.test.mjs": "A134186F15AFB8E858FF8AD7710ECC2D2CDF39BDB210FEAFA2AC11725189B929",
+  "./web-m1-tia-future-state.test.mjs": "C2ACDF4EB37CAAF7F366B9291BA31519015F55A9FCEDF2035B2971E05666ED65",
   "./web-m1-visual-accessibility.test.mjs": "8CDBD268BD6D224858AAA7A748B8902E6425B872E102C210D2EA75B5FD6DF977",
 };
 
@@ -157,7 +157,7 @@ test("Analytics, contacto, encabezado y legales conservan sus bloques", () => {
     [shellSource, "const ANALYTICS = {", "let analyticsBootstrapped", "EF666E0300C7D1CB178A06B96DCD41A2BA007694E0DF93DFBB335545EFC30437"],
     [sharedEagerSource, "function track(", "function whatsappUrl", "4D35DA98A35C6066A4D4C088A2EC4C64BB039FD618F1B42A04721D8C2E6B98D8"],
     [shellSource, "function initAnalytics", "function getRoute", "29ECFCDA94234F06FECD57B00FEC61FE1976498E547242EBC2C78F1AE1D6BD9A"],
-    [shellSource, "function Header(", "function LanguageSwitcher(", "19A0038BCF675F1C164AC59F90CBC8033A6D4CEF721E0A4391A3DAD3C7765A0B"],
+    [shellSource, "function Header(", "function LanguageSwitcher(", "2285A798247AAA8FF8FED37E38F7BE874BE82884BADB158793421EBAFC37D1EA"],
     [complianceSource, "function EnglishContactForm(", "function EnglishContactPage(", "CABCB6F2F35FF726CF62A926E635BC7115B10E1EEF1A6C41578C514D92C8DA23"],
     [complianceSource, "function PortugueseContactForm(", "function PortugueseContactPage(", "9B67B0870537D8BFB8E74B7C4CC33FFA247D87D796187A616CB90AF6C60C7520"],
     [complianceSource, "function ContactForm(", "const legalContent", "9AB9786DD87D8A620E53D72AF96E0EA5EE82710DE36B39439E53271C1E28BBE1"],
@@ -195,10 +195,10 @@ test("rutas schema CSP y redirects permanecen dentro del contrato vigente", () =
   );
   assert.equal(
     sha256(sourceBlock(routeSource, "const appRouteSet = new Set(", "function getNotFoundMetadata(")),
-    "0B46F41E6453616A1C64B5BFF8F21E086B11BE33E2D21CCB25A5930FE60FE36C"
+    "DC42EFAF6C44CC9730F020498C52C8033C18ABEA485B9D63A3A5F1442D3B537D"
   );
-  assert.equal(publicRoutePaths.length, 56);
-  assert.equal(indexableRoutePaths.length, 55);
+  assert.equal(publicRoutePaths.length, 57);
+  assert.equal(indexableRoutePaths.length, 56);
 
   const cspHeaders = (vercelConfig.headers || []).flatMap((rule) =>
     (rule.headers || [])
@@ -243,7 +243,8 @@ test("cada nivel de TIA presenta sus muestras y su compra sin mezclar las oferta
   assert.doesNotMatch(tiaSource + tiaLevelTwoSource + tiaSharedSource, /CourseWaitlist|sendContactRequest|course-waitlist/);
   for (const [menu, catalog, levelOne, levelTwo, levelThree, label, diagnosis, diagnosisLabel] of localizedCourses) {
     const items = menu.find(({ path }) => path === catalog).children;
-    assert.deepEqual(items.slice(2), [
+    if (catalog === "/cursos") assert.deepEqual(items[0], { label: "Automatización — Nivel 0", path: "/cursos/automatizacion-desde-cero" });
+    assert.deepEqual(items.slice(catalog === "/cursos" ? 3 : 2), [
       { label: "AutoCAD — " + label + " 1", path: `${catalog}/autocad` },
       { label: "TIA Portal — " + label + " 1", path: levelOne },
       { label: "TIA Portal — " + label + " 2", path: levelTwo },

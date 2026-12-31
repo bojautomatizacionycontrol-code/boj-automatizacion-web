@@ -321,7 +321,7 @@ function App({ initialRoute = "/", initialRouteComponent = null, buildYear = new
       <MainFooter language={language} buildYear={buildYear} />
       <FloatingContact language={language} />
       <LanguageSuggestion route={route} language={language} />
-      <Analytics />
+      {import.meta.env.VITE_BOJ_LOCAL_PREVIEW !== "true" && <Analytics />}
     </>
   );
 }
@@ -393,6 +393,8 @@ function Header({ route, language }) {
   const routeAction =
     routeFamilies.copilot.includes(route)
       ? { label: headerCopy.copilotLabel, href: whatsappUrl(headerCopy.copilotMessage) }
+      : routeFamilies.courseLevelZero.includes(route)
+      ? { label: "Ver precio", href: "#precio" }
       : ["/app", "/en/app", "/pt/app"].includes(route)
       ? { label: headerCopy.plansLabel, href: headerCopy.plansAnchor }
       : ["/cursos/s7-300-400", "/en/courses/s7-300-400", "/pt/cursos/s7-300-400"].includes(route)
@@ -629,7 +631,7 @@ function LanguageSuggestion({ route, language }) {
     }
   }, [language]);
 
-  if (!visible || language !== "es") return null;
+  if (!visible || language !== "es" || routeFamilies.courseLevelZero.includes(route)) return null;
 
   const suggestion = suggestedLanguage === "pt"
     ? {

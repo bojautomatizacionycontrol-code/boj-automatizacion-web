@@ -3,14 +3,14 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { assetSpec, createFiles, maxAssetBytes } from "../server/tia/kv.js";
-import { autocadLevel, diagnosisLevel, s7Level } from "../shared/tia-prices.js";
+import { autocadLevel, diagnosisLevel, s7Level, zeroLevel } from "../shared/tia-prices.js";
 
 const manifest = JSON.parse(readFileSync(new URL("../server/tia/assets.json", import.meta.url)));
 const levels = [1, 2, 3, diagnosisLevel];
 const kinds = ["zip", "pdf"];
 
-test("TIA KV · el manifiesto contiene once huellas distintas y tamaños válidos", () => {
-  assert.deepEqual(Object.keys(manifest), [...levels, s7Level, autocadLevel].map(String));
+test("TIA KV · el manifiesto contiene doce huellas distintas y tamaños válidos", () => {
+  assert.deepEqual(Object.keys(manifest), [...levels, s7Level, autocadLevel, zeroLevel].map(String));
   const hashes = new Set();
   for (const level of levels) {
     assert.deepEqual(Object.keys(manifest[level]).sort(), ["pdf", "zip"]);
@@ -38,7 +38,14 @@ test("TIA KV · el manifiesto contiene once huellas distintas y tamaños válido
     });
     hashes.add(metadata.sha256);
   }
-  assert.equal(hashes.size, 11);
+  const zero = { sha256:"7db95f9bdf2ff5ab6a07b1a5b5e5df5b3ad41061662f38acb5b0d3f5d82b77f9", bytes:3900151 };
+  assert.deepEqual(manifest[zeroLevel], { zip:zero });
+  assert.deepEqual(assetSpec(zeroLevel, "zip", manifest), {
+    key: "tia/automatizacion-desde-cero/" + zero.sha256 + ".zip", metadata:zero,
+  });
+  assert.throws(() => assetSpec(zeroLevel, "pdf", manifest), /Material inválido/);
+  hashes.add(zero.sha256);
+  assert.equal(hashes.size, 12);
 });
 
 test("TIA KV · antes de cobrar se cancelan los flujos sin consumir el material", async () => {
@@ -128,7 +135,7 @@ test("TIA KV · descarta niveles, extensiones y metadatos inválidos antes de co
   const namespace = { async getWithMetadata() { calls++; } };
   const files = createFiles(namespace, manifest);
   for (const method of ["check", "response"]) {
-    for (const args of [[5, "pdf"], [7, "zip"], ["1", "zip"], [1, "__proto__"], [1, "zip/../pdf"], [1, ["pdf"]]]) {
+    for (const args of [[5, "pdf"], [7, "pdf"], [8, "zip"], ["7", "zip"], ["1", "zip"], [1, "__proto__"], [1, "zip/../pdf"], [1, ["pdf"]]]) {
       await assert.rejects(files[method](...args), TypeError);
     }
     const item = manifest[1].pdf;

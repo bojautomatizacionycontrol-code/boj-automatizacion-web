@@ -48,6 +48,7 @@ const expectedModules = Object.freeze([
   "./styles/pages/300-course-solidworks.css",
   "./styles/pages/310-ledesma-case.css",
   "./styles/pages/320-course-tia.css",
+  "./styles/pages/330-course-level-zero.css",
 ]);
 
 test("el manifiesto declara módulos semánticos una sola vez y en orden estable", async () => {

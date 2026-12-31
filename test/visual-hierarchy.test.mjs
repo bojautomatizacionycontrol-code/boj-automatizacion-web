@@ -36,7 +36,7 @@ test("las dos descargas oficiales y la obra de portada conservan sus destinos", 
   }
 });
 
-test("Cursos enlaza los siete destinos en la portada y en las tarjetas sin sellos ni texto superpuesto", async (t) => {
+test("Cursos enlaza todos los destinos en la portada y en las tarjetas sin sellos ni texto superpuesto", async (t) => {
   const server = await createServer({ logLevel: "silent", server: { middlewareMode: true, hmr: false } });
   t.after(() => server.close());
   const { default: Courses } = await server.ssrLoadModule("/src/routes/courses-index.jsx");
@@ -49,6 +49,7 @@ test("Cursos enlaza los siete destinos en la portada y en las tarjetas sin sello
     assert.match(chooser, /S7-300\/400 · STEP 7 Classic/);
     assert.match(chooser, /S7-1200\/1500 · TIA Portal V20/);
     const destinations = [
+      ...(language === "es" ? ["/cursos/automatizacion-desde-cero"] : []),
       route + "/tia-portal", tiaLevelTwoPaths[language], tiaLevelThreePaths[language],
       route + "/s7-300-400", tiaDiagnosisPaths[language], route + "/solidworks", route + "/autocad",
     ];

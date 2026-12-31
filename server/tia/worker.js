@@ -53,6 +53,8 @@ function setup(env,ctx,{product,filesFor,validateSeller}) {
   const includeS7 = config.s7 || (product === "tia" && env.TIA_S7_ENABLED === "delivery");
   config.autocad = product === "tia" && env.TIA_AUTOCAD_ENABLED === "1";
   const includeAutocad = config.autocad || (product === "tia" && env.TIA_AUTOCAD_ENABLED === "delivery");
+  config.zero = product === "tia" && env.TIA_ZERO_ENABLED === "1";
+  const includeZero = config.zero || (product === "tia" && env.TIA_ZERO_ENABLED === "delivery");
   const files = filesFor(env.FILES);
   const gateway = createGateway({mode:config.mode,token,collector:config.collector,appId:config.appId});
   const start = gateway.start;
@@ -70,7 +72,7 @@ function setup(env,ctx,{product,filesFor,validateSeller}) {
   };
   const service = createService({
     config, gateway, defer:task=>ctx.waitUntil(task),
-    store:{...createD1Store(env.ORDERS,product,config.diagnosis,includeS7,includeAutocad), check:files.check, sign:files.response},
+    store:{...createD1Store(env.ORDERS,product,config.diagnosis,includeS7,includeAutocad,includeZero), check:files.check, sign:files.response},
     funnel: product === "tia" ? createFunnelStore(env.ORDERS) : undefined,
     mail:relay ? createRelayMailer({config,secret:relay}) : createMailer({resend:env.RESEND_API_KEY, from:env.CONTACT_FROM_EMAIL, mode:config.mode, testEmail:env.TIA_TEST_EMAIL}),
   });

@@ -1,3 +1,5 @@
+import factoryCover from "../assets/fabrica-nivel-0.png";
+import { zeroSample } from "./nivel-cero-enlaces.js";
 import autocadCourseCover from "../assets/autocad-hero.webp";
 import { offer, tiaLevelOnePrice, tiaLevelTwoPrice, tiaLevelThreePrice, tiaDiagnosisPrice } from "../content.js";
 import courseS7400Visual from "../assets/course-s7-400.jpg";
@@ -14,6 +16,7 @@ export const courseCardImageDimensions = {
   [courseTiaLevelTwoVisual]: { width: 1600, height: 900 },
   [courseTiaLevelThreeVisual]: { width: 1600, height: 900 },
   [courseTiaDiagnosisVisual]: { width: 1152, height: 648 },
+  [factoryCover]: { width: 1072, height: 605 },
   [autocadCourseCover]: { width: 1500, height: 1000 },
   [solidworksCourseCover]: { width: 1152, height: 648 },
 };
@@ -104,7 +107,7 @@ const tiaCardCopy = {
 export const catalogCopy = {
   es: {
     heading: "Cursos de PLC Siemens, SolidWorks y AutoCAD",
-    intro: "Elige el curso según tu objetivo. En cada curso de TIA Portal puedes probar dos lecciones gratis.",
+    intro: "Si estás empezando, prueba gratis las 8 lecciones del primer módulo de Automatización. También puedes explorar dos lecciones de cada nivel de TIA Portal.",
     navLabel: "Elegir un curso", compare: "Comparar cursos", anchor: "cursos-disponibles",
     program: "Programar en TIA Portal", diagnose: "Diagnosticar fallas", design: "Dibujo y diseño CAD",
     priceNote: "Los precios en USD corresponden a Hotmart. En Argentina, consulta en cada curso si está disponible el pago en pesos con Mercado Pago.",
@@ -256,6 +259,14 @@ export function courseGroups(language) {
     actionLabel: `${copy.action} ${index + 1}`,
     bullets: copy.bullets[index],
   }));
+  if (language === "es") levels.unshift({
+    path: "/cursos/automatizacion-desde-cero", image: factoryCover, price: "USD 29", quickName: "Nivel 0 · Desde cero",
+    title: "Automatización industrial · Nivel 0", shortTitle: "Automatización · Nivel 0",
+    summary: "59 lecciones · 12 módulos", subtitle: "8 lecciones gratis y certificado al completar el curso",
+    actionLabel: "Ver Nivel 0", sample: zeroSample,
+    data: [["Lecciones", "59"], ["Módulos", "12"], ["Módulo gratis", "1 de 12"], ["Certificado", "BOJ"], ["Idioma", "Español"], ["Precio en USD", "USD 29"]],
+    bullets: ["Recorre una embotelladora virtual y descubre cómo trabaja cada equipo.", "Crea tu primer programa en TIA Portal paso a paso."],
+  });
   return [
     { title: page.program, icon: "MonitorCog", courses: levels },
     { title: page.diagnose, icon: "FileSearch", courses: [

@@ -65,16 +65,16 @@ test("mantiene cada directiva en su allowlist mínima demostrada", () => {
   assert.doesNotMatch(buildContentSecurityPolicy(), /unsafe-inline|unsafe-eval|\*/);
 });
 
-test("genera 55 hashes JSON-LD exactos y deterministas desde las 56 rutas", () => {
+test("genera 56 hashes JSON-LD exactos y deterministas desde las 57 rutas", () => {
   const expected = publicRoutePaths
     .map((route) => getRouteMetadata(route).jsonLd)
     .filter(Boolean)
     .map((jsonLd) => sha256Source(serializeJsonLd(jsonLd)));
   const hashes = [...getJsonLdHashSources()];
-  assert.equal(publicRoutePaths.length, 56);
-  assert.equal(expected.length, 55);
-  assert.equal(hashes.length, 55);
-  assert.equal(new Set(expected).size, 55);
+  assert.equal(publicRoutePaths.length, 57);
+  assert.equal(expected.length, 56);
+  assert.equal(hashes.length, 56);
+  assert.equal(new Set(expected).size, 56);
   assert.deepEqual(hashes, [...expected].sort());
   assert.deepEqual(getJsonLdHashSources(), getJsonLdHashSources());
   assert.equal(serializeJsonLd(getRouteMetadata("/").jsonLd), JSON.stringify(getRouteMetadata("/").jsonLd));
@@ -149,7 +149,7 @@ test("certifica los bytes inline físicos y detecta un hash postbuild alterado",
     paths.push(notFoundPath);
 
     const result = await validateBuiltCsp(paths, vercelConfig);
-    assert.deepEqual(result, { generatedFiles: 57, inlineScripts: 55, hashes: 55 });
+    assert.deepEqual(result, { generatedFiles: 58, inlineScripts: 56, hashes: 56 });
 
     const first = await readFile(paths[0], "utf8");
     await writeFile(paths[0], first.replace("</script>", " </script>"), "utf8");

@@ -16,7 +16,7 @@ test("los menús enlazan por separado a los tres niveles y a Diagnóstico en ES,
   const portugueseCourses = portugueseNavItems.find(({ path }) => path === "/pt/cursos").children;
 
   assert.deepEqual(spanishCourses.map(({ path }) => path), [
-    "/cursos/s7-300-400", "/cursos/solidworks", "/cursos/autocad", levelOneRoutes[0], levelTwoRoutes[0], levelThreeRoutes[0], diagnosisRoutes[0],
+    "/cursos/automatizacion-desde-cero", "/cursos/s7-300-400", "/cursos/solidworks", "/cursos/autocad", levelOneRoutes[0], levelTwoRoutes[0], levelThreeRoutes[0], diagnosisRoutes[0],
   ]);
   assert.deepEqual(englishCourses.map(({ path }) => path), [
     "/en/courses/s7-300-400", "/en/courses/solidworks", "/en/courses/autocad", levelOneRoutes[1], levelTwoRoutes[1], levelThreeRoutes[1], diagnosisRoutes[1],
@@ -24,7 +24,7 @@ test("los menús enlazan por separado a los tres niveles y a Diagnóstico en ES,
   assert.deepEqual(portugueseCourses.map(({ path }) => path), [
     "/pt/cursos/s7-300-400", "/pt/cursos/solidworks", "/pt/cursos/autocad", levelOneRoutes[2], levelTwoRoutes[2], levelThreeRoutes[2], diagnosisRoutes[2],
   ]);
-  assert.deepEqual(spanishCourses.slice(2).map(({ label }) => label), ["AutoCAD — Nivel 1", "TIA Portal — Nivel 1", "TIA Portal — Nivel 2", "TIA Portal — Nivel 3", "Diagnóstico S7-1200/1500"]);
+  assert.deepEqual(spanishCourses.slice(3).map(({ label }) => label), ["AutoCAD — Nivel 1", "TIA Portal — Nivel 1", "TIA Portal — Nivel 2", "TIA Portal — Nivel 3", "Diagnóstico S7-1200/1500"]);
   assert.deepEqual(englishCourses.slice(2).map(({ label }) => label), ["AutoCAD — Level 1", "TIA Portal — Level 1", "TIA Portal — Level 2", "TIA Portal — Level 3", "S7-1200/1500 diagnostics"]);
   assert.deepEqual(portugueseCourses.slice(2).map(({ label }) => label), ["AutoCAD — Nível 1", "TIA Portal — Nível 1", "TIA Portal — Nível 2", "TIA Portal — Nível 3", "Diagnóstico S7-1200/1500"]);
 });

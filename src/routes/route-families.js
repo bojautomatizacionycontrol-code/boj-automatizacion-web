@@ -34,6 +34,7 @@ export const routeFamilies = Object.freeze({
   ]),
   copilot: Object.freeze(Object.values(turbineAssistantPaths)),
   coursesIndex: Object.freeze(["/cursos", "/en/courses", "/pt/cursos"]),
+  courseLevelZero: Object.freeze(["/cursos/automatizacion-desde-cero"]),
   courseS7: Object.freeze([
     "/cursos/s7-300-400",
     "/en/courses/s7-300-400",

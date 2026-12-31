@@ -5,7 +5,7 @@ import { makeHandler } from "../api/tia-delivery.js";
 import { createRelayMailer } from "../server/tia/relay.js";
 import { ownerMessage, studentMessage, ticket } from "../server/tia/mail.js";
 import { mac } from "../server/tia/mercadopago.js";
-import { autocadName, prices, s7Name } from "../shared/tia-prices.js";
+import { autocadName, prices, s7Name, zeroName } from "../shared/tia-prices.js";
 
 // Both HTTP boundaries run in memory. Block accidental network calls in this test process.
 before(() => mock.method(globalThis, "fetch", () => assert.fail("No se permite la red en esta prueba")));
@@ -100,10 +100,10 @@ test("TIA · relay · ante una redirección de Vercel deja el correo pendiente s
 function checkLinks(payload, delivery, config) {
   const links = [...payload.text.matchAll(/https:\/\/[^\s]+/g)].map(m => m[0]);
   const htmlLinks = [...payload.html.matchAll(/href="(https:\/\/[^"]+)"/g)].map(m => m[1].replaceAll("&amp;", "&"));
-  assert.equal(links.length, 2 * delivery.orders.length - Number(delivery.orders.some(o => o.level === 5)));
+  assert.equal(links.length, 2 * delivery.orders.length - delivery.orders.filter(o => [5,7].includes(o.level)).length);
   assert.equal(new Set(links).size, links.length);
   assert.deepEqual(htmlLinks, links);
-  const expected = delivery.orders.flatMap(order => (order.level === 5 ? ["zip"] : ["zip", "pdf"]).map(kind =>
+  const expected = delivery.orders.flatMap(order => ([5,7].includes(order.level) ? ["zip"] : ["zip", "pdf"]).map(kind =>
     config.downloadOrigin + "/api/tia?action=download&token=" + ticket(order, kind, delivery.time + 7 * day, config)
   ));
   assert.deepEqual(links, expected);
@@ -343,7 +343,38 @@ test("AutoCAD · el relay de BOJ entrega taller y manual y admite recuperación 
   checkLinks(payload, all, f.config);
 });
 
-test("S7 · el relay rechaza un PDF separado, un ZIP ausente y un ZIP de otro pedido", async () => {
+test("Nivel 0 · entrega, conservación del progreso, certificado, aviso al vendedor y recuperación conjunta", async () => {
+  const f = fixture();
+  for (const kind of ["student","recover","owner"]) {
+    const delivery = f.delivery([7],kind);
+    await delivery.run();
+    const {payload} = f.sent.at(-1);
+    assert.ok(payload.subject.endsWith(zeroName));
+    assert.doesNotMatch(JSON.stringify(payload), /Nivel 7|TIA Portal|PDF|undefined/);
+    if (kind === "owner") {
+      assert.equal(payload.to,owner);
+      assert.doesNotMatch(payload.text,/token=/);
+      assert.match(payload.text,/ARS 40\.796/);
+    } else {
+      assert.equal(payload.to,student);
+      checkLinks(payload,delivery,f.config);
+      for (const body of [payload.text,payload.html]) {
+        assert.match(body,/Automatizacion-Nivel-0\.html/);
+        assert.match(body,/Mi-avance-BOJ-Nivel-0\.json/);
+        assert.match(body,/módulo 2/);
+        assert.match(body,/certificado de capacitación de BOJ/);
+      }
+    }
+  }
+  const all = f.delivery([1,2,3,4,5,6,7],"recover");
+  await all.run();
+  const {payload} = f.sent.at(-1);
+  assert.equal(payload.subject,"Recuperación de acceso · BOJ");
+  assert.ok(payload.html.includes(zeroName));
+  checkLinks(payload,all,f.config);
+});
+
+for (const level of [5,7]) test("Producto " + level + " · el relay rechaza un PDF separado, un ZIP ausente y un ZIP de otro pedido", async () => {
   for (const change of [
     item => { item.pdf = item.zip.replace(".zip.", ".pdf."); },
     item => { delete item.zip; },
@@ -355,7 +386,7 @@ test("S7 · el relay rechaza un PDF separado, un ZIP ausente y un ZIP de otro pe
       req.body.payload = JSON.stringify(payload);
       req.headers["x-boj-signature"] = mac(key, req.headers["x-boj-time"] + "." + req.body.payload);
     } });
-    await assert.rejects(f.delivery([5]).run());
+    await assert.rejects(f.delivery([level]).run());
     assert.equal(f.posts[0].status, 400);
     assert.equal(f.sent.length, 0);
   }

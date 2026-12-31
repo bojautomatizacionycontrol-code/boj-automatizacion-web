@@ -8,6 +8,7 @@ const routeFamilyLoaders = Object.freeze({
   services: () => import("./services.jsx"),
   copilot: () => import("./copilot.jsx"),
   coursesIndex: () => import("./courses-index.jsx"),
+  courseLevelZero: () => import("./course-level-zero.jsx"),
   courseS7: () => import("./course-s7.jsx"),
   courseTia: () => import("./course-tia.jsx"),
   courseTiaLevelTwo: () => import("./course-tia-level-two.jsx"),

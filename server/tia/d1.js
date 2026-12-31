@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { createRecoveries } from "../solidworks/recoveries.js";
-import { autocadLevel, diagnosisLevel, s7Level } from "../../shared/tia-prices.js";
+import { autocadLevel, diagnosisLevel, s7Level, zeroLevel } from "../../shared/tia-prices.js";
 
 const editable = new Set(["status", "mp_order_id", "payment_id", "paid_at", "sent_at", "notified_at"]);
 const columns = `id, level, amount, name, email, status, mp_order_id, payment_id,
@@ -49,7 +49,7 @@ async function safe(run) {
     return await run();
   } catch (cause) {
     const error = new Error("Almacenamiento D1 no disponible");
-    if (/UNIQUE constraint failed: (?:tia|tia_diagnosis|s7|autocad|sw)_orders\.(mp_order_id|payment_id)/i.test(cause?.message)) {
+    if (/UNIQUE constraint failed: (?:tia|tia_diagnosis|s7|autocad|zero|sw)_orders\.(mp_order_id|payment_id)/i.test(cause?.message)) {
       error.code = "payment_conflict";
     }
     throw error;
@@ -62,6 +62,7 @@ function createOrderStore(binding, product) {
     diagnosis: [diagnosisLevel, "tia_diagnosis_orders"],
     s7: [s7Level, "s7_orders"],
     autocad: [autocadLevel, "autocad_orders"],
+    zero: [zeroLevel, "zero_orders"],
   }[product] ?? [];
   const db = courseLevel ? {
     prepare: sql => binding.prepare(sql.replaceAll("tia_orders",table)),
@@ -152,15 +153,16 @@ function createOrderStore(binding, product) {
   };
 }
 
-export function createD1Store(binding, product="tia", includeDiagnosis=false, includeS7=false, includeAutocad=false) {
+export function createD1Store(binding, product="tia", includeDiagnosis=false, includeS7=false, includeAutocad=false, includeZero=false) {
   const primary = createOrderStore(binding,product);
-  if (product !== "tia" || (!includeDiagnosis && !includeS7 && !includeAutocad)) return primary;
+  if (product !== "tia" || (!includeDiagnosis && !includeS7 && !includeAutocad && !includeZero)) return primary;
 
   // Separate tables leave the original course constraints and purchases intact.
   const extra = new Map();
   if (includeDiagnosis) extra.set(diagnosisLevel, createOrderStore(binding,"diagnosis"));
   if (includeS7) extra.set(s7Level, createOrderStore(binding,"s7"));
   if (includeAutocad) extra.set(autocadLevel, createOrderStore(binding,"autocad"));
+  if (includeZero) extra.set(zeroLevel, createOrderStore(binding,"zero"));
   const stores = [primary, ...extra.values()];
   return {
     ...primary,

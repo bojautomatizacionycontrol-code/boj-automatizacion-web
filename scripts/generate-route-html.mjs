@@ -311,7 +311,7 @@ function validateSameDocumentFragments(markup, route) {
 function internalLinkDestinations(markup, route) {
   const current = documentUrlForRoute(route);
   const publicDestinations = new Set(
-    [...publicRoutePaths, ...landingPaths, ...tiaSamplePages.map(({ path }) => path), "/muestras/autocad/taller", lm2500Path].map(normalizeDocumentPath)
+    [...publicRoutePaths, ...landingPaths, ...tiaSamplePages.map(({ path }) => path), "/muestras/autocad/taller", "/muestras/automatizacion-desde-cero/modulo-1", lm2500Path].map(normalizeDocumentPath)
   );
   const destinations = new Set();
   for (const href of anchorHrefs(markup)) {
