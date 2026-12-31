@@ -1,3 +1,4 @@
+import FreeModule from "../components/FreeModule.jsx";
 import { solidworksCheckoutEs } from "./solidworks-checkout-es.js";
 import { useEffect } from "react";
 import {
@@ -439,7 +440,7 @@ export function SolidWorksCourseContent({ route = "/cursos/solidworks", checkout
               <span><strong>{copy.author}</strong><small>{copy.authorRole}</small></span>
             </div>
             <div className="solidworks-hero-actions">
-              <a className="mock-btn mock-btn-primary" href="#material">{copy.materialAction}<ArrowRight size={18} aria-hidden="true" /></a>
+              <a className="mock-btn mock-btn-primary" href={language === "es" ? "#modulo-gratis" : "#material"}>{language === "es" ? "Probar el módulo 1 gratis" : copy.materialAction}<ArrowRight size={18} aria-hidden="true" /></a>
               <a className="mock-btn mock-btn-outline" href="#sw-compra">{coursePriceAction[language]}<ArrowRight size={18} aria-hidden="true" /></a>
             </div>
           </div>
@@ -449,6 +450,7 @@ export function SolidWorksCourseContent({ route = "/cursos/solidworks", checkout
         </div>
       </section>
 
+      <div className="boj-free-shell"><FreeModule slug="solidworks" language={language} /></div>
       <section className="solidworks-preview" id="material">
         <div className="section-container solidworks-preview-grid">
           <div className="solidworks-preview-copy">

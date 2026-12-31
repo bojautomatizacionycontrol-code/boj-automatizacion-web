@@ -107,7 +107,7 @@ const tiaCardCopy = {
 export const catalogCopy = {
   es: {
     heading: "Cursos de PLC Siemens, SolidWorks y AutoCAD",
-    intro: "Si estás empezando, prueba gratis las 8 lecciones del primer módulo de Automatización. También puedes explorar dos lecciones de cada nivel de TIA Portal.",
+    intro: "Si estás empezando, prueba gratis las 8 lecciones del primer módulo de Automatización. Todos los cursos incluyen el primer módulo gratis, sin registro.",
     navLabel: "Elegir un curso", compare: "Comparar cursos", anchor: "cursos-disponibles",
     program: "Programar en TIA Portal", diagnose: "Diagnosticar fallas", design: "Dibujo y diseño CAD",
     priceNote: "Los precios en USD corresponden a Hotmart. En Argentina, consulta en cada curso si está disponible el pago en pesos con Mercado Pago.",

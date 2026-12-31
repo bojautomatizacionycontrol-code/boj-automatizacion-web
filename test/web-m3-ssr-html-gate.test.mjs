@@ -36,7 +36,7 @@ const sampleFixtures = [
   ["muestras/tia-portal-nivel-2/entradas-analogicas", "tia-analog-entrada-2.jpg", "entradas-analogicas.css"],
   ["muestras/tia-portal-nivel-2/fb-db-instancia", "tia-fb-3.jpg", "entradas-analogicas.css"],
 ];
-const sampleDirectories = new Set(sampleFixtures.map(([path]) => posix.dirname(path)));
+const sampleDirectories = new Set([...sampleFixtures.map(([path]) => posix.dirname(path)), "muestras/s7-300-400", "muestras/solidworks"]);
 
 function templateFor(metadata = getRouteMetadata("/")) {
   return `<!doctype html>
@@ -90,7 +90,7 @@ async function createGeneratedFixture() {
     );
   }
 
-  for (const file of ["leccion-movil.css", "leccion-movil.js"]) {
+  for (const file of ["leccion-movil.css", "leccion-movil.js", "modulo-boj.js", "modulo-boj.css"]) {
     await cp(new URL("../public/muestras/" + file, import.meta.url), join(directory, "muestras", file));
   }
 
@@ -260,7 +260,7 @@ test("verifica 57 rutas, 404, Nivel 0, siete portadas, ocho muestras TIA, el tal
     assert.equal(generated.length, 58);
     const verified = await verifyPrerenderedHtmlBuild(directory);
     assert.equal(landingPaths.length, 7);
-    assert.equal(verified.files, 76);
+    assert.equal(verified.files, 83);
     assert.equal(verified.fragments, 116);
     assert.equal(verified.budgets.count, 58);
     assert.equal(verified.csp.generatedFiles, 58);

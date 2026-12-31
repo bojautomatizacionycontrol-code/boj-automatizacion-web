@@ -1,3 +1,4 @@
+import { firstModules } from "./src/first-modules.js";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { tiaSamplePages } from "./src/routes/course-tia-samples.js";
@@ -6,6 +7,7 @@ import { tiaSamplePages } from "./src/routes/course-tia-samples.js";
 // Otherwise Vite's development server serves the React entry point.
 const samples = new Set(tiaSamplePages.map(({ path }) => path));
 samples.add("/muestras/automatizacion-desde-cero/modulo-1");
+for (const slug of Object.keys(firstModules)) samples.add("/muestras/" + slug + "/modulo-1");
 const sampleUrls = {
   name: "boj-sample-urls",
   configureServer(server) {

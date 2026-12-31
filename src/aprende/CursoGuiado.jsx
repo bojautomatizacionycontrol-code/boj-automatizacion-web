@@ -1,3 +1,4 @@
+import FreeModule from "../components/FreeModule.jsx";
 import { useEffect } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, Globe2, MousePointerClick, Plus } from "lucide-react";
 import { contact } from "../content.js";
@@ -66,7 +67,7 @@ export default function CursoGuiado({id, onPractice, onBuy, url, content, video,
         </div>
         <Demo id={id}/>
         <div className="gu-entry">
-          <a className="boj-camp-cta" href="#practicas">{course.action} <ArrowRight size={19}/></a>
+          <a className="boj-camp-cta" href="#practicas">Probar el módulo 1 gratis <ArrowRight size={19}/></a>
           <a className="gu-author" href="#instructor"><Avatar author={author}/><span><b>{author.name}</b>{author.note}</span></a>
         </div>
       </div></section>
@@ -75,7 +76,8 @@ export default function CursoGuiado({id, onPractice, onBuy, url, content, video,
       </div></div>
       <section id="practicas" className="gu-pale"><div className="gu-wrap gu-row">
         <div className="gu-try">
-          <p className="gu-label">{course.lessons?(id==="cad"?"Tres lecciones gratuitas":"Dos lecciones gratuitas"):"Muestra gratuita"}</p>
+          <FreeModule slug={product.slug} guided onStart={onPractice} />
+          <p className="gu-label">{course.lessons?"Más prácticas gratuitas":"También puedes explorar"}</p>
           <h2>{id==="s7"?"Explora el simulador y el manual.":"Prueba cómo se aprende en el taller."}</h2>
           <p>{course.sampleText || (id==="cad"? "Elige un dibujo y sigue los comandos. Para trabajar con precisión en el taller, usa una computadora con ratón.":"Elige una práctica y resuelve las misiones en el simulador. Puedes empezar sin registrarte.")}</p>
           {course.practices.map(({Icon,tag,title,path})=>

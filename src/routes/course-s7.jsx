@@ -1,3 +1,4 @@
+import FreeModule from "../components/FreeModule.jsx";
 import { lazy, Suspense, useState } from "react";
 import { ArrowRight, CheckCircle2, ChevronDown, ScanSearch, ShieldCheck, TriangleAlert } from "lucide-react";
 import { s7Level } from "../../shared/tia-prices.js";
@@ -246,12 +247,13 @@ export function S7SalesContent({ course, language, checkout, unavailable }) {
         title={copy.title}
         subtitle={copy.subtitle}
         primary={heroPurchaseAction}
-        secondary={{ label: copy.viewIncludes, ...sectionLink(copy.includesId) }}
+        secondary={language === "es" ? { label: "Probar el módulo 1 gratis", ...sectionLink("modulo-gratis") } : { label: copy.viewIncludes, ...sectionLink(copy.includesId) }}
         note={guaranteeNote}
         aside={<CourseHeroPhoto alt={copy.photoAlt} />}
       />
 
       <S7ProofStrip language={language} />
+      <div className="boj-free-shell"><FreeModule slug="s7-300-400" language={language} /></div>
 
       <section className="s7-sales-section s7-sales-dark s7-sales-learning" data-surface="dark">
         <div className="s7-sales-container">

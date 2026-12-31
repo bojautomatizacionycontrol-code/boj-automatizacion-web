@@ -1,3 +1,4 @@
+import { moduleStep } from "../module-funnel.js";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, BookOpen, CheckCircle2, Clock, CreditCard, Globe, Mail, RefreshCcw, ShieldCheck, TriangleAlert, X } from "lucide-react";
 import { autocadLevel, diagnosisLevel, prices, s7Level, zeroLevel } from "../../shared/tia-prices.js";
@@ -37,6 +38,7 @@ function PaymentStatus({ order, level, mode, labels, language, navigate, product
         const response = await requestCourse("status", controller.signal, { order }, product);
         if (controller.signal.aborted) return;
         const state = response.level === level ? paymentResult(response) : "unknown";
+        if (state === "sending" || state === "sent") moduleStep(window, product, level, mode, "pago_aprobado");
         setResult({ state, inbox: response.inbox });
         if (["sending", "pending"].includes(state) && attempt < retryAfter.length) {
           timer = setTimeout(() => check(attempt + 1), retryAfter[attempt]);
@@ -50,7 +52,7 @@ function PaymentStatus({ order, level, mode, labels, language, navigate, product
       controller.abort();
       clearTimeout(timer);
     };
-  }, [retry, order, level, product]);
+  }, [retry, order, level, product, mode]);
 
   const { state, inbox } = result;
   const [Icon, title, note] = {
@@ -137,6 +139,7 @@ export function PurchaseForm({ recovery, mode, labels, language, level, amount, 
       }
       const destination = !recovery && checkoutDestination(response.url, mode, window.location.origin);
       if (!destination) throw new Error("error");
+      moduleStep(window, product, level, mode, "pago_inicio");
       window.location.assign(destination);
     } catch (err) {
       if (!controller.signal.aborted) {

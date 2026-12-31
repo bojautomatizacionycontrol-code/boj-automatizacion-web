@@ -1,3 +1,4 @@
+import FreeModule from "../components/FreeModule.jsx";
 import {
   ArrowRight, BookOpenText, CheckCircle2, CirclePlay, Download, DraftingCompass,
   FileText, FolderOpen, Languages, Layers3, Mail, Monitor, PencilRuler, Printer, ShoppingCart,
@@ -68,6 +69,7 @@ export function AutoCADCourseContent({ route = "/cursos/autocad", checkout, unav
 
       <section className="ac-lessons" id="lecciones" aria-labelledby="ac-samples">
         <div className="section-container">
+          <FreeModule slug="autocad" language={language} />
           <div className="solidworks-section-heading"><h2 id="ac-samples">{c.free}</h2><p>{c.freeIntro}</p></div>
           <div className="ac-lessons-grid">
             {samples.map(([number, id, Icon], i) => (
