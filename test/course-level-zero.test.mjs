@@ -27,6 +27,12 @@ test("Nivel 0 publica solo las ocho lecciones y ofrece el ZIP a precio de lanzam
   assert.match(html, /59 lecciones/);
   assert.match(html, /certificado de capacitación/);
   assert.match(html, /Modelo de certificado de capacitación de BOJ · Nivel introductorio/);
+  assert.match(html, /portada-nivel-0\.mp4\?v=2[^]*programa Ladder[^]*0:36/);
+  const next = html.slice(html.indexOf("Cursos complementarios"));
+  assert.ok(html.indexOf("Cursos complementarios") > html.indexOf("Preguntas frecuentes"));
+  assert.match(next, /Estos cursos se venden por separado/);
+  assert.deepEqual([...next.matchAll(/href="([^"]+)"/g)].map(m => m[1]),
+    [routeFamilies.courseTia[0], routeFamilies.coursesIndex[0]]);
   assert.equal(zeroLevel, 7);
   assert.equal(zeroUsd, 29);
   assert.equal(zeroBaseArs, 50995);
@@ -108,4 +114,26 @@ test("La muestra del Nivel 0 vuelve al precio de su canal, sin usar destinos ni 
   assert.equal(go("?origen=impultienda"), store + "#precio");
   assert.equal(go("?origen=impultienda&" + campaign + "&utm_content=Post+2&fbclid=123&email=foo%40example.org"), store + "?" + campaign + "&utm_content=Post+2#precio");
   assert.equal(go("?origen=impultienda&utm_source=https://otro.example&utm_campaign=foo%40example.org&utm_id=1&utm_id=2"), store + "#precio");
+});
+
+test("La muestra recomienda otros cursos solo después de completar las ocho lecciones", async () => {
+  const js = await readFile("public" + zeroSample + ".js", "utf8");
+  const start = js.indexOf("function verCurso(){");
+  const dialog = js.slice(start, js.indexOf("function acercar(){", start));
+  const lista = Array.from({ length: 8 }, (_, i) => ({ id: "1." + (i + 1), numero: i + 1 }));
+  const url = "https://boj-automatizacion-nivel-0.impultienda.ar/#precio";
+  for (const completed of [0, 7, 8]) {
+    const registro = Object.fromEntries(lista.slice(0, completed).map(({ id }) => [id, { done: true }]));
+    let html;
+    runInNewContext(dialog + "\nverCurso()", {
+      l: null, curso: { registro }, lista, total: () => completed, DESTINO_NIVEL_0: url,
+      icon: () => "", B: (_, label) => label, escape: value => value, $: () => ({}),
+      dialogHead: () => "", showModal: content => { html = content; },
+    });
+    assert.equal(html.includes("Después del Nivel 0"), completed === 8);
+    assert.equal(html.includes("Se venden por separado"), completed === 8);
+    assert.equal(html.includes("Continuar con la lección"), completed < 8);
+    assert.match(html, /Guardar mi avance[^]*Ver precio y acceso/);
+    assert.deepEqual([...html.matchAll(/href="([^"]+)"/g)].map(m => m[1]), [url]);
+  }
 });
