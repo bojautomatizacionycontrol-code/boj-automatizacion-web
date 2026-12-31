@@ -24,8 +24,10 @@ export function useCourseCheckout(product, requiredFeature) {
     async function loadCheckout() {
       const config = await requestCourse("config", controller.signal, undefined, product);
       if (!checkoutAvailable(config, requiredFeature, window.location.hostname)) throw new Error();
+      const zeroOffset = requiredFeature === "zero" && Number.isSafeInteger(config.zeroNow)
+        ? config.zeroNow - Date.now() : 0;
       const { default: Component } = await import("./course-tia-checkout.jsx");
-      if (!controller.signal.aborted) setCheckout({ Component, mode: config.mode, product, payment: takeTiaReturn(window.location.pathname) });
+      if (!controller.signal.aborted) setCheckout({ Component, mode: config.mode, product, zeroOffset, payment: takeTiaReturn(window.location.pathname) });
     }
     loadCheckout().catch(() => {
       if (!controller.signal.aborted && takeTiaReturn(window.location.pathname)) setUnavailable(true);

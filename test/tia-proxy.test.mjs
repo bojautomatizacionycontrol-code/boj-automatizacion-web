@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { configure } from "../api/tia.js";
 import { httpAdapter } from "../server/tia/service.js";
+import { zeroLevel, zeroOfferEnd } from "../shared/tia-prices.js";
 
 const env = {
   TIA_MODE: "test", VERCEL_ENV: "preview", TIA_ORIGIN: "https://preview.example.org",
@@ -73,6 +74,26 @@ test("TIA · solo cuatro consultas JSON autenticadas llegan al Worker y solo se 
     else assert.deepEqual(JSON.parse(opts.body), i === 2 ? buyer : { email: buyer.email });
   }
   assert.equal(calls.length, 4);
+});
+
+test("Nivel 0 · la pasarela comunica la hora, la oferta y la necesidad de confirmar un cambio sin exponer datos privados", async () => {
+  for (const [zeroNow, zeroArs] of [[zeroOfferEnd-1,40796],[zeroOfferEnd,50995]]) {
+    const config = {mode:"live",zero:true,zeroNow,zeroArs};
+    const proxy = configure(production,async () => Response.json({...config,secret:"privado"}));
+    assert.deepEqual((await proxy(get("config"))).data,config);
+  }
+  const calls = [];
+  const proxy = configure(production,async (_url,opts) => {
+    calls.push(JSON.parse(opts.body));
+    return Response.json({error:"price_changed",secret:"privado"},{status:409});
+  });
+  const send = expectedAmount => proxy({...post("checkout",production.TIA_ORIGIN),body:{...buyer,level:zeroLevel,amount:1,expectedAmount}});
+  for (const invalid of ["40796",null,1,0]) assert.equal((await send(invalid)).code,400);
+  assert.equal(calls.length,0);
+  for (const expectedAmount of [40796,50995]) {
+    assert.deepEqual(await send(expectedAmount),{code:409,data:{error:"price_changed"}});
+    assert.deepEqual(calls.at(-1),{...buyer,level:zeroLevel,expectedAmount});
+  }
 });
 
 test("TIA · Vercel no publica descargas, notificaciones o reintentos y valida método, origen y cuerpo", async () => {

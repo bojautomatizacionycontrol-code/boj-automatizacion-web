@@ -13,12 +13,18 @@ export const autocadName = "Dibujo en AutoCAD · Nivel 1";
 // El 7 identifica este producto en los pedidos. El nivel que ve el alumno es 0.
 export const zeroLevel = 7;
 export const zeroUsd = 29;
-export const zeroBaseArs = 47995;
+// El lanzamiento en Argentina termina al comenzar el 18 de enero (UTC−3).
+export const zeroOfferEnd = Date.parse("2027-01-18T03:00:00Z");
+export const zeroBaseArs = 50995;
+export const zeroLaunchArs = 40796;
+export function zeroPriceAt(now = Date.now()) {
+  return now < zeroOfferEnd ? zeroLaunchArs : zeroBaseArs;
+}
 export const zeroName = "Automatización industrial desde cero · Nivel 0";
 export const prices = Object.freeze({
   1: 29 * arsPerUsd, 2: 29 * arsPerUsd, 3: 49 * arsPerUsd,
   [diagnosisLevel]: diagnosisUsd * arsPerUsd,
   [s7Level]: s7Usd * arsPerUsd,
   [autocadLevel]: autocadUsd * arsPerUsd,
-  [zeroLevel]: 40796,
+  get [zeroLevel]() { return zeroPriceAt(); },
 });
