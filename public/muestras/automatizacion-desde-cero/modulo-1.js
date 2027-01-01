@@ -887,6 +887,7 @@ function render(){
   notes='<p class="introText"><b>Para pensar</b><br>¿Qué tan fácil sería llenar a mano cien botellas con la misma cantidad de agua?</p>'+btn('retry',icon('RotateCcw',16)+' Repetir el desafío','subtle')
  }
  $('app').innerHTML='<div class="lessonTop"><div>'+chapterTitle('Gratis <i>/</i> Lección 1 de 8')+'<span class="lessonTime">'+icon('Clock',15)+' 7 min</span></div><span class="place">'+(page===6?'Completada':count(page+1)+' <i>/</i> 06')+'</span></div><section class="spread p'+page+'"><div class="copy"><div class="intro">'+intro+'</div><div class="notes">'+notes+'</div>'+actions()+'</div><div class="visual" id="visual">'+visual+'</div></section>'+track()
+ if(typeof BOJ!=='undefined')BOJ.vista(page===0?'bienvenida':page===6?'logro':page===5?'desafio':'recorrido')
  if(typeof BOJ!=='undefined'&&page===6)BOJ.endIntro()
  if(page===0&&typeof continuidadBOJ!=='undefined')continuidadBOJ.bienvenida()
  sincronizarPlanta()
@@ -1011,6 +1012,10 @@ const BOJ=(()=>{
    $('tools').innerHTML=B('menu',icon('List',19)+'<span>Contenido</span>','indexBtn','aria-label="Contenido de la muestra"')+boton('tema',dark?'Usar modo claro':'Usar modo oscuro',dark?'Sun':'Moon')
    $('bar').style.width=(100*total()/lista.length)+'%'
  }
+ const anteriores=new Set()
+ function vista(pantalla){
+   try{window.bojVistaN0?.(l.numero,pantalla,total()===lista.length,anteriores.has(l.id))}catch{}
+ }
  function introTools(){
    if(!lista.length)return
    if(completed)registrar(lista[0]).done=true
@@ -1127,6 +1132,7 @@ const BOJ=(()=>{
      return B('step:'+j,'<span class="trackIcon">'+icon(hecho&&j!==i?'Check':ic[j],17)+'</span><span>'+t+'</span>',j===i?'current':hecho?'done':'','aria-label="'+t+'" '+(block?'disabled ':'')+(i===j?'aria-current="step"':''))
     }).join('<i></i>')+'</nav>'
    ubicarElementos($('app'))
+   vista(i>prueba()?'logro':i===prueba()?'desafio':i===numLab()?'practica':i===0?'inicio':'recorrido')
    const visor=$('visual').querySelector('.taller .visorLab')
    if(visor){
      const interactivo=!l.special&&i===numLab()
@@ -1185,6 +1191,7 @@ const BOJ=(()=>{
      '<div class="accesoCurso"><a class="primary" href="'+escape(objetivo)+'"'+(DESTINO_NIVEL_0?' target="_blank" rel="noopener noreferrer"':'')+'>'+icon(DESTINO_NIVEL_0?'ExternalLink':'Mail',20)+accion+'</a>'+
      (DESTINO_NIVEL_0?'':'<small>'+correo+'</small>')+'</div>'+sigue+'</div>','cursoCompleto')
    $('modal').scrollTop=0
+   if(typeof vista==='function')vista('curso-completo')
  }
 
  function acercar(){
@@ -1255,6 +1262,7 @@ const BOJ=(()=>{
      if(estado)u.lab?.restaurar?.(estado)
    }
    if(completed)registrar(lista[0]).done=true
+   for(const u of lista)if(curso.registro[u.id]?.done)anteriores.add(u.id)
    dark=curso.dark??dark;paused=curso.paused??paused
    const destino=location.hash.slice(1)
    const directo=lista.some(u=>u.id===destino)
@@ -1263,7 +1271,7 @@ const BOJ=(()=>{
    if(aviso&&!directo)continuidadBOJ.avisar(aviso)
    window.addEventListener('hashchange',()=>{if(location.hash)ir(location.hash.slice(1))})
  }
- return {actual:()=>r,add,inicio,introTools,endIntro,B,boton,escape,pintar,guardar,paso,ir,modulos}
+ return {actual:()=>r,add,inicio,vista,introTools,endIntro,B,boton,escape,pintar,guardar,paso,ir,modulos}
 })()
 
 
