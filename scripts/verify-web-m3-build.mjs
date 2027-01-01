@@ -73,7 +73,7 @@ const levelZeroBase = "muestras/automatizacion-desde-cero";
 const levelZeroWorkshop = {
   name: "MUESTRA-NIVEL-0",
   documentPath: levelZeroBase + "/modulo-1.html",
-  headScripts: [levelZeroBase + "/medicion.js"],
+  headScripts: [levelZeroBase + "/recorrido.js", levelZeroBase + "/medicion.js"],
   scriptPath: levelZeroBase + "/modulo-1.js",
   stylePath: levelZeroBase + "/modulo-1.css",
   referencedAssets: Array.from({length:15}, (_,i)=> levelZeroBase + "/recurso-" + (i+1) + (i<3?".ttf":i===3?".png":".jpeg")),

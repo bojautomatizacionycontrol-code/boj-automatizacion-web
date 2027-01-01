@@ -137,3 +137,62 @@ test("La muestra recomienda otros cursos solo después de completar las ocho lec
     assert.deepEqual([...html.matchAll(/href="([^"]+)"/g)].map(m => m[1]), [url]);
   }
 });
+
+test("Nivel 0 distingue abrir, practicar, completar y consultar el precio sin volver a contar el avance guardado", async () => {
+  const html = await readFile("public" + zeroSample + ".html", "utf8");
+  assert.match(html, /\/recorrido\.js"><\/script><script src="\/muestras\/automatizacion-desde-cero\/medicion\.js"><\/script><script src="\/muestras\/automatizacion-desde-cero\/modulo-1\.js"/);
+  const js = await readFile("public" + zeroSample + ".js", "utf8");
+  // Ejecutar el motor de la muestra aislando únicamente el renderizado.
+  const motor = js.slice(js.indexOf("const BOJ=(()=>{"), js.indexOf("// Estación didáctica."))
+    .replace("return {actual:()=>r,", "pintar=globals=()=>{}; return {actual:()=>r,");
+  const eventos = [];
+  let respaldo;
+  function abrir(completed = false) {
+    const clicks = [];
+    const ctx = {
+      window: { bojNivel0: (...args) => eventos.push(args), addEventListener() {}, scrollTo() {} },
+      document: { addEventListener: (type, fn) => { if (type === "click") clicks.push(fn); } },
+      location: { hash: "" }, localStorage: { getItem: () => respaldo, setItem: (_, value) => { respaldo = value; } },
+      completed, dark: false, paused: false, $: () => ({}), relojLinea: {}, cancelAnimationFrame() {},
+      continuidadBOJ: { iniciar() {} }, mark() {}, render() {},
+    };
+    const app = runInNewContext(motor + "\nBOJ", ctx);
+    app.add(1, "Módulo", Array.from({length: 8}, () => ({ title: "Ejemplo", learn: [[]], quiz: [[]] })));
+    app.inicio();
+    const click = (dataset, precio = false) => {
+      const target = { dataset, closest: s => {
+        if (s === ".accesoCurso a") return precio ? target : null;
+        if (s === "[data-do],[data-n]" || (s === "[data-n]" && dataset.n)) return target;
+      }};
+      for (const handler of clicks) handler({target});
+    };
+    return { app, ctx, click };
+  }
+  const { app, ctx, click } = abrir();
+  click({do: "theme"});
+  assert.deepEqual(eventos, [["apertura"]]);
+  click({do: "next"});
+  click({do: "choose:1"});
+  ctx.completed = true;
+  app.introTools();
+  app.introTools();
+  assert.deepEqual(eventos, [["apertura"], ["inicio", 1], ["completa", 1]]);
+  for (const n of [2, 3, 5, 6, 7, 8, 4]) {
+    app.ir("1." + n);
+    Object.assign(app.actual(), {step: 2, seen: [0], correct: 1});
+    click({n: "sig"});
+    assert.equal(app.actual().done, false);
+    Object.assign(app.actual(), {step: 2, lab: true});
+    click({n: "sig"});
+    assert.equal(app.actual().done, true);
+  }
+  assert.deepEqual(eventos.slice(3, -1), [2, 3, 5, 6, 7, 8, 4].flatMap(n => [["inicio", n], ["completa", n]]));
+  assert.deepEqual(eventos.at(-1), ["modulo"]);
+  click({}, true);
+  assert.deepEqual(eventos.at(-1), ["precio", 4]);
+  eventos.length = 0;
+  const segunda = abrir(true);
+  segunda.app.ir("1.1");
+  segunda.app.introTools();
+  assert.deepEqual(eventos, [["apertura"]]);
+});
