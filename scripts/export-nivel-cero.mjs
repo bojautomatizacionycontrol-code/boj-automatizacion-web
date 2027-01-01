@@ -65,8 +65,47 @@ for (const [original, replacement] of [
   if (script.split(original).length !== 2) throw Error("Verificar pantalla del Nivel 0: " + original);
   script = script.replace(original, () => replacement);
 }
+// El HTML descargable sigue siendo independiente. Solo la muestra web avisa de
+// acciones del alumno y de los cambios de estado que completan una lección.
+const hitos = `const iniciadas=new Set()
+ function medir(...args){
+   try{window.bojNivel0?.(...args)}catch{}
+ }
+ function interaccion(){
+   if(!l||r.done||iniciadas.has(l.numero))return
+   iniciadas.add(l.numero)
+   medir('inicio',l.numero)
+ }
+ function completar(u){
+   const registro=registrar(u)
+   if(registro.done)return
+   registro.done=true
+   medir('completa',u.numero)
+   if(total()===lista.length)medir('modulo')
+ }
+ document.addEventListener('click',e=>{
+   if(!l)return
+   if(e.target.closest('.accesoCurso a'))return medir('precio',l.numero)
+   const b=e.target.closest('[data-do],[data-n]')
+   if(!b||b.disabled)return
+   const accion=(b.dataset.do||b.dataset.n).split(':')[0]
+   if(['next','choose','pin','to','answer','demo','runDemo','sig','step','resp','lab','real'].includes(accion))interaccion()
+ },true)`;
+for (const [original, reemplazo] of [
+  ["function introTools(){", hitos + "\n function introTools(){"],
+  // La segunda asignación de done se conserva: restaura el avance sin medirlo.
+  ["if(completed)registrar(lista[0]).done=true\n   globals();guardar()", "if(completed)completar(lista[0])\n   globals();guardar()"],
+  ["r.done=true; guardar();return paso(prueba()+1)", "completar(l); guardar();return paso(prueba()+1)"],
+  ["ir(directo?destino:curso.actual)", "ir(directo?destino:curso.actual)\n   medir('apertura')"],
+  // La válvula de 1.2 también admite mantener presionada una tecla o la pantalla.
+  ["return {actual:()=>r,add,inicio,", "return {actual:()=>r,add,inicio,interaccion,"],
+  ["t0??=now();abierto=now()-s.ml*5", "BOJ.interaccion()\n   t0??=now();abierto=now()-s.ml*5"],
+]) {
+  if (script.split(original).length !== 2) throw Error("Revisar la medición de la muestra en " + original);
+  script = script.replace(original, () => reemplazo);
+}
 html = html.replace(/<style>[\s\S]*?<\/style>/, '<link rel="stylesheet" href="'+prefix+'modulo-1.css">')
-  .replace(/<script>[\s\S]*?<\/script>/, '<script src="'+prefix+'medicion.js"></script><script src="'+prefix+'modulo-1.js"></script>')
+  .replace(/<script>[\s\S]*?<\/script>/, '<script src="'+prefix+'recorrido.js"></script><script src="'+prefix+'medicion.js"></script><script src="'+prefix+'modulo-1.js"></script>')
   .replace('</title>', '</title><link rel="icon" href="/favicon.svg" type="image/svg+xml">')
   .replace('style="position:absolute"','class="boj-iconos"');
 if (!script.includes(otrosCursos)) throw Error("Verificar el cierre del módulo gratuito");

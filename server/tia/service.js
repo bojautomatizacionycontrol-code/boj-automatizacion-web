@@ -259,6 +259,13 @@ export function createService({store, gateway, mail, config, inbox, defer, funne
       if (sw || !funnel) return error(404);
       const sampleOpen = readSampleOpen(body);
       if (!sampleOpen) return error(400);
+      if (sampleOpen.sample === "nivel-0") {
+        if (!funnel.openZero) return error(404);
+        if (!await quota("sample-open:n0:ip:" + ip, 120, 600)) return error(429);
+        const { visit, ...event } = sampleOpen;
+        await funnel.openZero(mac(config.secret, "tia:n0:visit:" + visit), event);
+        return ok({ok:true});
+      }
       if (!await quota("sample-open:ip:" + ip, 30, 600)) return error(429);
       await funnel.open(visitHash(sampleOpen.visit), sampleOpen.sample, {
         source: sampleOpen.utm_source ?? null,

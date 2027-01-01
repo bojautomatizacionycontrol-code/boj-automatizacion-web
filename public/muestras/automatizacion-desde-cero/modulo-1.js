@@ -1016,9 +1016,33 @@ const BOJ=(()=>{
  function vista(pantalla){
    try{window.bojVistaN0?.(l.numero,pantalla,total()===lista.length,anteriores.has(l.id))}catch{}
  }
+ const iniciadas=new Set()
+ function medir(...args){
+   try{window.bojNivel0?.(...args)}catch{}
+ }
+ function interaccion(){
+   if(!l||r.done||iniciadas.has(l.numero))return
+   iniciadas.add(l.numero)
+   medir('inicio',l.numero)
+ }
+ function completar(u){
+   const registro=registrar(u)
+   if(registro.done)return
+   registro.done=true
+   medir('completa',u.numero)
+   if(total()===lista.length)medir('modulo')
+ }
+ document.addEventListener('click',e=>{
+   if(!l)return
+   if(e.target.closest('.accesoCurso a'))return medir('precio',l.numero)
+   const b=e.target.closest('[data-do],[data-n]')
+   if(!b||b.disabled)return
+   const accion=(b.dataset.do||b.dataset.n).split(':')[0]
+   if(['next','choose','pin','to','answer','demo','runDemo','sig','step','resp','lab','real'].includes(accion))interaccion()
+ },true)
  function introTools(){
    if(!lista.length)return
-   if(completed)registrar(lista[0]).done=true
+   if(completed)completar(lista[0])
    globals();guardar()
  }
  function endIntro(){
@@ -1154,7 +1178,7 @@ const BOJ=(()=>{
      delete r.just
      if(r.correct<l.quiz.length)return paso(prueba())
      if(!todo())return paso(faltante())
-     r.done=true; guardar();return paso(prueba()+1)
+     completar(l); guardar();return paso(prueba()+1)
    }
    paso(r.step+1)
  }
@@ -1268,10 +1292,11 @@ const BOJ=(()=>{
    const directo=lista.some(u=>u.id===destino)
    const aviso=continuidadBOJ.iniciar(curso,ir,guardar)
    ir(directo?destino:curso.actual)
+   medir('apertura')
    if(aviso&&!directo)continuidadBOJ.avisar(aviso)
    window.addEventListener('hashchange',()=>{if(location.hash)ir(location.hash.slice(1))})
  }
- return {actual:()=>r,add,inicio,vista,introTools,endIntro,B,boton,escape,pintar,guardar,paso,ir,modulos}
+ return {actual:()=>r,add,inicio,interaccion,vista,introTools,endIntro,B,boton,escape,pintar,guardar,paso,ir,modulos}
 })()
 
 
@@ -1381,6 +1406,7 @@ const lote=(()=>{
  function abrir(){
    const s=current
    if(!s||stopped!=null||abierto!=null||recambio!=null)return
+   BOJ.interaccion()
    t0??=now();abierto=now()-s.ml*5;s.open=true
    document.querySelector('[data-n="espera"]').disabled=false
    s.enfocar=document.activeElement===$('flujo')
