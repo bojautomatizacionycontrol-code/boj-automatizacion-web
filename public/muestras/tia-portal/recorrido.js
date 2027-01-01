@@ -75,14 +75,11 @@
         next.set("checkout", "impultienda");
         link.setAttribute("href", url.pathname + "?" + next + url.hash);
       } else if (fromImpultienda && (url.hash === "#tia-compra" || url.hash === "#tia-muestra")) {
-        const checkout = url.hash === "#tia-compra";
-        const destination = new URL(checkout ? "/checkout" : "/#practicas", storeOrigin);
+        const price = url.hash === "#tia-compra";
+        const destination = new URL(price ? "/#inscripcion" : "/#practicas", storeOrigin);
         destination.search = transferred.toString();
         link.setAttribute("href", destination.href);
         link.setAttribute("referrerpolicy", "no-referrer");
-        if (checkout && link.firstChild?.nodeType === 3) {
-          link.firstChild.textContent = "Comprar Nivel 1 en Impultienda ";
-        }
       } else if (campaign) {
         link.setAttribute("href", url.pathname + "?" + campaign + url.hash);
       }

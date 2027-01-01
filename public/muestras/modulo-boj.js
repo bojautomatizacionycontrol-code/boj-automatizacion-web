@@ -1,11 +1,65 @@
 ;(function(){
 "use strict";
 const catalog={"tia-portal":["Programación en TIA Portal","Nivel 1",23,7,"bojautomatizacion","tia-comprar","Fundamentos|Memoria y retención|Temporizadores|Contadores|Comparar y calcular|Proyectos integradores","Sigue las señales de un PLC, prueba los contactos y observa cómo cambia la salida en Ladder.","En el módulo 2 vas a mantener un motor en marcha después de soltar el pulsador.",["Marcha y paro","enclavamiento"],["Temporizador TON","temporizador-ton"]],"tia-portal-nivel-2":["Programación en TIA Portal","Nivel 2",22,4,"boj-tia-portal-nivel-2","tia-comprar","Datos y memoria|Matemática y lógica de palabras|Señales analógicas|Programación estructurada|Secuencias y operación de máquina|Herramientas y diagnóstico|Proyectos integradores","Organiza las variables de una máquina y comprueba qué datos se conservan al reiniciar.","En el módulo 2 vas a trabajar con cálculos, límites y rangos de valores.",["Entradas analógicas","entradas-analogicas"],["FB y DB de instancia","fb-db-instancia"]],"tia-portal-nivel-3":["Programación en TIA Portal","Nivel 3",22,2,"boj-tia-portal-nivel-3","tia-comprar","Arquitectura de planta|Programación en SCL|Secuencias en GRAPH|Regulación PID|Comunicación industrial|Avisos y diagnóstico|HMI con WinCC Unified|Proyecto final","Distingue órdenes, permisos y estados antes de programar una secuencia de máquina.","En el módulo 2 vas a pasar de Ladder a SCL para programar un motor.",["Primeros pasos en SCL","scl-intro"],["Secuencia en GRAPH","graph-intro"]],"diagnostico-tia-portal":["Diagnóstico en TIA Portal","PLC S7-1200 y S7-1500",20,2,"boj-diagnostico-tia-portal","tia-comprar","Método y seguridad|Lectura del hardware|Conexión con el PLC|Diagnóstico de la CPU|Seguimiento de señales|Red y variador|Reemplazo y recuperación","Investiga por qué se detuvo una cinta y distingue un síntoma de una causa comprobada.","En el módulo 2 vas a interpretar los LED de la CPU y seguir señales de campo.",["LED de la CPU","led-cpu"],["Falla en el turno de noche","bufer"]],"s7-300-400":["Diagnóstico de PLC S7-300 y S7-400","STEP 7 Classic",26,3,"boj-diagnostico-s7-300-400","curso-s7-compra","Método y seguridad|CPU y memoria|Conexión y respaldos|Diagnóstico de la CPU|Señales de campo|Redes industriales|Guardias de mantenimiento","Practica los primeros cinco minutos de una guardia y ordena las evidencias de la falla.","En el módulo 2 vas a identificar la CPU y explorar su memoria."],"autocad":["Dibujo en AutoCAD","Nivel 1",30,4,"boj-autocad-nivel-1","ac-compra","Introducción a AutoCAD|Dibujo de precisión|Edición de objetos|Capas, propiedades, sombreados y bloques|Textos, cotas y anotación|Presentación e impresión","Explora los comandos, aprende a organizar tus dibujos y practica el encuadre y la selección de objetos.","En el módulo 2 vas a situar cada punto con precisión mediante coordenadas y referencias.",["Coordenadas y distancias","taller#coordenadas"],["Brida con chavetero","taller#brida"]],"solidworks":["Diseño en SolidWorks","Nivel 1",30,3,"boj-solidworks-nivel-1","sw-compra","Introducción a SolidWorks|Bocetos y definición geométrica|Operaciones básicas y modelo 3D|Edición y resolución de errores|Ensamblajes básicos|Planos y documentación técnica","Explora una pieza en 3D, cambia una medida y comprueba cómo se actualiza el modelo.","En el módulo 2 vas a definir un croquis con cotas y relaciones geométricas."]};
+function destinos(slug){
+  const [,,,,tienda,compra]=catalog[slug];
+  const query=new URLSearchParams(location.search);
+  const origen=query.getAll("checkout");
+  const imp=origen.length===1 && origen[0]==="impultienda";
+  const tags=new URLSearchParams();
+  for(const name of ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","utm_id"]){
+    const vals=query.getAll(name);
+    if(vals.length===1&&/^[\p{L}\p{N}][\p{L}\p{N} _|.#()+-]{0,99}$/u.test(vals[0]))tags.set(name,vals[0]);
+  }
+  const page=new URL(imp?"https://"+tienda+".impultienda.ar/":"/cursos/"+slug,location.origin);
+  page.search=tags.toString();
+  const destino=new URL(page);
+  destino.hash=imp?"inscripcion":compra;
+  return {imp,tags,page,destino};
+}
+
+// Las prácticas adicionales se vuelven a dibujar al cambiar de lección.
+function enlazarPractica(slug){
+  const {imp,tags,destino}=destinos(slug);
+  const main=document.getElementById("main");
+  const nav=document.getElementById("nav");
+  const base="/muestras/"+slug+"/";
+  const alternas=new Set(catalog[slug].slice(9).map(([,path])=>base+path.split("#")[0]));
+  const enlazar=()=>{
+    const cierre=main.querySelector(".nx");
+    if(cierre && !main.querySelector(".sample-price, .cad-offer")){
+      const enlace=document.createElement("a");
+      enlace.className="sample-price";
+      enlace.href=destino.href;
+      enlace.referrerPolicy="no-referrer";
+      enlace.textContent="Ver precio y formas de pago →";
+      cierre.before(enlace);
+    }
+    for(const a of document.querySelectorAll('a[href^="/muestras/"],a[href="/cursos/autocad#ac-compra"]')){
+      const url=new URL(a.href);
+      const path=url.pathname.replace(/\.html$/,"");
+      if(slug==="autocad" && path==="/cursos/autocad" && url.hash==="#ac-compra"){
+        a.href=destino.href;
+        a.referrerPolicy="no-referrer";
+      } else if(alternas.has(path)){
+        url.pathname=path;
+        url.search=tags.toString();
+        if(imp)url.searchParams.set("checkout","impultienda");
+        a.href=url.href;
+      }
+    }
+  };
+  const observer=new MutationObserver(enlazar);
+  observer.observe(main,{childList:true});
+  if(nav)observer.observe(nav,{childList:true});
+  enlazar();
+}
+
 function mount(o){
   const {slug,total,ancla}=o;
   const info=catalog[slug];
   if(!info || total!==info[2] || document.getElementById("boj-advance"))return;
-  const [titulo,subtitulo,,count,tienda,compra,programa,,siguiente,...extras]=info;
+  const [titulo,subtitulo,,count,,,programa,,siguiente,...extras]=info;
   const publico=Array.isArray(o.lecciones);
   const limite=publico?count:total;
   const clases=publico?o.lecciones.map(x=>String(x.id)):[];
@@ -49,15 +103,7 @@ function mount(o){
     const bar=el("progress",body);
     bar.max=limite;bar.value=done.size;bar.setAttribute("aria-label","Lecciones completadas");
   };
-    const query=new URLSearchParams(location.search),imp=query.get("checkout")==="impultienda";
-  const tags=new URLSearchParams();
-  for(const name of ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","utm_id"]){
-    const vals=query.getAll(name);
-    if(vals.length===1&&/^[\p{L}\p{N}][\p{L}\p{N} _|.#()+-]{0,99}$/u.test(vals[0]))tags.set(name,vals[0]);
-  }
-  const destino=new URL(imp?"https://"+tienda+".impultienda.ar/checkout":"/cursos/"+slug+"#"+compra,location.origin);
-  destino.search=tags.toString();
-  const page=new URL(imp?"https://"+tienda+".impultienda.ar/":"/cursos/"+slug,location.origin);page.search=tags.toString();
+  const {imp,tags,page,destino}=destinos(slug);
   for(const a of document.querySelectorAll("a[data-volver-curso]"))a.href=page.href;
   const channel=imp?"impultienda":"boj";
   if(navigator.globalPrivacyControl!==true&&navigator.doNotTrack!=="1"&&location.hostname==="www.bojautomatizacion.com"){
@@ -79,7 +125,7 @@ function mount(o){
     setTimeout(()=>URL.revokeObjectURL(url),30000);track("exportar");
   };
   const buy=parent=>{
-    const a=el("a",parent,"bs-primary","Acceder al curso completo →");
+    const a=el("a",parent,"bs-primary","Ver precio y formas de pago →");
     a.href=destino.href;
     a.referrerPolicy="no-referrer";
     a.onclick=()=>{
@@ -96,7 +142,7 @@ function mount(o){
     }
     const download=parent=>{
       action("Descargar mi avance",save,"",parent);
-      el("p",parent,"bs-small","Conserva el archivo. Para continuar en el taller completo, abre «Mi avance», pulsa «Importar avance del módulo 1» y elige el archivo guardado.");
+      el("p",parent,"bs-small",(slug==="solidworks"?"El avance se importa en el taller de 30 lecciones de Mercado Pago. La edición de Hotmart tiene 6 módulos sin taller. ":"Conserva el archivo. ")+"En el taller completo, abre «Mi avance», pulsa «Importar avance del módulo 1» y elige el archivo guardado.");
     };
     if(completo)download(body);
     const header=el("p",body,"bs-kicker","01 · "+programa.split("|")[0]);
@@ -125,7 +171,7 @@ function mount(o){
     const block=el("div",body,"bs-more");
     el("strong",block,"",completo?"Sigue aprendiendo":"Después del módulo gratuito");
     if(!completo)el("p",block,"",siguiente);
-    else el("p",block,"",total-count+" lecciones más en el taller completo. "+(imp?"Puedes continuar tu compra en Impultienda.":"Revisa el precio y las opciones de compra en BOJ."));
+    else el("p",block,"",total-count+" lecciones más en el taller completo.");
     if(!completo)buy(block);
     if(!completo)download(body);
     const back=el("a",body,"","Volver a la página del curso");
@@ -173,4 +219,6 @@ function mount(o){
   return {actualizar:refresh,mostrar:open};
 }
 window.bojModulo=mount;
+const extra=document.body?.dataset.practicaBoj;
+if(Object.hasOwn(catalog,extra))enlazarPractica(extra);
 })();
