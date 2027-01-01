@@ -39,7 +39,7 @@ function destinoMuestra(search) {
 // Cuando ya no queda una lección pendiente, la nota ocupa el lugar del
 // enlace para continuar. El único destino de compra sigue siendo el Nivel 0.
 const otrosCursos = "<small>Después del Nivel 0 puedes continuar con TIA Portal Nivel 1 o explorar los cursos de diagnóstico de PLC. Se venden por separado.</small>";
-const script = html.match(/<script>([\s\S]*?)<\/script>/)[1]
+let script = html.match(/<script>([\s\S]*?)<\/script>/)[1]
   .replace(/(const sigue=faltante\?B\([^\n]+\):)''/, (_, start) => start + JSON.stringify(otrosCursos))
   .replace('const DESTINO_NIVEL_0=""', () => 'const DESTINO_NIVEL_0=(' + destinoMuestra + ')(location.search)')
   .replace('target="_blank" rel="noopener"\'', 'target="_blank" rel="noopener noreferrer"\'')
@@ -49,8 +49,24 @@ const script = html.match(/<script>([\s\S]*?)<\/script>/)[1]
   .replace('function sincronizarPlanta(){', 'function sincronizarPlanta(){\n ubicarElementos(document)')
   .replace('m.innerHTML=html', 'm.innerHTML=html\n ubicarElementos(m)')
   .replace("const visor=$('visual')", "ubicarElementos($('app'))\n   const visor=$('visual')");
+// Registrar pantallas ya dibujadas. El curso descargable permanece independiente.
+for (const [original, replacement] of [
+  ["if(typeof BOJ!=='undefined'&&page===6)BOJ.endIntro()",
+    "if(typeof BOJ!=='undefined')BOJ.vista(page===0?'bienvenida':page===6?'logro':page===5?'desafio':'recorrido')\n if(typeof BOJ!=='undefined'&&page===6)BOJ.endIntro()"],
+  ["function introTools(){",
+    "const anteriores=new Set()\n function vista(pantalla){\n   try{window.bojVistaN0?.(l.numero,pantalla,total()===lista.length,anteriores.has(l.id))}catch{}\n }\n function introTools(){"],
+  ["if(completed)registrar(lista[0]).done=true\n   dark=", "if(completed)registrar(lista[0]).done=true\n   for(const u of lista)if(curso.registro[u.id]?.done)anteriores.add(u.id)\n   dark="],
+  ["const visor=$('visual').querySelector('.taller .visorLab')",
+    "vista(i>prueba()?'logro':i===prueba()?'desafio':i===numLab()?'practica':i===0?'inicio':'recorrido')\n   const visor=$('visual').querySelector('.taller .visorLab')"],
+  ["'cursoCompleto')\n   $('modal').scrollTop=0",
+    "'cursoCompleto')\n   $('modal').scrollTop=0\n   if(typeof vista==='function')vista('curso-completo')"],
+  ["return {actual:()=>r,add,inicio,", "return {actual:()=>r,add,inicio,vista,"],
+]) {
+  if (script.split(original).length !== 2) throw Error("Verificar pantalla del Nivel 0: " + original);
+  script = script.replace(original, () => replacement);
+}
 html = html.replace(/<style>[\s\S]*?<\/style>/, '<link rel="stylesheet" href="'+prefix+'modulo-1.css">')
-  .replace(/<script>[\s\S]*?<\/script>/, '<script src="'+prefix+'modulo-1.js"></script>')
+  .replace(/<script>[\s\S]*?<\/script>/, '<script src="'+prefix+'medicion.js"></script><script src="'+prefix+'modulo-1.js"></script>')
   .replace('</title>', '</title><link rel="icon" href="/favicon.svg" type="image/svg+xml">')
   .replace('style="position:absolute"','class="boj-iconos"');
 if (!script.includes(otrosCursos)) throw Error("Verificar el cierre del módulo gratuito");
