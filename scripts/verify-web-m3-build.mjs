@@ -81,6 +81,7 @@ const autocadBase = "muestras/autocad";
 const autocadWorkshop = {
   name: "MUESTRA-AUTOCAD /muestras/autocad/taller",
   documentPath: autocadBase + "/taller.html",
+  headScripts: ["muestras/modulo-boj.js"],
   scriptPath: autocadBase + "/taller.js",
   stylePath: autocadBase + "/taller.css",
   licenseFiles: [autocadBase + "/fonts/licencia.txt"],

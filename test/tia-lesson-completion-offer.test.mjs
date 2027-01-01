@@ -69,8 +69,8 @@ for (const lesson of [
       assert.equal(scrolls.length, 1);
       assert.equal(scrolls[0].behavior, "instant");
       assert.equal(links.length, 2);
-      assert.equal(links[0].href, store ? "https://bojautomatizacion.impultienda.ar/checkout?" + campaign : "/cursos/tia-portal?" + campaign + "#tia-compra");
-      assert.match(links[0].firstChild.textContent, store ? /Comprar Nivel 1 en Impultienda/ : /Ver precio/);
+      assert.equal(links[0].href, store ? "https://bojautomatizacion.impultienda.ar/?" + campaign + "#inscripcion" : "/cursos/tia-portal?" + campaign + "#tia-compra");
+      assert.match(links[0].firstChild.textContent, /Ver precio y formas de pago/);
       assert.equal(links[1].href, "/muestras/tia-portal/" + lesson.other + "?" + campaign + (store ? "&checkout=impultienda" : ""));
     }
     const restored = resume(lesson, false, true);

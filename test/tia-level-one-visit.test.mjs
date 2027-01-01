@@ -249,13 +249,13 @@ test("La práctica en la ficha conserva solo los tres códigos, reutiliza el rec
   assert.equal(bodies.length, 4);
 });
 
-test("Impultienda conserva la campaña y el checkout al alternar las dos muestras", () => {
+test("Impultienda conserva la campaña y ofrece ambos métodos al alternar las dos muestras", () => {
   const browser = storageBrowser();
   const query = "checkout=impultienda&utm_source=Facebook&utm_medium=paid_social&utm_campaign=N1%20Diciembre&utm_content=Reel%201%20%2B%20TON%20%232&utm_term=Principiantes&utm_id=123&email=oculto%40example.test&fbclid=omitido";
   const first = sample({ browser, search: "?" + query });
-  const checkout = new URL(first.offers[0].href);
-  assert.equal(checkout.origin + checkout.pathname, "https://bojautomatizacion.impultienda.ar/checkout");
-  assert.deepEqual(Object.fromEntries(checkout.searchParams), {
+  const prices = new URL(first.offers[0].href);
+  assert.equal(prices.origin + prices.pathname + prices.hash, "https://bojautomatizacion.impultienda.ar/#inscripcion");
+  assert.deepEqual(Object.fromEntries(prices.searchParams), {
     utm_source: "Facebook", utm_medium: "paid_social", utm_campaign: "N1 Diciembre",
     utm_content: "Reel 1 + TON #2", utm_term: "Principiantes", utm_id: "123",
   });
@@ -271,9 +271,9 @@ test("el retorno funciona con GPC, con la campaña anterior y sin parámetros aj
   browser.navigator.globalPrivacyControl = true;
   const resolved = sample({ browser, search: "?checkout=impultienda&utm_source=one&utm_source=two&utm_content=nombre%40example.test&next=https%3A%2F%2Fpago.test" });
   assert.equal(resolved.requests.length, 0);
-  assert.equal(resolved.offers[0].href, "https://bojautomatizacion.impultienda.ar/checkout");
+  assert.equal(resolved.offers[0].href, "https://bojautomatizacion.impultienda.ar/#inscripcion");
   const legacy = sample({ browser, search: "?utm_source=impultienda&utm_medium=referral&utm_campaign=tia_n1" });
-  assert.equal(legacy.offers[0].href, "https://bojautomatizacion.impultienda.ar/checkout?utm_source=impultienda&utm_medium=referral&utm_campaign=tia_n1");
+  assert.equal(legacy.offers[0].href, "https://bojautomatizacion.impultienda.ar/?utm_source=impultienda&utm_medium=referral&utm_campaign=tia_n1#inscripcion");
   const direct = sample({ browser });
   assert.equal(direct.offers[0].href, "/cursos/tia-portal#tia-compra");
 });
